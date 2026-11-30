@@ -49,6 +49,7 @@ public class Example {
                                         .tagFilters(
                                             Collections.singletonList(
                                                 new BudgetWithEntriesDataAttributesEntriesItemsTagFiltersItems()))))
+                            .id("00000000-0a0a-0a0a-aaa0-00000000000a")
                             .metricsQuery("aws.cost.amortized{service:ec2} by {service}")
                             .name("my budget")
                             .orgId(123L)
