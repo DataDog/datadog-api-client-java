@@ -40,9 +40,12 @@ public class MonitorNotificationRuleOptions {
   }
 
   /**
-   * Whether notifications from this rule are threaded. When <code>true</code>, follow-up
-   * notifications for the same monitor alert are posted in Slack as replies to the first
-   * notification. Cannot be <code>true</code> when <code>bundle_config</code> is set.
+   * Whether notifications from this rule are threaded. When <code>true</code>, Datadog posts
+   * follow-up notifications for the same monitor alert cycle as replies in a single thread.
+   * Supported chat integrations are Slack, Microsoft Teams, and Google Chat. Threading is not
+   * supported on Datadog for Government sites (US1-FED and US2-FED). Defaults to <code>false</code>
+   * (not threaded) when <code>rule_options</code> is omitted. Cannot be <code>true</code> when
+   * <code>bundle_config</code> is set.
    *
    * @return isThreaded
    */
