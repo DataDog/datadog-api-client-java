@@ -80,7 +80,7 @@ public class TeamHierarchyLinkTeamAttributes {
   }
 
   /**
-   * The team's avatar
+   * The team's avatar, a single grapheme of at most 64 bytes.
    *
    * @return avatar
    */
@@ -111,7 +111,7 @@ public class TeamHierarchyLinkTeamAttributes {
   }
 
   /**
-   * The team's banner
+   * The team's banner minimum: 0 maximum: 15
    *
    * @return banner
    */
@@ -132,7 +132,7 @@ public class TeamHierarchyLinkTeamAttributes {
   }
 
   /**
-   * The team's handle
+   * The team's handle. Limited to 195 bytes.
    *
    * @return handle
    */
@@ -215,7 +215,7 @@ public class TeamHierarchyLinkTeamAttributes {
   }
 
   /**
-   * The team's name
+   * The team's name. Can't be blank.
    *
    * @return name
    */
