@@ -16,6 +16,9 @@ import com.datadog.api.client.v2.model.GitHubCloudAuthIntakeMappingsResponse;
 import com.datadog.api.client.v2.model.GitHubCloudAuthPersonaMappingCreateRequest;
 import com.datadog.api.client.v2.model.GitHubCloudAuthPersonaMappingResponse;
 import com.datadog.api.client.v2.model.GitHubCloudAuthPersonaMappingsResponse;
+import com.datadog.api.client.v2.model.OIDCCloudAuthIntakeMappingCreateRequest;
+import com.datadog.api.client.v2.model.OIDCCloudAuthIntakeMappingResponse;
+import com.datadog.api.client.v2.model.OIDCCloudAuthIntakeMappingsResponse;
 import com.datadog.api.client.v2.model.OIDCCloudAuthPersonaMappingCreateRequest;
 import com.datadog.api.client.v2.model.OIDCCloudAuthPersonaMappingResponse;
 import com.datadog.api.client.v2.model.OIDCCloudAuthPersonaMappingsResponse;
@@ -703,6 +706,167 @@ public class CloudAuthenticationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<GitHubCloudAuthPersonaMappingResponse>() {});
+  }
+
+  /**
+   * Create a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #createOIDCCloudAuthIntakeMappingWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return OIDCCloudAuthIntakeMappingResponse
+   * @throws ApiException if fails to make API call
+   */
+  public OIDCCloudAuthIntakeMappingResponse createOIDCCloudAuthIntakeMapping(
+      OIDCCloudAuthIntakeMappingCreateRequest body) throws ApiException {
+    return createOIDCCloudAuthIntakeMappingWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #createOIDCCloudAuthIntakeMappingWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;OIDCCloudAuthIntakeMappingResponse&gt;
+   */
+  public CompletableFuture<OIDCCloudAuthIntakeMappingResponse>
+      createOIDCCloudAuthIntakeMappingAsync(OIDCCloudAuthIntakeMappingCreateRequest body) {
+    return createOIDCCloudAuthIntakeMappingWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom
+   * OIDC provider submit telemetry when their claims match the mapping. Both Custom OIDC
+   * authentication and managed API key rotation must be enabled for the organization.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;OIDCCloudAuthIntakeMappingResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<OIDCCloudAuthIntakeMappingResponse>
+      createOIDCCloudAuthIntakeMappingWithHttpInfo(OIDCCloudAuthIntakeMappingCreateRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createOIDCCloudAuthIntakeMapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling createOIDCCloudAuthIntakeMapping");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/wif/oidc/intake_mapping";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.CloudAuthenticationApi.createOIDCCloudAuthIntakeMapping",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OIDCCloudAuthIntakeMappingResponse>() {});
+  }
+
+  /**
+   * Create a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #createOIDCCloudAuthIntakeMappingWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;OIDCCloudAuthIntakeMappingResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>>
+      createOIDCCloudAuthIntakeMappingWithHttpInfoAsync(
+          OIDCCloudAuthIntakeMappingCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createOIDCCloudAuthIntakeMapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " createOIDCCloudAuthIntakeMapping"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/wif/oidc/intake_mapping";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.CloudAuthenticationApi.createOIDCCloudAuthIntakeMapping",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OIDCCloudAuthIntakeMappingResponse>() {});
   }
 
   /**
@@ -1806,6 +1970,166 @@ public class CloudAuthenticationApi {
       builder =
           apiClient.createBuilder(
               "v2.CloudAuthenticationApi.deleteGitHubCloudAuthPersonaMapping",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #deleteOIDCCloudAuthIntakeMappingWithHttpInfo}.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteOIDCCloudAuthIntakeMapping(UUID intakeMappingId) throws ApiException {
+    deleteOIDCCloudAuthIntakeMappingWithHttpInfo(intakeMappingId);
+  }
+
+  /**
+   * Delete a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #deleteOIDCCloudAuthIntakeMappingWithHttpInfoAsync}.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteOIDCCloudAuthIntakeMappingAsync(UUID intakeMappingId) {
+    return deleteOIDCCloudAuthIntakeMappingWithHttpInfoAsync(intakeMappingId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a Custom OIDC intake mapping.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteOIDCCloudAuthIntakeMappingWithHttpInfo(UUID intakeMappingId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteOIDCCloudAuthIntakeMapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'intakeMappingId' is set
+    if (intakeMappingId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'intakeMappingId' when calling"
+              + " deleteOIDCCloudAuthIntakeMapping");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}"
+            .replaceAll(
+                "\\{" + "intake_mapping_id" + "\\}",
+                apiClient.escapeString(intakeMappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.CloudAuthenticationApi.deleteOIDCCloudAuthIntakeMapping",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #deleteOIDCCloudAuthIntakeMappingWithHttpInfo}.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteOIDCCloudAuthIntakeMappingWithHttpInfoAsync(
+      UUID intakeMappingId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteOIDCCloudAuthIntakeMapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'intakeMappingId' is set
+    if (intakeMappingId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'intakeMappingId' when calling"
+                  + " deleteOIDCCloudAuthIntakeMapping"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}"
+            .replaceAll(
+                "\\{" + "intake_mapping_id" + "\\}",
+                apiClient.escapeString(intakeMappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.CloudAuthenticationApi.deleteOIDCCloudAuthIntakeMapping",
               localVarPath,
               new ArrayList<Pair>(),
               localVarHeaderParams,
@@ -2975,6 +3299,172 @@ public class CloudAuthenticationApi {
   }
 
   /**
+   * Get a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #getOIDCCloudAuthIntakeMappingWithHttpInfo}.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @return OIDCCloudAuthIntakeMappingResponse
+   * @throws ApiException if fails to make API call
+   */
+  public OIDCCloudAuthIntakeMappingResponse getOIDCCloudAuthIntakeMapping(UUID intakeMappingId)
+      throws ApiException {
+    return getOIDCCloudAuthIntakeMappingWithHttpInfo(intakeMappingId).getData();
+  }
+
+  /**
+   * Get a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #getOIDCCloudAuthIntakeMappingWithHttpInfoAsync}.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @return CompletableFuture&lt;OIDCCloudAuthIntakeMappingResponse&gt;
+   */
+  public CompletableFuture<OIDCCloudAuthIntakeMappingResponse> getOIDCCloudAuthIntakeMappingAsync(
+      UUID intakeMappingId) {
+    return getOIDCCloudAuthIntakeMappingWithHttpInfoAsync(intakeMappingId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a Custom OIDC intake mapping by UUID.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @return ApiResponse&lt;OIDCCloudAuthIntakeMappingResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<OIDCCloudAuthIntakeMappingResponse> getOIDCCloudAuthIntakeMappingWithHttpInfo(
+      UUID intakeMappingId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getOIDCCloudAuthIntakeMapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'intakeMappingId' is set
+    if (intakeMappingId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'intakeMappingId' when calling"
+              + " getOIDCCloudAuthIntakeMapping");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}"
+            .replaceAll(
+                "\\{" + "intake_mapping_id" + "\\}",
+                apiClient.escapeString(intakeMappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.CloudAuthenticationApi.getOIDCCloudAuthIntakeMapping",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OIDCCloudAuthIntakeMappingResponse>() {});
+  }
+
+  /**
+   * Get a Custom OIDC intake mapping.
+   *
+   * <p>See {@link #getOIDCCloudAuthIntakeMappingWithHttpInfo}.
+   *
+   * @param intakeMappingId UUID of the Custom OIDC intake mapping. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;OIDCCloudAuthIntakeMappingResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>>
+      getOIDCCloudAuthIntakeMappingWithHttpInfoAsync(UUID intakeMappingId) {
+    // Check if unstable operation is enabled
+    String operationId = "getOIDCCloudAuthIntakeMapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'intakeMappingId' is set
+    if (intakeMappingId == null) {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'intakeMappingId' when calling"
+                  + " getOIDCCloudAuthIntakeMapping"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}"
+            .replaceAll(
+                "\\{" + "intake_mapping_id" + "\\}",
+                apiClient.escapeString(intakeMappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.CloudAuthenticationApi.getOIDCCloudAuthIntakeMapping",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OIDCCloudAuthIntakeMappingResponse>() {});
+  }
+
+  /**
    * Get a Custom OIDC persona mapping.
    *
    * <p>See {@link #getOIDCCloudAuthPersonaMappingWithHttpInfo}.
@@ -4000,6 +4490,138 @@ public class CloudAuthenticationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<GitHubCloudAuthPersonaMappingsResponse>() {});
+  }
+
+  /**
+   * List all Custom OIDC intake mappings.
+   *
+   * <p>See {@link #listOIDCCloudAuthIntakeMappingsWithHttpInfo}.
+   *
+   * @return OIDCCloudAuthIntakeMappingsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public OIDCCloudAuthIntakeMappingsResponse listOIDCCloudAuthIntakeMappings() throws ApiException {
+    return listOIDCCloudAuthIntakeMappingsWithHttpInfo().getData();
+  }
+
+  /**
+   * List all Custom OIDC intake mappings.
+   *
+   * <p>See {@link #listOIDCCloudAuthIntakeMappingsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;OIDCCloudAuthIntakeMappingsResponse&gt;
+   */
+  public CompletableFuture<OIDCCloudAuthIntakeMappingsResponse>
+      listOIDCCloudAuthIntakeMappingsAsync() {
+    return listOIDCCloudAuthIntakeMappingsWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List all Custom OIDC intake mappings in the organization.
+   *
+   * @return ApiResponse&lt;OIDCCloudAuthIntakeMappingsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<OIDCCloudAuthIntakeMappingsResponse>
+      listOIDCCloudAuthIntakeMappingsWithHttpInfo() throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listOIDCCloudAuthIntakeMappings";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/wif/oidc/intake_mapping";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.CloudAuthenticationApi.listOIDCCloudAuthIntakeMappings",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OIDCCloudAuthIntakeMappingsResponse>() {});
+  }
+
+  /**
+   * List all Custom OIDC intake mappings.
+   *
+   * <p>See {@link #listOIDCCloudAuthIntakeMappingsWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;OIDCCloudAuthIntakeMappingsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingsResponse>>
+      listOIDCCloudAuthIntakeMappingsWithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "listOIDCCloudAuthIntakeMappings";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/wif/oidc/intake_mapping";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.CloudAuthenticationApi.listOIDCCloudAuthIntakeMappings",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<OIDCCloudAuthIntakeMappingsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OIDCCloudAuthIntakeMappingsResponse>() {});
   }
 
   /**
