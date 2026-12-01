@@ -3859,9 +3859,15 @@ public class SyntheticsApi {
 
   /**
    * Get the latest result summaries for a Synthetic browser test. For browser tests, <code>
-   * ListSyntheticsTestLatestResults</code> returns the same summaries. To filter tests across your
-   * organization by monitor status, state, or tags, use the Search Synthetic tests with filters
-   * endpoint.
+   * ListSyntheticsTestLatestResults</code> returns the same summaries.
+   *
+   * <p>The response includes up to 150 of the most recent matching result summaries. If it contains
+   * 150 summaries, more runs may match even when you specify <code>from_ts</code> and <code>to_ts
+   * </code>. This endpoint doesn't support pagination. To retrieve all matching summaries, query
+   * smaller, non-overlapping time windows.
+   *
+   * <p>To filter tests across your organization by monitor status, state, or tags, use the Search
+   * Synthetic tests with filters endpoint.
    *
    * @param publicId The public ID of the Synthetic browser test for which to search results.
    *     (required)
@@ -4348,6 +4354,11 @@ public class SyntheticsApi {
    * Get the latest run summaries for a Synthetic test, including API and browser tests. If you know
    * the test public ID and result ID, fetch that run directly with <code>GetSyntheticsTestResult
    * </code>.
+   *
+   * <p>The response includes up to 150 of the most recent matching result summaries. If it contains
+   * 150 summaries, more runs may match even when you specify <code>from_ts</code> and <code>to_ts
+   * </code>. This endpoint doesn't support pagination. To retrieve all matching summaries, query
+   * smaller, non-overlapping time windows.
    *
    * <p>To find a failed run without a result ID, use <code>status=failed</code> with bounded <code>
    * from_ts</code> and <code>to_ts</code> values in Unix milliseconds. For an unresolved alert,
