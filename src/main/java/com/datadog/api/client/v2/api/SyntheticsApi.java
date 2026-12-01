@@ -1925,7 +1925,8 @@ public class SyntheticsApi {
     /**
      * Set timestamp.
      *
-     * @param timestamp Timestamp in seconds to look up the result. (optional)
+     * @param timestamp The exact result event timestamp in Unix milliseconds. Omit if unknown.
+     *     (optional)
      * @return GetSyntheticsBrowserTestResultOptionalParameters
      */
     public GetSyntheticsBrowserTestResultOptionalParameters timestamp(Long timestamp) {
@@ -2013,7 +2014,8 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get a specific full result from a given Synthetic browser test.
+   * Get the full result of a Synthetic browser test. For browser tests, <code>
+   * GetSyntheticsTestResult</code> returns the same result.
    *
    * @param publicId The public ID of the Synthetic browser test to which the target result belongs.
    *     (required)
@@ -2728,7 +2730,8 @@ public class SyntheticsApi {
     /**
      * Set timestamp.
      *
-     * @param timestamp Timestamp in seconds to look up the result. (optional)
+     * @param timestamp The exact result event timestamp in Unix milliseconds. Omit if unknown.
+     *     (optional)
      * @return GetSyntheticsTestResultOptionalParameters
      */
     public GetSyntheticsTestResultOptionalParameters timestamp(Long timestamp) {
@@ -2814,7 +2817,14 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get a specific full result from a given Synthetic test.
+   * Get the full result of a Synthetic test, including API and browser tests, by test public ID and
+   * result ID. Keep result IDs as strings. Leave the optional <code>timestamp</code> unset unless
+   * you know the exact result event time in Unix milliseconds.
+   *
+   * <p>To inspect what ran, follow <code>data.relationships.test</code> to the test resource in
+   * <code>included</code>, when present. Its <code>attributes.config</code> and <code>
+   * attributes.options</code> reflect run overrides and may differ from the current test. <code>
+   * attributes.version</code> identifies the saved test version when available.
    *
    * @param publicId The public ID of the Synthetic test to which the target result belongs.
    *     (required)
@@ -3848,7 +3858,8 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get the latest result summaries for a given Synthetic browser test. To filter tests across your
+   * Get the latest result summaries for a Synthetic browser test. For browser tests, <code>
+   * ListSyntheticsTestLatestResults</code> returns the same summaries. To filter tests across your
    * organization by monitor status, state, or tags, use the Search Synthetic tests with filters
    * endpoint.
    *
@@ -4334,7 +4345,14 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get the latest result summaries for a given Synthetic test. To filter tests across your
+   * Get the latest run summaries for a Synthetic test, including API and browser tests. If you know
+   * the test public ID and result ID, fetch that run directly with <code>GetSyntheticsTestResult
+   * </code>.
+   *
+   * <p>To find a failed run without a result ID, use <code>status=failed</code> with bounded <code>
+   * from_ts</code> and <code>to_ts</code> values in Unix milliseconds. For an unresolved alert,
+   * treat nearby failures as candidates only. Pass the selected summary's <code>id</code> as <code>
+   * result_id</code> to <code>GetSyntheticsTestResult</code>. To filter tests across your
    * organization by monitor status, state, or tags, use the Search Synthetic tests with filters
    * endpoint.
    *
