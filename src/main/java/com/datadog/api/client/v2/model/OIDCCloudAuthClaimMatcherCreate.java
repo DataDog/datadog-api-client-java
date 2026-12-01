@@ -20,8 +20,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Claim condition for creating a provider or persona mapping. A token claim must match at least one
- * configured value.
+ * Claim condition for creating a provider, persona mapping, or intake mapping. A token claim must
+ * match at least one configured value.
  */
 @JsonPropertyOrder({
   OIDCCloudAuthClaimMatcherCreate.JSON_PROPERTY_CLAIM,

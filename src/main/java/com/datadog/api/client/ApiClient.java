@@ -1795,6 +1795,7 @@ public class ApiClient {
           put("v2.createAWSCloudAuthPersonaMapping", false);
           put("v2.createGitHubCloudAuthIntakeMapping", false);
           put("v2.createGitHubCloudAuthPersonaMapping", false);
+          put("v2.createOIDCCloudAuthIntakeMapping", false);
           put("v2.createOIDCCloudAuthPersonaMapping", false);
           put("v2.createOIDCCloudAuthProvider", false);
           put("v2.createTerraformCloudAuthPersonaMapping", false);
@@ -1802,6 +1803,7 @@ public class ApiClient {
           put("v2.deleteAWSCloudAuthPersonaMapping", false);
           put("v2.deleteGitHubCloudAuthIntakeMapping", false);
           put("v2.deleteGitHubCloudAuthPersonaMapping", false);
+          put("v2.deleteOIDCCloudAuthIntakeMapping", false);
           put("v2.deleteOIDCCloudAuthPersonaMapping", false);
           put("v2.deleteOIDCCloudAuthProvider", false);
           put("v2.deleteTerraformCloudAuthPersonaMapping", false);
@@ -1809,6 +1811,7 @@ public class ApiClient {
           put("v2.getAWSCloudAuthPersonaMapping", false);
           put("v2.getGitHubCloudAuthIntakeMapping", false);
           put("v2.getGitHubCloudAuthPersonaMapping", false);
+          put("v2.getOIDCCloudAuthIntakeMapping", false);
           put("v2.getOIDCCloudAuthPersonaMapping", false);
           put("v2.getOIDCCloudAuthProvider", false);
           put("v2.getTerraformCloudAuthPersonaMapping", false);
@@ -1816,6 +1819,7 @@ public class ApiClient {
           put("v2.listAWSCloudAuthPersonaMappings", false);
           put("v2.listGitHubCloudAuthIntakeMappings", false);
           put("v2.listGitHubCloudAuthPersonaMappings", false);
+          put("v2.listOIDCCloudAuthIntakeMappings", false);
           put("v2.listOIDCCloudAuthPersonaMappings", false);
           put("v2.listOIDCCloudAuthProviders", false);
           put("v2.listTerraformCloudAuthPersonaMappings", false);

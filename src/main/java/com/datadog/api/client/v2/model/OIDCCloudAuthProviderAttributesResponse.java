@@ -32,7 +32,9 @@ import java.util.UUID;
   OIDCCloudAuthProviderAttributesResponse.JSON_PROPERTY_ORG_UUID_CLAIM_NAME,
   OIDCCloudAuthProviderAttributesResponse.JSON_PROPERTY_ORG_UUID_SOURCE,
   OIDCCloudAuthProviderAttributesResponse.JSON_PROPERTY_PROVIDER_NAME,
-  OIDCCloudAuthProviderAttributesResponse.JSON_PROPERTY_REQUIRED_CLAIMS
+  OIDCCloudAuthProviderAttributesResponse.JSON_PROPERTY_REQUIRED_CLAIMS,
+  OIDCCloudAuthProviderAttributesResponse.JSON_PROPERTY_UPDATED_AT,
+  OIDCCloudAuthProviderAttributesResponse.JSON_PROPERTY_UPDATED_BY
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -70,6 +72,12 @@ public class OIDCCloudAuthProviderAttributesResponse {
 
   public static final String JSON_PROPERTY_REQUIRED_CLAIMS = "required_claims";
   private List<OIDCCloudAuthClaimMatcher> requiredClaims = null;
+
+  public static final String JSON_PROPERTY_UPDATED_AT = "updated_at";
+  private OffsetDateTime updatedAt;
+
+  public static final String JSON_PROPERTY_UPDATED_BY = "updated_by";
+  private UUID updatedBy;
 
   public OIDCCloudAuthProviderAttributesResponse audiences(List<String> audiences) {
     this.audiences = audiences;
@@ -329,6 +337,30 @@ public class OIDCCloudAuthProviderAttributesResponse {
   }
 
   /**
+   * Time the configuration was last updated.
+   *
+   * @return updatedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OffsetDateTime getUpdatedAt() {
+    return updatedAt;
+  }
+
+  /**
+   * UUID of the user who last updated the configuration.
+   *
+   * @return updatedBy
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_UPDATED_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getUpdatedBy() {
+    return updatedBy;
+  }
+
+  /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
    */
@@ -399,6 +431,8 @@ public class OIDCCloudAuthProviderAttributesResponse {
         && Objects.equals(this.providerName, oidcCloudAuthProviderAttributesResponse.providerName)
         && Objects.equals(
             this.requiredClaims, oidcCloudAuthProviderAttributesResponse.requiredClaims)
+        && Objects.equals(this.updatedAt, oidcCloudAuthProviderAttributesResponse.updatedAt)
+        && Objects.equals(this.updatedBy, oidcCloudAuthProviderAttributesResponse.updatedBy)
         && Objects.equals(
             this.additionalProperties,
             oidcCloudAuthProviderAttributesResponse.additionalProperties);
@@ -418,6 +452,8 @@ public class OIDCCloudAuthProviderAttributesResponse {
         orgUuidSource,
         providerName,
         requiredClaims,
+        updatedAt,
+        updatedBy,
         additionalProperties);
   }
 
@@ -436,6 +472,8 @@ public class OIDCCloudAuthProviderAttributesResponse {
     sb.append("    orgUuidSource: ").append(toIndentedString(orgUuidSource)).append("\n");
     sb.append("    providerName: ").append(toIndentedString(providerName)).append("\n");
     sb.append("    requiredClaims: ").append(toIndentedString(requiredClaims)).append("\n");
+    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
