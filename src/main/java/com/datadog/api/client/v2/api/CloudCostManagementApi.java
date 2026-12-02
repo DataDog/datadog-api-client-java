@@ -12187,7 +12187,12 @@ public class CloudCostManagementApi {
   }
 
   /**
-   * Update the status of an Google Cloud Usage Cost config (active/archived).
+   * Update the status of a Google Cloud Usage Cost config (active or archived), or its committed
+   * use discount (CUD) metadata export. To set CUD metadata, send <code>cud_metadata_config</code>
+   * with <code>is_enabled: true</code>. To turn the CUD metadata export off, send an empty <code>
+   * cud_metadata_config</code> object with <code>is_enabled: true</code>. A CUD metadata update
+   * does not change the account status. <code>cud_metadata_config</code> is not available on the
+   * Government sites (US1-FED and US2-FED).
    *
    * @param cloudAccountId Cloud Account id. (required)
    * @param body (required)
