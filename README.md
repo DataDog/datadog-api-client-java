@@ -19,7 +19,7 @@ Every directory under [`packages/`](packages) is its own Maven project, with its
 | `packages/core`      | `com.datadoghq:datadog-api-client-core`      | `com.datadog.api.client.core`                               | Configuration, authentication, HTTP, retries, compression, servers, errors, pagination and serialization |
 | `packages/<package>` | `com.datadoghq:datadog-api-client-<package>` | `com.datadog.api.client.<package>`, with `-` written as `_` | The APIs and models of one product area, in the `v1` and `v2` namespaces                                 |
 
-For example, `packages/security-findings` is the artifact `com.datadoghq:datadog-api-client-security-findings`, with the Java package `com.datadog.api.client.security_findings`, and `packages/monitors` holds `MonitorsApi` in `com.datadog.api.client.monitors.v1.api` and `DowntimesApi` in `com.datadog.api.client.monitors.v2.api`. Each package's README describes its APIs; see `packages/` for the full list.
+For example, `packages/security-findings` is the artifact `com.datadoghq:datadog-api-client-security-findings`, with the Java package `com.datadog.api.client.securityfindings`, and `packages/monitors` holds `MonitorsApi` in `com.datadog.api.client.monitors.v1.api` and `DowntimesApi` in `com.datadog.api.client.monitors.v2.api`. Each package's README describes its APIs; see `packages/` for the full list.
 
 ## Installation
 
