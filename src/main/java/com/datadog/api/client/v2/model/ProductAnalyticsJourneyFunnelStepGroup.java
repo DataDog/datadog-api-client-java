@@ -47,13 +47,9 @@ public class ProductAnalyticsJourneyFunnelStepGroup {
   @JsonCreator
   public ProductAnalyticsJourneyFunnelStepGroup(
       @JsonProperty(required = true, value = JSON_PROPERTY_CONVERSION_COUNT) Long conversionCount,
-      @JsonProperty(required = true, value = JSON_PROPERTY_ELAPSED_TIME_TO_NEXT_STEP)
-          ProductAnalyticsElapsedTime elapsedTimeToNextStep,
       @JsonProperty(required = true, value = JSON_PROPERTY_GROUP_TAGS) List<String> groupTags,
       @JsonProperty(required = true, value = JSON_PROPERTY_VALUE) Double value) {
     this.conversionCount = conversionCount;
-    this.elapsedTimeToNextStep = elapsedTimeToNextStep;
-    this.unparsed |= elapsedTimeToNextStep.unparsed;
     this.groupTags = groupTags;
     this.value = value;
   }
@@ -90,8 +86,9 @@ public class ProductAnalyticsJourneyFunnelStepGroup {
    *
    * @return elapsedTimeToNextStep
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ELAPSED_TIME_TO_NEXT_STEP)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public ProductAnalyticsElapsedTime getElapsedTimeToNextStep() {
     return elapsedTimeToNextStep;
   }

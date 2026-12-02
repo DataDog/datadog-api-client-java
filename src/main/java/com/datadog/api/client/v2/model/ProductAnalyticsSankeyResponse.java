@@ -18,13 +18,19 @@ import java.util.Map;
 import java.util.Objects;
 
 /** Response for a Sankey diagram query. */
-@JsonPropertyOrder({ProductAnalyticsSankeyResponse.JSON_PROPERTY_DATA})
+@JsonPropertyOrder({
+  ProductAnalyticsSankeyResponse.JSON_PROPERTY_DATA,
+  ProductAnalyticsSankeyResponse.JSON_PROPERTY_META
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class ProductAnalyticsSankeyResponse {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_DATA = "data";
   private ProductAnalyticsSankeyResponseData data;
+
+  public static final String JSON_PROPERTY_META = "meta";
+  private ProductAnalyticsSankeyResponseMeta meta;
 
   public ProductAnalyticsSankeyResponse() {}
 
@@ -58,6 +64,31 @@ public class ProductAnalyticsSankeyResponse {
     this.data = data;
     if (data != null) {
       this.unparsed |= data.unparsed;
+    }
+  }
+
+  public ProductAnalyticsSankeyResponse meta(ProductAnalyticsSankeyResponseMeta meta) {
+    this.meta = meta;
+    this.unparsed |= meta.unparsed;
+    return this;
+  }
+
+  /**
+   * Metadata for a Sankey diagram response.
+   *
+   * @return meta
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_META)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ProductAnalyticsSankeyResponseMeta getMeta() {
+    return meta;
+  }
+
+  public void setMeta(ProductAnalyticsSankeyResponseMeta meta) {
+    this.meta = meta;
+    if (meta != null) {
+      this.unparsed |= meta.unparsed;
     }
   }
 
@@ -119,13 +150,14 @@ public class ProductAnalyticsSankeyResponse {
     ProductAnalyticsSankeyResponse productAnalyticsSankeyResponse =
         (ProductAnalyticsSankeyResponse) o;
     return Objects.equals(this.data, productAnalyticsSankeyResponse.data)
+        && Objects.equals(this.meta, productAnalyticsSankeyResponse.meta)
         && Objects.equals(
             this.additionalProperties, productAnalyticsSankeyResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, additionalProperties);
+    return Objects.hash(data, meta, additionalProperties);
   }
 
   @Override
@@ -133,6 +165,7 @@ public class ProductAnalyticsSankeyResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProductAnalyticsSankeyResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
