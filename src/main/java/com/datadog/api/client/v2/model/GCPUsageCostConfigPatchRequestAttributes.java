@@ -17,12 +17,23 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Attributes for Google Cloud Usage Cost config patch request. */
-@JsonPropertyOrder({GCPUsageCostConfigPatchRequestAttributes.JSON_PROPERTY_IS_ENABLED})
+/**
+ * Attributes for Google Cloud Usage Cost config patch request. Send <code>is_enabled</code> alone
+ * to change the account status, or <code>is_enabled: true</code> with <code>cud_metadata_config
+ * </code> to update the committed use discount (CUD) metadata export. A CUD metadata update never
+ * changes the account status.
+ */
+@JsonPropertyOrder({
+  GCPUsageCostConfigPatchRequestAttributes.JSON_PROPERTY_CUD_METADATA_CONFIG,
+  GCPUsageCostConfigPatchRequestAttributes.JSON_PROPERTY_IS_ENABLED
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class GCPUsageCostConfigPatchRequestAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CUD_METADATA_CONFIG = "cud_metadata_config";
+  private GCPCudMetadataConfigPatch cudMetadataConfig;
+
   public static final String JSON_PROPERTY_IS_ENABLED = "is_enabled";
   private Boolean isEnabled;
 
@@ -34,13 +45,42 @@ public class GCPUsageCostConfigPatchRequestAttributes {
     this.isEnabled = isEnabled;
   }
 
+  public GCPUsageCostConfigPatchRequestAttributes cudMetadataConfig(
+      GCPCudMetadataConfigPatch cudMetadataConfig) {
+    this.cudMetadataConfig = cudMetadataConfig;
+    this.unparsed |= cudMetadataConfig.unparsed;
+    return this;
+  }
+
+  /**
+   * The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export.
+   * Send <code>project_id</code>, <code>dataset_id</code>, and <code>table_id</code> to set the
+   * export, or an empty object to turn it off.
+   *
+   * @return cudMetadataConfig
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CUD_METADATA_CONFIG)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public GCPCudMetadataConfigPatch getCudMetadataConfig() {
+    return cudMetadataConfig;
+  }
+
+  public void setCudMetadataConfig(GCPCudMetadataConfigPatch cudMetadataConfig) {
+    this.cudMetadataConfig = cudMetadataConfig;
+    if (cudMetadataConfig != null) {
+      this.unparsed |= cudMetadataConfig.unparsed;
+    }
+  }
+
   public GCPUsageCostConfigPatchRequestAttributes isEnabled(Boolean isEnabled) {
     this.isEnabled = isEnabled;
     return this;
   }
 
   /**
-   * Whether or not the Cloud Cost Management account is enabled.
+   * Whether or not the Cloud Cost Management account is enabled. Must be <code>true</code> when
+   * <code>cud_metadata_config</code> is sent. In that case, the account status doesn't change.
    *
    * @return isEnabled
    */
@@ -111,7 +151,9 @@ public class GCPUsageCostConfigPatchRequestAttributes {
     }
     GCPUsageCostConfigPatchRequestAttributes gcpUsageCostConfigPatchRequestAttributes =
         (GCPUsageCostConfigPatchRequestAttributes) o;
-    return Objects.equals(this.isEnabled, gcpUsageCostConfigPatchRequestAttributes.isEnabled)
+    return Objects.equals(
+            this.cudMetadataConfig, gcpUsageCostConfigPatchRequestAttributes.cudMetadataConfig)
+        && Objects.equals(this.isEnabled, gcpUsageCostConfigPatchRequestAttributes.isEnabled)
         && Objects.equals(
             this.additionalProperties,
             gcpUsageCostConfigPatchRequestAttributes.additionalProperties);
@@ -119,13 +161,14 @@ public class GCPUsageCostConfigPatchRequestAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(isEnabled, additionalProperties);
+    return Objects.hash(cudMetadataConfig, isEnabled, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GCPUsageCostConfigPatchRequestAttributes {\n");
+    sb.append("    cudMetadataConfig: ").append(toIndentedString(cudMetadataConfig)).append("\n");
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

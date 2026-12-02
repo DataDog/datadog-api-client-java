@@ -21,6 +21,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   GCPUsageCostConfigPostRequestAttributes.JSON_PROPERTY_BILLING_ACCOUNT_ID,
   GCPUsageCostConfigPostRequestAttributes.JSON_PROPERTY_BUCKET_NAME,
+  GCPUsageCostConfigPostRequestAttributes.JSON_PROPERTY_CUD_METADATA_CONFIG,
   GCPUsageCostConfigPostRequestAttributes.JSON_PROPERTY_EXPORT_DATASET_NAME,
   GCPUsageCostConfigPostRequestAttributes.JSON_PROPERTY_EXPORT_PREFIX,
   GCPUsageCostConfigPostRequestAttributes.JSON_PROPERTY_EXPORT_PROJECT_NAME,
@@ -35,6 +36,9 @@ public class GCPUsageCostConfigPostRequestAttributes {
 
   public static final String JSON_PROPERTY_BUCKET_NAME = "bucket_name";
   private String bucketName;
+
+  public static final String JSON_PROPERTY_CUD_METADATA_CONFIG = "cud_metadata_config";
+  private GCPCudMetadataConfig cudMetadataConfig;
 
   public static final String JSON_PROPERTY_EXPORT_DATASET_NAME = "export_dataset_name";
   private String exportDatasetName;
@@ -105,6 +109,34 @@ public class GCPUsageCostConfigPostRequestAttributes {
 
   public void setBucketName(String bucketName) {
     this.bucketName = bucketName;
+  }
+
+  public GCPUsageCostConfigPostRequestAttributes cudMetadataConfig(
+      GCPCudMetadataConfig cudMetadataConfig) {
+    this.cudMetadataConfig = cudMetadataConfig;
+    this.unparsed |= cudMetadataConfig.unparsed;
+    return this;
+  }
+
+  /**
+   * The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export.
+   * Responses include it only when CUD metadata is configured for the account. CUD metadata is not
+   * available on the Government sites (US1-FED and US2-FED).
+   *
+   * @return cudMetadataConfig
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CUD_METADATA_CONFIG)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public GCPCudMetadataConfig getCudMetadataConfig() {
+    return cudMetadataConfig;
+  }
+
+  public void setCudMetadataConfig(GCPCudMetadataConfig cudMetadataConfig) {
+    this.cudMetadataConfig = cudMetadataConfig;
+    if (cudMetadataConfig != null) {
+      this.unparsed |= cudMetadataConfig.unparsed;
+    }
   }
 
   public GCPUsageCostConfigPostRequestAttributes exportDatasetName(String exportDatasetName) {
@@ -249,6 +281,8 @@ public class GCPUsageCostConfigPostRequestAttributes {
             this.billingAccountId, gcpUsageCostConfigPostRequestAttributes.billingAccountId)
         && Objects.equals(this.bucketName, gcpUsageCostConfigPostRequestAttributes.bucketName)
         && Objects.equals(
+            this.cudMetadataConfig, gcpUsageCostConfigPostRequestAttributes.cudMetadataConfig)
+        && Objects.equals(
             this.exportDatasetName, gcpUsageCostConfigPostRequestAttributes.exportDatasetName)
         && Objects.equals(this.exportPrefix, gcpUsageCostConfigPostRequestAttributes.exportPrefix)
         && Objects.equals(
@@ -265,6 +299,7 @@ public class GCPUsageCostConfigPostRequestAttributes {
     return Objects.hash(
         billingAccountId,
         bucketName,
+        cudMetadataConfig,
         exportDatasetName,
         exportPrefix,
         exportProjectName,
@@ -278,6 +313,7 @@ public class GCPUsageCostConfigPostRequestAttributes {
     sb.append("class GCPUsageCostConfigPostRequestAttributes {\n");
     sb.append("    billingAccountId: ").append(toIndentedString(billingAccountId)).append("\n");
     sb.append("    bucketName: ").append(toIndentedString(bucketName)).append("\n");
+    sb.append("    cudMetadataConfig: ").append(toIndentedString(cudMetadataConfig)).append("\n");
     sb.append("    exportDatasetName: ").append(toIndentedString(exportDatasetName)).append("\n");
     sb.append("    exportPrefix: ").append(toIndentedString(exportPrefix)).append("\n");
     sb.append("    exportProjectName: ").append(toIndentedString(exportProjectName)).append("\n");
