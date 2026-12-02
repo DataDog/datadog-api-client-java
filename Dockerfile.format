@@ -1,0 +1,10 @@
+FROM amazoncorretto:19
+
+RUN mkdir -p /app
+WORKDIR /app
+
+ADD https://github.com/google/google-java-format/releases/download/v1.16.0/google-java-format-1.16.0-all-deps.jar /app/google-java-format.jar
+
+RUN [ "82819a2c5f7067712e0233661b864c1c034f6657d63b8e718b4a50e39ab028f6  /app/google-java-format.jar" = "$(sha256sum /app/google-java-format.jar)" ]
+
+ENTRYPOINT ["java", "-jar", "/app/google-java-format.jar"]
