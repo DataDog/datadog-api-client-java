@@ -21,14 +21,23 @@ import java.util.Objects;
 
 /** Rule failure details. */
 @JsonPropertyOrder({
+  DeploymentGateRuleFailures.JSON_PROPERTY_EVIDENCE,
+  DeploymentGateRuleFailures.JSON_PROPERTY_EVIDENCE_TRUNCATED,
   DeploymentGateRuleFailures.JSON_PROPERTY_FAULTY_APM_RESOURCES,
   DeploymentGateRuleFailures.JSON_PROPERTY_MONITORS,
-  DeploymentGateRuleFailures.JSON_PROPERTY_NARRATIVES
+  DeploymentGateRuleFailures.JSON_PROPERTY_NARRATIVES,
+  DeploymentGateRuleFailures.JSON_PROPERTY_RELEVANT_SIGNALS
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class DeploymentGateRuleFailures {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_EVIDENCE = "evidence";
+  private List<DeploymentGateRuleFailureEvidence> evidence = null;
+
+  public static final String JSON_PROPERTY_EVIDENCE_TRUNCATED = "evidence_truncated";
+  private Boolean evidenceTruncated;
+
   public static final String JSON_PROPERTY_FAULTY_APM_RESOURCES = "faulty_apm_resources";
   private List<String> faultyApmResources = new ArrayList<>();
 
@@ -37,6 +46,9 @@ public class DeploymentGateRuleFailures {
 
   public static final String JSON_PROPERTY_NARRATIVES = "narratives";
   private List<DeploymentGateRuleFailureNarrative> narratives = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_RELEVANT_SIGNALS = "relevant_signals";
+  private List<String> relevantSignals = null;
 
   public DeploymentGateRuleFailures() {}
 
@@ -57,6 +69,69 @@ public class DeploymentGateRuleFailures {
     for (DeploymentGateRuleFailureNarrative item : narratives) {
       this.unparsed |= item.unparsed;
     }
+  }
+
+  public DeploymentGateRuleFailures evidence(List<DeploymentGateRuleFailureEvidence> evidence) {
+    this.evidence = evidence;
+    if (evidence != null) {
+      for (DeploymentGateRuleFailureEvidence item : evidence) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public DeploymentGateRuleFailures addEvidenceItem(
+      DeploymentGateRuleFailureEvidence evidenceItem) {
+    if (this.evidence == null) {
+      this.evidence = new ArrayList<>();
+    }
+    this.evidence.add(evidenceItem);
+    this.unparsed |= evidenceItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Supporting evidence items for a Bits Deployment Analysis rule failure.
+   *
+   * @return evidence
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EVIDENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<DeploymentGateRuleFailureEvidence> getEvidence() {
+    return evidence;
+  }
+
+  public void setEvidence(List<DeploymentGateRuleFailureEvidence> evidence) {
+    this.evidence = evidence;
+    if (evidence != null) {
+      for (DeploymentGateRuleFailureEvidence item : evidence) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
+  public DeploymentGateRuleFailures evidenceTruncated(Boolean evidenceTruncated) {
+    this.evidenceTruncated = evidenceTruncated;
+    return this;
+  }
+
+  /**
+   * Whether <code>evidence</code> or <code>relevant_signals</code> were truncated to stay within
+   * response size limits.
+   *
+   * @return evidenceTruncated
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EVIDENCE_TRUNCATED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getEvidenceTruncated() {
+    return evidenceTruncated;
+  }
+
+  public void setEvidenceTruncated(Boolean evidenceTruncated) {
+    this.evidenceTruncated = evidenceTruncated;
   }
 
   public DeploymentGateRuleFailures faultyApmResources(List<String> faultyApmResources) {
@@ -154,6 +229,35 @@ public class DeploymentGateRuleFailures {
     }
   }
 
+  public DeploymentGateRuleFailures relevantSignals(List<String> relevantSignals) {
+    this.relevantSignals = relevantSignals;
+    return this;
+  }
+
+  public DeploymentGateRuleFailures addRelevantSignalsItem(String relevantSignalsItem) {
+    if (this.relevantSignals == null) {
+      this.relevantSignals = new ArrayList<>();
+    }
+    this.relevantSignals.add(relevantSignalsItem);
+    return this;
+  }
+
+  /**
+   * Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+   *
+   * @return relevantSignals
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RELEVANT_SIGNALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getRelevantSignals() {
+    return relevantSignals;
+  }
+
+  public void setRelevantSignals(List<String> relevantSignals) {
+    this.relevantSignals = relevantSignals;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -210,25 +314,38 @@ public class DeploymentGateRuleFailures {
       return false;
     }
     DeploymentGateRuleFailures deploymentGateRuleFailures = (DeploymentGateRuleFailures) o;
-    return Objects.equals(this.faultyApmResources, deploymentGateRuleFailures.faultyApmResources)
+    return Objects.equals(this.evidence, deploymentGateRuleFailures.evidence)
+        && Objects.equals(this.evidenceTruncated, deploymentGateRuleFailures.evidenceTruncated)
+        && Objects.equals(this.faultyApmResources, deploymentGateRuleFailures.faultyApmResources)
         && Objects.equals(this.monitors, deploymentGateRuleFailures.monitors)
         && Objects.equals(this.narratives, deploymentGateRuleFailures.narratives)
+        && Objects.equals(this.relevantSignals, deploymentGateRuleFailures.relevantSignals)
         && Objects.equals(
             this.additionalProperties, deploymentGateRuleFailures.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(faultyApmResources, monitors, narratives, additionalProperties);
+    return Objects.hash(
+        evidence,
+        evidenceTruncated,
+        faultyApmResources,
+        monitors,
+        narratives,
+        relevantSignals,
+        additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class DeploymentGateRuleFailures {\n");
+    sb.append("    evidence: ").append(toIndentedString(evidence)).append("\n");
+    sb.append("    evidenceTruncated: ").append(toIndentedString(evidenceTruncated)).append("\n");
     sb.append("    faultyApmResources: ").append(toIndentedString(faultyApmResources)).append("\n");
     sb.append("    monitors: ").append(toIndentedString(monitors)).append("\n");
     sb.append("    narratives: ").append(toIndentedString(narratives)).append("\n");
+    sb.append("    relevantSignals: ").append(toIndentedString(relevantSignals)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
