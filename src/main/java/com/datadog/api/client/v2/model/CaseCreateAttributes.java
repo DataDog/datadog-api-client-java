@@ -13,7 +13,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -21,6 +23,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   CaseCreateAttributes.JSON_PROPERTY_CUSTOM_ATTRIBUTES,
   CaseCreateAttributes.JSON_PROPERTY_DESCRIPTION,
+  CaseCreateAttributes.JSON_PROPERTY_INSIGHTS,
   CaseCreateAttributes.JSON_PROPERTY_PRIORITY,
   CaseCreateAttributes.JSON_PROPERTY_STATUS_NAME,
   CaseCreateAttributes.JSON_PROPERTY_TITLE,
@@ -35,6 +38,9 @@ public class CaseCreateAttributes {
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
+
+  public static final String JSON_PROPERTY_INSIGHTS = "insights";
+  private List<CaseInsight> insights = null;
 
   public static final String JSON_PROPERTY_PRIORITY = "priority";
   private CasePriority priority = CasePriority.NOT_DEFINED;
@@ -107,6 +113,46 @@ public class CaseCreateAttributes {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public CaseCreateAttributes insights(List<CaseInsight> insights) {
+    this.insights = insights;
+    if (insights != null) {
+      for (CaseInsight item : insights) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public CaseCreateAttributes addInsightsItem(CaseInsight insightsItem) {
+    if (this.insights == null) {
+      this.insights = new ArrayList<>();
+    }
+    this.insights.add(insightsItem);
+    this.unparsed |= insightsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Insights attached to the work item when it is created.
+   *
+   * @return insights
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INSIGHTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CaseInsight> getInsights() {
+    return insights;
+  }
+
+  public void setInsights(List<CaseInsight> insights) {
+    this.insights = insights;
+    if (insights != null) {
+      for (CaseInsight item : insights) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public CaseCreateAttributes priority(CasePriority priority) {
@@ -253,6 +299,7 @@ public class CaseCreateAttributes {
     CaseCreateAttributes caseCreateAttributes = (CaseCreateAttributes) o;
     return Objects.equals(this.customAttributes, caseCreateAttributes.customAttributes)
         && Objects.equals(this.description, caseCreateAttributes.description)
+        && Objects.equals(this.insights, caseCreateAttributes.insights)
         && Objects.equals(this.priority, caseCreateAttributes.priority)
         && Objects.equals(this.statusName, caseCreateAttributes.statusName)
         && Objects.equals(this.title, caseCreateAttributes.title)
@@ -263,7 +310,14 @@ public class CaseCreateAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        customAttributes, description, priority, statusName, title, typeId, additionalProperties);
+        customAttributes,
+        description,
+        insights,
+        priority,
+        statusName,
+        title,
+        typeId,
+        additionalProperties);
   }
 
   @Override
@@ -272,6 +326,7 @@ public class CaseCreateAttributes {
     sb.append("class CaseCreateAttributes {\n");
     sb.append("    customAttributes: ").append(toIndentedString(customAttributes)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    insights: ").append(toIndentedString(insights)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    statusName: ").append(toIndentedString(statusName)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");

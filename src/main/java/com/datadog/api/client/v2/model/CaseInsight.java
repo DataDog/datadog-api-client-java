@@ -18,8 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A reference to an external Datadog resource that provides investigative context for a work item,
- * such as a security signal, monitor alert, error tracking issue, or incident.
+ * A link from a work item to a related resource, in Datadog or at an external URL, which gives the
+ * work item its context. The <code>type</code> and <code>resource_id</code> pair identifies the
+ * insight, so a work item holds each resource at most once.
  */
 @JsonPropertyOrder({
   CaseInsight.JSON_PROPERTY_REF,
@@ -58,8 +59,10 @@ public class CaseInsight {
   }
 
   /**
-   * The URL path or deep link to the insight resource within Datadog (for example, <code>
-   * /monitors/12345?q=total</code>).
+   * The path of the resource in Datadog (for example, <code>
+   * /security/signals?event=&lt;signal_id&gt;</code>, <code>/error-tracking/issue/&lt;issue_id&gt;
+   * </code>, or <code>/monitors/&lt;monitor_id&gt;</code>), or an absolute URL for <code>
+   * EXTERNAL_URL</code> insights.
    *
    * @return ref
    */
@@ -79,8 +82,9 @@ public class CaseInsight {
   }
 
   /**
-   * The unique identifier of the referenced Datadog resource (for example, a monitor ID, incident
-   * ID, or signal ID).
+   * The ID of the resource in its own product, for example a security signal ID, an Error Tracking
+   * issue ID, or a monitor ID. Products that link their resources back to the work item find it
+   * through this ID.
    *
    * @return resourceId
    */

@@ -132,11 +132,9 @@ public class CaseManagementApi {
   }
 
   /**
-   * Adds one or more insights to a work item. Insights are references to related Datadog resources
-   * (such as monitors, security signals, incidents, or error tracking issues) that provide
-   * investigative context. Up to 100 insights can be added per request. Each insight requires a
-   * type (see <code>CaseInsightType</code> for allowed values), a ref (URL path to the resource),
-   * and a resource_id.
+   * Adds insights to a work item. If the work item already has an insight with the same <code>type
+   * </code> and <code>resource_id</code>, that insight stays unchanged. Each request can include up
+   * to 100 insights, and each work item can hold up to 500.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item insights request. (required)
@@ -6752,8 +6750,8 @@ public class CaseManagementApi {
   }
 
   /**
-   * Removes one or more previously added insights from a work item by specifying their type and
-   * resource identifier in the request body.
+   * Removes insights from a work item. Each insight in the request matches on its <code>type</code>
+   * and <code>resource_id</code>, and the server ignores <code>ref</code>.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item insights request. (required)
@@ -6922,7 +6920,10 @@ public class CaseManagementApi {
     /**
      * Set filter.
      *
-     * @param filter Search query (optional)
+     * @param filter Search query, in the syntax of the Work Management search bar. Insight filters
+     *     match work items of any type that hold a given resource, for example <code>
+     *     security_signal_id:&lt;signal_id&gt;</code> or <code>
+     *     error_tracking_issue_id:&lt;issue_id&gt;</code>. (optional)
      * @return SearchCasesOptionalParameters
      */
     public SearchCasesOptionalParameters filter(String filter) {

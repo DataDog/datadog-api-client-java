@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +28,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   CaseAttributes.JSON_PROPERTY_CREATED_AT,
   CaseAttributes.JSON_PROPERTY_CUSTOM_ATTRIBUTES,
   CaseAttributes.JSON_PROPERTY_DESCRIPTION,
+  CaseAttributes.JSON_PROPERTY_INSIGHTS,
   CaseAttributes.JSON_PROPERTY_JIRA_ISSUE,
   CaseAttributes.JSON_PROPERTY_KEY,
   CaseAttributes.JSON_PROPERTY_MODIFIED_AT,
@@ -60,6 +62,9 @@ public class CaseAttributes {
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
+
+  public static final String JSON_PROPERTY_INSIGHTS = "insights";
+  private List<CaseInsight> insights = null;
 
   public static final String JSON_PROPERTY_JIRA_ISSUE = "jira_issue";
   private JsonNullable<JiraIssue> jiraIssue = JsonNullable.<JiraIssue>undefined();
@@ -238,6 +243,46 @@ public class CaseAttributes {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public CaseAttributes insights(List<CaseInsight> insights) {
+    this.insights = insights;
+    if (insights != null) {
+      for (CaseInsight item : insights) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public CaseAttributes addInsightsItem(CaseInsight insightsItem) {
+    if (this.insights == null) {
+      this.insights = new ArrayList<>();
+    }
+    this.insights.add(insightsItem);
+    this.unparsed |= insightsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Insights attached to the work item.
+   *
+   * @return insights
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INSIGHTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CaseInsight> getInsights() {
+    return insights;
+  }
+
+  public void setInsights(List<CaseInsight> insights) {
+    this.insights = insights;
+    if (insights != null) {
+      for (CaseInsight item : insights) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   /**
@@ -571,6 +616,7 @@ public class CaseAttributes {
         && Objects.equals(this.createdAt, caseAttributes.createdAt)
         && Objects.equals(this.customAttributes, caseAttributes.customAttributes)
         && Objects.equals(this.description, caseAttributes.description)
+        && Objects.equals(this.insights, caseAttributes.insights)
         && Objects.equals(this.jiraIssue, caseAttributes.jiraIssue)
         && Objects.equals(this.key, caseAttributes.key)
         && Objects.equals(this.modifiedAt, caseAttributes.modifiedAt)
@@ -594,6 +640,7 @@ public class CaseAttributes {
         createdAt,
         customAttributes,
         description,
+        insights,
         jiraIssue,
         key,
         modifiedAt,
@@ -618,6 +665,7 @@ public class CaseAttributes {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    customAttributes: ").append(toIndentedString(customAttributes)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    insights: ").append(toIndentedString(insights)).append("\n");
     sb.append("    jiraIssue: ").append(toIndentedString(jiraIssue)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
