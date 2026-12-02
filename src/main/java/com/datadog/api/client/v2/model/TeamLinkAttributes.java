@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Team link attributes */
+/** Team link attributes. A team can have at most 15 links. */
 @JsonPropertyOrder({
   TeamLinkAttributes.JSON_PROPERTY_LABEL,
   TeamLinkAttributes.JSON_PROPERTY_POSITION,
@@ -56,7 +56,7 @@ public class TeamLinkAttributes {
   }
 
   /**
-   * The link's label
+   * The link's label. Can't be blank.
    *
    * @return label
    */
@@ -109,7 +109,8 @@ public class TeamLinkAttributes {
   }
 
   /**
-   * The URL for the link
+   * The URL for the link. Must use the <code>http</code>, <code>https</code>, <code>ftp</code>, or
+   * <code>ftps</code> scheme.
    *
    * @return url
    */

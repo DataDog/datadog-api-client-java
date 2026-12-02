@@ -58,7 +58,7 @@ public class TeamLink {
   }
 
   /**
-   * Team link attributes
+   * Team link attributes. A team can have at most 15 links.
    *
    * @return attributes
    */
