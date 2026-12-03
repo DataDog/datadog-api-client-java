@@ -12,15 +12,19 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** The result of a single rule evaluation. */
 @JsonPropertyOrder({
   DeploymentGatesRuleResponse.JSON_PROPERTY_DRY_RUN,
+  DeploymentGatesRuleResponse.JSON_PROPERTY_EVIDENCE,
   DeploymentGatesRuleResponse.JSON_PROPERTY_NAME,
   DeploymentGatesRuleResponse.JSON_PROPERTY_REASON,
+  DeploymentGatesRuleResponse.JSON_PROPERTY_RELEVANT_SIGNALS,
   DeploymentGatesRuleResponse.JSON_PROPERTY_STATUS
 })
 @jakarta.annotation.Generated(
@@ -30,11 +34,17 @@ public class DeploymentGatesRuleResponse {
   public static final String JSON_PROPERTY_DRY_RUN = "dry_run";
   private Boolean dryRun;
 
+  public static final String JSON_PROPERTY_EVIDENCE = "evidence";
+  private List<DeploymentGateRuleFailureEvidence> evidence = null;
+
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
 
   public static final String JSON_PROPERTY_REASON = "reason";
   private String reason;
+
+  public static final String JSON_PROPERTY_RELEVANT_SIGNALS = "relevant_signals";
+  private List<String> relevantSignals = null;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   private DeploymentGatesEvaluationResultResponseAttributesGateStatus status;
@@ -58,6 +68,47 @@ public class DeploymentGatesRuleResponse {
 
   public void setDryRun(Boolean dryRun) {
     this.dryRun = dryRun;
+  }
+
+  public DeploymentGatesRuleResponse evidence(List<DeploymentGateRuleFailureEvidence> evidence) {
+    this.evidence = evidence;
+    if (evidence != null) {
+      for (DeploymentGateRuleFailureEvidence item : evidence) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public DeploymentGatesRuleResponse addEvidenceItem(
+      DeploymentGateRuleFailureEvidence evidenceItem) {
+    if (this.evidence == null) {
+      this.evidence = new ArrayList<>();
+    }
+    this.evidence.add(evidenceItem);
+    this.unparsed |= evidenceItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Supporting evidence items for a Bits Deployment Analysis rule failure.
+   *
+   * @return evidence
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EVIDENCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<DeploymentGateRuleFailureEvidence> getEvidence() {
+    return evidence;
+  }
+
+  public void setEvidence(List<DeploymentGateRuleFailureEvidence> evidence) {
+    this.evidence = evidence;
+    if (evidence != null) {
+      for (DeploymentGateRuleFailureEvidence item : evidence) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public DeploymentGatesRuleResponse name(String name) {
@@ -100,6 +151,35 @@ public class DeploymentGatesRuleResponse {
 
   public void setReason(String reason) {
     this.reason = reason;
+  }
+
+  public DeploymentGatesRuleResponse relevantSignals(List<String> relevantSignals) {
+    this.relevantSignals = relevantSignals;
+    return this;
+  }
+
+  public DeploymentGatesRuleResponse addRelevantSignalsItem(String relevantSignalsItem) {
+    if (this.relevantSignals == null) {
+      this.relevantSignals = new ArrayList<>();
+    }
+    this.relevantSignals.add(relevantSignalsItem);
+    return this;
+  }
+
+  /**
+   * Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+   *
+   * @return relevantSignals
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RELEVANT_SIGNALS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getRelevantSignals() {
+    return relevantSignals;
+  }
+
+  public void setRelevantSignals(List<String> relevantSignals) {
+    this.relevantSignals = relevantSignals;
   }
 
   public DeploymentGatesRuleResponse status(
@@ -187,8 +267,10 @@ public class DeploymentGatesRuleResponse {
     }
     DeploymentGatesRuleResponse deploymentGatesRuleResponse = (DeploymentGatesRuleResponse) o;
     return Objects.equals(this.dryRun, deploymentGatesRuleResponse.dryRun)
+        && Objects.equals(this.evidence, deploymentGatesRuleResponse.evidence)
         && Objects.equals(this.name, deploymentGatesRuleResponse.name)
         && Objects.equals(this.reason, deploymentGatesRuleResponse.reason)
+        && Objects.equals(this.relevantSignals, deploymentGatesRuleResponse.relevantSignals)
         && Objects.equals(this.status, deploymentGatesRuleResponse.status)
         && Objects.equals(
             this.additionalProperties, deploymentGatesRuleResponse.additionalProperties);
@@ -196,7 +278,8 @@ public class DeploymentGatesRuleResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dryRun, name, reason, status, additionalProperties);
+    return Objects.hash(
+        dryRun, evidence, name, reason, relevantSignals, status, additionalProperties);
   }
 
   @Override
@@ -204,8 +287,10 @@ public class DeploymentGatesRuleResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class DeploymentGatesRuleResponse {\n");
     sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
+    sb.append("    evidence: ").append(toIndentedString(evidence)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    relevantSignals: ").append(toIndentedString(relevantSignals)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

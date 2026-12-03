@@ -33,6 +33,7 @@ import java.util.UUID;
   DeploymentGateRuleEvaluationAttributes.JSON_PROPERTY_GATE_ID,
   DeploymentGateRuleEvaluationAttributes.JSON_PROPERTY_IDENTIFIER,
   DeploymentGateRuleEvaluationAttributes.JSON_PROPERTY_NAME,
+  DeploymentGateRuleEvaluationAttributes.JSON_PROPERTY_PRIMARY_TAG,
   DeploymentGateRuleEvaluationAttributes.JSON_PROPERTY_REASON,
   DeploymentGateRuleEvaluationAttributes.JSON_PROPERTY_RULE_ID,
   DeploymentGateRuleEvaluationAttributes.JSON_PROPERTY_SERVICE,
@@ -80,6 +81,9 @@ public class DeploymentGateRuleEvaluationAttributes {
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
+
+  public static final String JSON_PROPERTY_PRIMARY_TAG = "primary_tag";
+  private String primaryTag;
 
   public static final String JSON_PROPERTY_REASON = "reason";
   private String reason;
@@ -420,6 +424,27 @@ public class DeploymentGateRuleEvaluationAttributes {
     this.name = name;
   }
 
+  public DeploymentGateRuleEvaluationAttributes primaryTag(String primaryTag) {
+    this.primaryTag = primaryTag;
+    return this;
+  }
+
+  /**
+   * Primary tag used to scope the rule evaluation. Omitted when unset.
+   *
+   * @return primaryTag
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PRIMARY_TAG)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPrimaryTag() {
+    return primaryTag;
+  }
+
+  public void setPrimaryTag(String primaryTag) {
+    this.primaryTag = primaryTag;
+  }
+
   public DeploymentGateRuleEvaluationAttributes reason(String reason) {
     this.reason = reason;
     return this;
@@ -644,6 +669,7 @@ public class DeploymentGateRuleEvaluationAttributes {
         && Objects.equals(this.gateId, deploymentGateRuleEvaluationAttributes.gateId)
         && Objects.equals(this.identifier, deploymentGateRuleEvaluationAttributes.identifier)
         && Objects.equals(this.name, deploymentGateRuleEvaluationAttributes.name)
+        && Objects.equals(this.primaryTag, deploymentGateRuleEvaluationAttributes.primaryTag)
         && Objects.equals(this.reason, deploymentGateRuleEvaluationAttributes.reason)
         && Objects.equals(this.ruleId, deploymentGateRuleEvaluationAttributes.ruleId)
         && Objects.equals(this.service, deploymentGateRuleEvaluationAttributes.service)
@@ -670,6 +696,7 @@ public class DeploymentGateRuleEvaluationAttributes {
         gateId,
         identifier,
         name,
+        primaryTag,
         reason,
         ruleId,
         service,
@@ -696,6 +723,7 @@ public class DeploymentGateRuleEvaluationAttributes {
     sb.append("    gateId: ").append(toIndentedString(gateId)).append("\n");
     sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    primaryTag: ").append(toIndentedString(primaryTag)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
     sb.append("    service: ").append(toIndentedString(service)).append("\n");
