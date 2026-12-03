@@ -28,6 +28,7 @@ import java.util.Objects;
   BudgetAttributes.JSON_PROPERTY_CREATED_BY,
   BudgetAttributes.JSON_PROPERTY_END_MONTH,
   BudgetAttributes.JSON_PROPERTY_ENTRIES,
+  BudgetAttributes.JSON_PROPERTY_ID,
   BudgetAttributes.JSON_PROPERTY_METRICS_QUERY,
   BudgetAttributes.JSON_PROPERTY_NAME,
   BudgetAttributes.JSON_PROPERTY_ORG_ID,
@@ -64,6 +65,9 @@ public class BudgetAttributes {
 
   public static final String JSON_PROPERTY_ENTRIES = "entries";
   private List<BudgetWithEntriesDataAttributesEntriesItems> entries = null;
+
+  public static final String JSON_PROPERTY_ID = "id";
+  private String id;
 
   public static final String JSON_PROPERTY_METRICS_QUERY = "metrics_query";
   private String metricsQuery;
@@ -282,6 +286,30 @@ public class BudgetAttributes {
         this.unparsed |= item.unparsed;
       }
     }
+  }
+
+  public BudgetAttributes id(String id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * The identifier of the budget to update, as an alternative to <code>data.id</code>. Omit both
+   * identifiers to create a new budget. Only used in requests; the response returns the identifier
+   * in <code>data.id</code>. If both are provided, <code>data.attributes.id</code> takes
+   * precedence.
+   *
+   * @return id
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getId() {
+    return id;
+  }
+
+  public void setId(String id) {
+    this.id = id;
   }
 
   public BudgetAttributes metricsQuery(String metricsQuery) {
@@ -524,6 +552,7 @@ public class BudgetAttributes {
         && Objects.equals(this.createdBy, budgetAttributes.createdBy)
         && Objects.equals(this.endMonth, budgetAttributes.endMonth)
         && Objects.equals(this.entries, budgetAttributes.entries)
+        && Objects.equals(this.id, budgetAttributes.id)
         && Objects.equals(this.metricsQuery, budgetAttributes.metricsQuery)
         && Objects.equals(this.name, budgetAttributes.name)
         && Objects.equals(this.orgId, budgetAttributes.orgId)
@@ -546,6 +575,7 @@ public class BudgetAttributes {
         createdBy,
         endMonth,
         entries,
+        id,
         metricsQuery,
         name,
         orgId,
@@ -569,6 +599,7 @@ public class BudgetAttributes {
     sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
     sb.append("    endMonth: ").append(toIndentedString(endMonth)).append("\n");
     sb.append("    entries: ").append(toIndentedString(entries)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    metricsQuery: ").append(toIndentedString(metricsQuery)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    orgId: ").append(toIndentedString(orgId)).append("\n");
