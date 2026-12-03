@@ -55,8 +55,9 @@ public class ApplicationSecurityWafCustomRuleTags {
   }
 
   /**
-   * The category of the WAF Rule, can be either <code>business_logic</code>, <code>attack_attempt
-   * </code> or <code>security_response</code>.
+   * The category of the WAF rule: <code>business_logic</code>, <code>attack_attempt</code>, <code>
+   * security_response</code>, or <code>api_security</code>. A <code>business_logic</code> rule
+   * cannot be blocking.
    *
    * @return category
    */

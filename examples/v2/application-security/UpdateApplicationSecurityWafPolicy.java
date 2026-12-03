@@ -3,6 +3,7 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.ApplicationSecurityApi;
+import com.datadog.api.client.v2.model.ApplicationSecurityPolicyProtectionPreset;
 import com.datadog.api.client.v2.model.ApplicationSecurityPolicyResponse;
 import com.datadog.api.client.v2.model.ApplicationSecurityPolicyRuleOverride;
 import com.datadog.api.client.v2.model.ApplicationSecurityPolicyRulesetOverride;
@@ -28,7 +29,9 @@ public class Example {
                             .description("Policy applied to internal web applications.")
                             .isDefault(false)
                             .name("Internal Network Policy")
-                            .protectionPresets(Collections.singletonList("attack-tools"))
+                            .protectionPresets(
+                                Collections.singletonList(
+                                    ApplicationSecurityPolicyProtectionPreset.ATTACK_TOOLS))
                             .rules(
                                 Collections.singletonList(
                                     new ApplicationSecurityPolicyRuleOverride()

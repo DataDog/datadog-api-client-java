@@ -21,6 +21,7 @@ import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -88,7 +89,10 @@ public class ApplicationSecurityApi {
   }
 
   /**
-   * Create a new WAF custom rule with the given parameters.
+   * Create a new WAF custom rule with the given parameters. The server generates the rule ID; any
+   * <code>id</code> sent in the request is ignored. If another rule has the same name, the new rule
+   * is renamed to <code>&lt;name&gt; - N</code>. Making a <code>business_logic</code> rule blocking
+   * returns a 403.
    *
    * @param body The definition of the new WAF Custom Rule. (required)
    * @return ApiResponse&lt;ApplicationSecurityWafCustomRuleResponse&gt;
@@ -231,7 +235,8 @@ public class ApplicationSecurityApi {
   }
 
   /**
-   * Create a new WAF exclusion filter with the given parameters.
+   * Create a new WAF exclusion filter with the given parameters. The server generates the exclusion
+   * filter ID; any <code>id</code> sent in the request is ignored.
    *
    * <p>A request matched by an exclusion filter will be ignored by the Application Security WAF
    * product. Go to https://app.datadoghq.com/security/appsec/passlist to review existing exclusion
@@ -378,7 +383,8 @@ public class ApplicationSecurityApi {
   }
 
   /**
-   * Create a new WAF policy.
+   * Create a new WAF policy. The server generates the policy ID; any <code>id</code> sent in the
+   * request is ignored. Set <code>basedOn</code> to clone an existing policy.
    *
    * @param body The new WAF policy. (required)
    * @return ApiResponse&lt;ApplicationSecurityPolicyResponse&gt;
@@ -390,6 +396,7 @@ public class ApplicationSecurityApi {
    *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -955,6 +962,7 @@ public class ApplicationSecurityApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -1248,6 +1256,7 @@ public class ApplicationSecurityApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -1742,6 +1751,37 @@ public class ApplicationSecurityApi {
         new GenericType<ApplicationSecurityWafExclusionFiltersResponse>() {});
   }
 
+  /** Manage optional parameters to listApplicationSecurityWAFPolicies. */
+  public static class ListApplicationSecurityWAFPoliciesOptionalParameters {
+    private String filterEnv;
+    private String filterService;
+
+    /**
+     * Set filterEnv.
+     *
+     * @param filterEnv Return only the WAF policy applied to this environment and service. Ignored
+     *     unless <code>filter[service]</code> is also set. (optional)
+     * @return ListApplicationSecurityWAFPoliciesOptionalParameters
+     */
+    public ListApplicationSecurityWAFPoliciesOptionalParameters filterEnv(String filterEnv) {
+      this.filterEnv = filterEnv;
+      return this;
+    }
+
+    /**
+     * Set filterService.
+     *
+     * @param filterService Return only the WAF policy applied to this environment and service.
+     *     Ignored unless <code>filter[env]</code> is also set. (optional)
+     * @return ListApplicationSecurityWAFPoliciesOptionalParameters
+     */
+    public ListApplicationSecurityWAFPoliciesOptionalParameters filterService(
+        String filterService) {
+      this.filterService = filterService;
+      return this;
+    }
+  }
+
   /**
    * List all WAF policies.
    *
@@ -1752,7 +1792,9 @@ public class ApplicationSecurityApi {
    */
   public ApplicationSecurityPolicyListResponse listApplicationSecurityWAFPolicies()
       throws ApiException {
-    return listApplicationSecurityWAFPoliciesWithHttpInfo().getData();
+    return listApplicationSecurityWAFPoliciesWithHttpInfo(
+            new ListApplicationSecurityWAFPoliciesOptionalParameters())
+        .getData();
   }
 
   /**
@@ -1764,7 +1806,40 @@ public class ApplicationSecurityApi {
    */
   public CompletableFuture<ApplicationSecurityPolicyListResponse>
       listApplicationSecurityWAFPoliciesAsync() {
-    return listApplicationSecurityWAFPoliciesWithHttpInfoAsync()
+    return listApplicationSecurityWAFPoliciesWithHttpInfoAsync(
+            new ListApplicationSecurityWAFPoliciesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List all WAF policies.
+   *
+   * <p>See {@link #listApplicationSecurityWAFPoliciesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApplicationSecurityPolicyListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ApplicationSecurityPolicyListResponse listApplicationSecurityWAFPolicies(
+      ListApplicationSecurityWAFPoliciesOptionalParameters parameters) throws ApiException {
+    return listApplicationSecurityWAFPoliciesWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List all WAF policies.
+   *
+   * <p>See {@link #listApplicationSecurityWAFPoliciesWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApplicationSecurityPolicyListResponse&gt;
+   */
+  public CompletableFuture<ApplicationSecurityPolicyListResponse>
+      listApplicationSecurityWAFPoliciesAsync(
+          ListApplicationSecurityWAFPoliciesOptionalParameters parameters) {
+    return listApplicationSecurityWAFPoliciesWithHttpInfoAsync(parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -1774,6 +1849,7 @@ public class ApplicationSecurityApi {
   /**
    * Retrieve a list of WAF policies.
    *
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;ApplicationSecurityPolicyListResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -1786,18 +1862,25 @@ public class ApplicationSecurityApi {
    *     </table>
    */
   public ApiResponse<ApplicationSecurityPolicyListResponse>
-      listApplicationSecurityWAFPoliciesWithHttpInfo() throws ApiException {
+      listApplicationSecurityWAFPoliciesWithHttpInfo(
+          ListApplicationSecurityWAFPoliciesOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = null;
+    String filterEnv = parameters.filterEnv;
+    String filterService = parameters.filterService;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/asm/waf/policies";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[env]", filterEnv));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[service]", filterService));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.ApplicationSecurityApi.listApplicationSecurityWAFPolicies",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -1818,15 +1901,23 @@ public class ApplicationSecurityApi {
    *
    * <p>See {@link #listApplicationSecurityWAFPoliciesWithHttpInfo}.
    *
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;ApplicationSecurityPolicyListResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<ApplicationSecurityPolicyListResponse>>
-      listApplicationSecurityWAFPoliciesWithHttpInfoAsync() {
+      listApplicationSecurityWAFPoliciesWithHttpInfoAsync(
+          ListApplicationSecurityWAFPoliciesOptionalParameters parameters) {
     Object localVarPostBody = null;
+    String filterEnv = parameters.filterEnv;
+    String filterService = parameters.filterService;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/asm/waf/policies";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[env]", filterEnv));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[service]", filterService));
 
     Invocation.Builder builder;
     try {
@@ -1834,7 +1925,7 @@ public class ApplicationSecurityApi {
           apiClient.createBuilder(
               "v2.ApplicationSecurityApi.listApplicationSecurityWAFPolicies",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -1892,7 +1983,8 @@ public class ApplicationSecurityApi {
 
   /**
    * Update a specific WAF custom Rule. Returns the Custom Rule object when the request is
-   * successful.
+   * successful. If no custom rule has the given ID, the rule is created with that ID. Making a
+   * <code>business_logic</code> rule blocking returns a 403.
    *
    * @param customRuleId The ID of the custom rule. (required)
    * @param body New definition of the WAF Custom Rule. (required)
@@ -1905,7 +1997,6 @@ public class ApplicationSecurityApi {
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
-   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
