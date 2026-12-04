@@ -197,10 +197,10 @@ public class ErrorTrackingApi {
      *
      * @param include Comma-separated list of relationship objects that should be included in the
      *     response. Possible values are <code>assignee</code>, <code>bits_investigation</code>,
-     *     <code>case</code>, <code>pull_requests</code>, <code>samples</code>, <code>team_owners
-     *     </code>, and <code>watches</code>. Values must not contain spaces. <code>case</code> and
-     *     <code>assignee</code> return nothing, without an error, if the caller lacks the <code>
-     *     cases_read</code> permission. (optional)
+     *     <code>case</code>, <code>lifecycle</code>, <code>pull_requests</code>, <code>samples
+     *     </code>, <code>team_owners</code>, and <code>watches</code>. Values must not contain
+     *     spaces. <code>case</code> and <code>assignee</code> return nothing, without an error, if
+     *     the caller lacks the <code>cases_read</code> permission. (optional)
      * @return GetIssueOptionalParameters
      */
     public GetIssueOptionalParameters include(List<GetIssueIncludeQueryParameterItem> include) {

@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The user the issue is assigned to. */
+/** A reference to a user, such as the user the issue is assigned to. */
 @JsonPropertyOrder({IssueUserReference.JSON_PROPERTY_ID, IssueUserReference.JSON_PROPERTY_TYPE})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")

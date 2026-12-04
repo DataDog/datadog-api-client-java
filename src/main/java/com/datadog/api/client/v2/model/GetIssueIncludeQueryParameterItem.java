@@ -29,6 +29,7 @@ public class GetIssueIncludeQueryParameterItem extends ModelEnum<String> {
               "assignee",
               "bits_investigation",
               "case",
+              "lifecycle",
               "pull_requests",
               "samples",
               "team_owners",
@@ -40,6 +41,8 @@ public class GetIssueIncludeQueryParameterItem extends ModelEnum<String> {
       new GetIssueIncludeQueryParameterItem("bits_investigation");
   public static final GetIssueIncludeQueryParameterItem CASE =
       new GetIssueIncludeQueryParameterItem("case");
+  public static final GetIssueIncludeQueryParameterItem LIFECYCLE =
+      new GetIssueIncludeQueryParameterItem("lifecycle");
   public static final GetIssueIncludeQueryParameterItem PULL_REQUESTS =
       new GetIssueIncludeQueryParameterItem("pull_requests");
   public static final GetIssueIncludeQueryParameterItem SAMPLES =
