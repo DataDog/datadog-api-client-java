@@ -22,11 +22,11 @@ import java.util.Objects;
 @JsonPropertyOrder({
   PostmortemTemplateAttributesResponse.JSON_PROPERTY_CONFLUENCE_POSTMORTEM_SETTINGS,
   PostmortemTemplateAttributesResponse.JSON_PROPERTY_CONTENT,
-  PostmortemTemplateAttributesResponse.JSON_PROPERTY_CREATED_AT,
+  PostmortemTemplateAttributesResponse.JSON_PROPERTY_CREATED,
   PostmortemTemplateAttributesResponse.JSON_PROPERTY_GOOGLE_DOCS_POSTMORTEM_SETTINGS,
   PostmortemTemplateAttributesResponse.JSON_PROPERTY_IS_DEFAULT,
   PostmortemTemplateAttributesResponse.JSON_PROPERTY_LOCATION,
-  PostmortemTemplateAttributesResponse.JSON_PROPERTY_MODIFIED_AT,
+  PostmortemTemplateAttributesResponse.JSON_PROPERTY_MODIFIED,
   PostmortemTemplateAttributesResponse.JSON_PROPERTY_NAME
 })
 @jakarta.annotation.Generated(
@@ -40,8 +40,8 @@ public class PostmortemTemplateAttributesResponse {
   public static final String JSON_PROPERTY_CONTENT = "content";
   private String content;
 
-  public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
-  private OffsetDateTime createdAt;
+  public static final String JSON_PROPERTY_CREATED = "created";
+  private OffsetDateTime created;
 
   public static final String JSON_PROPERTY_GOOGLE_DOCS_POSTMORTEM_SETTINGS =
       "google_docs_postmortem_settings";
@@ -53,8 +53,8 @@ public class PostmortemTemplateAttributesResponse {
   public static final String JSON_PROPERTY_LOCATION = "location";
   private PostmortemTemplateLocation location = PostmortemTemplateLocation.DATADOG_NOTEBOOKS;
 
-  public static final String JSON_PROPERTY_MODIFIED_AT = "modifiedAt";
-  private OffsetDateTime modifiedAt;
+  public static final String JSON_PROPERTY_MODIFIED = "modified";
+  private OffsetDateTime modified;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -64,19 +64,19 @@ public class PostmortemTemplateAttributesResponse {
   @JsonCreator
   public PostmortemTemplateAttributesResponse(
       @JsonProperty(required = true, value = JSON_PROPERTY_CONTENT) String content,
-      @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
+      @JsonProperty(required = true, value = JSON_PROPERTY_CREATED) OffsetDateTime created,
       @JsonProperty(required = true, value = JSON_PROPERTY_IS_DEFAULT) OffsetDateTime isDefault,
       @JsonProperty(required = true, value = JSON_PROPERTY_LOCATION)
           PostmortemTemplateLocation location,
-      @JsonProperty(required = true, value = JSON_PROPERTY_MODIFIED_AT) OffsetDateTime modifiedAt,
+      @JsonProperty(required = true, value = JSON_PROPERTY_MODIFIED) OffsetDateTime modified,
       @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name) {
     this.content = content;
-    this.createdAt = createdAt;
+    this.created = created;
     this.isDefault = isDefault;
     if (isDefault != null) {}
     this.location = location;
     this.unparsed |= !location.isValid();
-    this.modifiedAt = modifiedAt;
+    this.modified = modified;
     this.name = name;
   }
 
@@ -128,24 +128,24 @@ public class PostmortemTemplateAttributesResponse {
     this.content = content;
   }
 
-  public PostmortemTemplateAttributesResponse createdAt(OffsetDateTime createdAt) {
-    this.createdAt = createdAt;
+  public PostmortemTemplateAttributesResponse created(OffsetDateTime created) {
+    this.created = created;
     return this;
   }
 
   /**
    * When the template was created.
    *
-   * @return createdAt
+   * @return created
    */
-  @JsonProperty(JSON_PROPERTY_CREATED_AT)
+  @JsonProperty(JSON_PROPERTY_CREATED)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public OffsetDateTime getCreatedAt() {
-    return createdAt;
+  public OffsetDateTime getCreated() {
+    return created;
   }
 
-  public void setCreatedAt(OffsetDateTime createdAt) {
-    this.createdAt = createdAt;
+  public void setCreated(OffsetDateTime created) {
+    this.created = created;
   }
 
   public PostmortemTemplateAttributesResponse googleDocsPostmortemSettings(
@@ -223,24 +223,24 @@ public class PostmortemTemplateAttributesResponse {
     this.location = location;
   }
 
-  public PostmortemTemplateAttributesResponse modifiedAt(OffsetDateTime modifiedAt) {
-    this.modifiedAt = modifiedAt;
+  public PostmortemTemplateAttributesResponse modified(OffsetDateTime modified) {
+    this.modified = modified;
     return this;
   }
 
   /**
    * When the template was last modified.
    *
-   * @return modifiedAt
+   * @return modified
    */
-  @JsonProperty(JSON_PROPERTY_MODIFIED_AT)
+  @JsonProperty(JSON_PROPERTY_MODIFIED)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public OffsetDateTime getModifiedAt() {
-    return modifiedAt;
+  public OffsetDateTime getModified() {
+    return modified;
   }
 
-  public void setModifiedAt(OffsetDateTime modifiedAt) {
-    this.modifiedAt = modifiedAt;
+  public void setModified(OffsetDateTime modified) {
+    this.modified = modified;
   }
 
   public PostmortemTemplateAttributesResponse name(String name) {
@@ -324,13 +324,13 @@ public class PostmortemTemplateAttributesResponse {
             this.confluencePostmortemSettings,
             postmortemTemplateAttributesResponse.confluencePostmortemSettings)
         && Objects.equals(this.content, postmortemTemplateAttributesResponse.content)
-        && Objects.equals(this.createdAt, postmortemTemplateAttributesResponse.createdAt)
+        && Objects.equals(this.created, postmortemTemplateAttributesResponse.created)
         && Objects.equals(
             this.googleDocsPostmortemSettings,
             postmortemTemplateAttributesResponse.googleDocsPostmortemSettings)
         && Objects.equals(this.isDefault, postmortemTemplateAttributesResponse.isDefault)
         && Objects.equals(this.location, postmortemTemplateAttributesResponse.location)
-        && Objects.equals(this.modifiedAt, postmortemTemplateAttributesResponse.modifiedAt)
+        && Objects.equals(this.modified, postmortemTemplateAttributesResponse.modified)
         && Objects.equals(this.name, postmortemTemplateAttributesResponse.name)
         && Objects.equals(
             this.additionalProperties, postmortemTemplateAttributesResponse.additionalProperties);
@@ -341,11 +341,11 @@ public class PostmortemTemplateAttributesResponse {
     return Objects.hash(
         confluencePostmortemSettings,
         content,
-        createdAt,
+        created,
         googleDocsPostmortemSettings,
         isDefault,
         location,
-        modifiedAt,
+        modified,
         name,
         additionalProperties);
   }
@@ -358,13 +358,13 @@ public class PostmortemTemplateAttributesResponse {
         .append(toIndentedString(confluencePostmortemSettings))
         .append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
-    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    googleDocsPostmortemSettings: ")
         .append(toIndentedString(googleDocsPostmortemSettings))
         .append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
     sb.append("    location: ").append(toIndentedString(location)).append("\n");
-    sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
+    sb.append("    modified: ").append(toIndentedString(modified)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
