@@ -674,7 +674,7 @@ public class LogsPipelinesApi {
    *
    * <p>See {@link #updateLogsPipelineWithHttpInfo}.
    *
-   * @param pipelineId ID of the pipeline to delete. (required)
+   * @param pipelineId ID of the pipeline to update. (required)
    * @param body New definition of the pipeline. (required)
    * @return LogsPipeline
    * @throws ApiException if fails to make API call
@@ -688,7 +688,7 @@ public class LogsPipelinesApi {
    *
    * <p>See {@link #updateLogsPipelineWithHttpInfoAsync}.
    *
-   * @param pipelineId ID of the pipeline to delete. (required)
+   * @param pipelineId ID of the pipeline to update. (required)
    * @param body New definition of the pipeline. (required)
    * @return CompletableFuture&lt;LogsPipeline&gt;
    */
@@ -708,7 +708,7 @@ public class LogsPipelinesApi {
    * <strong>replacing</strong> your current configuration with the new one sent to your Datadog
    * organization.
    *
-   * @param pipelineId ID of the pipeline to delete. (required)
+   * @param pipelineId ID of the pipeline to update. (required)
    * @param body New definition of the pipeline. (required)
    * @return ApiResponse&lt;LogsPipeline&gt;
    * @throws ApiException if fails to make API call
@@ -771,7 +771,7 @@ public class LogsPipelinesApi {
    *
    * <p>See {@link #updateLogsPipelineWithHttpInfo}.
    *
-   * @param pipelineId ID of the pipeline to delete. (required)
+   * @param pipelineId ID of the pipeline to update. (required)
    * @param body New definition of the pipeline. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;LogsPipeline&gt;&gt;
    */
