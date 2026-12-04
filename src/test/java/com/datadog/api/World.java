@@ -27,6 +27,8 @@ import org.glassfish.jersey.client.HttpUrlConnectorProvider;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 public class World {
+  static final String CORE_PACKAGE = "com.datadog.api.client.core";
+
   // Client information
   Class<?> clientClass;
   public Object client; // ApiClient
@@ -36,6 +38,7 @@ public class World {
   Class<?> apiClass;
   public Object api;
   String apiName;
+  String apiVersion;
   String operationVersion;
 
   // Templating context
@@ -233,7 +236,7 @@ public class World {
           java.lang.ClassNotFoundException,
           java.lang.NoSuchFieldException {
     // import com.datadog.api.client.ApiClient
-    clientClass = Class.forName("com.datadog.api.client.ApiClient");
+    clientClass = Class.forName(CORE_PACKAGE + ".ApiClient");
     // client = new ApiClient()
     client = clientClass.getConstructor().newInstance();
     configureClient(clientClass, client);
@@ -245,11 +248,12 @@ public class World {
           java.lang.IllegalAccessException,
           java.lang.NoSuchMethodException,
           java.lang.reflect.InvocationTargetException {
-    // import com.datadog.api.{{ apiVersion }}.client.api.{{ apiName }}Api
+    // The split packages place each operation, not each class, so the class is resolved in
+    // newRequest, once the operation is known.
     this.apiName = apiName;
-    apiClass = Class.forName("com.datadog.api.client." + apiVersion + ".api." + apiName + "Api");
-    // api = new {{ apiName }}Api(client)
-    api = apiClass.getConstructor(clientClass).newInstance(client);
+    this.apiVersion = apiVersion;
+    apiClass = null;
+    api = null;
   }
 
   public void setUnstableOperationEnabled(String operationId)
@@ -283,6 +287,13 @@ public class World {
 
   public void newRequest(String name) {
     methodName = toMethodName(name);
+    try {
+      apiClass =
+          Class.forName(PackageMapping.apiClassName(apiVersion, apiName + "Api", methodName));
+      api = apiClass.getConstructor(clientClass).newInstance(client);
+    } catch (ReflectiveOperationException e) {
+      throw new RuntimeException(e);
+    }
     for (Method method : apiClass.getMethods()) {
       if (method.getName().equals(methodName + "WithHttpInfo")) {
         requestBuilder = method;
@@ -421,12 +432,10 @@ public class World {
     // find API service based on step tag value
     Class<?> givenAPIClass =
         Class.forName(
-            "com.datadog.api.client."
-                + apiVersion
-                + ".api."
-                + toClassName(step.getAPIName() + "Api"));
+            PackageMapping.apiClassName(
+                apiVersion, toClassName(step.getAPIName() + "Api"), step.getOperationName()));
     // import com.datadog.api.{{ apiVersion }}.client.ApiClient
-    Class<?> apiClientClass = Class.forName("com.datadog.api.client.ApiClient");
+    Class<?> apiClientClass = Class.forName(CORE_PACKAGE + ".ApiClient");
     Object clientAPI = apiClientClass.getConstructor().newInstance();
     configureClient(apiClientClass, clientAPI);
     authenticateClient(apiClientClass, clientAPI);
@@ -443,14 +452,10 @@ public class World {
     }
 
     // Enable unstable operation automatically
-    if ((boolean)
-        apiClientClass
-            .getMethod("isUnstableOperation", String.class)
-            .invoke(clientAPI, apiVersion + "." + givenOperationName)) {
-      apiClientClass
-          .getMethod("setUnstableOperationEnabled", String.class, boolean.class)
-          .invoke(clientAPI, apiVersion + "." + givenOperationName, true);
-    }
+    // The split core records any key, so enable it unconditionally.
+    apiClientClass
+        .getMethod("setUnstableOperationEnabled", String.class, boolean.class)
+        .invoke(clientAPI, apiVersion + "." + givenOperationName, true);
 
     Class<?> givenParametersClass = null;
     Object parameters = null;
@@ -525,14 +530,18 @@ public class World {
       Object requestData,
       Map<String, Object> pathParameters)
       throws Exception {
+    // An unsafe operation without an undo operation leaves nothing to resolve or call.
+    if (undoSettings.getOperationName() == null) {
+      return () -> null;
+    }
     // find API service based on undo tag value
     Class<?> undoAPIClass =
         Class.forName(
-            "com.datadog.api.client."
-                + apiVersion
-                + ".api."
-                + toClassName(undoSettings.getAPIName() + "Api"));
-    Class<?> apiClientClass = Class.forName("com.datadog.api.client.ApiClient");
+            PackageMapping.apiClassName(
+                apiVersion,
+                toClassName(undoSettings.getAPIName() + "Api"),
+                undoSettings.getOperationName()));
+    Class<?> apiClientClass = Class.forName(CORE_PACKAGE + ".ApiClient");
     Object clientAPI = apiClientClass.getConstructor().newInstance();
     configureClient(apiClientClass, clientAPI);
     authenticateClient(apiClientClass, clientAPI);
@@ -542,14 +551,10 @@ public class World {
     String undoOperationName = undoSettings.getOperationName();
 
     // Enable unstable undo operation automatically
-    if ((boolean)
-        apiClientClass
-            .getMethod("isUnstableOperation", String.class)
-            .invoke(clientAPI, apiVersion + "." + undoOperationName)) {
-      apiClientClass
-          .getMethod("setUnstableOperationEnabled", String.class, boolean.class)
-          .invoke(clientAPI, apiVersion + "." + undoOperationName, true);
-    }
+    // The split core records any key, so enable it unconditionally.
+    apiClientClass
+        .getMethod("setUnstableOperationEnabled", String.class, boolean.class)
+        .invoke(clientAPI, apiVersion + "." + undoOperationName, true);
 
     return () -> {
       Method undoOperation = null;
@@ -588,7 +593,7 @@ public class World {
     responseClass = requestBuilder.getReturnType();
 
     String apiVersion = getVersion();
-    Class<?> exceptionClass = Class.forName("com.datadog.api.client.ApiException");
+    Class<?> exceptionClass = Class.forName(CORE_PACKAGE + ".ApiException");
 
     Undo undoSettings =
         UndoAction.UndoAction()
@@ -656,7 +661,7 @@ public class World {
     responseClass = paginatedMethod.getReturnType();
 
     String apiVersion = getVersion();
-    Class<?> exceptionClass = Class.forName("com.datadog.api.client.ApiException");
+    Class<?> exceptionClass = Class.forName(CORE_PACKAGE + ".ApiException");
 
     try {
       response = paginatedMethod.invoke(api, parametersArray.toArray());

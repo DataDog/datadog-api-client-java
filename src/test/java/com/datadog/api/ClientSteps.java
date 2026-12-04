@@ -3,7 +3,7 @@ package com.datadog.api;
 import static org.apache.commons.codec.digest.DigestUtils.sha256Hex;
 import static org.junit.Assert.*;
 
-import com.datadog.api.client.AbstractOpenApiSchema;
+import com.datadog.api.client.core.AbstractOpenApiSchema;
 import com.google.gson.Gson;
 import datadog.trace.api.interceptor.MutableSpan;
 import io.cucumber.java.After;
