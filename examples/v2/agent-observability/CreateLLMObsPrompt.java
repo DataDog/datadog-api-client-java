@@ -17,7 +17,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
-    defaultClient.setUnstableOperationEnabled("v2.createLLMObsPrompt", true);
     AgentObservabilityApi apiInstance = new AgentObservabilityApi(defaultClient);
 
     LLMObsCreatePromptRequest body =
