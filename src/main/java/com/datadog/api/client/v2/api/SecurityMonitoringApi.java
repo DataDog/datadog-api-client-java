@@ -4631,13 +4631,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<DueDateRuleResponse> createSecurityFindingsAutomationDueDateRuleWithHttpInfo(
       DueDateRuleCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -4682,16 +4675,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<DueDateRuleResponse>>
       createSecurityFindingsAutomationDueDateRuleWithHttpInfoAsync(DueDateRuleCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DueDateRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -4793,13 +4776,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<InboxRuleResponse> createSecurityFindingsAutomationInboxRuleWithHttpInfo(
       InboxRuleCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -4844,16 +4820,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<InboxRuleResponse>>
       createSecurityFindingsAutomationInboxRuleWithHttpInfoAsync(InboxRuleCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<InboxRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -4956,13 +4922,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<MuteRuleResponse> createSecurityFindingsAutomationMuteRuleWithHttpInfo(
       MuteRuleCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -5007,16 +4966,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<MuteRuleResponse>>
       createSecurityFindingsAutomationMuteRuleWithHttpInfoAsync(MuteRuleCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<MuteRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -5122,13 +5071,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<SeverityModifierRuleResponse>
       createSecurityFindingsAutomationSeverityModifierRuleWithHttpInfo(
           SeverityModifierRuleCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -5174,17 +5116,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<SeverityModifierRuleResponse>>
       createSecurityFindingsAutomationSeverityModifierRuleWithHttpInfoAsync(
           SeverityModifierRuleCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SeverityModifierRuleResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -5291,13 +5222,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<TicketCreationRuleResponse>
       createSecurityFindingsAutomationTicketCreationRuleWithHttpInfo(
           TicketCreationRuleCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -5343,16 +5267,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<TicketCreationRuleResponse>>
       createSecurityFindingsAutomationTicketCreationRuleWithHttpInfoAsync(
           TicketCreationRuleCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<TicketCreationRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -8280,13 +8194,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<Void> deleteSecurityFindingsAutomationDueDateRuleWithHttpInfo(UUID ruleId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8335,16 +8242,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<Void>>
       deleteSecurityFindingsAutomationDueDateRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8446,13 +8343,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<Void> deleteSecurityFindingsAutomationInboxRuleWithHttpInfo(UUID ruleId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8501,16 +8391,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<Void>>
       deleteSecurityFindingsAutomationInboxRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8613,13 +8493,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<Void> deleteSecurityFindingsAutomationMuteRuleWithHttpInfo(UUID ruleId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8668,16 +8541,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<Void>>
       deleteSecurityFindingsAutomationMuteRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8783,13 +8646,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<Void> deleteSecurityFindingsAutomationSeverityModifierRuleWithHttpInfo(
       UUID ruleId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8838,16 +8694,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<Void>>
       deleteSecurityFindingsAutomationSeverityModifierRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -8949,13 +8795,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<Void> deleteSecurityFindingsAutomationTicketCreationRuleWithHttpInfo(
       UUID ruleId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -9004,16 +8843,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<Void>>
       deleteSecurityFindingsAutomationTicketCreationRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -10640,13 +10469,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<DefaultInboxRuleResponse>
       disableSecurityFindingsAutomationDefaultInboxRuleWithHttpInfo(String ruleId)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "disableSecurityFindingsAutomationDefaultInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -10699,16 +10521,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<DefaultInboxRuleResponse>>
       disableSecurityFindingsAutomationDefaultInboxRuleWithHttpInfoAsync(String ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "disableSecurityFindingsAutomationDefaultInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DefaultInboxRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -11512,13 +11324,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<DefaultInboxRuleResponse>
       enableSecurityFindingsAutomationDefaultInboxRuleWithHttpInfo(String ruleId)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "enableSecurityFindingsAutomationDefaultInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -11571,16 +11376,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<DefaultInboxRuleResponse>>
       enableSecurityFindingsAutomationDefaultInboxRuleWithHttpInfoAsync(String ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "enableSecurityFindingsAutomationDefaultInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DefaultInboxRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15099,13 +14894,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<DefaultInboxRuleResponse>
       getSecurityFindingsAutomationDefaultInboxRuleWithHttpInfo(String ruleId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationDefaultInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15158,16 +14946,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<DefaultInboxRuleResponse>>
       getSecurityFindingsAutomationDefaultInboxRuleWithHttpInfoAsync(String ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationDefaultInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DefaultInboxRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15269,13 +15047,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<DueDateRuleResponse> getSecurityFindingsAutomationDueDateRuleWithHttpInfo(
       UUID ruleId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15324,16 +15095,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<DueDateRuleResponse>>
       getSecurityFindingsAutomationDueDateRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DueDateRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15434,13 +15195,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<InboxRuleResponse> getSecurityFindingsAutomationInboxRuleWithHttpInfo(
       UUID ruleId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15489,16 +15243,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<InboxRuleResponse>>
       getSecurityFindingsAutomationInboxRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<InboxRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15599,13 +15343,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<MuteRuleResponse> getSecurityFindingsAutomationMuteRuleWithHttpInfo(
       UUID ruleId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15654,16 +15391,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<MuteRuleResponse>>
       getSecurityFindingsAutomationMuteRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<MuteRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15767,13 +15494,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<SeverityModifierRuleResponse>
       getSecurityFindingsAutomationSeverityModifierRuleWithHttpInfo(UUID ruleId)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15822,17 +15542,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<SeverityModifierRuleResponse>>
       getSecurityFindingsAutomationSeverityModifierRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SeverityModifierRuleResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15936,13 +15645,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<TicketCreationRuleResponse>
       getSecurityFindingsAutomationTicketCreationRuleWithHttpInfo(UUID ruleId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -15991,16 +15693,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<TicketCreationRuleResponse>>
       getSecurityFindingsAutomationTicketCreationRuleWithHttpInfoAsync(UUID ruleId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<TicketCreationRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'ruleId' is set
@@ -23325,13 +23017,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<DefaultInboxRulesResponse>
       listSecurityFindingsAutomationDefaultInboxRulesWithHttpInfo() throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationDefaultInboxRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/security/findings/automation/default_inbox_rules";
@@ -23367,16 +23052,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<DefaultInboxRulesResponse>>
       listSecurityFindingsAutomationDefaultInboxRulesWithHttpInfoAsync() {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationDefaultInboxRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DefaultInboxRulesResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/security/findings/automation/default_inbox_rules";
@@ -23523,13 +23198,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<DueDateRulesResponse> listSecurityFindingsAutomationDueDateRulesWithHttpInfo(
       ListSecurityFindingsAutomationDueDateRulesOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationDueDateRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -23573,16 +23241,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<DueDateRulesResponse>>
       listSecurityFindingsAutomationDueDateRulesWithHttpInfoAsync(
           ListSecurityFindingsAutomationDueDateRulesOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationDueDateRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DueDateRulesResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -23734,13 +23392,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<InboxRulesResponse> listSecurityFindingsAutomationInboxRulesWithHttpInfo(
       ListSecurityFindingsAutomationInboxRulesOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationInboxRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -23784,16 +23435,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<InboxRulesResponse>>
       listSecurityFindingsAutomationInboxRulesWithHttpInfoAsync(
           ListSecurityFindingsAutomationInboxRulesOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationInboxRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<InboxRulesResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -23944,13 +23585,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<MuteRulesResponse> listSecurityFindingsAutomationMuteRulesWithHttpInfo(
       ListSecurityFindingsAutomationMuteRulesOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationMuteRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -23994,16 +23628,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<MuteRulesResponse>>
       listSecurityFindingsAutomationMuteRulesWithHttpInfoAsync(
           ListSecurityFindingsAutomationMuteRulesOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationMuteRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<MuteRulesResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -24165,13 +23789,6 @@ public class SecurityMonitoringApi {
       listSecurityFindingsAutomationSeverityModifierRulesWithHttpInfo(
           ListSecurityFindingsAutomationSeverityModifierRulesOptionalParameters parameters)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationSeverityModifierRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -24215,17 +23832,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<SeverityModifierRulesResponse>>
       listSecurityFindingsAutomationSeverityModifierRulesWithHttpInfoAsync(
           ListSecurityFindingsAutomationSeverityModifierRulesOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationSeverityModifierRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SeverityModifierRulesResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -24388,13 +23994,6 @@ public class SecurityMonitoringApi {
       listSecurityFindingsAutomationTicketCreationRulesWithHttpInfo(
           ListSecurityFindingsAutomationTicketCreationRulesOptionalParameters parameters)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationTicketCreationRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -24438,17 +24037,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<TicketCreationRulesResponse>>
       listSecurityFindingsAutomationTicketCreationRulesWithHttpInfoAsync(
           ListSecurityFindingsAutomationTicketCreationRulesOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityFindingsAutomationTicketCreationRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<TicketCreationRulesResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -29174,13 +28762,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<DueDateRuleReorderResponse>
       reorderSecurityFindingsAutomationDueDateRulesWithHttpInfo(DueDateRuleReorderRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationDueDateRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29226,16 +28807,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<DueDateRuleReorderResponse>>
       reorderSecurityFindingsAutomationDueDateRulesWithHttpInfoAsync(
           DueDateRuleReorderRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationDueDateRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DueDateRuleReorderResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29338,13 +28909,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<InboxRuleReorderResponse>
       reorderSecurityFindingsAutomationInboxRulesWithHttpInfo(InboxRuleReorderRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationInboxRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29389,16 +28953,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<InboxRuleReorderResponse>>
       reorderSecurityFindingsAutomationInboxRulesWithHttpInfoAsync(InboxRuleReorderRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationInboxRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<InboxRuleReorderResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29500,13 +29054,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<MuteRuleReorderResponse>
       reorderSecurityFindingsAutomationMuteRulesWithHttpInfo(MuteRuleReorderRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationMuteRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29551,16 +29098,6 @@ public class SecurityMonitoringApi {
    */
   public CompletableFuture<ApiResponse<MuteRuleReorderResponse>>
       reorderSecurityFindingsAutomationMuteRulesWithHttpInfoAsync(MuteRuleReorderRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationMuteRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<MuteRuleReorderResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29663,13 +29200,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<SeverityModifierRuleReorderResponse>
       reorderSecurityFindingsAutomationSeverityModifierRulesWithHttpInfo(
           SeverityModifierRuleReorderRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationSeverityModifierRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29715,17 +29245,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<SeverityModifierRuleReorderResponse>>
       reorderSecurityFindingsAutomationSeverityModifierRulesWithHttpInfoAsync(
           SeverityModifierRuleReorderRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationSeverityModifierRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SeverityModifierRuleReorderResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29830,13 +29349,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<TicketCreationRuleReorderResponse>
       reorderSecurityFindingsAutomationTicketCreationRulesWithHttpInfo(
           TicketCreationRuleReorderRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationTicketCreationRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -29882,17 +29394,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<TicketCreationRuleReorderResponse>>
       reorderSecurityFindingsAutomationTicketCreationRulesWithHttpInfoAsync(
           TicketCreationRuleReorderRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "reorderSecurityFindingsAutomationTicketCreationRules";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<TicketCreationRuleReorderResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -32936,13 +32437,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<DueDateRuleResponse> updateSecurityFindingsAutomationDueDateRuleWithHttpInfo(
       UUID ruleId, DueDateRuleUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33001,16 +32495,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<DueDateRuleResponse>>
       updateSecurityFindingsAutomationDueDateRuleWithHttpInfoAsync(
           UUID ruleId, DueDateRuleUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationDueDateRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<DueDateRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33130,13 +32614,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<InboxRuleResponse> updateSecurityFindingsAutomationInboxRuleWithHttpInfo(
       UUID ruleId, InboxRuleUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33195,16 +32672,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<InboxRuleResponse>>
       updateSecurityFindingsAutomationInboxRuleWithHttpInfoAsync(
           UUID ruleId, InboxRuleUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationInboxRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<InboxRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33324,13 +32791,6 @@ public class SecurityMonitoringApi {
    */
   public ApiResponse<MuteRuleResponse> updateSecurityFindingsAutomationMuteRuleWithHttpInfo(
       UUID ruleId, MuteRuleUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33389,16 +32849,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<MuteRuleResponse>>
       updateSecurityFindingsAutomationMuteRuleWithHttpInfoAsync(
           UUID ruleId, MuteRuleUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationMuteRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<MuteRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33521,13 +32971,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<SeverityModifierRuleResponse>
       updateSecurityFindingsAutomationSeverityModifierRuleWithHttpInfo(
           UUID ruleId, SeverityModifierRuleUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33586,17 +33029,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<SeverityModifierRuleResponse>>
       updateSecurityFindingsAutomationSeverityModifierRuleWithHttpInfoAsync(
           UUID ruleId, SeverityModifierRuleUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationSeverityModifierRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SeverityModifierRuleResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33723,13 +33155,6 @@ public class SecurityMonitoringApi {
   public ApiResponse<TicketCreationRuleResponse>
       updateSecurityFindingsAutomationTicketCreationRuleWithHttpInfo(
           UUID ruleId, TicketCreationRuleUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
@@ -33788,16 +33213,6 @@ public class SecurityMonitoringApi {
   public CompletableFuture<ApiResponse<TicketCreationRuleResponse>>
       updateSecurityFindingsAutomationTicketCreationRuleWithHttpInfoAsync(
           UUID ruleId, TicketCreationRuleUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityFindingsAutomationTicketCreationRule";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<TicketCreationRuleResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'ruleId' is set
