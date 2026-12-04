@@ -186,13 +186,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsExperimentationAnalyticsResponse>
       aggregateLLMObsExperimentationWithHttpInfo(LLMObsExperimentationAnalyticsRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "aggregateLLMObsExperimentation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -235,17 +228,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsExperimentationAnalyticsResponse>>
       aggregateLLMObsExperimentationWithHttpInfoAsync(LLMObsExperimentationAnalyticsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "aggregateLLMObsExperimentation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentationAnalyticsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -353,13 +335,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsDatasetRecordsMutationResponse> batchUpdateLLMObsDatasetWithHttpInfo(
       String projectId, String datasetId, LLMObsDatasetBatchUpdateRequest body)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "batchUpdateLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -420,17 +395,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsDatasetRecordsMutationResponse>>
       batchUpdateLLMObsDatasetWithHttpInfoAsync(
           String projectId, String datasetId, LLMObsDatasetBatchUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "batchUpdateLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetRecordsMutationResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -558,13 +522,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetResponse> cloneLLMObsDatasetWithHttpInfo(
       String projectId, String datasetId, LLMObsDatasetCloneRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "cloneLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -624,16 +581,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDatasetResponse>> cloneLLMObsDatasetWithHttpInfoAsync(
       String projectId, String datasetId, LLMObsDatasetCloneRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "cloneLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -751,13 +698,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsAnnotationQueueResponse> createLLMObsAnnotationQueueWithHttpInfo(
       LLMObsAnnotationQueueRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsAnnotationQueue";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -800,17 +740,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsAnnotationQueueResponse>>
       createLLMObsAnnotationQueueWithHttpInfoAsync(LLMObsAnnotationQueueRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsAnnotationQueue";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotationQueueResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -923,13 +852,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsAnnotationQueueInteractionsResponse>
       createLLMObsAnnotationQueueInteractionsWithHttpInfo(
           String queueId, LLMObsAnnotationQueueInteractionsRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsAnnotationQueueInteractions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -986,17 +908,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsAnnotationQueueInteractionsResponse>>
       createLLMObsAnnotationQueueInteractionsWithHttpInfoAsync(
           String queueId, LLMObsAnnotationQueueInteractionsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsAnnotationQueueInteractions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotationQueueInteractionsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -1112,13 +1023,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetResponse> createLLMObsDatasetWithHttpInfo(
       String projectId, LLMObsDatasetRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -1170,16 +1074,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDatasetResponse>> createLLMObsDatasetWithHttpInfoAsync(
       String projectId, LLMObsDatasetRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -1291,13 +1185,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetRecordsMutationResponse> createLLMObsDatasetRecordsWithHttpInfo(
       String projectId, String datasetId, LLMObsDatasetRecordsRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -1360,17 +1247,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsDatasetRecordsMutationResponse>>
       createLLMObsDatasetRecordsWithHttpInfoAsync(
           String projectId, String datasetId, LLMObsDatasetRecordsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetRecordsMutationResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -1494,13 +1370,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsExperimentResponse> createLLMObsExperimentWithHttpInfo(
       LLMObsExperimentRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsExperiment";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -1543,16 +1412,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsExperimentResponse>>
       createLLMObsExperimentWithHttpInfoAsync(LLMObsExperimentRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsExperiment";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -1648,13 +1507,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> createLLMObsExperimentEventsWithHttpInfo(
       String experimentId, LLMObsExperimentEventsRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsExperimentEvents";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'experimentId' is set
@@ -1709,16 +1561,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> createLLMObsExperimentEventsWithHttpInfoAsync(
       String experimentId, LLMObsExperimentEventsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsExperimentEvents";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'experimentId' is set
@@ -1842,13 +1684,6 @@ public class AgentObservabilityApi {
           String accountId,
           LLMObsIntegrationInferenceRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsIntegrationInference";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'integration' is set
@@ -1917,17 +1752,6 @@ public class AgentObservabilityApi {
           LLMObsIntegrationName integration,
           String accountId,
           LLMObsIntegrationInferenceRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsIntegrationInference";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsIntegrationInferenceResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'integration' is set
@@ -2053,13 +1877,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsProjectResponse> createLLMObsProjectWithHttpInfo(
       LLMObsProjectRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsProject";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -2102,16 +1919,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsProjectResponse>> createLLMObsProjectWithHttpInfoAsync(
       LLMObsProjectRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsProject";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsProjectResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -2213,13 +2020,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsCreatePromptResponse> createLLMObsPromptWithHttpInfo(
       LLMObsCreatePromptRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -2262,16 +2062,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsCreatePromptResponse>>
       createLLMObsPromptWithHttpInfoAsync(LLMObsCreatePromptRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsCreatePromptResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -2376,13 +2166,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPromptVersionResponse> createLLMObsPromptVersionWithHttpInfo(
       String promptId, LLMObsCreatePromptVersionRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsPromptVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'promptId' is set
@@ -2435,17 +2218,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsPromptVersionResponse>>
       createLLMObsPromptVersionWithHttpInfoAsync(
           String promptId, LLMObsCreatePromptVersionRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createLLMObsPromptVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPromptVersionResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'promptId' is set
@@ -2550,13 +2322,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> deleteLLMObsAnnotationQueueWithHttpInfo(String queueId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsAnnotationQueue";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -2601,16 +2366,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteLLMObsAnnotationQueueWithHttpInfoAsync(
       String queueId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsAnnotationQueue";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -2709,13 +2464,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> deleteLLMObsAnnotationQueueInteractionsWithHttpInfo(
       String queueId, LLMObsDeleteAnnotationQueueInteractionsRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsAnnotationQueueInteractions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -2772,16 +2520,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<Void>>
       deleteLLMObsAnnotationQueueInteractionsWithHttpInfoAsync(
           String queueId, LLMObsDeleteAnnotationQueueInteractionsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsAnnotationQueueInteractions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -2893,13 +2631,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDeleteAnnotationsResponse> deleteLLMObsAnnotationsWithHttpInfo(
       String queueId, LLMObsDeleteAnnotationsRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsAnnotations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -2952,17 +2683,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsDeleteAnnotationsResponse>>
       deleteLLMObsAnnotationsWithHttpInfoAsync(
           String queueId, LLMObsDeleteAnnotationsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsAnnotations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDeleteAnnotationsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -3234,13 +2954,6 @@ public class AgentObservabilityApi {
   public ApiResponse<Void> deleteLLMObsDatasetRecordsWithHttpInfo(
       String projectId, String datasetId, LLMObsDeleteDatasetRecordsRequest body)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -3302,16 +3015,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteLLMObsDatasetRecordsWithHttpInfoAsync(
       String projectId, String datasetId, LLMObsDeleteDatasetRecordsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -3433,13 +3136,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> deleteLLMObsDatasetsWithHttpInfo(
       String projectId, LLMObsDeleteDatasetsRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsDatasets";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -3491,16 +3187,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteLLMObsDatasetsWithHttpInfoAsync(
       String projectId, LLMObsDeleteDatasetsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsDatasets";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -3601,13 +3287,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> deleteLLMObsExperimentsWithHttpInfo(LLMObsDeleteExperimentsRequest body)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsExperiments";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -3650,16 +3329,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteLLMObsExperimentsWithHttpInfoAsync(
       LLMObsDeleteExperimentsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsExperiments";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -3751,13 +3420,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> deleteLLMObsPatternsConfigWithHttpInfo(String configId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsPatternsConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -3802,16 +3464,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteLLMObsPatternsConfigWithHttpInfoAsync(
       String configId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsPatternsConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -3904,13 +3556,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> deleteLLMObsProjectsWithHttpInfo(LLMObsDeleteProjectsRequest body)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsProjects";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -3953,16 +3598,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteLLMObsProjectsWithHttpInfoAsync(
       LLMObsDeleteProjectsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsProjects";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -4054,13 +3689,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDeletedPromptResponse> deleteLLMObsPromptWithHttpInfo(String promptId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -4105,17 +3733,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDeletedPromptResponse>>
       deleteLLMObsPromptWithHttpInfoAsync(String promptId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDeletedPromptResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -4287,13 +3904,6 @@ public class AgentObservabilityApi {
   public ApiResponse<String> exportLLMObsDatasetWithHttpInfo(
       String projectId, String datasetId, ExportLLMObsDatasetOptionalParameters parameters)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "exportLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -4353,16 +3963,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<String>> exportLLMObsDatasetWithHttpInfoAsync(
       String projectId, String datasetId, ExportLLMObsDatasetOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "exportLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<String>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -4619,13 +4219,6 @@ public class AgentObservabilityApi {
       String interactionId,
       GetLLMObsAnnotatedInteractionOptionalParameters parameters)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotatedInteraction";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -4692,17 +4285,6 @@ public class AgentObservabilityApi {
           String queueId,
           String interactionId,
           GetLLMObsAnnotatedInteractionOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotatedInteraction";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotatedInteractionResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -4823,13 +4405,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsAnnotatedInteractionsResponse>
       getLLMObsAnnotatedInteractionsWithHttpInfo(String queueId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotatedInteractions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -4875,17 +4450,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsAnnotatedInteractionsResponse>>
       getLLMObsAnnotatedInteractionsWithHttpInfoAsync(String queueId) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotatedInteractions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotatedInteractionsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -5064,13 +4628,6 @@ public class AgentObservabilityApi {
           List<String> contentIds,
           GetLLMObsAnnotatedInteractionsByTraceIDsOptionalParameters parameters)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotatedInteractionsByTraceIDs";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'contentIds' is set
@@ -5126,17 +4683,6 @@ public class AgentObservabilityApi {
       getLLMObsAnnotatedInteractionsByTraceIDsWithHttpInfoAsync(
           List<String> contentIds,
           GetLLMObsAnnotatedInteractionsByTraceIDsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotatedInteractionsByTraceIDs";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotatedInteractionsByTraceResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'contentIds' is set
@@ -5241,13 +4787,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsAnnotationQueueLabelSchemaResponse>
       getLLMObsAnnotationQueueLabelSchemaWithHttpInfo(String queueId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotationQueueLabelSchema";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -5294,17 +4833,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsAnnotationQueueLabelSchemaResponse>>
       getLLMObsAnnotationQueueLabelSchemaWithHttpInfoAsync(String queueId) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsAnnotationQueueLabelSchema";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotationQueueLabelSchemaResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'queueId' is set
@@ -5569,13 +5097,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetDraftStateResponse> getLLMObsDatasetDraftStateWithHttpInfo(
       String projectId, String datasetId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsDatasetDraftState";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -5630,17 +5151,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDatasetDraftStateResponse>>
       getLLMObsDatasetDraftStateWithHttpInfoAsync(String projectId, String datasetId) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsDatasetDraftState";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetDraftStateResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -5749,13 +5259,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsConfigResponse> getLLMObsPatternsConfigWithHttpInfo()
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPatternsConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/llm-obs/v1/topic-discovery-configs/latest";
@@ -5791,17 +5294,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPatternsConfigResponse>>
       getLLMObsPatternsConfigWithHttpInfoAsync() {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPatternsConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsConfigResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/llm-obs/v1/topic-discovery-configs/latest";
@@ -5889,13 +5381,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsRunStatusResponse> getLLMObsPatternsRunStatusWithHttpInfo(
       String configId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPatternsRunStatus";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -5941,17 +5426,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPatternsRunStatusResponse>>
       getLLMObsPatternsRunStatusWithHttpInfoAsync(String configId) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPatternsRunStatus";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsRunStatusResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -6102,13 +5576,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPromptSDKResponse> getLLMObsPromptWithHttpInfo(
       String promptId, GetLLMObsPromptOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -6158,16 +5625,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPromptSDKResponse>> getLLMObsPromptWithHttpInfoAsync(
       String promptId, GetLLMObsPromptOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPromptSDKResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -6271,13 +5728,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPromptVersionResponse> getLLMObsPromptVersionWithHttpInfo(
       String promptId, Long version) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPromptVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -6330,17 +5780,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPromptVersionResponse>>
       getLLMObsPromptVersionWithHttpInfoAsync(String promptId, Long version) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsPromptVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPromptVersionResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -6510,13 +5949,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsAnnotationQueuesResponse> listLLMObsAnnotationQueuesWithHttpInfo(
       ListLLMObsAnnotationQueuesOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsAnnotationQueues";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     String projectId = parameters.projectId;
     List<String> queueIds = parameters.queueIds;
@@ -6560,17 +5992,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsAnnotationQueuesResponse>>
       listLLMObsAnnotationQueuesWithHttpInfoAsync(
           ListLLMObsAnnotationQueuesOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsAnnotationQueues";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotationQueuesResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     String projectId = parameters.projectId;
     List<String> queueIds = parameters.queueIds;
@@ -6878,13 +6299,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsDatasetRecordsListResponse> listLLMObsDatasetRecordsWithHttpInfo(
       String projectId, String datasetId, ListLLMObsDatasetRecordsOptionalParameters parameters)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -6949,17 +6363,6 @@ public class AgentObservabilityApi {
           String projectId,
           String datasetId,
           ListLLMObsDatasetRecordsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetRecordsListResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -7164,13 +6567,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetsResponse> listLLMObsDatasetsWithHttpInfo(
       String projectId, ListLLMObsDatasetsOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsDatasets";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -7226,16 +6622,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDatasetsResponse>> listLLMObsDatasetsWithHttpInfoAsync(
       String projectId, ListLLMObsDatasetsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsDatasets";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetsResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -7346,13 +6732,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetVersionsResponse> listLLMObsDatasetVersionsWithHttpInfo(
       String projectId, String datasetId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsDatasetVersions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -7405,17 +6784,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDatasetVersionsResponse>>
       listLLMObsDatasetVersionsWithHttpInfoAsync(String projectId, String datasetId) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsDatasetVersions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetVersionsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -7597,13 +6965,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsExperimentEventsV2Response> listLLMObsExperimentEventsWithHttpInfo(
       String experimentId, ListLLMObsExperimentEventsOptionalParameters parameters)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperimentEvents";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'experimentId' is set
@@ -7658,17 +7019,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsExperimentEventsV2Response>>
       listLLMObsExperimentEventsWithHttpInfoAsync(
           String experimentId, ListLLMObsExperimentEventsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperimentEvents";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentEventsV2Response>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'experimentId' is set
@@ -7785,13 +7135,6 @@ public class AgentObservabilityApi {
   @Deprecated
   public ApiResponse<LLMObsExperimentSpansResponse> listLLMObsExperimentEventsV1WithHttpInfo(
       String experimentId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperimentEventsV1";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'experimentId' is set
@@ -7841,17 +7184,6 @@ public class AgentObservabilityApi {
   @Deprecated
   public CompletableFuture<ApiResponse<LLMObsExperimentSpansResponse>>
       listLLMObsExperimentEventsV1WithHttpInfoAsync(String experimentId) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperimentEventsV1";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentSpansResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'experimentId' is set
@@ -7962,13 +7294,6 @@ public class AgentObservabilityApi {
   @Deprecated
   public ApiResponse<LLMObsExperimentEventsV2Response> listLLMObsExperimentEventsV2WithHttpInfo(
       String experimentId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperimentEventsV2";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'experimentId' is set
@@ -8018,17 +7343,6 @@ public class AgentObservabilityApi {
   @Deprecated
   public CompletableFuture<ApiResponse<LLMObsExperimentEventsV2Response>>
       listLLMObsExperimentEventsV2WithHttpInfoAsync(String experimentId) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperimentEventsV2";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentEventsV2Response>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'experimentId' is set
@@ -8320,13 +7634,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsExperimentsResponse> listLLMObsExperimentsWithHttpInfo(
       ListLLMObsExperimentsOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperiments";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     String filterProjectId = parameters.filterProjectId;
     String filterDatasetId = parameters.filterDatasetId;
@@ -8396,16 +7703,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsExperimentsResponse>>
       listLLMObsExperimentsWithHttpInfoAsync(ListLLMObsExperimentsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsExperiments";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentsResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     String filterProjectId = parameters.filterProjectId;
     String filterDatasetId = parameters.filterDatasetId;
@@ -8522,13 +7819,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<List<LLMObsIntegrationAccount>> listLLMObsIntegrationAccountsWithHttpInfo(
       LLMObsIntegrationName integration) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsIntegrationAccounts";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'integration' is set
@@ -8576,17 +7866,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<List<LLMObsIntegrationAccount>>>
       listLLMObsIntegrationAccountsWithHttpInfoAsync(LLMObsIntegrationName integration) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsIntegrationAccounts";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<List<LLMObsIntegrationAccount>>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'integration' is set
@@ -8689,13 +7968,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<List<LLMObsIntegrationModel>> listLLMObsIntegrationModelsWithHttpInfo(
       LLMObsIntegrationName integration, String accountId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsIntegrationModels";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'integration' is set
@@ -8752,17 +8024,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<List<LLMObsIntegrationModel>>>
       listLLMObsIntegrationModelsWithHttpInfoAsync(
           LLMObsIntegrationName integration, String accountId) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsIntegrationModels";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<List<LLMObsIntegrationModel>>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'integration' is set
@@ -8947,13 +8208,6 @@ public class AgentObservabilityApi {
       listLLMObsPatternsClusteredPointsWithHttpInfo(
           String topicId, ListLLMObsPatternsClusteredPointsOptionalParameters parameters)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsClusteredPoints";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'topicId' is set
@@ -9007,17 +8261,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsPatternsClusteredPointsResponse>>
       listLLMObsPatternsClusteredPointsWithHttpInfoAsync(
           String topicId, ListLLMObsPatternsClusteredPointsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsClusteredPoints";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsClusteredPointsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'topicId' is set
@@ -9117,13 +8360,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsConfigsResponse> listLLMObsPatternsConfigsWithHttpInfo()
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsConfigs";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/llm-obs/v1/topic-discovery-configs";
@@ -9159,17 +8395,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPatternsConfigsResponse>>
       listLLMObsPatternsConfigsWithHttpInfoAsync() {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsConfigs";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsConfigsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/llm-obs/v1/topic-discovery-configs";
@@ -9255,13 +8480,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsRunsResponse> listLLMObsPatternsRunsWithHttpInfo(String configId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsRuns";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -9307,16 +8525,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPatternsRunsResponse>>
       listLLMObsPatternsRunsWithHttpInfoAsync(String configId) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsRuns";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsRunsResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -9405,13 +8613,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsTemplatesResponse> listLLMObsPatternsTemplatesWithHttpInfo()
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsTemplates";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/llm-obs/v1/topic-discovery-templates";
@@ -9447,17 +8648,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPatternsTemplatesResponse>>
       listLLMObsPatternsTemplatesWithHttpInfoAsync() {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsTemplates";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsTemplatesResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/llm-obs/v1/topic-discovery-templates";
@@ -9599,13 +8789,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsTopicsResponse> listLLMObsPatternsTopicsWithHttpInfo(
       String configId, ListLLMObsPatternsTopicsOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsTopics";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -9655,17 +8838,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsPatternsTopicsResponse>>
       listLLMObsPatternsTopicsWithHttpInfoAsync(
           String configId, ListLLMObsPatternsTopicsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsTopics";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsTopicsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -9843,13 +9015,6 @@ public class AgentObservabilityApi {
       listLLMObsPatternsTopicsWithClusteredPointsWithHttpInfo(
           String configId, ListLLMObsPatternsTopicsWithClusteredPointsOptionalParameters parameters)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsTopicsWithClusteredPoints";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -9905,17 +9070,6 @@ public class AgentObservabilityApi {
       listLLMObsPatternsTopicsWithClusteredPointsWithHttpInfoAsync(
           String configId,
           ListLLMObsPatternsTopicsWithClusteredPointsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPatternsTopicsWithClusteredPoints";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsTopicsWithClusteredPointsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'configId' is set
@@ -10098,13 +9252,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsProjectsResponse> listLLMObsProjectsWithHttpInfo(
       ListLLMObsProjectsOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsProjects";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     String filterId = parameters.filterId;
     String filterName = parameters.filterName;
@@ -10151,16 +9298,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsProjectsResponse>> listLLMObsProjectsWithHttpInfoAsync(
       ListLLMObsProjectsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsProjects";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsProjectsResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     String filterId = parameters.filterId;
     String filterName = parameters.filterName;
@@ -10296,13 +9433,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPromptsResponse> listLLMObsPromptsWithHttpInfo(
       ListLLMObsPromptsOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPrompts";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     String filterPromptId = parameters.filterPromptId;
     // create path and map variables
@@ -10343,16 +9473,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPromptsResponse>> listLLMObsPromptsWithHttpInfoAsync(
       ListLLMObsPromptsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPrompts";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPromptsResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     String filterPromptId = parameters.filterPromptId;
     // create path and map variables
@@ -10440,13 +9560,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPromptVersionsResponse> listLLMObsPromptVersionsWithHttpInfo(
       String promptId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPromptVersions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -10491,17 +9604,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPromptVersionsResponse>>
       listLLMObsPromptVersionsWithHttpInfoAsync(String promptId) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsPromptVersions";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPromptVersionsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'promptId' is set
@@ -10781,13 +9883,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsSpansResponse> listLLMObsSpansWithHttpInfo(
       ListLLMObsSpansOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsSpans";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     String filterFrom = parameters.filterFrom;
     String filterTo = parameters.filterTo;
@@ -10851,16 +9946,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsSpansResponse>> listLLMObsSpansWithHttpInfoAsync(
       ListLLMObsSpansOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsSpans";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsSpansResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     String filterFrom = parameters.filterFrom;
     String filterTo = parameters.filterTo;
@@ -10977,13 +10062,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetDraftStateResponse> lockLLMObsDatasetDraftStateWithHttpInfo(
       String projectId, String datasetId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "lockLLMObsDatasetDraftState";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -11038,17 +10116,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDatasetDraftStateResponse>>
       lockLLMObsDatasetDraftStateWithHttpInfoAsync(String projectId, String datasetId) {
-    // Check if unstable operation is enabled
-    String operationId = "lockLLMObsDatasetDraftState";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetDraftStateResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -11170,13 +10237,6 @@ public class AgentObservabilityApi {
   public ApiResponse<Void> restoreLLMObsDatasetVersionWithHttpInfo(
       String projectId, String datasetId, LLMObsDatasetRestoreVersionRequest body)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "restoreLLMObsDatasetVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -11238,16 +10298,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> restoreLLMObsDatasetVersionWithHttpInfoAsync(
       String projectId, String datasetId, LLMObsDatasetRestoreVersionRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "restoreLLMObsDatasetVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -11376,13 +10426,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsExperimentationSearchResponse> searchLLMObsExperimentationWithHttpInfo(
       LLMObsExperimentationSearchRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "searchLLMObsExperimentation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -11425,17 +10468,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsExperimentationSearchResponse>>
       searchLLMObsExperimentationWithHttpInfoAsync(LLMObsExperimentationSearchRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "searchLLMObsExperimentation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentationSearchResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -11530,13 +10562,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsSpansResponse> searchLLMObsSpansWithHttpInfo(
       LLMObsSearchSpansRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "searchLLMObsSpans";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -11579,16 +10604,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsSpansResponse>> searchLLMObsSpansWithHttpInfoAsync(
       LLMObsSearchSpansRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "searchLLMObsSpans";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsSpansResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -11688,13 +10703,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsExperimentationSimpleSearchResponse>
       simpleSearchLLMObsExperimentationWithHttpInfo(LLMObsExperimentationSimpleSearchRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "simpleSearchLLMObsExperimentation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -11739,17 +10747,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsExperimentationSimpleSearchResponse>>
       simpleSearchLLMObsExperimentationWithHttpInfoAsync(
           LLMObsExperimentationSimpleSearchRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "simpleSearchLLMObsExperimentation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentationSimpleSearchResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -11848,13 +10845,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsTriggerResponse> triggerLLMObsPatternsWithHttpInfo(
       LLMObsPatternsTriggerRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "triggerLLMObsPatterns";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -11897,17 +10887,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPatternsTriggerResponse>>
       triggerLLMObsPatternsWithHttpInfoAsync(LLMObsPatternsTriggerRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "triggerLLMObsPatterns";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsTriggerResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -12007,13 +10986,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> unlockLLMObsDatasetDraftStateWithHttpInfo(
       String projectId, String datasetId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "unlockLLMObsDatasetDraftState";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -12068,16 +11040,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> unlockLLMObsDatasetDraftStateWithHttpInfoAsync(
       String projectId, String datasetId) {
-    // Check if unstable operation is enabled
-    String operationId = "unlockLLMObsDatasetDraftState";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -12192,13 +11154,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsAnnotationQueueResponse> updateLLMObsAnnotationQueueWithHttpInfo(
       String queueId, LLMObsAnnotationQueueUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsAnnotationQueue";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -12251,17 +11206,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsAnnotationQueueResponse>>
       updateLLMObsAnnotationQueueWithHttpInfoAsync(
           String queueId, LLMObsAnnotationQueueUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsAnnotationQueue";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotationQueueResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -12380,13 +11324,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsAnnotationQueueLabelSchemaResponse>
       updateLLMObsAnnotationQueueLabelSchemaWithHttpInfo(
           String queueId, LLMObsAnnotationQueueLabelSchemaUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsAnnotationQueueLabelSchema";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -12443,17 +11380,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsAnnotationQueueLabelSchemaResponse>>
       updateLLMObsAnnotationQueueLabelSchemaWithHttpInfoAsync(
           String queueId, LLMObsAnnotationQueueLabelSchemaUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsAnnotationQueueLabelSchema";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotationQueueLabelSchemaResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -12750,13 +11676,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsDatasetResponse> updateLLMObsDatasetWithHttpInfo(
       String projectId, String datasetId, LLMObsDatasetUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -12816,16 +11735,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsDatasetResponse>> updateLLMObsDatasetWithHttpInfoAsync(
       String projectId, String datasetId, LLMObsDatasetUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsDataset";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -12948,13 +11857,6 @@ public class AgentObservabilityApi {
   public ApiResponse<LLMObsDatasetRecordsMutationResponse> updateLLMObsDatasetRecordsWithHttpInfo(
       String projectId, String datasetId, LLMObsDatasetRecordsUpdateRequest body)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -13017,17 +11919,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsDatasetRecordsMutationResponse>>
       updateLLMObsDatasetRecordsWithHttpInfoAsync(
           String projectId, String datasetId, LLMObsDatasetRecordsUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsDatasetRecords";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsDatasetRecordsMutationResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -13154,13 +12045,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsExperimentResponse> updateLLMObsExperimentWithHttpInfo(
       String experimentId, LLMObsExperimentUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsExperiment";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'experimentId' is set
@@ -13214,16 +12098,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsExperimentResponse>>
       updateLLMObsExperimentWithHttpInfoAsync(
           String experimentId, LLMObsExperimentUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsExperiment";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsExperimentResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'experimentId' is set
@@ -13333,13 +12207,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsProjectResponse> updateLLMObsProjectWithHttpInfo(
       String projectId, LLMObsProjectUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsProject";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -13391,16 +12258,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsProjectResponse>> updateLLMObsProjectWithHttpInfoAsync(
       String projectId, LLMObsProjectUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsProject";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsProjectResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'projectId' is set
@@ -13508,13 +12365,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPromptResponse> updateLLMObsPromptWithHttpInfo(
       String promptId, LLMObsUpdatePromptRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'promptId' is set
@@ -13566,16 +12416,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPromptResponse>> updateLLMObsPromptWithHttpInfoAsync(
       String promptId, LLMObsUpdatePromptRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsPrompt";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPromptResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'promptId' is set
@@ -13687,13 +12527,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPromptVersionResponse> updateLLMObsPromptVersionWithHttpInfo(
       String promptId, Long version, LLMObsUpdatePromptVersionRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsPromptVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'promptId' is set
@@ -13754,17 +12587,6 @@ public class AgentObservabilityApi {
   public CompletableFuture<ApiResponse<LLMObsPromptVersionResponse>>
       updateLLMObsPromptVersionWithHttpInfoAsync(
           String promptId, Long version, LLMObsUpdatePromptVersionRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsPromptVersion";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPromptVersionResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'promptId' is set
@@ -14013,13 +12835,6 @@ public class AgentObservabilityApi {
       String datasetId,
       UploadLLMObsDatasetRecordsFileOptionalParameters parameters)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "uploadLLMObsDatasetRecordsFile";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -14093,16 +12908,6 @@ public class AgentObservabilityApi {
       String projectId,
       String datasetId,
       UploadLLMObsDatasetRecordsFileOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "uploadLLMObsDatasetRecordsFile";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'projectId' is set
@@ -14238,13 +13043,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsAnnotationsResponse> upsertLLMObsAnnotationsWithHttpInfo(
       String queueId, LLMObsAnnotationsRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "upsertLLMObsAnnotations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -14296,16 +13094,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsAnnotationsResponse>>
       upsertLLMObsAnnotationsWithHttpInfoAsync(String queueId, LLMObsAnnotationsRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "upsertLLMObsAnnotations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsAnnotationsResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'queueId' is set
@@ -14413,13 +13201,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsPatternsConfigResponse> upsertLLMObsPatternsConfigWithHttpInfo(
       LLMObsPatternsConfigUpsertRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "upsertLLMObsPatternsConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -14462,17 +13243,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsPatternsConfigResponse>>
       upsertLLMObsPatternsConfigWithHttpInfoAsync(LLMObsPatternsConfigUpsertRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "upsertLLMObsPatternsConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsPatternsConfigResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
