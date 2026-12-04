@@ -1735,6 +1735,14 @@ public class ApiClient {
           put("v2.createScorecardOutcomesBatch", false);
           put("v2.getEntityRiskScore", false);
           put("v2.listEntityRiskScores", false);
+          put("v2.createSecurityIaCCustomRule", false);
+          put("v2.deleteSecurityIaCCustomRule", false);
+          put("v2.getSecurityIaCCustomRule", false);
+          put("v2.listSecurityIaCCustomRuleRevisions", false);
+          put("v2.listSecurityIaCCustomRules", false);
+          put("v2.publishSecurityIaCCustomRule", false);
+          put("v2.updateSecurityIaCCustomRule", false);
+          put("v2.validateSecurityIaCCustomRule", false);
           put("v2.addSTIXThreatIntel", false);
           put("v2.addSecurityAgentOutreachPolicyDomain", false);
           put("v2.countSecurityAgentInvestigations", false);
