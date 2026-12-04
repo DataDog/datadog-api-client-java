@@ -22,6 +22,12 @@ repos:
     types: [file, java]
     pass_filenames: false
     args: ['packages/']
+  - id: java-format
+    name: Format non-generated code
+    language: script
+    entry: ./format.sh
+    files: '^src/test/'
+    types: [file, java]
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0
   hooks:
