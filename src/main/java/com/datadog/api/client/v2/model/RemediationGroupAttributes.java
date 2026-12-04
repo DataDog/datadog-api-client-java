@@ -18,31 +18,43 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Attributes of a remediation group. Each group includes one kind object, depending on its grouping
- * definition.
+ * Attributes of a remediation group. Each group includes one kind object, <code>package_update
+ * </code> or <code>image_update</code>, depending on its grouping definition.
  */
 @JsonPropertyOrder({
+  RemediationGroupAttributes.JSON_PROPERTY_ASSIGNEE_ID,
   RemediationGroupAttributes.JSON_PROPERTY_FINDINGS,
   RemediationGroupAttributes.JSON_PROPERTY_GROUPING_DEFINITION_ID,
+  RemediationGroupAttributes.JSON_PROPERTY_IMAGE_UPDATE,
   RemediationGroupAttributes.JSON_PROPERTY_OWNERS,
   RemediationGroupAttributes.JSON_PROPERTY_PACKAGE_UPDATE,
+  RemediationGroupAttributes.JSON_PROPERTY_STATUS,
   RemediationGroupAttributes.JSON_PROPERTY_TITLE
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class RemediationGroupAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ASSIGNEE_ID = "assignee_id";
+  private String assigneeId;
+
   public static final String JSON_PROPERTY_FINDINGS = "findings";
   private RemediationGroupFindings findings;
 
   public static final String JSON_PROPERTY_GROUPING_DEFINITION_ID = "grouping_definition_id";
   private String groupingDefinitionId;
 
+  public static final String JSON_PROPERTY_IMAGE_UPDATE = "image_update";
+  private RemediationGroupImageUpdate imageUpdate;
+
   public static final String JSON_PROPERTY_OWNERS = "owners";
   private RemediationGroupOwners owners;
 
   public static final String JSON_PROPERTY_PACKAGE_UPDATE = "package_update";
   private RemediationGroupPackageUpdate packageUpdate;
+
+  public static final String JSON_PROPERTY_STATUS = "status";
+  private RemediationGroupStatus status;
 
   public static final String JSON_PROPERTY_TITLE = "title";
   private String title;
@@ -56,13 +68,38 @@ public class RemediationGroupAttributes {
       @JsonProperty(required = true, value = JSON_PROPERTY_GROUPING_DEFINITION_ID)
           String groupingDefinitionId,
       @JsonProperty(required = true, value = JSON_PROPERTY_OWNERS) RemediationGroupOwners owners,
+      @JsonProperty(required = true, value = JSON_PROPERTY_STATUS) RemediationGroupStatus status,
       @JsonProperty(required = true, value = JSON_PROPERTY_TITLE) String title) {
     this.findings = findings;
     this.unparsed |= findings.unparsed;
     this.groupingDefinitionId = groupingDefinitionId;
     this.owners = owners;
     this.unparsed |= owners.unparsed;
+    this.status = status;
+    this.unparsed |= !status.isValid();
     this.title = title;
+  }
+
+  public RemediationGroupAttributes assigneeId(String assigneeId) {
+    this.assigneeId = assigneeId;
+    return this;
+  }
+
+  /**
+   * UUID of the user assigned to the group's case. Omitted when the group has no case or no
+   * assignee.
+   *
+   * @return assigneeId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ASSIGNEE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getAssigneeId() {
+    return assigneeId;
+  }
+
+  public void setAssigneeId(String assigneeId) {
+    this.assigneeId = assigneeId;
   }
 
   public RemediationGroupAttributes findings(RemediationGroupFindings findings) {
@@ -72,8 +109,10 @@ public class RemediationGroupAttributes {
   }
 
   /**
-   * Counts of the group's open findings. The counts include every finding in the group, including
-   * findings that don't match <code>filter[query]</code>.
+   * The group's findings: their counts and the query that selects them. The counts are of the
+   * group's open findings or, for a closed group with no open findings, of its auto-closed
+   * findings. The counts include every finding in the group, including findings that don't match
+   * <code>filter[query]</code>.
    *
    * @return findings
    */
@@ -96,7 +135,8 @@ public class RemediationGroupAttributes {
   }
 
   /**
-   * Grouping definition that formed the group, such as <code>sca.package_update</code>.
+   * Grouping definition that formed the group: <code>sca.package_update</code> or <code>
+   * cloudvm.image_update</code>.
    *
    * @return groupingDefinitionId
    */
@@ -108,6 +148,35 @@ public class RemediationGroupAttributes {
 
   public void setGroupingDefinitionId(String groupingDefinitionId) {
     this.groupingDefinitionId = groupingDefinitionId;
+  }
+
+  public RemediationGroupAttributes imageUpdate(RemediationGroupImageUpdate imageUpdate) {
+    this.imageUpdate = imageUpdate;
+    this.unparsed |= imageUpdate.unparsed;
+    return this;
+  }
+
+  /**
+   * A container image, base image, or package to upgrade, for a group of host and container
+   * vulnerabilities (<code>cloudvm.image_update</code>). The group gathers the open vulnerabilities
+   * of running production images that have a fix available, and groups them by <code>repository_id
+   * </code>, <code>grouping_location</code>, <code>remediation_kind</code>, and <code>action</code>
+   * .
+   *
+   * @return imageUpdate
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_IMAGE_UPDATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public RemediationGroupImageUpdate getImageUpdate() {
+    return imageUpdate;
+  }
+
+  public void setImageUpdate(RemediationGroupImageUpdate imageUpdate) {
+    this.imageUpdate = imageUpdate;
+    if (imageUpdate != null) {
+      this.unparsed |= imageUpdate.unparsed;
+    }
   }
 
   public RemediationGroupAttributes owners(RemediationGroupOwners owners) {
@@ -162,6 +231,32 @@ public class RemediationGroupAttributes {
     if (packageUpdate != null) {
       this.unparsed |= packageUpdate.unparsed;
     }
+  }
+
+  public RemediationGroupAttributes status(RemediationGroupStatus status) {
+    this.status = status;
+    this.unparsed |= !status.isValid();
+    return this;
+  }
+
+  /**
+   * Where the group's remediation stands, from its case: <code>triage</code> when the group has no
+   * case, then <code>open</code>, <code>in_progress</code>, or <code>closed</code>, following the
+   * status of the case. The status follows the group's findings within an hour.
+   *
+   * @return status
+   */
+  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public RemediationGroupStatus getStatus() {
+    return status;
+  }
+
+  public void setStatus(RemediationGroupStatus status) {
+    if (!status.isValid()) {
+      this.unparsed = true;
+    }
+    this.status = status;
   }
 
   public RemediationGroupAttributes title(String title) {
@@ -240,11 +335,14 @@ public class RemediationGroupAttributes {
       return false;
     }
     RemediationGroupAttributes remediationGroupAttributes = (RemediationGroupAttributes) o;
-    return Objects.equals(this.findings, remediationGroupAttributes.findings)
+    return Objects.equals(this.assigneeId, remediationGroupAttributes.assigneeId)
+        && Objects.equals(this.findings, remediationGroupAttributes.findings)
         && Objects.equals(
             this.groupingDefinitionId, remediationGroupAttributes.groupingDefinitionId)
+        && Objects.equals(this.imageUpdate, remediationGroupAttributes.imageUpdate)
         && Objects.equals(this.owners, remediationGroupAttributes.owners)
         && Objects.equals(this.packageUpdate, remediationGroupAttributes.packageUpdate)
+        && Objects.equals(this.status, remediationGroupAttributes.status)
         && Objects.equals(this.title, remediationGroupAttributes.title)
         && Objects.equals(
             this.additionalProperties, remediationGroupAttributes.additionalProperties);
@@ -253,19 +351,30 @@ public class RemediationGroupAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        findings, groupingDefinitionId, owners, packageUpdate, title, additionalProperties);
+        assigneeId,
+        findings,
+        groupingDefinitionId,
+        imageUpdate,
+        owners,
+        packageUpdate,
+        status,
+        title,
+        additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class RemediationGroupAttributes {\n");
+    sb.append("    assigneeId: ").append(toIndentedString(assigneeId)).append("\n");
     sb.append("    findings: ").append(toIndentedString(findings)).append("\n");
     sb.append("    groupingDefinitionId: ")
         .append(toIndentedString(groupingDefinitionId))
         .append("\n");
+    sb.append("    imageUpdate: ").append(toIndentedString(imageUpdate)).append("\n");
     sb.append("    owners: ").append(toIndentedString(owners)).append("\n");
     sb.append("    packageUpdate: ").append(toIndentedString(packageUpdate)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
