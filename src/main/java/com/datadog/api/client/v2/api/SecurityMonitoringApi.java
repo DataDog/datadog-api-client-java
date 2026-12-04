@@ -91,6 +91,7 @@ import com.datadog.api.client.v2.model.RecentlyUpdatedEntitiesResponse;
 import com.datadog.api.client.v2.model.RemediationGroupData;
 import com.datadog.api.client.v2.model.RemediationGroupFindingType;
 import com.datadog.api.client.v2.model.RemediationGroupInclude;
+import com.datadog.api.client.v2.model.RemediationGroupStatus;
 import com.datadog.api.client.v2.model.RunHistoricalJobRequest;
 import com.datadog.api.client.v2.model.SBOMComponentLicenseType;
 import com.datadog.api.client.v2.model.SBOMFormat;
@@ -30264,6 +30265,8 @@ public class SecurityMonitoringApi {
   public static class SearchRemediationGroupsOptionalParameters {
     private List<RemediationGroupFindingType> filterFindingType;
     private String filterQuery;
+    private List<RemediationGroupStatus> filterStatus;
+    private List<String> filterAssigneeId;
     private String sort;
     private Long pageSize;
     private Long pageNumber;
@@ -30301,13 +30304,44 @@ public class SecurityMonitoringApi {
     }
 
     /**
+     * Set filterStatus.
+     *
+     * @param filterStatus Returns only groups with this status. To match more than one status,
+     *     repeat the parameter. Without it, groups of every status are returned. A closed group
+     *     with neither open nor auto-closed findings is returned with zero counts, unless the
+     *     request has <code>filter[query]</code>. (optional)
+     * @return SearchRemediationGroupsOptionalParameters
+     */
+    public SearchRemediationGroupsOptionalParameters filterStatus(
+        List<RemediationGroupStatus> filterStatus) {
+      this.filterStatus = filterStatus;
+      return this;
+    }
+
+    /**
+     * Set filterAssigneeId.
+     *
+     * @param filterAssigneeId Returns only groups whose case is assigned to this user, given as a
+     *     user UUID. <code>unassigned</code> returns the groups whose case has no assignee and the
+     *     groups with no case. To match more than one assignee, repeat the parameter, with at most
+     *     50 distinct values. (optional)
+     * @return SearchRemediationGroupsOptionalParameters
+     */
+    public SearchRemediationGroupsOptionalParameters filterAssigneeId(
+        List<String> filterAssigneeId) {
+      this.filterAssigneeId = filterAssigneeId;
+      return this;
+    }
+
+    /**
      * Set sort.
      *
      * @param sort Comma-separated list of sort fields. Prefix a field with <code>-</code> to sort
      *     in descending order. <code>findings.by_severity</code> sorts by the critical count, then
      *     high, medium, low, info, none, and unknown. <code>findings.total</code> sorts by the
      *     total finding count. By default, groups are sorted by critical count, then high count,
-     *     then total finding count, all in descending order. (optional)
+     *     then total finding count, all in descending order. Closed groups with no open findings
+     *     come after the other groups, the group whose case changed most recently first. (optional)
      * @return SearchRemediationGroupsOptionalParameters
      */
     public SearchRemediationGroupsOptionalParameters sort(String sort) {
@@ -30467,21 +30501,24 @@ public class SecurityMonitoringApi {
 
   /**
    * Search the remediation groups of your organization. A remediation group gathers the open
-   * security findings that one change fixes, such as updating a package in a repository.
+   * security findings that one change fixes, such as updating a package in a repository or
+   * upgrading an image.
    *
    * <p>Each group comes from a grouping definition, which sets the finding type it covers and the
    * kind object the group returns:
    *
-   * <p>| Grouping definition | Finding type | Kind object | | -------------------- |
-   * ----------------------- | ---------------- | | <code>sca.package_update</code> | <code>
-   * library_vulnerability</code> | <code>package_update</code> |
+   * <p>| Grouping definition | Finding type | Kind object | | ---------------------- |
+   * ---------------------------------- | ---------------- | | <code>sca.package_update</code> |
+   * <code>library_vulnerability</code> | <code>package_update</code> | | <code>cloudvm.image_update
+   * </code> | <code>host_and_container_vulnerability</code> | <code>image_update</code> |
    *
    * <p>Groups are computed from the attributes of security findings, described in the <a
    * href="https://docs.datadoghq.com/security/guide/findings-schema/">security findings schema</a>.
    * The description of each kind object lists the findings its grouping definition reads and the
    * attribute each field comes from.
    *
-   * <p>The search includes all open findings, regardless of when they were first detected.
+   * <p>The search includes all open findings, regardless of when they were first detected. A closed
+   * group with no open findings is listed from its auto-closed findings.
    *
    * <p>This endpoint requires the <code>cases_read</code> permission and either the <code>
    * security_monitoring_findings_read</code> or <code>appsec_vm_read</code> permission.
@@ -30512,6 +30549,8 @@ public class SecurityMonitoringApi {
     Object localVarPostBody = null;
     List<RemediationGroupFindingType> filterFindingType = parameters.filterFindingType;
     String filterQuery = parameters.filterQuery;
+    List<RemediationGroupStatus> filterStatus = parameters.filterStatus;
+    List<String> filterAssigneeId = parameters.filterAssigneeId;
     String sort = parameters.sort;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -30525,6 +30564,9 @@ public class SecurityMonitoringApi {
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "filter[finding_type]", filterFindingType));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "filter[assignee_id]", filterAssigneeId));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
@@ -30575,6 +30617,8 @@ public class SecurityMonitoringApi {
     Object localVarPostBody = null;
     List<RemediationGroupFindingType> filterFindingType = parameters.filterFindingType;
     String filterQuery = parameters.filterQuery;
+    List<RemediationGroupStatus> filterStatus = parameters.filterStatus;
+    List<String> filterAssigneeId = parameters.filterAssigneeId;
     String sort = parameters.sort;
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
@@ -30588,6 +30632,9 @@ public class SecurityMonitoringApi {
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "filter[finding_type]", filterFindingType));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "filter[assignee_id]", filterAssigneeId));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
