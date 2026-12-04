@@ -16,8 +16,11 @@ repos:
       - prettier@3.0.0
   - id: lint
     name: Format split packages
-    language: script
-    entry: ./format.sh
+    language: system
+    # Generated packages are untracked when the pipeline runs the hooks, so files would match nothing.
+    # Always run, and do nothing until packages/ exists.
+    entry: bash -c '[ ! -d packages ] || ./format.sh "$@"' --
+    always_run: true
     files: '^packages/'
     types: [file, java]
     pass_filenames: false
