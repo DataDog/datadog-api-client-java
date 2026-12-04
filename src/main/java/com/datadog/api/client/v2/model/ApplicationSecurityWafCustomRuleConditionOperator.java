@@ -42,7 +42,9 @@ public class ApplicationSecurityWafCustomRuleConditionOperator extends ModelEnum
               "exists",
               "!exists",
               "equals",
-              "!equals"));
+              "!equals",
+              "greater_than",
+              "lower_than"));
 
   public static final ApplicationSecurityWafCustomRuleConditionOperator MATCH_REGEX =
       new ApplicationSecurityWafCustomRuleConditionOperator("match_regex");
@@ -74,6 +76,10 @@ public class ApplicationSecurityWafCustomRuleConditionOperator extends ModelEnum
       new ApplicationSecurityWafCustomRuleConditionOperator("equals");
   public static final ApplicationSecurityWafCustomRuleConditionOperator NOT_EQUALS =
       new ApplicationSecurityWafCustomRuleConditionOperator("!equals");
+  public static final ApplicationSecurityWafCustomRuleConditionOperator GREATER_THAN =
+      new ApplicationSecurityWafCustomRuleConditionOperator("greater_than");
+  public static final ApplicationSecurityWafCustomRuleConditionOperator LOWER_THAN =
+      new ApplicationSecurityWafCustomRuleConditionOperator("lower_than");
 
   ApplicationSecurityWafCustomRuleConditionOperator(String value) {
     super(value, allowedValues);

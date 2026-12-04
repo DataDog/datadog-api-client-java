@@ -16,10 +16,14 @@ import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleCondition
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleCreateAttributes;
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleCreateData;
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleCreateRequest;
+import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleOutput;
+import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleOutputAttribute;
+import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRulePolicy;
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleResponse;
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleScope;
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleTags;
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleTagsCategory;
+import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleTransformer;
 import com.datadog.api.client.v2.model.ApplicationSecurityWafCustomRuleType;
 import java.util.Collections;
 
@@ -69,8 +73,24 @@ public class Example {
                                                         .STRING)
                                                 .value("custom_tag"))))
                             .enabled(false)
+                            .expireAtSeconds(1767225600L)
                             .name("Block request from a bad useragent")
+                            .output(
+                                new ApplicationSecurityWafCustomRuleOutput()
+                                    .attributes(
+                                        Collections.singletonList(
+                                            new ApplicationSecurityWafCustomRuleOutputAttribute()
+                                                .address("server.request.headers.no_cookies")
+                                                .path("custom.business_logic.login_method")))
+                                    .event(true)
+                                    .keep(true))
                             .pathGlob("/api/search/*")
+                            .policies(
+                                Collections.singletonList(
+                                    new ApplicationSecurityWafCustomRulePolicy()
+                                        .blocking(false)
+                                        .enabled(true)
+                                        .policyId("recommended")))
                             .scope(
                                 Collections.singletonList(
                                     new ApplicationSecurityWafCustomRuleScope()
@@ -80,7 +100,10 @@ public class Example {
                                 new ApplicationSecurityWafCustomRuleTags()
                                     .category(
                                         ApplicationSecurityWafCustomRuleTagsCategory.BUSINESS_LOGIC)
-                                    .type("users.login.success")))
+                                    .type("users.login.success"))
+                            .transformers(
+                                Collections.singletonList(
+                                    ApplicationSecurityWafCustomRuleTransformer.LOWERCASE)))
                     .type(ApplicationSecurityWafCustomRuleType.CUSTOM_RULE));
 
     try {

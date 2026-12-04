@@ -16,7 +16,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The definition of <code>ApplicationSecurityWafCustomRuleActionParameters</code> object. */
+/**
+ * The parameters of the action. Required when the action is <code>block_request</code> or <code>
+ * redirect_request</code>.
+ */
 @JsonPropertyOrder({
   ApplicationSecurityWafCustomRuleActionParameters.JSON_PROPERTY_LOCATION,
   ApplicationSecurityWafCustomRuleActionParameters.JSON_PROPERTY_STATUS_CODE
@@ -37,7 +40,9 @@ public class ApplicationSecurityWafCustomRuleActionParameters {
   }
 
   /**
-   * The location to redirect to when the WAF custom rule triggers.
+   * The location to redirect to when the WAF custom rule triggers. Used only with <code>
+   * redirect_request</code>, where it is required. Must be a path starting with <code>/</code> or
+   * an <code>http</code> or <code>https</code> URL.
    *
    * @return location
    */
@@ -58,7 +63,8 @@ public class ApplicationSecurityWafCustomRuleActionParameters {
   }
 
   /**
-   * The status code to return when the WAF custom rule triggers.
+   * The status code to return when the WAF custom rule triggers. With <code>redirect_request</code>
+   * , it must be 301, 302, 303, or 307.
    *
    * @return statusCode
    */

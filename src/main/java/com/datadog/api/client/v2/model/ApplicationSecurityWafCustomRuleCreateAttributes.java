@@ -25,10 +25,14 @@ import java.util.Objects;
   ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_BLOCKING,
   ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_CONDITIONS,
   ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_ENABLED,
+  ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_EXPIRE_AT_SECONDS,
   ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_NAME,
+  ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_OUTPUT,
   ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_PATH_GLOB,
+  ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_POLICIES,
   ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_SCOPE,
-  ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_TAGS
+  ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_TAGS,
+  ApplicationSecurityWafCustomRuleCreateAttributes.JSON_PROPERTY_TRANSFORMERS
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -46,17 +50,29 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   private Boolean enabled;
 
+  public static final String JSON_PROPERTY_EXPIRE_AT_SECONDS = "expire_at_seconds";
+  private Long expireAtSeconds;
+
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
 
+  public static final String JSON_PROPERTY_OUTPUT = "output";
+  private ApplicationSecurityWafCustomRuleOutput output;
+
   public static final String JSON_PROPERTY_PATH_GLOB = "path_glob";
   private String pathGlob;
+
+  public static final String JSON_PROPERTY_POLICIES = "policies";
+  private List<ApplicationSecurityWafCustomRulePolicy> policies = null;
 
   public static final String JSON_PROPERTY_SCOPE = "scope";
   private List<ApplicationSecurityWafCustomRuleScope> scope = null;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private ApplicationSecurityWafCustomRuleTags tags;
+
+  public static final String JSON_PROPERTY_TRANSFORMERS = "transformers";
+  private List<ApplicationSecurityWafCustomRuleTransformer> transformers = null;
 
   public ApplicationSecurityWafCustomRuleCreateAttributes() {}
 
@@ -88,7 +104,8 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
   }
 
   /**
-   * The definition of <code>ApplicationSecurityWafCustomRuleAction</code> object.
+   * The action to take when the WAF custom rule blocks a request. Cannot be combined with <code>
+   * output</code>.
    *
    * @return action
    */
@@ -112,7 +129,8 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
   }
 
   /**
-   * Indicates whether the WAF custom rule will block the request.
+   * Indicates whether the WAF custom rule will block the request. A <code>business_logic</code>
+   * rule cannot be blocking.
    *
    * @return blocking
    */
@@ -183,13 +201,35 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
     this.enabled = enabled;
   }
 
+  public ApplicationSecurityWafCustomRuleCreateAttributes expireAtSeconds(Long expireAtSeconds) {
+    this.expireAtSeconds = expireAtSeconds;
+    return this;
+  }
+
+  /**
+   * The Unix timestamp, in seconds, at which the WAF custom rule expires.
+   *
+   * @return expireAtSeconds
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EXPIRE_AT_SECONDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getExpireAtSeconds() {
+    return expireAtSeconds;
+  }
+
+  public void setExpireAtSeconds(Long expireAtSeconds) {
+    this.expireAtSeconds = expireAtSeconds;
+  }
+
   public ApplicationSecurityWafCustomRuleCreateAttributes name(String name) {
     this.name = name;
     return this;
   }
 
   /**
-   * The name of the WAF custom rule.
+   * The name of the WAF custom rule. If another rule has the same name, the rule is renamed to
+   * <code>&lt;name&gt; - N</code>, with <code>N</code> the first number that makes the name unique.
    *
    * @return name
    */
@@ -201,6 +241,33 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public ApplicationSecurityWafCustomRuleCreateAttributes output(
+      ApplicationSecurityWafCustomRuleOutput output) {
+    this.output = output;
+    this.unparsed |= output.unparsed;
+    return this;
+  }
+
+  /**
+   * What the WAF custom rule produces when it matches, instead of an action. Cannot be combined
+   * with <code>action</code>.
+   *
+   * @return output
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_OUTPUT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ApplicationSecurityWafCustomRuleOutput getOutput() {
+    return output;
+  }
+
+  public void setOutput(ApplicationSecurityWafCustomRuleOutput output) {
+    this.output = output;
+    if (output != null) {
+      this.unparsed |= output.unparsed;
+    }
   }
 
   public ApplicationSecurityWafCustomRuleCreateAttributes pathGlob(String pathGlob) {
@@ -222,6 +289,48 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
 
   public void setPathGlob(String pathGlob) {
     this.pathGlob = pathGlob;
+  }
+
+  public ApplicationSecurityWafCustomRuleCreateAttributes policies(
+      List<ApplicationSecurityWafCustomRulePolicy> policies) {
+    this.policies = policies;
+    if (policies != null) {
+      for (ApplicationSecurityWafCustomRulePolicy item : policies) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public ApplicationSecurityWafCustomRuleCreateAttributes addPoliciesItem(
+      ApplicationSecurityWafCustomRulePolicy policiesItem) {
+    if (this.policies == null) {
+      this.policies = new ArrayList<>();
+    }
+    this.policies.add(policiesItem);
+    this.unparsed |= policiesItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Per-policy settings of the WAF custom rule.
+   *
+   * @return policies
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_POLICIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<ApplicationSecurityWafCustomRulePolicy> getPolicies() {
+    return policies;
+  }
+
+  public void setPolicies(List<ApplicationSecurityWafCustomRulePolicy> policies) {
+    this.policies = policies;
+    if (policies != null) {
+      for (ApplicationSecurityWafCustomRulePolicy item : policies) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public ApplicationSecurityWafCustomRuleCreateAttributes scope(
@@ -292,6 +401,38 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
     }
   }
 
+  public ApplicationSecurityWafCustomRuleCreateAttributes transformers(
+      List<ApplicationSecurityWafCustomRuleTransformer> transformers) {
+    this.transformers = transformers;
+    return this;
+  }
+
+  public ApplicationSecurityWafCustomRuleCreateAttributes addTransformersItem(
+      ApplicationSecurityWafCustomRuleTransformer transformersItem) {
+    if (this.transformers == null) {
+      this.transformers = new ArrayList<>();
+    }
+    this.transformers.add(transformersItem);
+    this.unparsed |= !transformersItem.isValid();
+    return this;
+  }
+
+  /**
+   * The transformers applied to the inputs before the conditions are evaluated. At most 10.
+   *
+   * @return transformers
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TRANSFORMERS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<ApplicationSecurityWafCustomRuleTransformer> getTransformers() {
+    return transformers;
+  }
+
+  public void setTransformers(List<ApplicationSecurityWafCustomRuleTransformer> transformers) {
+    this.transformers = transformers;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -356,10 +497,16 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
         && Objects.equals(
             this.conditions, applicationSecurityWafCustomRuleCreateAttributes.conditions)
         && Objects.equals(this.enabled, applicationSecurityWafCustomRuleCreateAttributes.enabled)
+        && Objects.equals(
+            this.expireAtSeconds, applicationSecurityWafCustomRuleCreateAttributes.expireAtSeconds)
         && Objects.equals(this.name, applicationSecurityWafCustomRuleCreateAttributes.name)
+        && Objects.equals(this.output, applicationSecurityWafCustomRuleCreateAttributes.output)
         && Objects.equals(this.pathGlob, applicationSecurityWafCustomRuleCreateAttributes.pathGlob)
+        && Objects.equals(this.policies, applicationSecurityWafCustomRuleCreateAttributes.policies)
         && Objects.equals(this.scope, applicationSecurityWafCustomRuleCreateAttributes.scope)
         && Objects.equals(this.tags, applicationSecurityWafCustomRuleCreateAttributes.tags)
+        && Objects.equals(
+            this.transformers, applicationSecurityWafCustomRuleCreateAttributes.transformers)
         && Objects.equals(
             this.additionalProperties,
             applicationSecurityWafCustomRuleCreateAttributes.additionalProperties);
@@ -368,7 +515,19 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        action, blocking, conditions, enabled, name, pathGlob, scope, tags, additionalProperties);
+        action,
+        blocking,
+        conditions,
+        enabled,
+        expireAtSeconds,
+        name,
+        output,
+        pathGlob,
+        policies,
+        scope,
+        tags,
+        transformers,
+        additionalProperties);
   }
 
   @Override
@@ -379,10 +538,14 @@ public class ApplicationSecurityWafCustomRuleCreateAttributes {
     sb.append("    blocking: ").append(toIndentedString(blocking)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    expireAtSeconds: ").append(toIndentedString(expireAtSeconds)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    output: ").append(toIndentedString(output)).append("\n");
     sb.append("    pathGlob: ").append(toIndentedString(pathGlob)).append("\n");
+    sb.append("    policies: ").append(toIndentedString(policies)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    transformers: ").append(toIndentedString(transformers)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

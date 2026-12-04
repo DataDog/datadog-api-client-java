@@ -20,9 +20,11 @@ import java.util.Objects;
 
 /** Attributes describing a WAF exclusion filter. */
 @JsonPropertyOrder({
+  ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_CONDITIONS,
   ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_DESCRIPTION,
   ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_ENABLED,
   ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_EVENT_QUERY,
+  ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_INPUTS,
   ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_IP_LIST,
   ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_METADATA,
   ApplicationSecurityWafExclusionFilterAttributes.JSON_PROPERTY_ON_MATCH,
@@ -36,6 +38,9 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class ApplicationSecurityWafExclusionFilterAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CONDITIONS = "conditions";
+  private List<ApplicationSecurityWafExclusionFilterCondition> conditions = null;
+
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
 
@@ -44,6 +49,9 @@ public class ApplicationSecurityWafExclusionFilterAttributes {
 
   public static final String JSON_PROPERTY_EVENT_QUERY = "event_query";
   private String eventQuery;
+
+  public static final String JSON_PROPERTY_INPUTS = "inputs";
+  private List<ApplicationSecurityWafExclusionFilterInput> inputs = null;
 
   public static final String JSON_PROPERTY_IP_LIST = "ip_list";
   private List<String> ipList = null;
@@ -68,6 +76,49 @@ public class ApplicationSecurityWafExclusionFilterAttributes {
 
   public static final String JSON_PROPERTY_SEARCH_QUERY = "search_query";
   private String searchQuery;
+
+  public ApplicationSecurityWafExclusionFilterAttributes conditions(
+      List<ApplicationSecurityWafExclusionFilterCondition> conditions) {
+    this.conditions = conditions;
+    if (conditions != null) {
+      for (ApplicationSecurityWafExclusionFilterCondition item : conditions) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public ApplicationSecurityWafExclusionFilterAttributes addConditionsItem(
+      ApplicationSecurityWafExclusionFilterCondition conditionsItem) {
+    if (this.conditions == null) {
+      this.conditions = new ArrayList<>();
+    }
+    this.conditions.add(conditionsItem);
+    this.unparsed |= conditionsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Conditions on the request that must all match for the exclusion filter to apply, in addition to
+   * <code>path_glob</code> and <code>ip_list</code>.
+   *
+   * @return conditions
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CONDITIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<ApplicationSecurityWafExclusionFilterCondition> getConditions() {
+    return conditions;
+  }
+
+  public void setConditions(List<ApplicationSecurityWafExclusionFilterCondition> conditions) {
+    this.conditions = conditions;
+    if (conditions != null) {
+      for (ApplicationSecurityWafExclusionFilterCondition item : conditions) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
 
   public ApplicationSecurityWafExclusionFilterAttributes description(String description) {
     this.description = description;
@@ -132,6 +183,48 @@ public class ApplicationSecurityWafExclusionFilterAttributes {
     this.eventQuery = eventQuery;
   }
 
+  public ApplicationSecurityWafExclusionFilterAttributes inputs(
+      List<ApplicationSecurityWafExclusionFilterInput> inputs) {
+    this.inputs = inputs;
+    if (inputs != null) {
+      for (ApplicationSecurityWafExclusionFilterInput item : inputs) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public ApplicationSecurityWafExclusionFilterAttributes addInputsItem(
+      ApplicationSecurityWafExclusionFilterInput inputsItem) {
+    if (this.inputs == null) {
+      this.inputs = new ArrayList<>();
+    }
+    this.inputs.add(inputsItem);
+    this.unparsed |= inputsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Request inputs excluded from the evaluation of the targeted WAF rules.
+   *
+   * @return inputs
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INPUTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<ApplicationSecurityWafExclusionFilterInput> getInputs() {
+    return inputs;
+  }
+
+  public void setInputs(List<ApplicationSecurityWafExclusionFilterInput> inputs) {
+    this.inputs = inputs;
+    if (inputs != null) {
+      for (ApplicationSecurityWafExclusionFilterInput item : inputs) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
   public ApplicationSecurityWafExclusionFilterAttributes ipList(List<String> ipList) {
     this.ipList = ipList;
     return this;
@@ -183,7 +276,9 @@ public class ApplicationSecurityWafExclusionFilterAttributes {
   /**
    * The action taken when the exclusion filter matches. When set to <code>monitor</code>, security
    * traces are emitted but the requests are not blocked. By default, security traces are not
-   * emitted and the requests are not blocked.
+   * emitted and the requests are not blocked. A <code>monitor</code> exclusion filter can match
+   * only on <code>ip_list</code>: it cannot have <code>path_glob</code>, <code>parameters</code>,
+   * <code>rules_target</code>, <code>conditions</code>, or <code>inputs</code>.
    *
    * @return onMatch
    */
@@ -408,10 +503,13 @@ public class ApplicationSecurityWafExclusionFilterAttributes {
         applicationSecurityWafExclusionFilterAttributes =
             (ApplicationSecurityWafExclusionFilterAttributes) o;
     return Objects.equals(
+            this.conditions, applicationSecurityWafExclusionFilterAttributes.conditions)
+        && Objects.equals(
             this.description, applicationSecurityWafExclusionFilterAttributes.description)
         && Objects.equals(this.enabled, applicationSecurityWafExclusionFilterAttributes.enabled)
         && Objects.equals(
             this.eventQuery, applicationSecurityWafExclusionFilterAttributes.eventQuery)
+        && Objects.equals(this.inputs, applicationSecurityWafExclusionFilterAttributes.inputs)
         && Objects.equals(this.ipList, applicationSecurityWafExclusionFilterAttributes.ipList)
         && Objects.equals(this.metadata, applicationSecurityWafExclusionFilterAttributes.metadata)
         && Objects.equals(this.onMatch, applicationSecurityWafExclusionFilterAttributes.onMatch)
@@ -431,9 +529,11 @@ public class ApplicationSecurityWafExclusionFilterAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
+        conditions,
         description,
         enabled,
         eventQuery,
+        inputs,
         ipList,
         metadata,
         onMatch,
@@ -449,9 +549,11 @@ public class ApplicationSecurityWafExclusionFilterAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ApplicationSecurityWafExclusionFilterAttributes {\n");
+    sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    eventQuery: ").append(toIndentedString(eventQuery)).append("\n");
+    sb.append("    inputs: ").append(toIndentedString(inputs)).append("\n");
     sb.append("    ipList: ").append(toIndentedString(ipList)).append("\n");
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    onMatch: ").append(toIndentedString(onMatch)).append("\n");
