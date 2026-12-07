@@ -19,7 +19,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** Attributes of a journey funnel response. */
+/**
+ * Attributes of a journey funnel response. <code>end_to_end_elapsed_time</code> is omitted when no
+ * entity converts, for example for a one-step funnel or when conversion is 0.
+ */
 @JsonPropertyOrder({
   ProductAnalyticsJourneyFunnelResponseAttributes.JSON_PROPERTY_END_TO_END_CONVERSION_RATE,
   ProductAnalyticsJourneyFunnelResponseAttributes.JSON_PROPERTY_END_TO_END_ELAPSED_TIME,
@@ -49,19 +52,13 @@ public class ProductAnalyticsJourneyFunnelResponseAttributes {
   public ProductAnalyticsJourneyFunnelResponseAttributes(
       @JsonProperty(required = true, value = JSON_PROPERTY_END_TO_END_CONVERSION_RATE)
           Double endToEndConversionRate,
-      @JsonProperty(required = true, value = JSON_PROPERTY_END_TO_END_ELAPSED_TIME)
-          ProductAnalyticsElapsedTime endToEndElapsedTime,
       @JsonProperty(required = true, value = JSON_PROPERTY_FUNNEL_STEPS)
-          List<ProductAnalyticsJourneyFunnelStep> funnelSteps,
-      @JsonProperty(required = true, value = JSON_PROPERTY_INITIAL_COUNT) Long initialCount) {
+          List<ProductAnalyticsJourneyFunnelStep> funnelSteps) {
     this.endToEndConversionRate = endToEndConversionRate;
-    this.endToEndElapsedTime = endToEndElapsedTime;
-    this.unparsed |= endToEndElapsedTime.unparsed;
     this.funnelSteps = funnelSteps;
     for (ProductAnalyticsJourneyFunnelStep item : funnelSteps) {
       this.unparsed |= item.unparsed;
     }
-    this.initialCount = initialCount;
   }
 
   public ProductAnalyticsJourneyFunnelResponseAttributes endToEndConversionRate(
@@ -97,8 +94,9 @@ public class ProductAnalyticsJourneyFunnelResponseAttributes {
    *
    * @return endToEndElapsedTime
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_END_TO_END_ELAPSED_TIME)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public ProductAnalyticsElapsedTime getEndToEndElapsedTime() {
     return endToEndElapsedTime;
   }
@@ -152,12 +150,16 @@ public class ProductAnalyticsJourneyFunnelResponseAttributes {
   }
 
   /**
-   * Number of entities that entered the funnel.
+   * Number of entities that entered the funnel. The service does not return this field. Use the
+   * <code>value</code> of the first entry in <code>funnel_steps</code> only when the query counts
+   * the joined entity. For rates or other aggregates, run a separate entity-count query to get the
+   * number of entrants.
    *
    * @return initialCount
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_INITIAL_COUNT)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public Long getInitialCount() {
     return initialCount;
   }

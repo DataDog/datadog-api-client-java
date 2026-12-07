@@ -422,8 +422,8 @@ public class RumAudienceManagementApi {
   }
 
   /**
-   * Delete a Product Analytics user profile. Deletion is asynchronous: the request is accepted and
-   * the profile is removed shortly after, usually within a few minutes. This only deletes the user
+   * Delete a Product Analytics user profile. Deletion is asynchronous: Datadog accepts the request
+   * and removes the profile shortly after, usually within a few minutes. This only deletes the user
    * profile. To delete the RUM events of the user, use the RUM data deletion API.
    *
    * @param userId The ID of the user to delete, as sent in the <code>usr.id</code> attribute.
@@ -1314,7 +1314,10 @@ public class RumAudienceManagementApi {
   }
 
   /**
-   * Query users filtered by both user properties and event platform data
+   * Query users filtered by both user properties and event platform data. <code>event_query.query
+   * </code> selects users who have matching events in <code>event_query.time_frame</code>, which is
+   * in milliseconds. <code>query</code> and <code>select_columns</code> use user profile attribute
+   * names, not event facets.
    *
    * @param body (required)
    * @return ApiResponse&lt;QueryResponse&gt;
