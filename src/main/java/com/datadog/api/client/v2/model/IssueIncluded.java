@@ -331,6 +331,50 @@ public class IssueIncluded extends AbstractOpenApiSchema {
         log.log(Level.FINER, "Input data does not match schema 'IssueSample'", e);
       }
 
+      // deserialize IssueStateChange
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (IssueStateChange.class.equals(Integer.class)
+            || IssueStateChange.class.equals(Long.class)
+            || IssueStateChange.class.equals(Float.class)
+            || IssueStateChange.class.equals(Double.class)
+            || IssueStateChange.class.equals(Boolean.class)
+            || IssueStateChange.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((IssueStateChange.class.equals(Integer.class)
+                        || IssueStateChange.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((IssueStateChange.class.equals(Float.class)
+                        || IssueStateChange.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (IssueStateChange.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (IssueStateChange.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp = tree.traverse(jp.getCodec()).readValueAs(IssueStateChange.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((IssueStateChange) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(Level.FINER, "Input data matches schema 'IssueStateChange'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(Level.FINER, "Input data does not match schema 'IssueStateChange'", e);
+      }
+
       IssueIncluded ret = new IssueIncluded();
       if (match == 1) {
         ret.setActualInstance(deserialized);
@@ -389,6 +433,11 @@ public class IssueIncluded extends AbstractOpenApiSchema {
     setActualInstance(o);
   }
 
+  public IssueIncluded(IssueStateChange o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put("IssueCase", new GenericType<IssueCase>() {});
     schemas.put("IssueUser", new GenericType<IssueUser>() {});
@@ -396,6 +445,7 @@ public class IssueIncluded extends AbstractOpenApiSchema {
     schemas.put("IssuePullRequest", new GenericType<IssuePullRequest>() {});
     schemas.put("IssueWatch", new GenericType<IssueWatch>() {});
     schemas.put("IssueSample", new GenericType<IssueSample>() {});
+    schemas.put("IssueStateChange", new GenericType<IssueStateChange>() {});
     JSON.registerDescendants(IssueIncluded.class, Collections.unmodifiableMap(schemas));
   }
 
@@ -407,7 +457,7 @@ public class IssueIncluded extends AbstractOpenApiSchema {
   /**
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
    * against the oneOf child schemas: IssueCase, IssueUser, IssueTeam, IssuePullRequest, IssueWatch,
-   * IssueSample
+   * IssueSample, IssueStateChange
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -438,6 +488,10 @@ public class IssueIncluded extends AbstractOpenApiSchema {
       super.setActualInstance(instance);
       return;
     }
+    if (JSON.isInstanceOf(IssueStateChange.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     if (JSON.isInstanceOf(UnparsedObject.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
@@ -445,15 +499,15 @@ public class IssueIncluded extends AbstractOpenApiSchema {
     }
     throw new RuntimeException(
         "Invalid instance type. Must be IssueCase, IssueUser, IssueTeam, IssuePullRequest,"
-            + " IssueWatch, IssueSample");
+            + " IssueWatch, IssueSample, IssueStateChange");
   }
 
   /**
    * Get the actual instance, which can be the following: IssueCase, IssueUser, IssueTeam,
-   * IssuePullRequest, IssueWatch, IssueSample
+   * IssuePullRequest, IssueWatch, IssueSample, IssueStateChange
    *
    * @return The actual instance (IssueCase, IssueUser, IssueTeam, IssuePullRequest, IssueWatch,
-   *     IssueSample)
+   *     IssueSample, IssueStateChange)
    */
   @Override
   public Object getActualInstance() {
@@ -524,5 +578,16 @@ public class IssueIncluded extends AbstractOpenApiSchema {
    */
   public IssueSample getIssueSample() throws ClassCastException {
     return (IssueSample) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `IssueStateChange`. If the actual instance is not
+   * `IssueStateChange`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `IssueStateChange`
+   * @throws ClassCastException if the instance is not `IssueStateChange`
+   */
+  public IssueStateChange getIssueStateChange() throws ClassCastException {
+    return (IssueStateChange) super.getActualInstance();
   }
 }
