@@ -243,6 +243,12 @@ public class LogsArchiveSearchesApi {
    * much data matched. With one, the matched logs are also indexed into a retained historical view,
    * which requires the <code>logs_write_historical_view</code> permission.
    *
+   * <p>The public API does not provide a scan-size estimate before creating an Archive Search.
+   * After the search completes, use the <a
+   * href="https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/">Get
+   * an Archive Search</a> endpoint to retrieve the final <code>bytes_scanned</code> and <code>
+   * events_scanned</code> totals, which report the actual data scanned.
+   *
    * @param body (required)
    * @return ApiResponse&lt;ArchiveSearchResponse&gt;
    * @throws ApiException if fails to make API call
