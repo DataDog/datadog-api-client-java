@@ -55,7 +55,10 @@ public class GCPUsageCostConfigPatchData {
   }
 
   /**
-   * Attributes for Google Cloud Usage Cost config patch request.
+   * Attributes for Google Cloud Usage Cost config patch request. Send <code>is_enabled</code> alone
+   * to change the account status, or <code>is_enabled: true</code> with <code>cud_metadata_config
+   * </code> to update the committed use discount (CUD) metadata export. A CUD metadata update never
+   * changes the account status.
    *
    * @return attributes
    */
