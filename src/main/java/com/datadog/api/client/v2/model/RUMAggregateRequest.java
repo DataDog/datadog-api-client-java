@@ -68,7 +68,9 @@ public class RUMAggregateRequest {
   }
 
   /**
-   * The list of metrics or timeseries to compute for the retrieved buckets.
+   * The list of metrics or timeseries to compute for the retrieved buckets. All compute rules must
+   * have the same <code>type</code>. The API rejects requests that mix <code>total</code> and
+   * <code>timeseries</code> rules.
    *
    * @return compute
    */
