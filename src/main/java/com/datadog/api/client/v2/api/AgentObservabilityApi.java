@@ -9865,7 +9865,11 @@ public class AgentObservabilityApi {
   }
 
   /**
-   * List Agent Observability spans matching the specified filters.
+   * List Agent Observability spans matching the specified filters. To count, sum, rank, or join
+   * spans across many traces, avoid paging through this list when possible: use DDSQL (<code>
+   * ExecuteDdsqlTabularQuery</code> with the <code>dd.llm_observability</code> table function; a
+   * scoped application key needs <code>timeseries_query</code>) for counts, sums, joins, order
+   * within a trace, and time buckets.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;LLMObsSpansResponse&gt;
@@ -10544,7 +10548,14 @@ public class AgentObservabilityApi {
   }
 
   /**
-   * Search Agent Observability spans using structured filters in the request body.
+   * Search Agent Observability spans using structured filters in the request body. Use it to read
+   * specific spans or traces. To count, sum, rank, or join spans across many traces (for example,
+   * conversations with a failed tool call and what they cost), avoid paging through results when
+   * possible: use DDSQL (<code>ExecuteDdsqlTabularQuery</code> with the <code>dd.llm_observability
+   * </code> table function; a scoped application key needs <code>timeseries_query</code>) for
+   * counts, sums, joins, order within a trace, and time buckets. Queryable text fields, including
+   * those DDSQL reads, are truncated at 25,600 characters; this endpoint returns the full input and
+   * output.
    *
    * @param body Search spans payload. (required)
    * @return ApiResponse&lt;LLMObsSpansResponse&gt;
