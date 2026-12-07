@@ -63,7 +63,8 @@ public class ProductAnalyticsJourneyFunnelResponseData {
   }
 
   /**
-   * Attributes of a journey funnel response.
+   * Attributes of a journey funnel response. <code>end_to_end_elapsed_time</code> is omitted when
+   * no entity converts, for example for a one-step funnel or when conversion is 0.
    *
    * @return attributes
    */
