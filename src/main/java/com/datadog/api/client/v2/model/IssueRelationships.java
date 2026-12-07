@@ -24,6 +24,7 @@ import java.util.Objects;
   IssueRelationships.JSON_PROPERTY_ASSIGNEE,
   IssueRelationships.JSON_PROPERTY_BITS_INVESTIGATION,
   IssueRelationships.JSON_PROPERTY_CASE,
+  IssueRelationships.JSON_PROPERTY_LIFECYCLE,
   IssueRelationships.JSON_PROPERTY_PULL_REQUESTS,
   IssueRelationships.JSON_PROPERTY_SAMPLES,
   IssueRelationships.JSON_PROPERTY_TEAM_OWNERS,
@@ -41,6 +42,9 @@ public class IssueRelationships {
 
   public static final String JSON_PROPERTY_CASE = "case";
   private IssueCaseRelationship _case;
+
+  public static final String JSON_PROPERTY_LIFECYCLE = "lifecycle";
+  private IssueLifecycleRelationship lifecycle;
 
   public static final String JSON_PROPERTY_PULL_REQUESTS = "pull_requests";
   private IssuePullRequestsRelationship pullRequests;
@@ -128,6 +132,34 @@ public class IssueRelationships {
     this._case = _case;
     if (_case != null) {
       this.unparsed |= _case.unparsed;
+    }
+  }
+
+  public IssueRelationships lifecycle(IssueLifecycleRelationship lifecycle) {
+    this.lifecycle = lifecycle;
+    this.unparsed |= lifecycle.unparsed;
+    return this;
+  }
+
+  /**
+   * Relationship between the issue and the events Error Tracking recorded on it. Returned when
+   * <code>lifecycle</code> is included. Comments and other activity on the issue's case are in the
+   * case timeline, <code>GET /api/v2/cases/{case_id}/timelines</code>, where <code>case_id</code>
+   * is the ID in the <code>case</code> relationship.
+   *
+   * @return lifecycle
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_LIFECYCLE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public IssueLifecycleRelationship getLifecycle() {
+    return lifecycle;
+  }
+
+  public void setLifecycle(IssueLifecycleRelationship lifecycle) {
+    this.lifecycle = lifecycle;
+    if (lifecycle != null) {
+      this.unparsed |= lifecycle.unparsed;
     }
   }
 
@@ -292,6 +324,7 @@ public class IssueRelationships {
     return Objects.equals(this.assignee, issueRelationships.assignee)
         && Objects.equals(this.bitsInvestigation, issueRelationships.bitsInvestigation)
         && Objects.equals(this._case, issueRelationships._case)
+        && Objects.equals(this.lifecycle, issueRelationships.lifecycle)
         && Objects.equals(this.pullRequests, issueRelationships.pullRequests)
         && Objects.equals(this.samples, issueRelationships.samples)
         && Objects.equals(this.teamOwners, issueRelationships.teamOwners)
@@ -305,6 +338,7 @@ public class IssueRelationships {
         assignee,
         bitsInvestigation,
         _case,
+        lifecycle,
         pullRequests,
         samples,
         teamOwners,
@@ -319,6 +353,7 @@ public class IssueRelationships {
     sb.append("    assignee: ").append(toIndentedString(assignee)).append("\n");
     sb.append("    bitsInvestigation: ").append(toIndentedString(bitsInvestigation)).append("\n");
     sb.append("    _case: ").append(toIndentedString(_case)).append("\n");
+    sb.append("    lifecycle: ").append(toIndentedString(lifecycle)).append("\n");
     sb.append("    pullRequests: ").append(toIndentedString(pullRequests)).append("\n");
     sb.append("    samples: ").append(toIndentedString(samples)).append("\n");
     sb.append("    teamOwners: ").append(toIndentedString(teamOwners)).append("\n");
