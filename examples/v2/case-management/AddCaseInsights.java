@@ -27,8 +27,8 @@ public class Example {
                             .insights(
                                 Collections.singletonList(
                                     new CaseInsight()
-                                        .ref("/monitors/12345?q=total")
-                                        .resourceId("12345")
+                                        .ref("/security/signals?event=AQAAAYvzExampleSignalId")
+                                        .resourceId("AQAAAYvzExampleSignalId")
                                         .type(CaseInsightType.SECURITY_SIGNAL))))
                     .type(CaseResourceType.CASE));
 
