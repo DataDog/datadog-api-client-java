@@ -129,7 +129,8 @@ public class IssueAttributes {
   }
 
   /**
-   * Path of the file where the issue occurred.
+   * Path of the file where the issue occurred. The value is empty when the stack trace is missing,
+   * obfuscated, or can't be parsed.
    *
    * @return filePath
    */
@@ -192,7 +193,8 @@ public class IssueAttributes {
   }
 
   /**
-   * Name of the function where the issue occurred.
+   * Name of the function where the issue occurred. The value is empty when the stack trace is
+   * missing, obfuscated, or can't be parsed.
    *
    * @return functionName
    */
@@ -332,7 +334,8 @@ public class IssueAttributes {
   }
 
   /**
-   * Regression information for an issue that was previously resolved and then reopened.
+   * Regression information for an issue that was resolved and then reopened. Issues that never
+   * regressed don't have this field.
    *
    * @return regression
    */

@@ -632,7 +632,8 @@ public class ErrorTrackingApi {
      *     response. Possible values are <code>issue</code>, <code>issue.assignee</code>, <code>
      *     issue.bits_investigation</code>, <code>issue.case</code>, <code>issue.impacted_sessions
      *     </code>, <code>issue.impacted_users</code>, <code>issue.pull_requests</code>, <code>
-     *     issue.team_owners</code>, and <code>issue.watches</code>. (optional)
+     *     issue.team_owners</code>, and <code>issue.watches</code>. Search results don't include
+     *     curated samples. (optional)
      * @return SearchIssuesOptionalParameters
      */
     public SearchIssuesOptionalParameters include(
