@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Available attributes of the requested team. */
+/** Available attributes of the team. */
 @JsonPropertyOrder({
   TeamHierarchyMemberTeamAttributes.JSON_PROPERTY_HANDLE,
   TeamHierarchyMemberTeamAttributes.JSON_PROPERTY_NAME

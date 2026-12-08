@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
-/** The requested team, included at most once. Descendant teams are not included. */
+/** An included team. */
 @JsonPropertyOrder({
   TeamHierarchyMemberTeam.JSON_PROPERTY_ATTRIBUTES,
   TeamHierarchyMemberTeam.JSON_PROPERTY_ID,
@@ -55,7 +55,7 @@ public class TeamHierarchyMemberTeam {
   }
 
   /**
-   * Available attributes of the requested team.
+   * Available attributes of the team.
    *
    * @return attributes
    */
@@ -79,7 +79,7 @@ public class TeamHierarchyMemberTeam {
   }
 
   /**
-   * UUID of the requested team.
+   * UUID of the team.
    *
    * @return id
    */
@@ -100,7 +100,7 @@ public class TeamHierarchyMemberTeam {
   }
 
   /**
-   * Requested team resource type.
+   * Team resource type.
    *
    * @return type
    */

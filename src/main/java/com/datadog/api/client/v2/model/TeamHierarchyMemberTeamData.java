@@ -71,7 +71,7 @@ public class TeamHierarchyMemberTeamData {
   }
 
   /**
-   * Requested team resource type.
+   * Team resource type.
    *
    * @return type
    */
