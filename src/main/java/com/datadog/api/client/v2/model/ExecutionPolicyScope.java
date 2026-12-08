@@ -21,6 +21,8 @@ import java.util.Objects;
  * action pattern's integration. An empty object means the policy has no scope restriction.
  */
 @JsonPropertyOrder({
+  ExecutionPolicyScope.JSON_PROPERTY_AWS,
+  ExecutionPolicyScope.JSON_PROPERTY_AZURE,
   ExecutionPolicyScope.JSON_PROPERTY_KUBERNETES,
   ExecutionPolicyScope.JSON_PROPERTY_REMOTE_ACTION_RSHELL,
   ExecutionPolicyScope.JSON_PROPERTY_SCRIPTS,
@@ -30,6 +32,12 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class ExecutionPolicyScope {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_AWS = "aws";
+  private ExecutionPolicyAWSScope aws;
+
+  public static final String JSON_PROPERTY_AZURE = "azure";
+  private ExecutionPolicyAzureScope azure;
+
   public static final String JSON_PROPERTY_KUBERNETES = "kubernetes";
   private ExecutionPolicyKubernetesScope kubernetes;
 
@@ -41,6 +49,56 @@ public class ExecutionPolicyScope {
 
   public static final String JSON_PROPERTY_SLACK = "slack";
   private ExecutionPolicySlackScope slack;
+
+  public ExecutionPolicyScope aws(ExecutionPolicyAWSScope aws) {
+    this.aws = aws;
+    this.unparsed |= aws.unparsed;
+    return this;
+  }
+
+  /**
+   * Restricts the policy to specific AWS regions.
+   *
+   * @return aws
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AWS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ExecutionPolicyAWSScope getAws() {
+    return aws;
+  }
+
+  public void setAws(ExecutionPolicyAWSScope aws) {
+    this.aws = aws;
+    if (aws != null) {
+      this.unparsed |= aws.unparsed;
+    }
+  }
+
+  public ExecutionPolicyScope azure(ExecutionPolicyAzureScope azure) {
+    this.azure = azure;
+    this.unparsed |= azure.unparsed;
+    return this;
+  }
+
+  /**
+   * Restricts the policy to specific Azure subscriptions.
+   *
+   * @return azure
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AZURE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ExecutionPolicyAzureScope getAzure() {
+    return azure;
+  }
+
+  public void setAzure(ExecutionPolicyAzureScope azure) {
+    this.azure = azure;
+    if (azure != null) {
+      this.unparsed |= azure.unparsed;
+    }
+  }
 
   public ExecutionPolicyScope kubernetes(ExecutionPolicyKubernetesScope kubernetes) {
     this.kubernetes = kubernetes;
@@ -199,7 +257,9 @@ public class ExecutionPolicyScope {
       return false;
     }
     ExecutionPolicyScope executionPolicyScope = (ExecutionPolicyScope) o;
-    return Objects.equals(this.kubernetes, executionPolicyScope.kubernetes)
+    return Objects.equals(this.aws, executionPolicyScope.aws)
+        && Objects.equals(this.azure, executionPolicyScope.azure)
+        && Objects.equals(this.kubernetes, executionPolicyScope.kubernetes)
         && Objects.equals(this.remoteActionRshell, executionPolicyScope.remoteActionRshell)
         && Objects.equals(this.scripts, executionPolicyScope.scripts)
         && Objects.equals(this.slack, executionPolicyScope.slack)
@@ -208,13 +268,16 @@ public class ExecutionPolicyScope {
 
   @Override
   public int hashCode() {
-    return Objects.hash(kubernetes, remoteActionRshell, scripts, slack, additionalProperties);
+    return Objects.hash(
+        aws, azure, kubernetes, remoteActionRshell, scripts, slack, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExecutionPolicyScope {\n");
+    sb.append("    aws: ").append(toIndentedString(aws)).append("\n");
+    sb.append("    azure: ").append(toIndentedString(azure)).append("\n");
     sb.append("    kubernetes: ").append(toIndentedString(kubernetes)).append("\n");
     sb.append("    remoteActionRshell: ").append(toIndentedString(remoteActionRshell)).append("\n");
     sb.append("    scripts: ").append(toIndentedString(scripts)).append("\n");

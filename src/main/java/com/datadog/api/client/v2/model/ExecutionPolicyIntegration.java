@@ -28,7 +28,9 @@ public class ExecutionPolicyIntegration extends ModelEnum<String> {
               "INTEGRATION_KUBERNETES",
               "INTEGRATION_SCRIPT",
               "INTEGRATION_REMOTE_ACTION",
-              "INTEGRATION_SLACK"));
+              "INTEGRATION_SLACK",
+              "INTEGRATION_AWS",
+              "INTEGRATION_AZURE"));
 
   public static final ExecutionPolicyIntegration INTEGRATION_KUBERNETES =
       new ExecutionPolicyIntegration("INTEGRATION_KUBERNETES");
@@ -38,6 +40,10 @@ public class ExecutionPolicyIntegration extends ModelEnum<String> {
       new ExecutionPolicyIntegration("INTEGRATION_REMOTE_ACTION");
   public static final ExecutionPolicyIntegration INTEGRATION_SLACK =
       new ExecutionPolicyIntegration("INTEGRATION_SLACK");
+  public static final ExecutionPolicyIntegration INTEGRATION_AWS =
+      new ExecutionPolicyIntegration("INTEGRATION_AWS");
+  public static final ExecutionPolicyIntegration INTEGRATION_AZURE =
+      new ExecutionPolicyIntegration("INTEGRATION_AZURE");
 
   ExecutionPolicyIntegration(String value) {
     super(value, allowedValues);
