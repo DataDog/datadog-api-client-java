@@ -19,6 +19,10 @@ import com.datadog.api.client.v2.model.RUMProductAnalyticsRetentionState;
 import com.datadog.api.client.v2.model.RUMQueryPageOptions;
 import com.datadog.api.client.v2.model.RUMSearchEventsRequest;
 import com.datadog.api.client.v2.model.RUMSort;
+import com.datadog.api.client.v2.model.RUMTimeseriesAggregateResponse;
+import com.datadog.api.client.v2.model.RUMTimeseriesAggregation;
+import com.datadog.api.client.v2.model.RUMTimeseriesName;
+import com.datadog.api.client.v2.model.RUMTimeseriesResponse;
 import com.datadog.api.client.v2.model.ServiceRepositoryInfoRequest;
 import com.datadog.api.client.v2.model.ServiceRepositoryInfoResponse;
 import com.datadog.api.client.v2.model.SourcemapFileResponse;
@@ -211,6 +215,305 @@ public class RumApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<RUMAnalyticsAggregateResponse>() {});
+  }
+
+  /**
+   * Aggregate RUM session timeseries.
+   *
+   * <p>See {@link #aggregateRUMTimeseriesWithHttpInfo}.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @param aggregations Comma-separated operations per value column. Surrounding spaces and empty
+   *     entries are ignored. (required)
+   * @return RUMTimeseriesAggregateResponse
+   * @throws ApiException if fails to make API call
+   */
+  public RUMTimeseriesAggregateResponse aggregateRUMTimeseries(
+      UUID sessionId,
+      UUID applicationId,
+      RUMTimeseriesName timeseriesName,
+      Long from,
+      Long to,
+      List<RUMTimeseriesAggregation> aggregations)
+      throws ApiException {
+    return aggregateRUMTimeseriesWithHttpInfo(
+            sessionId, applicationId, timeseriesName, from, to, aggregations)
+        .getData();
+  }
+
+  /**
+   * Aggregate RUM session timeseries.
+   *
+   * <p>See {@link #aggregateRUMTimeseriesWithHttpInfoAsync}.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @param aggregations Comma-separated operations per value column. Surrounding spaces and empty
+   *     entries are ignored. (required)
+   * @return CompletableFuture&lt;RUMTimeseriesAggregateResponse&gt;
+   */
+  public CompletableFuture<RUMTimeseriesAggregateResponse> aggregateRUMTimeseriesAsync(
+      UUID sessionId,
+      UUID applicationId,
+      RUMTimeseriesName timeseriesName,
+      Long from,
+      Long to,
+      List<RUMTimeseriesAggregation> aggregations) {
+    return aggregateRUMTimeseriesWithHttpInfoAsync(
+            sessionId, applicationId, timeseriesName, from, to, aggregations)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM
+   * application, session, and timeseries name. The count is the number of included timestamps.
+   * Empty columns have null aggregation values. Invalid stored events and batches with incompatible
+   * value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps
+   * are retained. Permission checks may return legacy string errors in the <code>errors</code>
+   * array.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @param aggregations Comma-separated operations per value column. Surrounding spaces and empty
+   *     entries are ignored. (required)
+   * @return ApiResponse&lt;RUMTimeseriesAggregateResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<RUMTimeseriesAggregateResponse> aggregateRUMTimeseriesWithHttpInfo(
+      UUID sessionId,
+      UUID applicationId,
+      RUMTimeseriesName timeseriesName,
+      Long from,
+      Long to,
+      List<RUMTimeseriesAggregation> aggregations)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'sessionId' is set
+    if (sessionId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'sessionId' when calling aggregateRUMTimeseries");
+    }
+
+    // verify the required parameter 'applicationId' is set
+    if (applicationId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'applicationId' when calling aggregateRUMTimeseries");
+    }
+
+    // verify the required parameter 'timeseriesName' is set
+    if (timeseriesName == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'timeseriesName' when calling aggregateRUMTimeseries");
+    }
+
+    // verify the required parameter 'from' is set
+    if (from == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'from' when calling aggregateRUMTimeseries");
+    }
+
+    // verify the required parameter 'to' is set
+    if (to == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'to' when calling aggregateRUMTimeseries");
+    }
+
+    // verify the required parameter 'aggregations' is set
+    if (aggregations == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'aggregations' when calling aggregateRUMTimeseries");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/rum/query/timeseries/aggregate";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "session_id", sessionId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "application_id", applicationId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "timeseries_name", timeseriesName));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "from", from));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "to", to));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "aggregations", aggregations));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.RumApi.aggregateRUMTimeseries",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMTimeseriesAggregateResponse>() {});
+  }
+
+  /**
+   * Aggregate RUM session timeseries.
+   *
+   * <p>See {@link #aggregateRUMTimeseriesWithHttpInfo}.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @param aggregations Comma-separated operations per value column. Surrounding spaces and empty
+   *     entries are ignored. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMTimeseriesAggregateResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>>
+      aggregateRUMTimeseriesWithHttpInfoAsync(
+          UUID sessionId,
+          UUID applicationId,
+          RUMTimeseriesName timeseriesName,
+          Long from,
+          Long to,
+          List<RUMTimeseriesAggregation> aggregations) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'sessionId' is set
+    if (sessionId == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'sessionId' when calling aggregateRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'applicationId' is set
+    if (applicationId == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'applicationId' when calling"
+                  + " aggregateRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'timeseriesName' is set
+    if (timeseriesName == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'timeseriesName' when calling"
+                  + " aggregateRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'from' is set
+    if (from == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'from' when calling aggregateRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'to' is set
+    if (to == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'to' when calling aggregateRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'aggregations' is set
+    if (aggregations == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'aggregations' when calling aggregateRUMTimeseries"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/rum/query/timeseries/aggregate";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "session_id", sessionId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "application_id", applicationId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "timeseries_name", timeseriesName));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "from", from));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "to", to));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "aggregations", aggregations));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.RumApi.aggregateRUMTimeseries",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<RUMTimeseriesAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMTimeseriesAggregateResponse>() {});
   }
 
   /**
@@ -2964,6 +3267,244 @@ public class RumApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ListSourcemapsResponse>() {});
+  }
+
+  /**
+   * Query RUM session timeseries.
+   *
+   * <p>See {@link #queryRUMTimeseriesWithHttpInfo}.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @return RUMTimeseriesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public RUMTimeseriesResponse queryRUMTimeseries(
+      UUID sessionId, UUID applicationId, RUMTimeseriesName timeseriesName, Long from, Long to)
+      throws ApiException {
+    return queryRUMTimeseriesWithHttpInfo(sessionId, applicationId, timeseriesName, from, to)
+        .getData();
+  }
+
+  /**
+   * Query RUM session timeseries.
+   *
+   * <p>See {@link #queryRUMTimeseriesWithHttpInfoAsync}.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @return CompletableFuture&lt;RUMTimeseriesResponse&gt;
+   */
+  public CompletableFuture<RUMTimeseriesResponse> queryRUMTimeseriesAsync(
+      UUID sessionId, UUID applicationId, RUMTimeseriesName timeseriesName, Long from, Long to) {
+    return queryRUMTimeseriesWithHttpInfoAsync(sessionId, applicationId, timeseriesName, from, to)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Return <code>object-v2</code> samples in an inclusive time window for one RUM application,
+   * session, and timeseries name. The value columns are aligned with timestamps returned as decimal
+   * strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches
+   * with incompatible value columns are skipped. If no valid events match, the result is empty.
+   * Duplicate timestamps are retained. Permission checks may return legacy string errors in the
+   * <code>errors</code> array.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @return ApiResponse&lt;RUMTimeseriesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<RUMTimeseriesResponse> queryRUMTimeseriesWithHttpInfo(
+      UUID sessionId, UUID applicationId, RUMTimeseriesName timeseriesName, Long from, Long to)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'sessionId' is set
+    if (sessionId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'sessionId' when calling queryRUMTimeseries");
+    }
+
+    // verify the required parameter 'applicationId' is set
+    if (applicationId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'applicationId' when calling queryRUMTimeseries");
+    }
+
+    // verify the required parameter 'timeseriesName' is set
+    if (timeseriesName == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'timeseriesName' when calling queryRUMTimeseries");
+    }
+
+    // verify the required parameter 'from' is set
+    if (from == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'from' when calling queryRUMTimeseries");
+    }
+
+    // verify the required parameter 'to' is set
+    if (to == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'to' when calling queryRUMTimeseries");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/rum/query/timeseries";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "session_id", sessionId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "application_id", applicationId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "timeseries_name", timeseriesName));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "from", from));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "to", to));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.RumApi.queryRUMTimeseries",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMTimeseriesResponse>() {});
+  }
+
+  /**
+   * Query RUM session timeseries.
+   *
+   * <p>See {@link #queryRUMTimeseriesWithHttpInfo}.
+   *
+   * @param sessionId Identifier of the RUM session. (required)
+   * @param applicationId Identifier of the RUM application. (required)
+   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param from Inclusive window start in Unix milliseconds. (required)
+   * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
+   *     from</code>. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMTimeseriesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<RUMTimeseriesResponse>> queryRUMTimeseriesWithHttpInfoAsync(
+      UUID sessionId, UUID applicationId, RUMTimeseriesName timeseriesName, Long from, Long to) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'sessionId' is set
+    if (sessionId == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'sessionId' when calling queryRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'applicationId' is set
+    if (applicationId == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'applicationId' when calling queryRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'timeseriesName' is set
+    if (timeseriesName == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'timeseriesName' when calling queryRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'from' is set
+    if (from == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'from' when calling queryRUMTimeseries"));
+      return result;
+    }
+
+    // verify the required parameter 'to' is set
+    if (to == null) {
+      CompletableFuture<ApiResponse<RUMTimeseriesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'to' when calling queryRUMTimeseries"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/rum/query/timeseries";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "session_id", sessionId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "application_id", applicationId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "timeseries_name", timeseriesName));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "from", from));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "to", to));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.RumApi.queryRUMTimeseries",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<RUMTimeseriesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMTimeseriesResponse>() {});
   }
 
   /** Manage optional parameters to restoreSourcemaps. */
