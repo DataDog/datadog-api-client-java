@@ -18,7 +18,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Regression information for an issue that was previously resolved and then reopened. */
+/**
+ * Regression information for an issue that was resolved and then reopened. Issues that never
+ * regressed don't have this field.
+ */
 @JsonPropertyOrder({
   IssueRegression.JSON_PROPERTY_REGRESSED_AT,
   IssueRegression.JSON_PROPERTY_REGRESSED_AT_VERSION,

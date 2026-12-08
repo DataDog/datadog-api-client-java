@@ -17,8 +17,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Relationship between the issue and other resources, such as an assignee, case, teams, pull
- * requests, watches, samples, or a Bits AI investigation.
+ * Resources linked to the issue, such as its assignee, case, teams, pull requests, watches,
+ * samples, and Bits AI investigation. The response omits a relationship the issue doesn't have,
+ * except <code>samples</code>, which is empty when the issue has no curated samples.
  */
 @JsonPropertyOrder({
   IssueRelationships.JSON_PROPERTY_ASSIGNEE,
@@ -91,8 +92,7 @@ public class IssueRelationships {
   }
 
   /**
-   * Bits AI investigation linked to the issue, returned when <code>bits_investigation</code> is
-   * requested in the <code>include</code> query parameter.
+   * Bits AI investigation linked to the issue.
    *
    * @return bitsInvestigation
    */
@@ -170,8 +170,7 @@ public class IssueRelationships {
   }
 
   /**
-   * Relationship between the issue and its linked pull requests. Returned when <code>pull_requests
-   * </code> is included and the issue has linked pull requests.
+   * Relationship between the issue and its linked pull requests.
    *
    * @return pullRequests
    */
@@ -246,8 +245,7 @@ public class IssueRelationships {
   }
 
   /**
-   * Relationship between the issue and its active watches. Returned when <code>watches</code> is
-   * included and the issue has an active watch.
+   * Relationship between the issue and its active watches.
    *
    * @return watches
    */

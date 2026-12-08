@@ -159,8 +159,11 @@ public class IssuesSearchRequestDataAttributes {
   }
 
   /**
-   * Persona for the search. Either <code>track</code> or <code>persona</code> must be specified.
-   * Ignored if <code>track</code> is specified.
+   * Type of application to search errors from: <code>BROWSER</code>, <code>MOBILE</code>, <code>
+   * BACKEND</code>, <code>AGENT</code> for Agent Observability, or <code>ALL</code>. Unlike <code>
+   * track</code>, <code>persona</code> also matches errors sent directly to Error Tracking. Specify
+   * <code>track</code> or <code>persona</code>. If you specify both, the search uses <code>track
+   * </code>.
    *
    * @return persona
    */
@@ -213,7 +216,8 @@ public class IssuesSearchRequestDataAttributes {
   }
 
   /**
-   * Filter issues by state. Multiple values are combined with OR logic.
+   * States to filter issues by. The search returns issues in any of the listed states, and in all
+   * states if you omit this field.
    *
    * @return states
    */
