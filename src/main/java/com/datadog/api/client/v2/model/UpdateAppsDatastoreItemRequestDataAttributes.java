@@ -77,7 +77,10 @@ public class UpdateAppsDatastoreItemRequestDataAttributes {
   }
 
   /**
-   * Changes to apply to a datastore item using set operations.
+   * Changes to apply to a datastore item using set operations. Top-level keys other than <code>
+   * ops_set</code> are treated as implicit set operations, so <code>{"status": "active"}</code> is
+   * equivalent to <code>{"ops_set": {"status": "active"}}</code>. Keys starting with <code>ops_
+   * </code> other than <code>ops_set</code> are rejected.
    *
    * @return itemChanges
    */

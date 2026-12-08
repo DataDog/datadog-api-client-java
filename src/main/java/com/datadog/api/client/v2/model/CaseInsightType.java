@@ -44,7 +44,8 @@ public class CaseInsightType extends ModelEnum<String> {
               "RESOURCE_POLICY",
               "APM_RECOMMENDATION",
               "SCM_URL",
-              "PROFILING_DOWNSIZING_EXPERIMENT"));
+              "PROFILING_DOWNSIZING_EXPERIMENT",
+              "EXTERNAL_URL"));
 
   public static final CaseInsightType SECURITY_SIGNAL = new CaseInsightType("SECURITY_SIGNAL");
   public static final CaseInsightType MONITOR = new CaseInsightType("MONITOR");
@@ -67,6 +68,7 @@ public class CaseInsightType extends ModelEnum<String> {
   public static final CaseInsightType SCM_URL = new CaseInsightType("SCM_URL");
   public static final CaseInsightType PROFILING_DOWNSIZING_EXPERIMENT =
       new CaseInsightType("PROFILING_DOWNSIZING_EXPERIMENT");
+  public static final CaseInsightType EXTERNAL_URL = new CaseInsightType("EXTERNAL_URL");
 
   CaseInsightType(String value) {
     super(value, allowedValues);

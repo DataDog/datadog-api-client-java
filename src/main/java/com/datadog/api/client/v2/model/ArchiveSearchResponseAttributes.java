@@ -31,6 +31,7 @@ import java.util.Objects;
   ArchiveSearchResponseAttributes.JSON_PROPERTY_NAME,
   ArchiveSearchResponseAttributes.JSON_PROPERTY_QUERY,
   ArchiveSearchResponseAttributes.JSON_PROPERTY_REHYDRATION,
+  ArchiveSearchResponseAttributes.JSON_PROPERTY_RESULTS_URL,
   ArchiveSearchResponseAttributes.JSON_PROPERTY_STATUS,
   ArchiveSearchResponseAttributes.JSON_PROPERTY_TO
 })
@@ -70,6 +71,9 @@ public class ArchiveSearchResponseAttributes {
 
   public static final String JSON_PROPERTY_REHYDRATION = "rehydration";
   private ArchiveSearchRehydration rehydration;
+
+  public static final String JSON_PROPERTY_RESULTS_URL = "results_url";
+  private String resultsUrl;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   private ArchiveSearchStatus status;
@@ -332,6 +336,30 @@ public class ArchiveSearchResponseAttributes {
     }
   }
 
+  public ArchiveSearchResponseAttributes resultsUrl(String resultsUrl) {
+    this.resultsUrl = resultsUrl;
+    return this;
+  }
+
+  /**
+   * Link to the results of the Archive Search in Datadog. Only returned when the search is
+   * retrieved or listed, and only when <code>status</code> is <code>COMPLETED</code>, <code>
+   * QUOTA_REACHED</code> or <code>CANCELLED</code>. It points to the Log Explorer for a search with
+   * <code>rehydration</code>, and to the Archive Search results page otherwise.
+   *
+   * @return resultsUrl
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESULTS_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getResultsUrl() {
+    return resultsUrl;
+  }
+
+  public void setResultsUrl(String resultsUrl) {
+    this.resultsUrl = resultsUrl;
+  }
+
   public ArchiveSearchResponseAttributes status(ArchiveSearchStatus status) {
     this.status = status;
     this.unparsed |= !status.isValid();
@@ -444,6 +472,7 @@ public class ArchiveSearchResponseAttributes {
         && Objects.equals(this.name, archiveSearchResponseAttributes.name)
         && Objects.equals(this.query, archiveSearchResponseAttributes.query)
         && Objects.equals(this.rehydration, archiveSearchResponseAttributes.rehydration)
+        && Objects.equals(this.resultsUrl, archiveSearchResponseAttributes.resultsUrl)
         && Objects.equals(this.status, archiveSearchResponseAttributes.status)
         && Objects.equals(this.to, archiveSearchResponseAttributes.to)
         && Objects.equals(
@@ -464,6 +493,7 @@ public class ArchiveSearchResponseAttributes {
         name,
         query,
         rehydration,
+        resultsUrl,
         status,
         to,
         additionalProperties);
@@ -484,6 +514,7 @@ public class ArchiveSearchResponseAttributes {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    query: ").append(toIndentedString(query)).append("\n");
     sb.append("    rehydration: ").append(toIndentedString(rehydration)).append("\n");
+    sb.append("    resultsUrl: ").append(toIndentedString(resultsUrl)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    to: ").append(toIndentedString(to)).append("\n");
     sb.append("    additionalProperties: ")

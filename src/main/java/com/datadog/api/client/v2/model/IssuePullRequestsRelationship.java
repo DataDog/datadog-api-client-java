@@ -19,10 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Relationship between the issue and its linked pull requests. Returned when <code>pull_requests
- * </code> is included and the issue has linked pull requests.
- */
+/** Relationship between the issue and its linked pull requests. */
 @JsonPropertyOrder({IssuePullRequestsRelationship.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")

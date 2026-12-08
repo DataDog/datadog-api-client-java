@@ -17,10 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Bits AI investigation linked to the issue, returned when <code>bits_investigation</code> is
- * requested in the <code>include</code> query parameter.
- */
+/** Bits AI investigation linked to the issue. */
 @JsonPropertyOrder({IssueBitsInvestigationRelationship.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")

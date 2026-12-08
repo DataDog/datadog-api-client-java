@@ -17,12 +17,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Counts of the group's open findings. The counts include every finding in the group, including
- * findings that don't match <code>filter[query]</code>.
- */
+/** The group's findings details. */
 @JsonPropertyOrder({
   RemediationGroupFindings.JSON_PROPERTY_BY_SEVERITY,
+  RemediationGroupFindings.JSON_PROPERTY_QUERY,
   RemediationGroupFindings.JSON_PROPERTY_TOTAL
 })
 @jakarta.annotation.Generated(
@@ -31,6 +29,9 @@ public class RemediationGroupFindings {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_BY_SEVERITY = "by_severity";
   private RemediationGroupFindingsBySeverity bySeverity;
+
+  public static final String JSON_PROPERTY_QUERY = "query";
+  private String query;
 
   public static final String JSON_PROPERTY_TOTAL = "total";
   private Long total;
@@ -41,9 +42,11 @@ public class RemediationGroupFindings {
   public RemediationGroupFindings(
       @JsonProperty(required = true, value = JSON_PROPERTY_BY_SEVERITY)
           RemediationGroupFindingsBySeverity bySeverity,
+      @JsonProperty(required = true, value = JSON_PROPERTY_QUERY) String query,
       @JsonProperty(required = true, value = JSON_PROPERTY_TOTAL) Long total) {
     this.bySeverity = bySeverity;
     this.unparsed |= bySeverity.unparsed;
+    this.query = query;
     this.total = total;
   }
 
@@ -72,13 +75,42 @@ public class RemediationGroupFindings {
     }
   }
 
+  public RemediationGroupFindings query(String query) {
+    this.query = query;
+    return this;
+  }
+
+  /**
+   * Query that selects exactly the findings that the counts cover, to use with the <a
+   * href="https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings">search
+   * security findings endpoint</a>. It contains the grouping definition's search, the <code>
+   * @finding_type</code> it covers, and one exact term for each field that identifies the group,
+   * such as <code>repository_id</code>, <code>ecosystem</code>, and <code>package_name</code> for
+   * <code>package_update</code>. It searches for <code>@status:auto_closed</code> findings when the
+   * counts are of auto-closed findings. For <code>cloudvm.image_update</code>, it matches findings
+   * with no <code>@git.repository_id</code> when <code>repository_id</code> is <code>unknown</code>
+   * , and matches <code>grouping_location</code> against <code>@code_location.filename</code>, or
+   * against <code>@container_image.repository</code> for findings with no file.
+   *
+   * @return query
+   */
+  @JsonProperty(JSON_PROPERTY_QUERY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public String getQuery() {
+    return query;
+  }
+
+  public void setQuery(String query) {
+    this.query = query;
+  }
+
   public RemediationGroupFindings total(Long total) {
     this.total = total;
     return this;
   }
 
   /**
-   * Number of open findings in the group.
+   * Number of findings in the group.
    *
    * @return total
    */
@@ -149,13 +181,14 @@ public class RemediationGroupFindings {
     }
     RemediationGroupFindings remediationGroupFindings = (RemediationGroupFindings) o;
     return Objects.equals(this.bySeverity, remediationGroupFindings.bySeverity)
+        && Objects.equals(this.query, remediationGroupFindings.query)
         && Objects.equals(this.total, remediationGroupFindings.total)
         && Objects.equals(this.additionalProperties, remediationGroupFindings.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bySeverity, total, additionalProperties);
+    return Objects.hash(bySeverity, query, total, additionalProperties);
   }
 
   @Override
@@ -163,6 +196,7 @@ public class RemediationGroupFindings {
     StringBuilder sb = new StringBuilder();
     sb.append("class RemediationGroupFindings {\n");
     sb.append("    bySeverity: ").append(toIndentedString(bySeverity)).append("\n");
+    sb.append("    query: ").append(toIndentedString(query)).append("\n");
     sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

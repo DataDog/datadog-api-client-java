@@ -54,7 +54,10 @@ public class ExecutionPolicyTarget {
   }
 
   /**
-   * The tags identifying the target.
+   * The tags identifying the resource target. For on-premises actions, such as Kubernetes actions,
+   * use agent tags to select the target Agents. For AWS, use <code>
+   * aws_integration_id:&lt;account-integration-uuid&gt;</code>. For Azure, use <code>
+   * azure_tenant_id:&lt;tenant-id&gt;</code> and <code>azure_client_id:&lt;client-id&gt;</code>.
    *
    * @return agentTags
    */

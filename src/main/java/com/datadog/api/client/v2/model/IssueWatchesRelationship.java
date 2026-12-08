@@ -19,10 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Relationship between the issue and its active watches. Returned when <code>watches</code> is
- * included and the issue has an active watch.
- */
+/** Relationship between the issue and its active watches. */
 @JsonPropertyOrder({IssueWatchesRelationship.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")

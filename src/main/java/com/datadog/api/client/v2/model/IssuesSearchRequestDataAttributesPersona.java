@@ -19,8 +19,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Persona for the search. Either <code>track</code> or <code>persona</code> must be specified.
- * Ignored if <code>track</code> is specified.
+ * Type of application to search errors from: <code>BROWSER</code>, <code>MOBILE</code>, <code>
+ * BACKEND</code>, <code>AGENT</code> for Agent Observability, or <code>ALL</code>. Unlike <code>
+ * track</code>, <code>persona</code> also matches errors sent directly to Error Tracking. Specify
+ * <code>track</code> or <code>persona</code>. If you specify both, the search uses <code>track
+ * </code>.
  */
 @JsonSerialize(
     using =
