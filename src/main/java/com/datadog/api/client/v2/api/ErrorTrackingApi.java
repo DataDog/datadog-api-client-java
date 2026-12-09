@@ -705,10 +705,14 @@ public class ErrorTrackingApi {
    * <p>See {@link #getIssueImpactWithHttpInfo}.
    *
    * @param issueId The identifier of the issue. (required)
-   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
-   *     before <code>filter[to]</code>. (required)
-   * @param filterTo End of the time window, in milliseconds since the Unix epoch. Use the issue's
-   *     <code>last_seen</code> to end the window at its latest error. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
    * @return IssueImpactResponse
    * @throws ApiException if fails to make API call
    */
@@ -723,10 +727,14 @@ public class ErrorTrackingApi {
    * <p>See {@link #getIssueImpactWithHttpInfoAsync}.
    *
    * @param issueId The identifier of the issue. (required)
-   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
-   *     before <code>filter[to]</code>. (required)
-   * @param filterTo End of the time window, in milliseconds since the Unix epoch. Use the issue's
-   *     <code>last_seen</code> to end the window at its latest error. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
    * @return CompletableFuture&lt;IssueImpactResponse&gt;
    */
   public CompletableFuture<IssueImpactResponse> getIssueImpactAsync(
@@ -744,10 +752,14 @@ public class ErrorTrackingApi {
    * error_tracking_read</code> permission or does not have access to the issue's data.
    *
    * @param issueId The identifier of the issue. (required)
-   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
-   *     before <code>filter[to]</code>. (required)
-   * @param filterTo End of the time window, in milliseconds since the Unix epoch. Use the issue's
-   *     <code>last_seen</code> to end the window at its latest error. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
    * @return ApiResponse&lt;IssueImpactResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -827,10 +839,14 @@ public class ErrorTrackingApi {
    * <p>See {@link #getIssueImpactWithHttpInfo}.
    *
    * @param issueId The identifier of the issue. (required)
-   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
-   *     before <code>filter[to]</code>. (required)
-   * @param filterTo End of the time window, in milliseconds since the Unix epoch. Use the issue's
-   *     <code>last_seen</code> to end the window at its latest error. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
    * @return CompletableFuture&lt;ApiResponse&lt;IssueImpactResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<IssueImpactResponse>> getIssueImpactWithHttpInfoAsync(
