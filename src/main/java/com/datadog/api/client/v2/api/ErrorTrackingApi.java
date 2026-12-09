@@ -4,6 +4,9 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.ErrorTrackingIngestionSource;
+import com.datadog.api.client.v2.model.ErrorTrackingIngestionSummaryResponse;
+import com.datadog.api.client.v2.model.ErrorTrackingSkipReasonsResponse;
 import com.datadog.api.client.v2.model.GetIssueIncludeQueryParameterItem;
 import com.datadog.api.client.v2.model.IssueImpactResponse;
 import com.datadog.api.client.v2.model.IssueResponse;
@@ -185,6 +188,293 @@ public class ErrorTrackingApi {
         new HashMap<String, Object>(),
         false,
         null);
+  }
+
+  /** Manage optional parameters to getErrorTrackingIngestionSummary. */
+  public static class GetErrorTrackingIngestionSummaryOptionalParameters {
+    private String filterQuery;
+    private List<ErrorTrackingIngestionSource> filterSource;
+
+    /**
+     * Set filterQuery.
+     *
+     * @param filterQuery Event search query to scope the ingestion summary. (optional)
+     * @return GetErrorTrackingIngestionSummaryOptionalParameters
+     */
+    public GetErrorTrackingIngestionSummaryOptionalParameters filterQuery(String filterQuery) {
+      this.filterQuery = filterQuery;
+      return this;
+    }
+
+    /**
+     * Set filterSource.
+     *
+     * @param filterSource Comma-separated list of sources to include. Allowed values are <code>apm
+     *     </code>, <code>logs</code>, <code>rum</code>, and <code>llmobs</code>. (optional)
+     * @return GetErrorTrackingIngestionSummaryOptionalParameters
+     */
+    public GetErrorTrackingIngestionSummaryOptionalParameters filterSource(
+        List<ErrorTrackingIngestionSource> filterSource) {
+      this.filterSource = filterSource;
+      return this;
+    }
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfo}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @return ErrorTrackingIngestionSummaryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingIngestionSummaryResponse getErrorTrackingIngestionSummary(
+      Long filterFrom, Long filterTo) throws ApiException {
+    return getErrorTrackingIngestionSummaryWithHttpInfo(
+            filterFrom, filterTo, new GetErrorTrackingIngestionSummaryOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfoAsync}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @return CompletableFuture&lt;ErrorTrackingIngestionSummaryResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingIngestionSummaryResponse>
+      getErrorTrackingIngestionSummaryAsync(Long filterFrom, Long filterTo) {
+    return getErrorTrackingIngestionSummaryWithHttpInfoAsync(
+            filterFrom, filterTo, new GetErrorTrackingIngestionSummaryOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfo}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ErrorTrackingIngestionSummaryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingIngestionSummaryResponse getErrorTrackingIngestionSummary(
+      Long filterFrom, Long filterTo, GetErrorTrackingIngestionSummaryOptionalParameters parameters)
+      throws ApiException {
+    return getErrorTrackingIngestionSummaryWithHttpInfo(filterFrom, filterTo, parameters).getData();
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfoAsync}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ErrorTrackingIngestionSummaryResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingIngestionSummaryResponse>
+      getErrorTrackingIngestionSummaryAsync(
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIngestionSummaryOptionalParameters parameters) {
+    return getErrorTrackingIngestionSummaryWithHttpInfoAsync(filterFrom, filterTo, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get counts of tracked and skipped errors per source over a time window, along with top
+   * breakdowns and event search queries for each entry. The response omits sources that you don't
+   * have read access to.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ErrorTrackingIngestionSummaryResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ErrorTrackingIngestionSummaryResponse>
+      getErrorTrackingIngestionSummaryWithHttpInfo(
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIngestionSummaryOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIngestionSummary";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterFrom' when calling"
+              + " getErrorTrackingIngestionSummary");
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterTo' when calling"
+              + " getErrorTrackingIngestionSummary");
+    }
+    String filterQuery = parameters.filterQuery;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/summary";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ErrorTrackingApi.getErrorTrackingIngestionSummary",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingIngestionSummaryResponse>() {});
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfo}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ErrorTrackingIngestionSummaryResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>>
+      getErrorTrackingIngestionSummaryWithHttpInfoAsync(
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIngestionSummaryOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIngestionSummary";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterFrom' when calling"
+                  + " getErrorTrackingIngestionSummary"));
+      return result;
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterTo' when calling"
+                  + " getErrorTrackingIngestionSummary"));
+      return result;
+    }
+    String filterQuery = parameters.filterQuery;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/summary";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ErrorTrackingApi.getErrorTrackingIngestionSummary",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingIngestionSummaryResponse>() {});
   }
 
   /** Manage optional parameters to getIssue. */
@@ -619,6 +909,219 @@ public class ErrorTrackingApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IssueImpactResponse>() {});
+  }
+
+  /** Manage optional parameters to listErrorTrackingSkipReasons. */
+  public static class ListErrorTrackingSkipReasonsOptionalParameters {
+    private List<String> filterId;
+    private List<ErrorTrackingIngestionSource> filterSource;
+
+    /**
+     * Set filterId.
+     *
+     * @param filterId Comma-separated list of skip reason IDs to return. (optional)
+     * @return ListErrorTrackingSkipReasonsOptionalParameters
+     */
+    public ListErrorTrackingSkipReasonsOptionalParameters filterId(List<String> filterId) {
+      this.filterId = filterId;
+      return this;
+    }
+
+    /**
+     * Set filterSource.
+     *
+     * @param filterSource Comma-separated list of sources to include. Allowed values are <code>apm
+     *     </code>, <code>logs</code>, <code>rum</code>, and <code>llmobs</code>. (optional)
+     * @return ListErrorTrackingSkipReasonsOptionalParameters
+     */
+    public ListErrorTrackingSkipReasonsOptionalParameters filterSource(
+        List<ErrorTrackingIngestionSource> filterSource) {
+      this.filterSource = filterSource;
+      return this;
+    }
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfo}.
+   *
+   * @return ErrorTrackingSkipReasonsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingSkipReasonsResponse listErrorTrackingSkipReasons() throws ApiException {
+    return listErrorTrackingSkipReasonsWithHttpInfo(
+            new ListErrorTrackingSkipReasonsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;ErrorTrackingSkipReasonsResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingSkipReasonsResponse> listErrorTrackingSkipReasonsAsync() {
+    return listErrorTrackingSkipReasonsWithHttpInfoAsync(
+            new ListErrorTrackingSkipReasonsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ErrorTrackingSkipReasonsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingSkipReasonsResponse listErrorTrackingSkipReasons(
+      ListErrorTrackingSkipReasonsOptionalParameters parameters) throws ApiException {
+    return listErrorTrackingSkipReasonsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ErrorTrackingSkipReasonsResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingSkipReasonsResponse> listErrorTrackingSkipReasonsAsync(
+      ListErrorTrackingSkipReasonsOptionalParameters parameters) {
+    return listErrorTrackingSkipReasonsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the reasons Error Tracking can skip errors. Each skip reason includes its category,
+   * severity, the settings page where it's managed, and per-source explanations, resolutions, and
+   * links.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ErrorTrackingSkipReasonsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ErrorTrackingSkipReasonsResponse> listErrorTrackingSkipReasonsWithHttpInfo(
+      ListErrorTrackingSkipReasonsOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listErrorTrackingSkipReasons";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    List<String> filterId = parameters.filterId;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/skip_reasons";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[id]", filterId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ErrorTrackingApi.listErrorTrackingSkipReasons",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingSkipReasonsResponse>() {});
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ErrorTrackingSkipReasonsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ErrorTrackingSkipReasonsResponse>>
+      listErrorTrackingSkipReasonsWithHttpInfoAsync(
+          ListErrorTrackingSkipReasonsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listErrorTrackingSkipReasons";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ErrorTrackingSkipReasonsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    List<String> filterId = parameters.filterId;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/skip_reasons";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[id]", filterId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ErrorTrackingApi.listErrorTrackingSkipReasons",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ErrorTrackingSkipReasonsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingSkipReasonsResponse>() {});
   }
 
   /** Manage optional parameters to searchIssues. */
