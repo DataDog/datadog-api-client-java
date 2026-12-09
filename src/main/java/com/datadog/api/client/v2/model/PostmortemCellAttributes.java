@@ -8,6 +8,7 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -25,6 +26,16 @@ public class PostmortemCellAttributes {
   public static final String JSON_PROPERTY_DEFINITION = "definition";
   private PostmortemCellDefinition definition;
 
+  public PostmortemCellAttributes() {}
+
+  @JsonCreator
+  public PostmortemCellAttributes(
+      @JsonProperty(required = true, value = JSON_PROPERTY_DEFINITION)
+          PostmortemCellDefinition definition) {
+    this.definition = definition;
+    this.unparsed |= definition.unparsed;
+  }
+
   public PostmortemCellAttributes definition(PostmortemCellDefinition definition) {
     this.definition = definition;
     this.unparsed |= definition.unparsed;
@@ -32,13 +43,12 @@ public class PostmortemCellAttributes {
   }
 
   /**
-   * Definition of a postmortem cell
+   * Definition of a postmortem Markdown cell
    *
    * @return definition
    */
-  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_DEFINITION)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public PostmortemCellDefinition getDefinition() {
     return definition;
   }

@@ -22,9 +22,10 @@ import java.util.Set;
 @JsonSerialize(using = PostmortemCellType.PostmortemCellTypeSerializer.class)
 public class PostmortemCellType extends ModelEnum<String> {
 
-  private static final Set<String> allowedValues = new HashSet<String>(Arrays.asList("markdown"));
+  private static final Set<String> allowedValues =
+      new HashSet<String>(Arrays.asList("notebook_cells"));
 
-  public static final PostmortemCellType MARKDOWN = new PostmortemCellType("markdown");
+  public static final PostmortemCellType NOTEBOOK_CELLS = new PostmortemCellType("notebook_cells");
 
   PostmortemCellType(String value) {
     super(value, allowedValues);

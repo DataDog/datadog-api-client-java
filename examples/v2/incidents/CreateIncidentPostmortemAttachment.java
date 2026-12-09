@@ -11,6 +11,7 @@ import com.datadog.api.client.v2.model.PostmortemAttachmentRequestData;
 import com.datadog.api.client.v2.model.PostmortemCell;
 import com.datadog.api.client.v2.model.PostmortemCellAttributes;
 import com.datadog.api.client.v2.model.PostmortemCellDefinition;
+import com.datadog.api.client.v2.model.PostmortemCellDefinitionType;
 import com.datadog.api.client.v2.model.PostmortemCellType;
 import java.util.Collections;
 
@@ -34,13 +35,14 @@ public class Example {
                                             new PostmortemCellAttributes()
                                                 .definition(
                                                     new PostmortemCellDefinition()
-                                                        .content(
+                                                        .text(
                                                             """
 ## Incident Summary
 This incident was caused by...
-""")))
-                                        .id("cell-1")
-                                        .type(PostmortemCellType.MARKDOWN)))
+""")
+                                                        .type(
+                                                            PostmortemCellDefinitionType.MARKDOWN)))
+                                        .type(PostmortemCellType.NOTEBOOK_CELLS)))
                             .content("""
 # Incident Report - IR-123
 [...]

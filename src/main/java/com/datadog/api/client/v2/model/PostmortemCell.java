@@ -8,6 +8,7 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -16,12 +17,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** A cell in the postmortem */
-@JsonPropertyOrder({
-  PostmortemCell.JSON_PROPERTY_ATTRIBUTES,
-  PostmortemCell.JSON_PROPERTY_ID,
-  PostmortemCell.JSON_PROPERTY_TYPE
-})
+/** A cell in the postmortem, in the format of a Notebooks API cell */
+@JsonPropertyOrder({PostmortemCell.JSON_PROPERTY_ATTRIBUTES, PostmortemCell.JSON_PROPERTY_TYPE})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class PostmortemCell {
@@ -29,11 +26,21 @@ public class PostmortemCell {
   public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
   private PostmortemCellAttributes attributes;
 
-  public static final String JSON_PROPERTY_ID = "id";
-  private String id;
-
   public static final String JSON_PROPERTY_TYPE = "type";
-  private PostmortemCellType type;
+  private PostmortemCellType type = PostmortemCellType.NOTEBOOK_CELLS;
+
+  public PostmortemCell() {}
+
+  @JsonCreator
+  public PostmortemCell(
+      @JsonProperty(required = true, value = JSON_PROPERTY_ATTRIBUTES)
+          PostmortemCellAttributes attributes,
+      @JsonProperty(required = true, value = JSON_PROPERTY_TYPE) PostmortemCellType type) {
+    this.attributes = attributes;
+    this.unparsed |= attributes.unparsed;
+    this.type = type;
+    this.unparsed |= !type.isValid();
+  }
 
   public PostmortemCell attributes(PostmortemCellAttributes attributes) {
     this.attributes = attributes;
@@ -46,9 +53,8 @@ public class PostmortemCell {
    *
    * @return attributes
    */
-  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public PostmortemCellAttributes getAttributes() {
     return attributes;
   }
@@ -58,27 +64,6 @@ public class PostmortemCell {
     if (attributes != null) {
       this.unparsed |= attributes.unparsed;
     }
-  }
-
-  public PostmortemCell id(String id) {
-    this.id = id;
-    return this;
-  }
-
-  /**
-   * The unique identifier of the cell
-   *
-   * @return id
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ID)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getId() {
-    return id;
-  }
-
-  public void setId(String id) {
-    this.id = id;
   }
 
   public PostmortemCell type(PostmortemCellType type) {
@@ -92,9 +77,8 @@ public class PostmortemCell {
    *
    * @return type
    */
-  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_TYPE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public PostmortemCellType getType() {
     return type;
   }
@@ -163,14 +147,13 @@ public class PostmortemCell {
     }
     PostmortemCell postmortemCell = (PostmortemCell) o;
     return Objects.equals(this.attributes, postmortemCell.attributes)
-        && Objects.equals(this.id, postmortemCell.id)
         && Objects.equals(this.type, postmortemCell.type)
         && Objects.equals(this.additionalProperties, postmortemCell.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributes, id, type, additionalProperties);
+    return Objects.hash(attributes, type, additionalProperties);
   }
 
   @Override
@@ -178,7 +161,6 @@ public class PostmortemCell {
     StringBuilder sb = new StringBuilder();
     sb.append("class PostmortemCell {\n");
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
