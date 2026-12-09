@@ -8,7 +8,6 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -22,7 +21,10 @@ import java.util.Objects;
  * <strong>Note</strong>: This feature is in preview and is subject to change. If you have any
  * feedback, contact <a href="https://docs.datadoghq.com/help/">Datadog support</a>.
  */
-@JsonPropertyOrder({MonitorNotificationRuleBundleConfig.JSON_PROPERTY_DURATION})
+@JsonPropertyOrder({
+  MonitorNotificationRuleBundleConfig.JSON_PROPERTY_DURATION,
+  MonitorNotificationRuleBundleConfig.JSON_PROPERTY_ENABLED
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class MonitorNotificationRuleBundleConfig {
@@ -30,13 +32,8 @@ public class MonitorNotificationRuleBundleConfig {
   public static final String JSON_PROPERTY_DURATION = "duration";
   private Integer duration;
 
-  public MonitorNotificationRuleBundleConfig() {}
-
-  @JsonCreator
-  public MonitorNotificationRuleBundleConfig(
-      @JsonProperty(required = true, value = JSON_PROPERTY_DURATION) Integer duration) {
-    this.duration = duration;
-  }
+  public static final String JSON_PROPERTY_ENABLED = "enabled";
+  private Boolean enabled;
 
   public MonitorNotificationRuleBundleConfig duration(Integer duration) {
     this.duration = duration;
@@ -48,14 +45,38 @@ public class MonitorNotificationRuleBundleConfig {
    *
    * @return duration
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_DURATION)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public Integer getDuration() {
     return duration;
   }
 
   public void setDuration(Integer duration) {
     this.duration = duration;
+  }
+
+  public MonitorNotificationRuleBundleConfig enabled(Boolean enabled) {
+    this.enabled = enabled;
+    return this;
+  }
+
+  /**
+   * Whether alert bundling is enabled for this rule. <strong>Note</strong>: This field is in
+   * preview and is subject to change. If you have any feedback, contact <a
+   * href="https://docs.datadoghq.com/help/">Datadog support</a>.
+   *
+   * @return enabled
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getEnabled() {
+    return enabled;
+  }
+
+  public void setEnabled(Boolean enabled) {
+    this.enabled = enabled;
   }
 
   /**
@@ -116,13 +137,14 @@ public class MonitorNotificationRuleBundleConfig {
     MonitorNotificationRuleBundleConfig monitorNotificationRuleBundleConfig =
         (MonitorNotificationRuleBundleConfig) o;
     return Objects.equals(this.duration, monitorNotificationRuleBundleConfig.duration)
+        && Objects.equals(this.enabled, monitorNotificationRuleBundleConfig.enabled)
         && Objects.equals(
             this.additionalProperties, monitorNotificationRuleBundleConfig.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(duration, additionalProperties);
+    return Objects.hash(duration, enabled, additionalProperties);
   }
 
   @Override
@@ -130,6 +152,7 @@ public class MonitorNotificationRuleBundleConfig {
     StringBuilder sb = new StringBuilder();
     sb.append("class MonitorNotificationRuleBundleConfig {\n");
     sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
+    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
