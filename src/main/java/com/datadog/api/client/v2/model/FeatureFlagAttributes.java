@@ -41,6 +41,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   FeatureFlagAttributes.JSON_PROPERTY_STALENESS_STATUS,
   FeatureFlagAttributes.JSON_PROPERTY_STALENESS_STATUS_OVERRIDE,
   FeatureFlagAttributes.JSON_PROPERTY_TAGS,
+  FeatureFlagAttributes.JSON_PROPERTY_TERRAFORM_MANAGED,
   FeatureFlagAttributes.JSON_PROPERTY_UPDATED_AT,
   FeatureFlagAttributes.JSON_PROPERTY_VALUE_TYPE,
   FeatureFlagAttributes.JSON_PROPERTY_VARIANTS
@@ -99,6 +100,9 @@ public class FeatureFlagAttributes {
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = null;
+
+  public static final String JSON_PROPERTY_TERRAFORM_MANAGED = "terraform_managed";
+  private Boolean terraformManaged;
 
   public static final String JSON_PROPERTY_UPDATED_AT = "updated_at";
   private OffsetDateTime updatedAt;
@@ -548,6 +552,19 @@ public class FeatureFlagAttributes {
     this.tags = tags;
   }
 
+  /**
+   * Whether the flag is marked as managed by Terraform. The marker does not change permissions or
+   * approval requirements.
+   *
+   * @return terraformManaged
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TERRAFORM_MANAGED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getTerraformManaged() {
+    return terraformManaged;
+  }
+
   public FeatureFlagAttributes updatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
     return this;
@@ -702,6 +719,7 @@ public class FeatureFlagAttributes {
         && Objects.equals(
             this.stalenessStatusOverride, featureFlagAttributes.stalenessStatusOverride)
         && Objects.equals(this.tags, featureFlagAttributes.tags)
+        && Objects.equals(this.terraformManaged, featureFlagAttributes.terraformManaged)
         && Objects.equals(this.updatedAt, featureFlagAttributes.updatedAt)
         && Objects.equals(this.valueType, featureFlagAttributes.valueType)
         && Objects.equals(this.variants, featureFlagAttributes.variants)
@@ -728,6 +746,7 @@ public class FeatureFlagAttributes {
         stalenessStatus,
         stalenessStatusOverride,
         tags,
+        terraformManaged,
         updatedAt,
         valueType,
         variants,
@@ -761,6 +780,7 @@ public class FeatureFlagAttributes {
         .append(toIndentedString(stalenessStatusOverride))
         .append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    terraformManaged: ").append(toIndentedString(terraformManaged)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    valueType: ").append(toIndentedString(valueType)).append("\n");
     sb.append("    variants: ").append(toIndentedString(variants)).append("\n");
