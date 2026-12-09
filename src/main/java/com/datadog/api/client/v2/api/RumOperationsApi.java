@@ -1426,9 +1426,11 @@ public class RumOperationsApi {
   }
 
   /**
-   * Update an existing RUM operation. Fields omitted from the request body keep their existing
-   * value, with the exception of <code>journey_rum</code>, which is required and fully replaced on
-   * every update.
+   * Update an existing RUM operation. The <code>name</code>, <code>tags</code>, and <code>
+   * journey_rum</code> fields are required, and <code>journey_rum</code> is fully replaced on every
+   * update. When omitted, <code>display_name</code>, <code>category</code>, <code>application_id
+   * </code>, and <code>feature_ids</code> keep their existing value, and <code>description</code>
+   * is cleared.
    *
    * @param rumOperationId The unique identifier of the RUM operation to update. (required)
    * @param body (required)

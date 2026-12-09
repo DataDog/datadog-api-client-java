@@ -1590,7 +1590,8 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #orderRetentionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @param body New definition of the RUM retention filter. (required)
+   * @param body The list of RUM retention filter IDs along with their corresponding type to
+   *     reorder. (required)
    * @return RumRetentionFiltersOrderResponse
    * @throws ApiException if fails to make API call
    */
@@ -1605,7 +1606,8 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #orderRetentionFiltersWithHttpInfoAsync}.
    *
    * @param appId RUM application ID. (required)
-   * @param body New definition of the RUM retention filter. (required)
+   * @param body The list of RUM retention filter IDs along with their corresponding type to
+   *     reorder. (required)
    * @return CompletableFuture&lt;RumRetentionFiltersOrderResponse&gt;
    */
   public CompletableFuture<RumRetentionFiltersOrderResponse> orderRetentionFiltersAsync(
@@ -1622,7 +1624,8 @@ public class RumRetentionFiltersApi {
    * attributes from the request body when the request is successful.
    *
    * @param appId RUM application ID. (required)
-   * @param body New definition of the RUM retention filter. (required)
+   * @param body The list of RUM retention filter IDs along with their corresponding type to
+   *     reorder. (required)
    * @return ApiResponse&lt;RumRetentionFiltersOrderResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -1683,7 +1686,8 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #orderRetentionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @param body New definition of the RUM retention filter. (required)
+   * @param body The list of RUM retention filter IDs along with their corresponding type to
+   *     reorder. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;RumRetentionFiltersOrderResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<RumRetentionFiltersOrderResponse>>

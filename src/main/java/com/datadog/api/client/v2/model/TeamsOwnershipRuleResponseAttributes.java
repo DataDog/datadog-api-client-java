@@ -74,8 +74,8 @@ public class TeamsOwnershipRuleResponseAttributes {
   }
 
   /**
-   * The ID of the RUM application this mapping applies to. For browser applications, this is the
-   * real application UUID. For mobile applications, this is the nil UUID <code>
+   * The ID of the RUM application this rule applies to. For browser applications, this is the real
+   * application UUID. For mobile applications, this is the nil UUID <code>
    * 00000000-0000-0000-0000-000000000000</code> (wildcard), meaning the ownership applies across
    * all applications.
    *
