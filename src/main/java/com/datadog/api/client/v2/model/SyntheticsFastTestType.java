@@ -23,11 +23,13 @@ import java.util.Set;
 public class SyntheticsFastTestType extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("fast-api", "fast-browser"));
+      new HashSet<String>(Arrays.asList("fast-api", "fast-browser", "api", "network"));
 
   public static final SyntheticsFastTestType FAST_API = new SyntheticsFastTestType("fast-api");
   public static final SyntheticsFastTestType FAST_BROWSER =
       new SyntheticsFastTestType("fast-browser");
+  public static final SyntheticsFastTestType API = new SyntheticsFastTestType("api");
+  public static final SyntheticsFastTestType NETWORK = new SyntheticsFastTestType("network");
 
   SyntheticsFastTestType(String value) {
     super(value, allowedValues);

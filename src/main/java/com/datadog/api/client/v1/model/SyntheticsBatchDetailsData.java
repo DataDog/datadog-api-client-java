@@ -109,7 +109,9 @@ public class SyntheticsBatchDetailsData {
   }
 
   /**
-   * Determines whether the batch has passed, failed, or is in progress.
+   * Status of a CI batch or an individual run. A batch status is <code>in_progress</code>, <code>
+   * passed</code>, or <code>failed</code>. An individual run status can also be <code>skipped
+   * </code>.
    *
    * @return status
    */

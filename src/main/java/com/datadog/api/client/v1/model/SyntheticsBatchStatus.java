@@ -18,16 +18,20 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Determines whether the batch has passed, failed, or is in progress. */
+/**
+ * Status of a CI batch or an individual run. A batch status is <code>in_progress</code>, <code>
+ * passed</code>, or <code>failed</code>. An individual run status can also be <code>skipped</code>.
+ */
 @JsonSerialize(using = SyntheticsBatchStatus.SyntheticsBatchStatusSerializer.class)
 public class SyntheticsBatchStatus extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("passed", "skipped", "failed"));
+      new HashSet<String>(Arrays.asList("passed", "skipped", "failed", "in_progress"));
 
   public static final SyntheticsBatchStatus PASSED = new SyntheticsBatchStatus("passed");
   public static final SyntheticsBatchStatus SKIPPED = new SyntheticsBatchStatus("skipped");
   public static final SyntheticsBatchStatus FAILED = new SyntheticsBatchStatus("failed");
+  public static final SyntheticsBatchStatus IN_PROGRESS = new SyntheticsBatchStatus("in_progress");
 
   SyntheticsBatchStatus(String value) {
     super(value, allowedValues);

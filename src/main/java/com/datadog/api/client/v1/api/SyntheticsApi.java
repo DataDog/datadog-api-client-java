@@ -370,7 +370,10 @@ public class SyntheticsApi {
   }
 
   /**
-   * Create a Synthetic API test.
+   * Create a Synthetic API test. Set <code>status</code> to <code>paused</code> to create the test
+   * without enabling scheduled runs. If you omit <code>status</code>, it defaults to <code>live
+   * </code>. To verify a paused test, use the Trigger Synthetic tests endpoint before enabling
+   * scheduled runs.
    *
    * @param body Details of the test to create. (required)
    * @return ApiResponse&lt;SyntheticsAPITest&gt;
@@ -504,7 +507,10 @@ public class SyntheticsApi {
   }
 
   /**
-   * Create a Synthetic browser test.
+   * Create a Synthetic browser test. Set <code>status</code> to <code>paused</code> to create the
+   * test without enabling scheduled runs. If you omit <code>status</code>, it defaults to <code>
+   * live</code>. To verify a paused test, use the Trigger Synthetic tests endpoint before enabling
+   * scheduled runs.
    *
    * @param body Details of the test to create. (required)
    * @return ApiResponse&lt;SyntheticsBrowserTest&gt;
@@ -2955,7 +2961,12 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get a batch's updated details.
+   * Get the status and individual results of a CI batch. Use the <code>batch_id</code> returned by
+   * the Trigger tests from CI/CD pipelines endpoint.
+   *
+   * <p>Poll while <code>data.status</code> is <code>in_progress</code>. The batch has finished when
+   * <code>data.status</code> is <code>passed</code> or <code>failed</code>. Read <code>data.results
+   * </code> for individual run statuses.
    *
    * @param batchId The ID of the batch. (required)
    * @return ApiResponse&lt;SyntheticsBatchDetails&gt;
@@ -3804,7 +3815,9 @@ public class SyntheticsApi {
   }
 
   /**
-   * Patch the configuration of a Synthetic test with partial data.
+   * Apply JSON Patch operations to specific fields of a saved Synthetic test. Before editing an
+   * assertion or step by array index, retrieve the current test configuration to identify the entry
+   * you want to change.
    *
    * @param publicId The public ID of the test to patch. (required)
    * @param body <a href="https://jsonpatch.com/">JSON Patch</a> compliant list of operations
@@ -4239,7 +4252,11 @@ public class SyntheticsApi {
   }
 
   /**
-   * Trigger a set of Synthetic tests for continuous integration.
+   * Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside CI/CD, use the
+   * Trigger Synthetic tests endpoint.
+   *
+   * <p>Pass the run IDs in <code>results[].result_id</code> to the Poll for test results endpoint
+   * to check whether each run passed or failed.
    *
    * @param body Details of the test to trigger. (required)
    * @return ApiResponse&lt;SyntheticsTriggerCITestsResponse&gt;
@@ -4373,7 +4390,13 @@ public class SyntheticsApi {
   }
 
   /**
-   * Trigger a set of Synthetic tests.
+   * Trigger on-demand runs for one or more saved Synthetic tests by public ID. Without overrides,
+   * each test runs with its saved configuration. To trigger runs from CI, use the Trigger tests
+   * from CI/CD pipelines endpoint.
+   *
+   * <p>The response returns run IDs in <code>results[].result_id</code>. A test can return more
+   * than one run ID. Use the Poll for test results endpoint to check whether each run passed or
+   * failed.
    *
    * @param body The identifiers of the tests to trigger. (required)
    * @return ApiResponse&lt;SyntheticsTriggerCITestsResponse&gt;
@@ -4508,7 +4531,8 @@ public class SyntheticsApi {
   }
 
   /**
-   * Edit the configuration of a Synthetic API test.
+   * Update the configuration of a saved Synthetic API test. To change specific fields, use the
+   * Patch a Synthetic test endpoint.
    *
    * @param publicId The public ID of the test to get details from. (required)
    * @param body New test details to be saved. (required)
@@ -4665,7 +4689,8 @@ public class SyntheticsApi {
   }
 
   /**
-   * Edit the configuration of a Synthetic browser test.
+   * Update the configuration of a saved Synthetic browser test. To change specific fields, use the
+   * Patch a Synthetic test endpoint.
    *
    * @param publicId The public ID of the test to edit. (required)
    * @param body New test details to be saved. (required)
@@ -5137,7 +5162,9 @@ public class SyntheticsApi {
   }
 
   /**
-   * Pause or start a Synthetic test by changing the status.
+   * Change whether a saved Synthetic test runs on a schedule. Set <code>new_status</code> to <code>
+   * live</code> to enable scheduled runs or <code>paused</code> to stop them. To start an on-demand
+   * run without changing the schedule, use the Trigger Synthetic tests endpoint.
    *
    * @param publicId The public ID of the Synthetic test to update. (required)
    * @param body Status to set the given Synthetic test to. (required)
