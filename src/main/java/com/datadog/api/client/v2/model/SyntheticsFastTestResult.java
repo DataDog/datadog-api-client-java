@@ -17,8 +17,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Fast test result response. Returns <code>null</code> if the result is not yet available (the test
- * is still running or timed out before completing).
+ * Fast test result response. Returns <code>null</code> if no result is available by the end of the
+ * lookup.
  */
 @JsonPropertyOrder({SyntheticsFastTestResult.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(

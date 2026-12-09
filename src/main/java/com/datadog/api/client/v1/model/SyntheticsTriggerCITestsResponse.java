@@ -48,7 +48,7 @@ public class SyntheticsTriggerCITestsResponse {
   }
 
   /**
-   * The public ID of the batch triggered.
+   * The CI batch ID, or <code>null</code> if no CI batch was created.
    *
    * @return batchId
    */

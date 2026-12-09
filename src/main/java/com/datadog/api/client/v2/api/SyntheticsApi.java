@@ -2338,6 +2338,11 @@ public class SyntheticsApi {
   }
 
   /**
+   * Retrieve a test editor preview result using the <code>fast_check_id</code> UUID returned when
+   * the preview starts. If no result is available by the end of the lookup, the response body is
+   * <code>null</code>. To run a saved Synthetic test by public ID, use the Trigger Synthetic tests
+   * endpoint.
+   *
    * @param id The UUID of the fast test to retrieve the result for. (required)
    * @return ApiResponse&lt;SyntheticsFastTestResult&gt;
    * @throws ApiException if fails to make API call
@@ -5090,8 +5095,14 @@ public class SyntheticsApi {
   }
 
   /**
-   * Poll for test results given a list of result IDs. This is typically used after triggering tests
-   * with CI/CD to retrieve results once they are available.
+   * Get results for runs started with the Trigger Synthetic tests or Trigger tests from CI/CD
+   * pipelines endpoints. Pass the returned run IDs in <code>result_ids</code> as a JSON-encoded
+   * array of strings.
+   *
+   * <p>A pending run can appear in the response without <code>attributes.result.status</code>. Keep
+   * the finished results and poll the remaining run IDs until each has a final status or your
+   * deadline expires. If any requested run ID can't be found, the request can return <code>404
+   * </code>.
    *
    * @param resultIds A JSON-encoded array of result IDs to poll for. (required)
    * @return ApiResponse&lt;SyntheticsPollTestResultsResponse&gt;
