@@ -19,20 +19,24 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Where the change was made: <code>UI</code> for the Datadog app, or <code>MCP</code> for a Model
- * Context Protocol (MCP) client.
+ * Reported source of the change: <code>UI</code> for the Datadog app, <code>MCP</code> for a Model
+ * Context Protocol (MCP) client, or <code>TF</code> for Terraform. Null when no source was
+ * recorded.
  */
 @JsonSerialize(
     using =
         FeatureFlagChangeEventCreationSource.FeatureFlagChangeEventCreationSourceSerializer.class)
 public class FeatureFlagChangeEventCreationSource extends ModelEnum<String> {
 
-  private static final Set<String> allowedValues = new HashSet<String>(Arrays.asList("UI", "MCP"));
+  private static final Set<String> allowedValues =
+      new HashSet<String>(Arrays.asList("UI", "MCP", "TF"));
 
   public static final FeatureFlagChangeEventCreationSource UI =
       new FeatureFlagChangeEventCreationSource("UI");
   public static final FeatureFlagChangeEventCreationSource MCP =
       new FeatureFlagChangeEventCreationSource("MCP");
+  public static final FeatureFlagChangeEventCreationSource TF =
+      new FeatureFlagChangeEventCreationSource("TF");
 
   FeatureFlagChangeEventCreationSource(String value) {
     super(value, allowedValues);

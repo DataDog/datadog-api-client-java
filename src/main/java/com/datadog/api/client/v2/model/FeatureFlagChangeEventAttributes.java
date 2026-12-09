@@ -164,8 +164,9 @@ public class FeatureFlagChangeEventAttributes {
   }
 
   /**
-   * Where the change was made: <code>UI</code> for the Datadog app, or <code>MCP</code> for a Model
-   * Context Protocol (MCP) client.
+   * Reported source of the change: <code>UI</code> for the Datadog app, <code>MCP</code> for a
+   * Model Context Protocol (MCP) client, or <code>TF</code> for Terraform. Null when no source was
+   * recorded.
    *
    * @return creationSource
    */

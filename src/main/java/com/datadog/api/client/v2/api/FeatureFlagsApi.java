@@ -11,6 +11,7 @@ import com.datadog.api.client.v2.model.CreateEnvironmentRequest;
 import com.datadog.api.client.v2.model.CreateFeatureFlagRequest;
 import com.datadog.api.client.v2.model.CreateVariantRequest;
 import com.datadog.api.client.v2.model.EnvironmentResponse;
+import com.datadog.api.client.v2.model.FeatureFlagCreationSource;
 import com.datadog.api.client.v2.model.FeatureFlagDistributionChannel;
 import com.datadog.api.client.v2.model.FeatureFlagProductionStatus;
 import com.datadog.api.client.v2.model.FeatureFlagResponse;
@@ -68,6 +69,28 @@ public class FeatureFlagsApi {
     this.apiClient = apiClient;
   }
 
+  /** Manage optional parameters to archiveFeatureFlag. */
+  public static class ArchiveFeatureFlagOptionalParameters {
+    private FeatureFlagCreationSource creationSource;
+
+    /**
+     * Set creationSource.
+     *
+     * @param creationSource Caller-reported history attribution. When omitted, requests whose
+     *     User-Agent starts with <code>terraform-provider-datadog/</code> are attributed to <code>
+     *     TF</code>. Other requests with no explicit source have no source recorded. A flag
+     *     created, updated, or archived with <code>TF</code> attribution is marked as managed by
+     *     Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a
+     *     400 Bad Request response. (optional)
+     * @return ArchiveFeatureFlagOptionalParameters
+     */
+    public ArchiveFeatureFlagOptionalParameters creationSource(
+        FeatureFlagCreationSource creationSource) {
+      this.creationSource = creationSource;
+      return this;
+    }
+  }
+
   /**
    * Archive a feature flag.
    *
@@ -78,7 +101,8 @@ public class FeatureFlagsApi {
    * @throws ApiException if fails to make API call
    */
   public FeatureFlagResponse archiveFeatureFlag(UUID featureFlagId) throws ApiException {
-    return archiveFeatureFlagWithHttpInfo(featureFlagId).getData();
+    return archiveFeatureFlagWithHttpInfo(featureFlagId, new ArchiveFeatureFlagOptionalParameters())
+        .getData();
   }
 
   /**
@@ -90,7 +114,41 @@ public class FeatureFlagsApi {
    * @return CompletableFuture&lt;FeatureFlagResponse&gt;
    */
   public CompletableFuture<FeatureFlagResponse> archiveFeatureFlagAsync(UUID featureFlagId) {
-    return archiveFeatureFlagWithHttpInfoAsync(featureFlagId)
+    return archiveFeatureFlagWithHttpInfoAsync(
+            featureFlagId, new ArchiveFeatureFlagOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Archive a feature flag.
+   *
+   * <p>See {@link #archiveFeatureFlagWithHttpInfo}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
+   * @return FeatureFlagResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FeatureFlagResponse archiveFeatureFlag(
+      UUID featureFlagId, ArchiveFeatureFlagOptionalParameters parameters) throws ApiException {
+    return archiveFeatureFlagWithHttpInfo(featureFlagId, parameters).getData();
+  }
+
+  /**
+   * Archive a feature flag.
+   *
+   * <p>See {@link #archiveFeatureFlagWithHttpInfoAsync}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;FeatureFlagResponse&gt;
+   */
+  public CompletableFuture<FeatureFlagResponse> archiveFeatureFlagAsync(
+      UUID featureFlagId, ArchiveFeatureFlagOptionalParameters parameters) {
+    return archiveFeatureFlagWithHttpInfoAsync(featureFlagId, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -99,9 +157,11 @@ public class FeatureFlagsApi {
 
   /**
    * Archives a feature flag. Archived flags are hidden from the main list but remain accessible and
-   * can be unarchived.
+   * can be unarchived. If the flag requires approval, a Terraform-attributed archive returns 403
+   * unless the caller has the Feature Flag Approvals Override permission.
    *
    * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;FeatureFlagResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -115,8 +175,8 @@ public class FeatureFlagsApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<FeatureFlagResponse> archiveFeatureFlagWithHttpInfo(UUID featureFlagId)
-      throws ApiException {
+  public ApiResponse<FeatureFlagResponse> archiveFeatureFlagWithHttpInfo(
+      UUID featureFlagId, ArchiveFeatureFlagOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = null;
 
     // verify the required parameter 'featureFlagId' is set
@@ -124,6 +184,7 @@ public class FeatureFlagsApi {
       throw new ApiException(
           400, "Missing the required parameter 'featureFlagId' when calling archiveFeatureFlag");
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/archive"
@@ -131,13 +192,16 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.FeatureFlagsApi.archiveFeatureFlag",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -159,10 +223,11 @@ public class FeatureFlagsApi {
    * <p>See {@link #archiveFeatureFlagWithHttpInfo}.
    *
    * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;FeatureFlagResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<FeatureFlagResponse>> archiveFeatureFlagWithHttpInfoAsync(
-      UUID featureFlagId) {
+      UUID featureFlagId, ArchiveFeatureFlagOptionalParameters parameters) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'featureFlagId' is set
@@ -174,6 +239,7 @@ public class FeatureFlagsApi {
               "Missing the required parameter 'featureFlagId' when calling archiveFeatureFlag"));
       return result;
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/archive"
@@ -181,7 +247,10 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder;
     try {
@@ -189,7 +258,7 @@ public class FeatureFlagsApi {
           apiClient.createBuilder(
               "v2.FeatureFlagsApi.archiveFeatureFlag",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -411,6 +480,28 @@ public class FeatureFlagsApi {
         new GenericType<AllocationResponse>() {});
   }
 
+  /** Manage optional parameters to createFeatureFlag. */
+  public static class CreateFeatureFlagOptionalParameters {
+    private FeatureFlagCreationSource creationSource;
+
+    /**
+     * Set creationSource.
+     *
+     * @param creationSource Caller-reported history attribution. When omitted, requests whose
+     *     User-Agent starts with <code>terraform-provider-datadog/</code> are attributed to <code>
+     *     TF</code>. Other requests with no explicit source have no source recorded. A flag
+     *     created, updated, or archived with <code>TF</code> attribution is marked as managed by
+     *     Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a
+     *     400 Bad Request response. (optional)
+     * @return CreateFeatureFlagOptionalParameters
+     */
+    public CreateFeatureFlagOptionalParameters creationSource(
+        FeatureFlagCreationSource creationSource) {
+      this.creationSource = creationSource;
+      return this;
+    }
+  }
+
   /**
    * Create a feature flag.
    *
@@ -421,7 +512,7 @@ public class FeatureFlagsApi {
    * @throws ApiException if fails to make API call
    */
   public FeatureFlagResponse createFeatureFlag(CreateFeatureFlagRequest body) throws ApiException {
-    return createFeatureFlagWithHttpInfo(body).getData();
+    return createFeatureFlagWithHttpInfo(body, new CreateFeatureFlagOptionalParameters()).getData();
   }
 
   /**
@@ -434,7 +525,41 @@ public class FeatureFlagsApi {
    */
   public CompletableFuture<FeatureFlagResponse> createFeatureFlagAsync(
       CreateFeatureFlagRequest body) {
-    return createFeatureFlagWithHttpInfoAsync(body)
+    return createFeatureFlagWithHttpInfoAsync(body, new CreateFeatureFlagOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a feature flag.
+   *
+   * <p>See {@link #createFeatureFlagWithHttpInfo}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return FeatureFlagResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FeatureFlagResponse createFeatureFlag(
+      CreateFeatureFlagRequest body, CreateFeatureFlagOptionalParameters parameters)
+      throws ApiException {
+    return createFeatureFlagWithHttpInfo(body, parameters).getData();
+  }
+
+  /**
+   * Create a feature flag.
+   *
+   * <p>See {@link #createFeatureFlagWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;FeatureFlagResponse&gt;
+   */
+  public CompletableFuture<FeatureFlagResponse> createFeatureFlagAsync(
+      CreateFeatureFlagRequest body, CreateFeatureFlagOptionalParameters parameters) {
+    return createFeatureFlagWithHttpInfoAsync(body, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -445,6 +570,7 @@ public class FeatureFlagsApi {
    * Creates a new feature flag with variants.
    *
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;FeatureFlagResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -459,7 +585,8 @@ public class FeatureFlagsApi {
    *     </table>
    */
   public ApiResponse<FeatureFlagResponse> createFeatureFlagWithHttpInfo(
-      CreateFeatureFlagRequest body) throws ApiException {
+      CreateFeatureFlagRequest body, CreateFeatureFlagOptionalParameters parameters)
+      throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -467,16 +594,20 @@ public class FeatureFlagsApi {
       throw new ApiException(
           400, "Missing the required parameter 'body' when calling createFeatureFlag");
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath = "/api/v2/feature-flags";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.FeatureFlagsApi.createFeatureFlag",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -498,10 +629,11 @@ public class FeatureFlagsApi {
    * <p>See {@link #createFeatureFlagWithHttpInfo}.
    *
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;FeatureFlagResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<FeatureFlagResponse>> createFeatureFlagWithHttpInfoAsync(
-      CreateFeatureFlagRequest body) {
+      CreateFeatureFlagRequest body, CreateFeatureFlagOptionalParameters parameters) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -512,10 +644,14 @@ public class FeatureFlagsApi {
               400, "Missing the required parameter 'body' when calling createFeatureFlag"));
       return result;
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath = "/api/v2/feature-flags";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder;
     try {
@@ -523,7 +659,7 @@ public class FeatureFlagsApi {
           apiClient.createBuilder(
               "v2.FeatureFlagsApi.createFeatureFlag",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -682,6 +818,28 @@ public class FeatureFlagsApi {
         new GenericType<EnvironmentResponse>() {});
   }
 
+  /** Manage optional parameters to createVariantForFeatureFlag. */
+  public static class CreateVariantForFeatureFlagOptionalParameters {
+    private FeatureFlagCreationSource creationSource;
+
+    /**
+     * Set creationSource.
+     *
+     * @param creationSource Caller-reported history attribution. When omitted, requests whose
+     *     User-Agent starts with <code>terraform-provider-datadog/</code> are attributed to <code>
+     *     TF</code>. Other requests with no explicit source have no source recorded. A flag
+     *     created, updated, or archived with <code>TF</code> attribution is marked as managed by
+     *     Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a
+     *     400 Bad Request response. (optional)
+     * @return CreateVariantForFeatureFlagOptionalParameters
+     */
+    public CreateVariantForFeatureFlagOptionalParameters creationSource(
+        FeatureFlagCreationSource creationSource) {
+      this.creationSource = creationSource;
+      return this;
+    }
+  }
+
   /**
    * Add a variant to a feature flag.
    *
@@ -694,7 +852,9 @@ public class FeatureFlagsApi {
    */
   public VariantResponse createVariantForFeatureFlag(UUID featureFlagId, CreateVariantRequest body)
       throws ApiException {
-    return createVariantForFeatureFlagWithHttpInfo(featureFlagId, body).getData();
+    return createVariantForFeatureFlagWithHttpInfo(
+            featureFlagId, body, new CreateVariantForFeatureFlagOptionalParameters())
+        .getData();
   }
 
   /**
@@ -708,7 +868,48 @@ public class FeatureFlagsApi {
    */
   public CompletableFuture<VariantResponse> createVariantForFeatureFlagAsync(
       UUID featureFlagId, CreateVariantRequest body) {
-    return createVariantForFeatureFlagWithHttpInfoAsync(featureFlagId, body)
+    return createVariantForFeatureFlagWithHttpInfoAsync(
+            featureFlagId, body, new CreateVariantForFeatureFlagOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Add a variant to a feature flag.
+   *
+   * <p>See {@link #createVariantForFeatureFlagWithHttpInfo}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return VariantResponse
+   * @throws ApiException if fails to make API call
+   */
+  public VariantResponse createVariantForFeatureFlag(
+      UUID featureFlagId,
+      CreateVariantRequest body,
+      CreateVariantForFeatureFlagOptionalParameters parameters)
+      throws ApiException {
+    return createVariantForFeatureFlagWithHttpInfo(featureFlagId, body, parameters).getData();
+  }
+
+  /**
+   * Add a variant to a feature flag.
+   *
+   * <p>See {@link #createVariantForFeatureFlagWithHttpInfoAsync}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;VariantResponse&gt;
+   */
+  public CompletableFuture<VariantResponse> createVariantForFeatureFlagAsync(
+      UUID featureFlagId,
+      CreateVariantRequest body,
+      CreateVariantForFeatureFlagOptionalParameters parameters) {
+    return createVariantForFeatureFlagWithHttpInfoAsync(featureFlagId, body, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -725,6 +926,7 @@ public class FeatureFlagsApi {
    *
    * @param featureFlagId The ID of the feature flag. (required)
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;VariantResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -740,7 +942,10 @@ public class FeatureFlagsApi {
    *     </table>
    */
   public ApiResponse<VariantResponse> createVariantForFeatureFlagWithHttpInfo(
-      UUID featureFlagId, CreateVariantRequest body) throws ApiException {
+      UUID featureFlagId,
+      CreateVariantRequest body,
+      CreateVariantForFeatureFlagOptionalParameters parameters)
+      throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'featureFlagId' is set
@@ -756,6 +961,7 @@ public class FeatureFlagsApi {
       throw new ApiException(
           400, "Missing the required parameter 'body' when calling createVariantForFeatureFlag");
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/variants"
@@ -763,13 +969,16 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.FeatureFlagsApi.createVariantForFeatureFlag",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -792,10 +1001,14 @@ public class FeatureFlagsApi {
    *
    * @param featureFlagId The ID of the feature flag. (required)
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;VariantResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<VariantResponse>>
-      createVariantForFeatureFlagWithHttpInfoAsync(UUID featureFlagId, CreateVariantRequest body) {
+      createVariantForFeatureFlagWithHttpInfoAsync(
+          UUID featureFlagId,
+          CreateVariantRequest body,
+          CreateVariantForFeatureFlagOptionalParameters parameters) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'featureFlagId' is set
@@ -818,6 +1031,7 @@ public class FeatureFlagsApi {
               "Missing the required parameter 'body' when calling createVariantForFeatureFlag"));
       return result;
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/variants"
@@ -825,7 +1039,10 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder;
     try {
@@ -833,7 +1050,7 @@ public class FeatureFlagsApi {
           apiClient.createBuilder(
               "v2.FeatureFlagsApi.createVariantForFeatureFlag",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -994,6 +1211,28 @@ public class FeatureFlagsApi {
         null);
   }
 
+  /** Manage optional parameters to deleteVariantFromFeatureFlag. */
+  public static class DeleteVariantFromFeatureFlagOptionalParameters {
+    private FeatureFlagCreationSource creationSource;
+
+    /**
+     * Set creationSource.
+     *
+     * @param creationSource Caller-reported history attribution. When omitted, requests whose
+     *     User-Agent starts with <code>terraform-provider-datadog/</code> are attributed to <code>
+     *     TF</code>. Other requests with no explicit source have no source recorded. A flag
+     *     created, updated, or archived with <code>TF</code> attribution is marked as managed by
+     *     Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a
+     *     400 Bad Request response. (optional)
+     * @return DeleteVariantFromFeatureFlagOptionalParameters
+     */
+    public DeleteVariantFromFeatureFlagOptionalParameters creationSource(
+        FeatureFlagCreationSource creationSource) {
+      this.creationSource = creationSource;
+      return this;
+    }
+  }
+
   /**
    * Delete a variant.
    *
@@ -1004,7 +1243,8 @@ public class FeatureFlagsApi {
    * @throws ApiException if fails to make API call
    */
   public void deleteVariantFromFeatureFlag(UUID featureFlagId, UUID variantId) throws ApiException {
-    deleteVariantFromFeatureFlagWithHttpInfo(featureFlagId, variantId);
+    deleteVariantFromFeatureFlagWithHttpInfo(
+        featureFlagId, variantId, new DeleteVariantFromFeatureFlagOptionalParameters());
   }
 
   /**
@@ -1018,7 +1258,45 @@ public class FeatureFlagsApi {
    */
   public CompletableFuture<Void> deleteVariantFromFeatureFlagAsync(
       UUID featureFlagId, UUID variantId) {
-    return deleteVariantFromFeatureFlagWithHttpInfoAsync(featureFlagId, variantId)
+    return deleteVariantFromFeatureFlagWithHttpInfoAsync(
+            featureFlagId, variantId, new DeleteVariantFromFeatureFlagOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a variant.
+   *
+   * <p>See {@link #deleteVariantFromFeatureFlagWithHttpInfo}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param variantId The ID of the variant. (required)
+   * @param parameters Optional parameters for the request.
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteVariantFromFeatureFlag(
+      UUID featureFlagId, UUID variantId, DeleteVariantFromFeatureFlagOptionalParameters parameters)
+      throws ApiException {
+    deleteVariantFromFeatureFlagWithHttpInfo(featureFlagId, variantId, parameters);
+  }
+
+  /**
+   * Delete a variant.
+   *
+   * <p>See {@link #deleteVariantFromFeatureFlagWithHttpInfoAsync}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param variantId The ID of the variant. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteVariantFromFeatureFlagAsync(
+      UUID featureFlagId,
+      UUID variantId,
+      DeleteVariantFromFeatureFlagOptionalParameters parameters) {
+    return deleteVariantFromFeatureFlagWithHttpInfoAsync(featureFlagId, variantId, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -1035,6 +1313,7 @@ public class FeatureFlagsApi {
    *
    * @param featureFlagId The ID of the feature flag. (required)
    * @param variantId The ID of the variant. (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -1050,7 +1329,8 @@ public class FeatureFlagsApi {
    *     </table>
    */
   public ApiResponse<Void> deleteVariantFromFeatureFlagWithHttpInfo(
-      UUID featureFlagId, UUID variantId) throws ApiException {
+      UUID featureFlagId, UUID variantId, DeleteVariantFromFeatureFlagOptionalParameters parameters)
+      throws ApiException {
     Object localVarPostBody = null;
 
     // verify the required parameter 'featureFlagId' is set
@@ -1067,6 +1347,7 @@ public class FeatureFlagsApi {
           400,
           "Missing the required parameter 'variantId' when calling deleteVariantFromFeatureFlag");
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/variants/{variant_id}"
@@ -1074,13 +1355,16 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}", apiClient.escapeString(featureFlagId.toString()))
             .replaceAll("\\{" + "variant_id" + "\\}", apiClient.escapeString(variantId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.FeatureFlagsApi.deleteVariantFromFeatureFlag",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"*/*"},
@@ -1103,10 +1387,13 @@ public class FeatureFlagsApi {
    *
    * @param featureFlagId The ID of the feature flag. (required)
    * @param variantId The ID of the variant. (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
   public CompletableFuture<ApiResponse<Void>> deleteVariantFromFeatureFlagWithHttpInfoAsync(
-      UUID featureFlagId, UUID variantId) {
+      UUID featureFlagId,
+      UUID variantId,
+      DeleteVariantFromFeatureFlagOptionalParameters parameters) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'featureFlagId' is set
@@ -1130,6 +1417,7 @@ public class FeatureFlagsApi {
                   + " deleteVariantFromFeatureFlag"));
       return result;
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/variants/{variant_id}"
@@ -1137,7 +1425,10 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}", apiClient.escapeString(featureFlagId.toString()))
             .replaceAll("\\{" + "variant_id" + "\\}", apiClient.escapeString(variantId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder;
     try {
@@ -1145,7 +1436,7 @@ public class FeatureFlagsApi {
           apiClient.createBuilder(
               "v2.FeatureFlagsApi.deleteVariantFromFeatureFlag",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"*/*"},
@@ -3880,6 +4171,28 @@ public class FeatureFlagsApi {
         new GenericType<AllocationExposureScheduleResponse>() {});
   }
 
+  /** Manage optional parameters to unarchiveFeatureFlag. */
+  public static class UnarchiveFeatureFlagOptionalParameters {
+    private FeatureFlagCreationSource creationSource;
+
+    /**
+     * Set creationSource.
+     *
+     * @param creationSource Caller-reported history attribution. When omitted, requests whose
+     *     User-Agent starts with <code>terraform-provider-datadog/</code> are attributed to <code>
+     *     TF</code>. Other requests with no explicit source have no source recorded. A flag
+     *     created, updated, or archived with <code>TF</code> attribution is marked as managed by
+     *     Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a
+     *     400 Bad Request response. (optional)
+     * @return UnarchiveFeatureFlagOptionalParameters
+     */
+    public UnarchiveFeatureFlagOptionalParameters creationSource(
+        FeatureFlagCreationSource creationSource) {
+      this.creationSource = creationSource;
+      return this;
+    }
+  }
+
   /**
    * Unarchive a feature flag.
    *
@@ -3890,7 +4203,9 @@ public class FeatureFlagsApi {
    * @throws ApiException if fails to make API call
    */
   public FeatureFlagResponse unarchiveFeatureFlag(UUID featureFlagId) throws ApiException {
-    return unarchiveFeatureFlagWithHttpInfo(featureFlagId).getData();
+    return unarchiveFeatureFlagWithHttpInfo(
+            featureFlagId, new UnarchiveFeatureFlagOptionalParameters())
+        .getData();
   }
 
   /**
@@ -3902,7 +4217,8 @@ public class FeatureFlagsApi {
    * @return CompletableFuture&lt;FeatureFlagResponse&gt;
    */
   public CompletableFuture<FeatureFlagResponse> unarchiveFeatureFlagAsync(UUID featureFlagId) {
-    return unarchiveFeatureFlagWithHttpInfoAsync(featureFlagId)
+    return unarchiveFeatureFlagWithHttpInfoAsync(
+            featureFlagId, new UnarchiveFeatureFlagOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -3910,9 +4226,45 @@ public class FeatureFlagsApi {
   }
 
   /**
-   * Unarchives a previously archived feature flag, making it visible in the main list again.
+   * Unarchive a feature flag.
+   *
+   * <p>See {@link #unarchiveFeatureFlagWithHttpInfo}.
    *
    * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
+   * @return FeatureFlagResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FeatureFlagResponse unarchiveFeatureFlag(
+      UUID featureFlagId, UnarchiveFeatureFlagOptionalParameters parameters) throws ApiException {
+    return unarchiveFeatureFlagWithHttpInfo(featureFlagId, parameters).getData();
+  }
+
+  /**
+   * Unarchive a feature flag.
+   *
+   * <p>See {@link #unarchiveFeatureFlagWithHttpInfoAsync}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;FeatureFlagResponse&gt;
+   */
+  public CompletableFuture<FeatureFlagResponse> unarchiveFeatureFlagAsync(
+      UUID featureFlagId, UnarchiveFeatureFlagOptionalParameters parameters) {
+    return unarchiveFeatureFlagWithHttpInfoAsync(featureFlagId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Unarchives a previously archived feature flag, making it visible in the main list again. If the
+   * flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller has the
+   * Feature Flag Approvals Override permission.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;FeatureFlagResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -3926,8 +4278,8 @@ public class FeatureFlagsApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<FeatureFlagResponse> unarchiveFeatureFlagWithHttpInfo(UUID featureFlagId)
-      throws ApiException {
+  public ApiResponse<FeatureFlagResponse> unarchiveFeatureFlagWithHttpInfo(
+      UUID featureFlagId, UnarchiveFeatureFlagOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = null;
 
     // verify the required parameter 'featureFlagId' is set
@@ -3935,6 +4287,7 @@ public class FeatureFlagsApi {
       throw new ApiException(
           400, "Missing the required parameter 'featureFlagId' when calling unarchiveFeatureFlag");
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/unarchive"
@@ -3942,13 +4295,16 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.FeatureFlagsApi.unarchiveFeatureFlag",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -3970,10 +4326,11 @@ public class FeatureFlagsApi {
    * <p>See {@link #unarchiveFeatureFlagWithHttpInfo}.
    *
    * @param featureFlagId The ID of the feature flag. (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;FeatureFlagResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<FeatureFlagResponse>> unarchiveFeatureFlagWithHttpInfoAsync(
-      UUID featureFlagId) {
+      UUID featureFlagId, UnarchiveFeatureFlagOptionalParameters parameters) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'featureFlagId' is set
@@ -3985,6 +4342,7 @@ public class FeatureFlagsApi {
               "Missing the required parameter 'featureFlagId' when calling unarchiveFeatureFlag"));
       return result;
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/unarchive"
@@ -3992,7 +4350,10 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder;
     try {
@@ -4000,7 +4361,7 @@ public class FeatureFlagsApi {
           apiClient.createBuilder(
               "v2.FeatureFlagsApi.unarchiveFeatureFlag",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -4226,6 +4587,28 @@ public class FeatureFlagsApi {
         new GenericType<ListAllocationsResponse>() {});
   }
 
+  /** Manage optional parameters to updateFeatureFlag. */
+  public static class UpdateFeatureFlagOptionalParameters {
+    private FeatureFlagCreationSource creationSource;
+
+    /**
+     * Set creationSource.
+     *
+     * @param creationSource Caller-reported history attribution. When omitted, requests whose
+     *     User-Agent starts with <code>terraform-provider-datadog/</code> are attributed to <code>
+     *     TF</code>. Other requests with no explicit source have no source recorded. A flag
+     *     created, updated, or archived with <code>TF</code> attribution is marked as managed by
+     *     Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a
+     *     400 Bad Request response. (optional)
+     * @return UpdateFeatureFlagOptionalParameters
+     */
+    public UpdateFeatureFlagOptionalParameters creationSource(
+        FeatureFlagCreationSource creationSource) {
+      this.creationSource = creationSource;
+      return this;
+    }
+  }
+
   /**
    * Update a feature flag.
    *
@@ -4238,7 +4621,9 @@ public class FeatureFlagsApi {
    */
   public FeatureFlagResponse updateFeatureFlag(UUID featureFlagId, UpdateFeatureFlagRequest body)
       throws ApiException {
-    return updateFeatureFlagWithHttpInfo(featureFlagId, body).getData();
+    return updateFeatureFlagWithHttpInfo(
+            featureFlagId, body, new UpdateFeatureFlagOptionalParameters())
+        .getData();
   }
 
   /**
@@ -4252,7 +4637,48 @@ public class FeatureFlagsApi {
    */
   public CompletableFuture<FeatureFlagResponse> updateFeatureFlagAsync(
       UUID featureFlagId, UpdateFeatureFlagRequest body) {
-    return updateFeatureFlagWithHttpInfoAsync(featureFlagId, body)
+    return updateFeatureFlagWithHttpInfoAsync(
+            featureFlagId, body, new UpdateFeatureFlagOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update a feature flag.
+   *
+   * <p>See {@link #updateFeatureFlagWithHttpInfo}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return FeatureFlagResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FeatureFlagResponse updateFeatureFlag(
+      UUID featureFlagId,
+      UpdateFeatureFlagRequest body,
+      UpdateFeatureFlagOptionalParameters parameters)
+      throws ApiException {
+    return updateFeatureFlagWithHttpInfo(featureFlagId, body, parameters).getData();
+  }
+
+  /**
+   * Update a feature flag.
+   *
+   * <p>See {@link #updateFeatureFlagWithHttpInfoAsync}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;FeatureFlagResponse&gt;
+   */
+  public CompletableFuture<FeatureFlagResponse> updateFeatureFlagAsync(
+      UUID featureFlagId,
+      UpdateFeatureFlagRequest body,
+      UpdateFeatureFlagOptionalParameters parameters) {
+    return updateFeatureFlagWithHttpInfoAsync(featureFlagId, body, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -4268,8 +4694,22 @@ public class FeatureFlagsApi {
    * existing tag set (including any <code>team:</code> tag), so include every tag you want to keep,
    * not just the ones you're adding.
    *
+   * <p>When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+   * Approvals Override permission, even for a metadata-only edit. Without that permission the
+   * request returns 403.
+   *
+   * <p>Include <code>variants</code> to replace the flag's variants in the same transaction as the
+   * other changes. If the flag requires approval and a request with <code>variants</code> edits or
+   * deletes existing variants or changes <code>distribution_channel</code>, the request returns 403
+   * unless the caller has the Feature Flag Approvals Override permission. A 403 response creates no
+   * suggestion. The request returns 409 when a pending suggestion exists for a changed <code>
+   * distribution_channel</code>, or when a variant suggestion is pending and the request edits or
+   * deletes any existing variant. For non-Terraform requests, adding variants needs no approval and
+   * does not conflict with pending suggestions, the same as creating a single variant.
+   *
    * @param featureFlagId The ID of the feature flag. (required)
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;FeatureFlagResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -4280,11 +4720,15 @@ public class FeatureFlagsApi {
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<FeatureFlagResponse> updateFeatureFlagWithHttpInfo(
-      UUID featureFlagId, UpdateFeatureFlagRequest body) throws ApiException {
+      UUID featureFlagId,
+      UpdateFeatureFlagRequest body,
+      UpdateFeatureFlagOptionalParameters parameters)
+      throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'featureFlagId' is set
@@ -4298,6 +4742,7 @@ public class FeatureFlagsApi {
       throw new ApiException(
           400, "Missing the required parameter 'body' when calling updateFeatureFlag");
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}"
@@ -4305,13 +4750,16 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.FeatureFlagsApi.updateFeatureFlag",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -4334,10 +4782,13 @@ public class FeatureFlagsApi {
    *
    * @param featureFlagId The ID of the feature flag. (required)
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;FeatureFlagResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<FeatureFlagResponse>> updateFeatureFlagWithHttpInfoAsync(
-      UUID featureFlagId, UpdateFeatureFlagRequest body) {
+      UUID featureFlagId,
+      UpdateFeatureFlagRequest body,
+      UpdateFeatureFlagOptionalParameters parameters) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'featureFlagId' is set
@@ -4358,6 +4809,7 @@ public class FeatureFlagsApi {
               400, "Missing the required parameter 'body' when calling updateFeatureFlag"));
       return result;
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}"
@@ -4365,7 +4817,10 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}",
                 apiClient.escapeString(featureFlagId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder;
     try {
@@ -4373,7 +4828,7 @@ public class FeatureFlagsApi {
           apiClient.createBuilder(
               "v2.FeatureFlagsApi.updateFeatureFlag",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -4755,6 +5210,28 @@ public class FeatureFlagsApi {
         new GenericType<SavedFilterResponse>() {});
   }
 
+  /** Manage optional parameters to updateVariantForFeatureFlag. */
+  public static class UpdateVariantForFeatureFlagOptionalParameters {
+    private FeatureFlagCreationSource creationSource;
+
+    /**
+     * Set creationSource.
+     *
+     * @param creationSource Caller-reported history attribution. When omitted, requests whose
+     *     User-Agent starts with <code>terraform-provider-datadog/</code> are attributed to <code>
+     *     TF</code>. Other requests with no explicit source have no source recorded. A flag
+     *     created, updated, or archived with <code>TF</code> attribution is marked as managed by
+     *     Terraform. Values are case-sensitive. Empty, unrecognized, or repeated values return a
+     *     400 Bad Request response. (optional)
+     * @return UpdateVariantForFeatureFlagOptionalParameters
+     */
+    public UpdateVariantForFeatureFlagOptionalParameters creationSource(
+        FeatureFlagCreationSource creationSource) {
+      this.creationSource = creationSource;
+      return this;
+    }
+  }
+
   /**
    * Update a variant.
    *
@@ -4767,7 +5244,8 @@ public class FeatureFlagsApi {
    */
   public void updateVariantForFeatureFlag(
       UUID featureFlagId, UUID variantId, UpdateVariantRequest body) throws ApiException {
-    updateVariantForFeatureFlagWithHttpInfo(featureFlagId, variantId, body);
+    updateVariantForFeatureFlagWithHttpInfo(
+        featureFlagId, variantId, body, new UpdateVariantForFeatureFlagOptionalParameters());
   }
 
   /**
@@ -4782,7 +5260,51 @@ public class FeatureFlagsApi {
    */
   public CompletableFuture<Void> updateVariantForFeatureFlagAsync(
       UUID featureFlagId, UUID variantId, UpdateVariantRequest body) {
-    return updateVariantForFeatureFlagWithHttpInfoAsync(featureFlagId, variantId, body)
+    return updateVariantForFeatureFlagWithHttpInfoAsync(
+            featureFlagId, variantId, body, new UpdateVariantForFeatureFlagOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update a variant.
+   *
+   * <p>See {@link #updateVariantForFeatureFlagWithHttpInfo}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param variantId The ID of the variant. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @throws ApiException if fails to make API call
+   */
+  public void updateVariantForFeatureFlag(
+      UUID featureFlagId,
+      UUID variantId,
+      UpdateVariantRequest body,
+      UpdateVariantForFeatureFlagOptionalParameters parameters)
+      throws ApiException {
+    updateVariantForFeatureFlagWithHttpInfo(featureFlagId, variantId, body, parameters);
+  }
+
+  /**
+   * Update a variant.
+   *
+   * <p>See {@link #updateVariantForFeatureFlagWithHttpInfoAsync}.
+   *
+   * @param featureFlagId The ID of the feature flag. (required)
+   * @param variantId The ID of the variant. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> updateVariantForFeatureFlagAsync(
+      UUID featureFlagId,
+      UUID variantId,
+      UpdateVariantRequest body,
+      UpdateVariantForFeatureFlagOptionalParameters parameters) {
+    return updateVariantForFeatureFlagWithHttpInfoAsync(featureFlagId, variantId, body, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -4801,6 +5323,7 @@ public class FeatureFlagsApi {
    * @param featureFlagId The ID of the feature flag. (required)
    * @param variantId The ID of the variant. (required)
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -4816,7 +5339,11 @@ public class FeatureFlagsApi {
    *     </table>
    */
   public ApiResponse<Void> updateVariantForFeatureFlagWithHttpInfo(
-      UUID featureFlagId, UUID variantId, UpdateVariantRequest body) throws ApiException {
+      UUID featureFlagId,
+      UUID variantId,
+      UpdateVariantRequest body,
+      UpdateVariantForFeatureFlagOptionalParameters parameters)
+      throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'featureFlagId' is set
@@ -4839,6 +5366,7 @@ public class FeatureFlagsApi {
       throw new ApiException(
           400, "Missing the required parameter 'body' when calling updateVariantForFeatureFlag");
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/variants/{variant_id}"
@@ -4846,13 +5374,16 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}", apiClient.escapeString(featureFlagId.toString()))
             .replaceAll("\\{" + "variant_id" + "\\}", apiClient.escapeString(variantId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.FeatureFlagsApi.updateVariantForFeatureFlag",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"*/*"},
@@ -4876,10 +5407,14 @@ public class FeatureFlagsApi {
    * @param featureFlagId The ID of the feature flag. (required)
    * @param variantId The ID of the variant. (required)
    * @param body (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
   public CompletableFuture<ApiResponse<Void>> updateVariantForFeatureFlagWithHttpInfoAsync(
-      UUID featureFlagId, UUID variantId, UpdateVariantRequest body) {
+      UUID featureFlagId,
+      UUID variantId,
+      UpdateVariantRequest body,
+      UpdateVariantForFeatureFlagOptionalParameters parameters) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'featureFlagId' is set
@@ -4913,6 +5448,7 @@ public class FeatureFlagsApi {
               "Missing the required parameter 'body' when calling updateVariantForFeatureFlag"));
       return result;
     }
+    FeatureFlagCreationSource creationSource = parameters.creationSource;
     // create path and map variables
     String localVarPath =
         "/api/v2/feature-flags/{feature_flag_id}/variants/{variant_id}"
@@ -4920,7 +5456,10 @@ public class FeatureFlagsApi {
                 "\\{" + "feature_flag_id" + "\\}", apiClient.escapeString(featureFlagId.toString()))
             .replaceAll("\\{" + "variant_id" + "\\}", apiClient.escapeString(variantId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "creation_source", creationSource));
 
     Invocation.Builder builder;
     try {
@@ -4928,7 +5467,7 @@ public class FeatureFlagsApi {
           apiClient.createBuilder(
               "v2.FeatureFlagsApi.updateVariantForFeatureFlag",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"*/*"},

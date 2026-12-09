@@ -22,9 +22,12 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /** Attributes for updating a feature flag. */
 @JsonPropertyOrder({
   UpdateFeatureFlagAttributes.JSON_PROPERTY_DESCRIPTION,
+  UpdateFeatureFlagAttributes.JSON_PROPERTY_DISTRIBUTION_CHANNEL,
   UpdateFeatureFlagAttributes.JSON_PROPERTY_JSON_SCHEMA,
   UpdateFeatureFlagAttributes.JSON_PROPERTY_NAME,
-  UpdateFeatureFlagAttributes.JSON_PROPERTY_TAGS
+  UpdateFeatureFlagAttributes.JSON_PROPERTY_REQUIRE_APPROVAL,
+  UpdateFeatureFlagAttributes.JSON_PROPERTY_TAGS,
+  UpdateFeatureFlagAttributes.JSON_PROPERTY_VARIANTS
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -33,14 +36,23 @@ public class UpdateFeatureFlagAttributes {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
 
+  public static final String JSON_PROPERTY_DISTRIBUTION_CHANNEL = "distribution_channel";
+  private FeatureFlagDistributionChannel distributionChannel;
+
   public static final String JSON_PROPERTY_JSON_SCHEMA = "json_schema";
   private JsonNullable<String> jsonSchema = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
 
+  public static final String JSON_PROPERTY_REQUIRE_APPROVAL = "require_approval";
+  private Boolean requireApproval;
+
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = null;
+
+  public static final String JSON_PROPERTY_VARIANTS = "variants";
+  private List<CreateVariant> variants = null;
 
   public UpdateFeatureFlagAttributes description(String description) {
     this.description = description;
@@ -61,6 +73,32 @@ public class UpdateFeatureFlagAttributes {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public UpdateFeatureFlagAttributes distributionChannel(
+      FeatureFlagDistributionChannel distributionChannel) {
+    this.distributionChannel = distributionChannel;
+    this.unparsed |= !distributionChannel.isValid();
+    return this;
+  }
+
+  /**
+   * The distribution channel for the feature flag.
+   *
+   * @return distributionChannel
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DISTRIBUTION_CHANNEL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public FeatureFlagDistributionChannel getDistributionChannel() {
+    return distributionChannel;
+  }
+
+  public void setDistributionChannel(FeatureFlagDistributionChannel distributionChannel) {
+    if (!distributionChannel.isValid()) {
+      this.unparsed = true;
+    }
+    this.distributionChannel = distributionChannel;
   }
 
   public UpdateFeatureFlagAttributes jsonSchema(String jsonSchema) {
@@ -115,6 +153,28 @@ public class UpdateFeatureFlagAttributes {
     this.name = name;
   }
 
+  public UpdateFeatureFlagAttributes requireApproval(Boolean requireApproval) {
+    this.requireApproval = requireApproval;
+    return this;
+  }
+
+  /**
+   * Whether changes to this feature flag require approval. Setting it to <code>false</code>
+   * requires the Feature Flag Approvals Override permission.
+   *
+   * @return requireApproval
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_REQUIRE_APPROVAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getRequireApproval() {
+    return requireApproval;
+  }
+
+  public void setRequireApproval(Boolean requireApproval) {
+    this.requireApproval = requireApproval;
+  }
+
   public UpdateFeatureFlagAttributes tags(List<String> tags) {
     this.tags = tags;
     return this;
@@ -144,6 +204,51 @@ public class UpdateFeatureFlagAttributes {
 
   public void setTags(List<String> tags) {
     this.tags = tags;
+  }
+
+  public UpdateFeatureFlagAttributes variants(List<CreateVariant> variants) {
+    this.variants = variants;
+    if (variants != null) {
+      for (CreateVariant item : variants) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public UpdateFeatureFlagAttributes addVariantsItem(CreateVariant variantsItem) {
+    if (this.variants == null) {
+      this.variants = new ArrayList<>();
+    }
+    this.variants.add(variantsItem);
+    this.unparsed |= variantsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * The complete set of variants of the feature flag. Omit it to leave variants unchanged. Variants
+   * are matched by <code>key</code>: stored variants missing from the array are deleted, new keys
+   * are created, and existing variants keep their IDs. Moving a name from one surviving variant to
+   * another surviving variant in one request (such as swapping or chaining renames) is not
+   * supported and returns 409; names freed by variants omitted from the array can be reused in the
+   * same request. Must contain at least one variant.
+   *
+   * @return variants
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_VARIANTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CreateVariant> getVariants() {
+    return variants;
+  }
+
+  public void setVariants(List<CreateVariant> variants) {
+    this.variants = variants;
+    if (variants != null) {
+      for (CreateVariant item : variants) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   /**
@@ -203,16 +308,27 @@ public class UpdateFeatureFlagAttributes {
     }
     UpdateFeatureFlagAttributes updateFeatureFlagAttributes = (UpdateFeatureFlagAttributes) o;
     return Objects.equals(this.description, updateFeatureFlagAttributes.description)
+        && Objects.equals(this.distributionChannel, updateFeatureFlagAttributes.distributionChannel)
         && Objects.equals(this.jsonSchema, updateFeatureFlagAttributes.jsonSchema)
         && Objects.equals(this.name, updateFeatureFlagAttributes.name)
+        && Objects.equals(this.requireApproval, updateFeatureFlagAttributes.requireApproval)
         && Objects.equals(this.tags, updateFeatureFlagAttributes.tags)
+        && Objects.equals(this.variants, updateFeatureFlagAttributes.variants)
         && Objects.equals(
             this.additionalProperties, updateFeatureFlagAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, jsonSchema, name, tags, additionalProperties);
+    return Objects.hash(
+        description,
+        distributionChannel,
+        jsonSchema,
+        name,
+        requireApproval,
+        tags,
+        variants,
+        additionalProperties);
   }
 
   @Override
@@ -220,9 +336,14 @@ public class UpdateFeatureFlagAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateFeatureFlagAttributes {\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    distributionChannel: ")
+        .append(toIndentedString(distributionChannel))
+        .append("\n");
     sb.append("    jsonSchema: ").append(toIndentedString(jsonSchema)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    requireApproval: ").append(toIndentedString(requireApproval)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    variants: ").append(toIndentedString(variants)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
