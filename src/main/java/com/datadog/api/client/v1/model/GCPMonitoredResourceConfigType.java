@@ -24,12 +24,22 @@ import java.util.Set;
 public class GCPMonitoredResourceConfigType extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("cloud_function", "cloud_run_revision", "gce_instance"));
+      new HashSet<String>(
+          Arrays.asList(
+              "cloud_function",
+              "cloud_run_job",
+              "cloud_run_revision",
+              "cloud_run_worker_pool",
+              "gce_instance"));
 
   public static final GCPMonitoredResourceConfigType CLOUD_FUNCTION =
       new GCPMonitoredResourceConfigType("cloud_function");
+  public static final GCPMonitoredResourceConfigType CLOUD_RUN_JOB =
+      new GCPMonitoredResourceConfigType("cloud_run_job");
   public static final GCPMonitoredResourceConfigType CLOUD_RUN_REVISION =
       new GCPMonitoredResourceConfigType("cloud_run_revision");
+  public static final GCPMonitoredResourceConfigType CLOUD_RUN_WORKER_POOL =
+      new GCPMonitoredResourceConfigType("cloud_run_worker_pool");
   public static final GCPMonitoredResourceConfigType GCE_INSTANCE =
       new GCPMonitoredResourceConfigType("gce_instance");
 
