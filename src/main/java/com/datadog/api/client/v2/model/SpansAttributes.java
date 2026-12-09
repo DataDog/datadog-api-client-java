@@ -137,7 +137,9 @@ public class SpansAttributes {
   }
 
   /**
-   * JSON object of custom spans data.
+   * JSON object of custom spans data. When the span carries error details, they are under <code>
+   * custom.error</code>. These may include <code>message</code>, <code>type</code>, <code>stack
+   * </code>, and <code>handling_stack</code>, depending on the tracing library and the span.
    *
    * @return custom
    */

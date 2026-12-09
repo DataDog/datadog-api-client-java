@@ -18,7 +18,12 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Sort parameters when querying spans. */
+/**
+ * Sort parameters when querying spans. The default is <code>-timestamp</code> (newest first). With
+ * <code>timestamp</code>, results start at <code>filter.from</code>, so one page may not reach the
+ * end of the time range. Spans are ordered by their end time (<code>end_timestamp</code>), the same
+ * time that <code>filter.from</code> and <code>filter.to</code> apply to.
+ */
 @JsonSerialize(using = SpansSort.SpansSortSerializer.class)
 public class SpansSort extends ModelEnum<String> {
 
