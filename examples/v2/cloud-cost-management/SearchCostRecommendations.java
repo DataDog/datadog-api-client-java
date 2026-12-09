@@ -10,6 +10,7 @@ import com.datadog.api.client.v2.model.RecommendationsFilterRequestDataAttribute
 import com.datadog.api.client.v2.model.RecommendationsFilterRequestDataType;
 import com.datadog.api.client.v2.model.RecommendationsFilterRequestScope;
 import com.datadog.api.client.v2.model.RecommendationsFilterRequestSortItems;
+import java.util.Arrays;
 import java.util.Collections;
 
 public class Example {
@@ -25,7 +26,7 @@ public class Example {
                 new RecommendationsFilterRequestData()
                     .attributes(
                         new RecommendationsFilterRequestDataAttributes()
-                            .extraFields(Collections.singletonList("tags.env"))
+                            .projection(Arrays.asList("@recommender.id", "env"))
                             .scope(RecommendationsFilterRequestScope.CCM)
                             .sort(
                                 Collections.singletonList(

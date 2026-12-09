@@ -46,7 +46,8 @@ public class RecommendationsFilterRequestSortItems {
   }
 
   /**
-   * Field to sort by (for example, <code>@potential_daily_savings</code>).
+   * Field to sort by (for example, <code>@potential_daily_savings</code>, or <code>timestamp</code>
+   * to order rows by generation).
    *
    * @return expression
    */

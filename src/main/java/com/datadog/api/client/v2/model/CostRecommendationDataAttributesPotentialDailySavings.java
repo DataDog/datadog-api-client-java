@@ -16,7 +16,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Estimated daily savings if the recommendation is applied. */
+/**
+ * Estimated daily savings if the recommendation is applied, the same amount as the <code>
+ * @potential_daily_savings</code> attribute. Multiply by 30 for a monthly amount or by 365 for a
+ * yearly amount. For the amount in the currency of the cloud bill, add <code>
+ * @potential_daily_savings_details.bill.*</code> to the search <code>projection</code>.
+ */
 @JsonPropertyOrder({
   CostRecommendationDataAttributesPotentialDailySavings.JSON_PROPERTY_AMOUNT,
   CostRecommendationDataAttributesPotentialDailySavings.JSON_PROPERTY_CURRENCY
@@ -58,7 +63,9 @@ public class CostRecommendationDataAttributesPotentialDailySavings {
   }
 
   /**
-   * ISO 4217 currency code for the savings amount.
+   * ISO 4217 currency code for the amount, the organization's Cloud Cost Management display
+   * currency (the <code>@potential_daily_savings_currency</code> attribute). It is the same
+   * currency as <code>daily_cost</code>.
    *
    * @return currency
    */

@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -20,21 +21,41 @@ import java.util.Objects;
 
 /** Attributes describing a single cost recommendation. */
 @JsonPropertyOrder({
+  CostRecommendationDataAttributes.JSON_PROPERTY_CLOUD_PROVIDER,
+  CostRecommendationDataAttributes.JSON_PROPERTY_CUSTOM,
+  CostRecommendationDataAttributes.JSON_PROPERTY_DAILY_COST,
   CostRecommendationDataAttributes.JSON_PROPERTY_DD_RESOURCE_KEY,
+  CostRecommendationDataAttributes.JSON_PROPERTY_EFFORT,
   CostRecommendationDataAttributes.JSON_PROPERTY_EXTRA_FIELDS,
   CostRecommendationDataAttributes.JSON_PROPERTY_POTENTIAL_DAILY_SAVINGS,
   CostRecommendationDataAttributes.JSON_PROPERTY_RECOMMENDATION_TYPE,
   CostRecommendationDataAttributes.JSON_PROPERTY_RECOMMENDER_ID,
   CostRecommendationDataAttributes.JSON_PROPERTY_RESOURCE_ID,
   CostRecommendationDataAttributes.JSON_PROPERTY_RESOURCE_TYPE,
-  CostRecommendationDataAttributes.JSON_PROPERTY_TAGS
+  CostRecommendationDataAttributes.JSON_PROPERTY_RISK,
+  CostRecommendationDataAttributes.JSON_PROPERTY_STATUS,
+  CostRecommendationDataAttributes.JSON_PROPERTY_TAG,
+  CostRecommendationDataAttributes.JSON_PROPERTY_TAGS,
+  CostRecommendationDataAttributes.JSON_PROPERTY_TIMESTAMP
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CostRecommendationDataAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CLOUD_PROVIDER = "cloud_provider";
+  private String cloudProvider;
+
+  public static final String JSON_PROPERTY_CUSTOM = "custom";
+  private Map<String, Object> custom = null;
+
+  public static final String JSON_PROPERTY_DAILY_COST = "daily_cost";
+  private CostRecommendationDataAttributesDailyCost dailyCost;
+
   public static final String JSON_PROPERTY_DD_RESOURCE_KEY = "dd_resource_key";
   private String ddResourceKey;
+
+  public static final String JSON_PROPERTY_EFFORT = "effort";
+  private String effort;
 
   public static final String JSON_PROPERTY_EXTRA_FIELDS = "extra_fields";
   private List<CostRecommendationExtraField> extraFields = null;
@@ -54,8 +75,100 @@ public class CostRecommendationDataAttributes {
   public static final String JSON_PROPERTY_RESOURCE_TYPE = "resource_type";
   private String resourceType;
 
+  public static final String JSON_PROPERTY_RISK = "risk";
+  private String risk;
+
+  public static final String JSON_PROPERTY_STATUS = "status";
+  private String status;
+
+  public static final String JSON_PROPERTY_TAG = "tag";
+  private Map<String, List<String>> tag = null;
+
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = null;
+
+  public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
+  private OffsetDateTime timestamp;
+
+  public CostRecommendationDataAttributes cloudProvider(String cloudProvider) {
+    this.cloudProvider = cloudProvider;
+    return this;
+  }
+
+  /**
+   * Cloud provider of the resource, the same value as the <code>@cloud_provider</code> attribute.
+   *
+   * @return cloudProvider
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CLOUD_PROVIDER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getCloudProvider() {
+    return cloudProvider;
+  }
+
+  public void setCloudProvider(String cloudProvider) {
+    this.cloudProvider = cloudProvider;
+  }
+
+  public CostRecommendationDataAttributes custom(Map<String, Object> custom) {
+    this.custom = custom;
+    return this;
+  }
+
+  public CostRecommendationDataAttributes putCustomItem(String key, Object customItem) {
+    if (this.custom == null) {
+      this.custom = new HashMap<>();
+    }
+    this.custom.put(key, customItem);
+    return this;
+  }
+
+  /**
+   * The parts of the recommendation's attributes selected by the request's <code>@</code> <code>
+   * projection</code> paths, with the event's structure and JSON types: <code>custom.a.b</code>
+   * holds the attribute <code>@a.b</code>. Present only when the request has <code>projection
+   * </code> and a path matched.
+   *
+   * @return custom
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CUSTOM)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, Object> getCustom() {
+    return custom;
+  }
+
+  public void setCustom(Map<String, Object> custom) {
+    this.custom = custom;
+  }
+
+  public CostRecommendationDataAttributes dailyCost(
+      CostRecommendationDataAttributesDailyCost dailyCost) {
+    this.dailyCost = dailyCost;
+    this.unparsed |= dailyCost.unparsed;
+    return this;
+  }
+
+  /**
+   * Current daily cost of the resource, the same amount as the <code>@daily_cost</code> attribute.
+   * Multiply by 30 for a monthly amount or by 365 for a yearly amount.
+   *
+   * @return dailyCost
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DAILY_COST)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public CostRecommendationDataAttributesDailyCost getDailyCost() {
+    return dailyCost;
+  }
+
+  public void setDailyCost(CostRecommendationDataAttributesDailyCost dailyCost) {
+    this.dailyCost = dailyCost;
+    if (dailyCost != null) {
+      this.unparsed |= dailyCost.unparsed;
+    }
+  }
 
   public CostRecommendationDataAttributes ddResourceKey(String ddResourceKey) {
     this.ddResourceKey = ddResourceKey;
@@ -76,6 +189,29 @@ public class CostRecommendationDataAttributes {
 
   public void setDdResourceKey(String ddResourceKey) {
     this.ddResourceKey = ddResourceKey;
+  }
+
+  public CostRecommendationDataAttributes effort(String effort) {
+    this.effort = effort;
+    return this;
+  }
+
+  /**
+   * Effort to apply the recommendation (<code>low</code>, <code>medium</code>, or <code>high</code>
+   * ), the same value as the <code>@effort</code> attribute. Sort by <code>@effort_ordinal</code>
+   * to order by effort.
+   *
+   * @return effort
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EFFORT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getEffort() {
+    return effort;
+  }
+
+  public void setEffort(String effort) {
+    this.effort = effort;
   }
 
   public CostRecommendationDataAttributes extraFields(
@@ -100,10 +236,13 @@ public class CostRecommendationDataAttributes {
   }
 
   /**
-   * Selected recommendation fields. Omitted when no requested fields match.
+   * Selected recommendation fields. Omitted when no requested fields match. Deprecated: use <code>
+   * projection</code> and the <code>custom</code> attribute instead.
    *
    * @return extraFields
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_EXTRA_FIELDS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -111,6 +250,7 @@ public class CostRecommendationDataAttributes {
     return extraFields;
   }
 
+  @Deprecated
   public void setExtraFields(List<CostRecommendationExtraField> extraFields) {
     this.extraFields = extraFields;
     if (extraFields != null) {
@@ -128,7 +268,10 @@ public class CostRecommendationDataAttributes {
   }
 
   /**
-   * Estimated daily savings if the recommendation is applied.
+   * Estimated daily savings if the recommendation is applied, the same amount as the <code>
+   * @potential_daily_savings</code> attribute. Multiply by 30 for a monthly amount or by 365 for a
+   * yearly amount. For the amount in the currency of the cloud bill, add <code>
+   * @potential_daily_savings_details.bill.*</code> to the search <code>projection</code>.
    *
    * @return potentialDailySavings
    */
@@ -232,6 +375,86 @@ public class CostRecommendationDataAttributes {
     this.resourceType = resourceType;
   }
 
+  public CostRecommendationDataAttributes risk(String risk) {
+    this.risk = risk;
+    return this;
+  }
+
+  /**
+   * Risk of applying the recommendation (<code>low</code>, <code>medium</code>, or <code>high
+   * </code>), the same value as the <code>@risk</code> attribute. Sort by <code>@risk_ordinal
+   * </code> to order by risk.
+   *
+   * @return risk
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RISK)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRisk() {
+    return risk;
+  }
+
+  public void setRisk(String risk) {
+    this.risk = risk;
+  }
+
+  public CostRecommendationDataAttributes status(String status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * Status of the recommendation (for example, <code>Open</code>, <code>In Progress</code>, <code>
+   * Completed</code>, or <code>Dismissed</code>). When the time range holds only the latest
+   * generation, this is the live status, including dismissals and work item changes made in the
+   * last few minutes; the <code>@status</code> attribute can lag behind it by up to about 3
+   * minutes. Otherwise, for any range that includes an older generation (even one alone), it is the
+   * status stored with the row, the same value as <code>@status</code>.
+   *
+   * @return status
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public CostRecommendationDataAttributes tag(Map<String, List<String>> tag) {
+    this.tag = tag;
+    return this;
+  }
+
+  public CostRecommendationDataAttributes putTagItem(String key, List<String> tagItem) {
+    if (this.tag == null) {
+      this.tag = new HashMap<>();
+    }
+    this.tag.put(key, tagItem);
+    return this;
+  }
+
+  /**
+   * The tags selected by the request's bare <code>projection</code> paths, by tag key: <code>
+   * tag.env</code> holds the values of the tag <code>env</code>. Present only when the request has
+   * <code>projection</code> and a tag matched.
+   *
+   * @return tag
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TAG)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, List<String>> getTag() {
+    return tag;
+  }
+
+  public void setTag(Map<String, List<String>> tag) {
+    this.tag = tag;
+  }
+
   public CostRecommendationDataAttributes tags(List<String> tags) {
     this.tags = tags;
     return this;
@@ -259,6 +482,28 @@ public class CostRecommendationDataAttributes {
 
   public void setTags(List<String> tags) {
     this.tags = tags;
+  }
+
+  public CostRecommendationDataAttributes timestamp(OffsetDateTime timestamp) {
+    this.timestamp = timestamp;
+    return this;
+  }
+
+  /**
+   * Time of the generation this row comes from. Recommendations are generated once a day, so a
+   * request over several days returns one row per recommendation per generation.
+   *
+   * @return timestamp
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OffsetDateTime getTimestamp() {
+    return timestamp;
+  }
+
+  public void setTimestamp(OffsetDateTime timestamp) {
+    this.timestamp = timestamp;
   }
 
   /**
@@ -318,7 +563,11 @@ public class CostRecommendationDataAttributes {
     }
     CostRecommendationDataAttributes costRecommendationDataAttributes =
         (CostRecommendationDataAttributes) o;
-    return Objects.equals(this.ddResourceKey, costRecommendationDataAttributes.ddResourceKey)
+    return Objects.equals(this.cloudProvider, costRecommendationDataAttributes.cloudProvider)
+        && Objects.equals(this.custom, costRecommendationDataAttributes.custom)
+        && Objects.equals(this.dailyCost, costRecommendationDataAttributes.dailyCost)
+        && Objects.equals(this.ddResourceKey, costRecommendationDataAttributes.ddResourceKey)
+        && Objects.equals(this.effort, costRecommendationDataAttributes.effort)
         && Objects.equals(this.extraFields, costRecommendationDataAttributes.extraFields)
         && Objects.equals(
             this.potentialDailySavings, costRecommendationDataAttributes.potentialDailySavings)
@@ -327,7 +576,11 @@ public class CostRecommendationDataAttributes {
         && Objects.equals(this.recommenderId, costRecommendationDataAttributes.recommenderId)
         && Objects.equals(this.resourceId, costRecommendationDataAttributes.resourceId)
         && Objects.equals(this.resourceType, costRecommendationDataAttributes.resourceType)
+        && Objects.equals(this.risk, costRecommendationDataAttributes.risk)
+        && Objects.equals(this.status, costRecommendationDataAttributes.status)
+        && Objects.equals(this.tag, costRecommendationDataAttributes.tag)
         && Objects.equals(this.tags, costRecommendationDataAttributes.tags)
+        && Objects.equals(this.timestamp, costRecommendationDataAttributes.timestamp)
         && Objects.equals(
             this.additionalProperties, costRecommendationDataAttributes.additionalProperties);
   }
@@ -335,14 +588,22 @@ public class CostRecommendationDataAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
+        cloudProvider,
+        custom,
+        dailyCost,
         ddResourceKey,
+        effort,
         extraFields,
         potentialDailySavings,
         recommendationType,
         recommenderId,
         resourceId,
         resourceType,
+        risk,
+        status,
+        tag,
         tags,
+        timestamp,
         additionalProperties);
   }
 
@@ -350,7 +611,11 @@ public class CostRecommendationDataAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CostRecommendationDataAttributes {\n");
+    sb.append("    cloudProvider: ").append(toIndentedString(cloudProvider)).append("\n");
+    sb.append("    custom: ").append(toIndentedString(custom)).append("\n");
+    sb.append("    dailyCost: ").append(toIndentedString(dailyCost)).append("\n");
     sb.append("    ddResourceKey: ").append(toIndentedString(ddResourceKey)).append("\n");
+    sb.append("    effort: ").append(toIndentedString(effort)).append("\n");
     sb.append("    extraFields: ").append(toIndentedString(extraFields)).append("\n");
     sb.append("    potentialDailySavings: ")
         .append(toIndentedString(potentialDailySavings))
@@ -359,7 +624,11 @@ public class CostRecommendationDataAttributes {
     sb.append("    recommenderId: ").append(toIndentedString(recommenderId)).append("\n");
     sb.append("    resourceId: ").append(toIndentedString(resourceId)).append("\n");
     sb.append("    resourceType: ").append(toIndentedString(resourceType)).append("\n");
+    sb.append("    risk: ").append(toIndentedString(risk)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    timestamp: ").append(toIndentedString(timestamp)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
