@@ -108,7 +108,8 @@ public class TeamAttributes {
   }
 
   /**
-   * Unicode representation of the avatar for the team, limited to a single grapheme
+   * Unicode representation of the avatar for the team, limited to a single grapheme of at most 64
+   * bytes.
    *
    * @return avatar
    */
@@ -139,7 +140,7 @@ public class TeamAttributes {
   }
 
   /**
-   * Banner selection for the team
+   * Banner selection for the team minimum: 0 maximum: 15
    *
    * @return banner
    */
@@ -222,7 +223,7 @@ public class TeamAttributes {
   }
 
   /**
-   * The team's identifier
+   * The team's identifier. Limited to 195 bytes.
    *
    * @return handle
    */
@@ -280,7 +281,8 @@ public class TeamAttributes {
   }
 
   /**
-   * Collection of hidden modules for the team
+   * Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are
+   * allowed.
    *
    * @return hiddenModules
    */
@@ -377,7 +379,7 @@ public class TeamAttributes {
   }
 
   /**
-   * The name of the team
+   * The name of the team. Can't be blank.
    *
    * @return name
    */
@@ -465,7 +467,8 @@ public class TeamAttributes {
   }
 
   /**
-   * Collection of visible modules for the team
+   * Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are
+   * allowed.
    *
    * @return visibleModules
    */
