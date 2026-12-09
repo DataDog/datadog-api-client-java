@@ -3,6 +3,7 @@ package com.datadog.api.client.v2.api;
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
+import com.datadog.api.client.PaginationIterable;
 import com.datadog.api.client.Pair;
 import com.datadog.api.client.v2.model.AccountFiltersPatchRequest;
 import com.datadog.api.client.v2.model.AccountFiltersResponse;
@@ -39,6 +40,7 @@ import com.datadog.api.client.v2.model.CostCurrencyResponse;
 import com.datadog.api.client.v2.model.CostMetricsResponse;
 import com.datadog.api.client.v2.model.CostOrchestratorsResponse;
 import com.datadog.api.client.v2.model.CostRecommendationArray;
+import com.datadog.api.client.v2.model.CostRecommendationData;
 import com.datadog.api.client.v2.model.CostTagDescriptionResponse;
 import com.datadog.api.client.v2.model.CostTagDescriptionUpsertRequest;
 import com.datadog.api.client.v2.model.CostTagDescriptionsResponse;
@@ -83,6 +85,7 @@ import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -11525,7 +11528,100 @@ public class CloudCostManagementApi {
   }
 
   /**
+   * Search cost recommendations.
+   *
+   * <p>See {@link #searchCostRecommendationsWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return PaginationIterable&lt;CostRecommendationData&gt;
+   */
+  public PaginationIterable<CostRecommendationData> searchCostRecommendationsWithPagination(
+      RecommendationsFilterRequest body) {
+    SearchCostRecommendationsOptionalParameters parameters =
+        new SearchCostRecommendationsOptionalParameters();
+    return searchCostRecommendationsWithPagination(body, parameters);
+  }
+
+  /**
+   * Search cost recommendations.
+   *
+   * <p>See {@link #searchCostRecommendationsWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CostRecommendationArray
+   */
+  public PaginationIterable<CostRecommendationData> searchCostRecommendationsWithPagination(
+      RecommendationsFilterRequest body, SearchCostRecommendationsOptionalParameters parameters) {
+    String resultsPath = "getData";
+    String valueGetterPath = "getMeta.getPage.getNextPageToken";
+    String valueSetterPath = "pageToken";
+    Boolean valueSetterParamOptional = true;
+    Integer limit;
+
+    if (parameters.pageSize == null) {
+      limit = 50;
+      parameters.pageSize(limit);
+    } else {
+      limit = parameters.pageSize;
+    }
+
+    LinkedHashMap<String, Object> args = new LinkedHashMap<String, Object>();
+    args.put("body", body);
+    args.put("optionalParams", parameters);
+
+    PaginationIterable iterator =
+        new PaginationIterable(
+            this,
+            "searchCostRecommendations",
+            resultsPath,
+            valueGetterPath,
+            valueSetterPath,
+            valueSetterParamOptional,
+            true,
+            true,
+            limit,
+            args,
+            0);
+
+    return iterator;
+  }
+
+  /**
    * List cost recommendations matching a filter, with pagination and sorting.
+   *
+   * <p>Recommendations are generated once a day for each organization. Each run, called a
+   * generation, is a complete snapshot of the organization's recommendations, and all of its events
+   * carry the time of the run. The request reads the events with <code>from</code> &lt;= timestamp
+   * &lt; <code>to</code> (returned in <code>meta.window</code>). Any 24-hour range holds exactly
+   * one generation, so the default range, the last 24 hours, returns the current recommendations. A
+   * longer range returns every generation in it: each recommendation appears once per generation,
+   * and each row's <code>timestamp</code> is the time of its generation. For example, to get a
+   * resource's recommendation history, filter on <code>@dd_resource_key:&lt;key&gt;</code>, set
+   * <code>from</code> to <code>now-30d</code>, and sort by <code>timestamp</code> in ascending
+   * order. Leave out <code>from</code> and <code>to</code> to get only the current recommendations.
+   *
+   * <p>In <code>filter</code>, <code>sort</code>, and <code>projection</code>, <code>@a.b</code>
+   * refers to the recommendation attribute <code>a.b</code>, which <code>projection</code> returns
+   * in <code>custom.a.b</code>, and a bare <code>a</code> refers to the tag <code>a</code>, which
+   * <code>projection</code> returns in <code>tag.a</code>.
+   *
+   * <p>Savings and costs are daily amounts in the organization's Cloud Cost Management display
+   * currency, the same amounts as the <code>@potential_daily_savings</code> and <code>@daily_cost
+   * </code> attributes. Multiply them by 30 for a monthly amount or by 365 for a yearly amount.
+   *
+   * <p>Status is live when the time range holds only the latest generation, as the default range
+   * does: the <code>status</code> attribute, <code>view</code>, and a projected <code>@status
+   * </code> include dismissals and work item changes made in the last few minutes, which the <code>
+   * @status</code> attribute can take up to about 3 minutes to reflect. Otherwise, for any range
+   * that includes an older generation (even one alone), every row, including those of the latest
+   * generation, is returned as stored: <code>status</code>, a projected <code>@status</code>, and
+   * <code>view</code> use the stored status.
+   *
+   * <p>To get the next page, send the same request with <code>page[token]</code> set to <code>
+   * meta.page.next_page_token</code>. With absolute <code>from</code> and <code>to</code>, the
+   * pages are stable. Without them, or with relative times such as <code>now-7d</code>, the time
+   * range moves with the current time, so a paging loop that runs while a generation enters or
+   * leaves the range can skip or repeat rows.
    *
    * @param body (required)
    * @param parameters Optional parameters for the request.
