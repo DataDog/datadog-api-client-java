@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Attributes of a batch migration resource. */
 @JsonPropertyOrder({
@@ -29,6 +30,7 @@ import java.util.UUID;
   SecurityMonitoringBatchMigrationResourceAttributes.JSON_PROPERTY_INPUT_TYPE,
   SecurityMonitoringBatchMigrationResourceAttributes.JSON_PROPERTY_LAST_UPDATED_AT,
   SecurityMonitoringBatchMigrationResourceAttributes.JSON_PROPERTY_LAST_UPDATED_BY,
+  SecurityMonitoringBatchMigrationResourceAttributes.JSON_PROPERTY_LOG_COVERAGE,
   SecurityMonitoringBatchMigrationResourceAttributes.JSON_PROPERTY_NAME,
   SecurityMonitoringBatchMigrationResourceAttributes.JSON_PROPERTY_OUTPUT,
   SecurityMonitoringBatchMigrationResourceAttributes.JSON_PROPERTY_OUTPUT_TYPE,
@@ -62,6 +64,10 @@ public class SecurityMonitoringBatchMigrationResourceAttributes {
 
   public static final String JSON_PROPERTY_LAST_UPDATED_BY = "lastUpdatedBy";
   private String lastUpdatedBy;
+
+  public static final String JSON_PROPERTY_LOG_COVERAGE = "logCoverage";
+  private JsonNullable<SecurityMonitoringBatchMigrationResourceLogCoverage> logCoverage =
+      JsonNullable.<SecurityMonitoringBatchMigrationResourceLogCoverage>undefined();
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -281,6 +287,42 @@ public class SecurityMonitoringBatchMigrationResourceAttributes {
     this.lastUpdatedBy = lastUpdatedBy;
   }
 
+  public SecurityMonitoringBatchMigrationResourceAttributes logCoverage(
+      SecurityMonitoringBatchMigrationResourceLogCoverage logCoverage) {
+    this.logCoverage =
+        JsonNullable.<SecurityMonitoringBatchMigrationResourceLogCoverage>of(logCoverage);
+    return this;
+  }
+
+  /**
+   * How many of the logs the translated rule matches are analyzed by Cloud SIEM.
+   *
+   * @return logCoverage
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public SecurityMonitoringBatchMigrationResourceLogCoverage getLogCoverage() {
+    return logCoverage.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LOG_COVERAGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<SecurityMonitoringBatchMigrationResourceLogCoverage>
+      getLogCoverage_JsonNullable() {
+    return logCoverage;
+  }
+
+  @JsonProperty(JSON_PROPERTY_LOG_COVERAGE)
+  public void setLogCoverage_JsonNullable(
+      JsonNullable<SecurityMonitoringBatchMigrationResourceLogCoverage> logCoverage) {
+    this.logCoverage = logCoverage;
+  }
+
+  public void setLogCoverage(SecurityMonitoringBatchMigrationResourceLogCoverage logCoverage) {
+    this.logCoverage =
+        JsonNullable.<SecurityMonitoringBatchMigrationResourceLogCoverage>of(logCoverage);
+  }
+
   public SecurityMonitoringBatchMigrationResourceAttributes name(String name) {
     this.name = name;
     return this;
@@ -476,6 +518,8 @@ public class SecurityMonitoringBatchMigrationResourceAttributes {
             this.lastUpdatedAt, securityMonitoringBatchMigrationResourceAttributes.lastUpdatedAt)
         && Objects.equals(
             this.lastUpdatedBy, securityMonitoringBatchMigrationResourceAttributes.lastUpdatedBy)
+        && Objects.equals(
+            this.logCoverage, securityMonitoringBatchMigrationResourceAttributes.logCoverage)
         && Objects.equals(this.name, securityMonitoringBatchMigrationResourceAttributes.name)
         && Objects.equals(this.output, securityMonitoringBatchMigrationResourceAttributes.output)
         && Objects.equals(
@@ -498,6 +542,7 @@ public class SecurityMonitoringBatchMigrationResourceAttributes {
         inputType,
         lastUpdatedAt,
         lastUpdatedBy,
+        logCoverage,
         name,
         output,
         outputType,
@@ -518,6 +563,7 @@ public class SecurityMonitoringBatchMigrationResourceAttributes {
     sb.append("    inputType: ").append(toIndentedString(inputType)).append("\n");
     sb.append("    lastUpdatedAt: ").append(toIndentedString(lastUpdatedAt)).append("\n");
     sb.append("    lastUpdatedBy: ").append(toIndentedString(lastUpdatedBy)).append("\n");
+    sb.append("    logCoverage: ").append(toIndentedString(logCoverage)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
     sb.append("    outputType: ").append(toIndentedString(outputType)).append("\n");
