@@ -42,7 +42,9 @@ public class SpansQueryFilter {
 
   /**
    * The minimum time for the requested spans, supports date-time ISO8601, date math, and regular
-   * timestamps (milliseconds).
+   * timestamps (milliseconds). Pass a string, such as <code>"now-15m"</code> or an ISO8601
+   * timestamp. In JavaScript, use <code>startDate.toISOString()</code> to convert the start <code>
+   * Date</code> to a string before passing it.
    *
    * @return from
    */
@@ -96,7 +98,9 @@ public class SpansQueryFilter {
 
   /**
    * The maximum time for the requested spans, supports date-time ISO8601, date math, and regular
-   * timestamps (milliseconds).
+   * timestamps (milliseconds). Pass a string, such as <code>"now"</code> or an ISO8601 timestamp.
+   * In JavaScript, use <code>endDate.toISOString()</code> to convert the end <code>Date</code> to a
+   * string before passing it.
    *
    * @return to
    */
