@@ -293,8 +293,10 @@ public class ObservabilityPipelineCrowdStrikeFdrSource {
 
   /**
    * Number of seconds a received SQS message is hidden from other consumers. Set it higher than the
-   * time needed to download and process the largest FDR file. Defaults to 300. minimum: 0 maximum:
-   * 43200
+   * time needed to download and process the largest FDR file. <code>0</code> makes a message
+   * visible to other consumers right away, which can cause duplicate logs. Defaults to <code>600
+   * </code> (10 minutes) for Worker version 2.27.0 and later, and <code>300</code> (5 minutes) for
+   * earlier supported versions. minimum: 0 maximum: 43200
    *
    * @return visibilityTimeoutSecs
    */
