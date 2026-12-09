@@ -1070,11 +1070,6 @@ public class ApiClient {
           put("v2.getLLMObsCustomEvalConfig", false);
           put("v2.listLLMObsCustomEvalConfigs", false);
           put("v2.updateLLMObsCustomEvalConfig", false);
-          put("v2.createExecutionPolicy", false);
-          put("v2.deleteExecutionPolicy", false);
-          put("v2.getExecutionPolicy", false);
-          put("v2.listExecutionPolicies", false);
-          put("v2.updateExecutionPolicy", false);
           put("v2.evaluateAIGuardRequest", false);
           put("v2.createAnnotation", false);
           put("v2.deleteAnnotation", false);

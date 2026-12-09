@@ -3,17 +3,20 @@ package com.datadog.api.client.v2.api;
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
+import com.datadog.api.client.PaginationIterable;
 import com.datadog.api.client.Pair;
 import com.datadog.api.client.v2.model.ExecutionPolicyCreateRequest;
 import com.datadog.api.client.v2.model.ExecutionPolicyEffect;
 import com.datadog.api.client.v2.model.ExecutionPolicyIntegration;
 import com.datadog.api.client.v2.model.ExecutionPolicyListResponse;
 import com.datadog.api.client.v2.model.ExecutionPolicyResponse;
+import com.datadog.api.client.v2.model.ExecutionPolicyResponseData;
 import com.datadog.api.client.v2.model.ExecutionPolicyUpdateRequest;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -98,13 +101,6 @@ public class ExecutionPolicyApi {
    */
   public ApiResponse<ExecutionPolicyResponse> createExecutionPolicyWithHttpInfo(
       ExecutionPolicyCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -147,16 +143,6 @@ public class ExecutionPolicyApi {
    */
   public CompletableFuture<ApiResponse<ExecutionPolicyResponse>>
       createExecutionPolicyWithHttpInfoAsync(ExecutionPolicyCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ExecutionPolicyResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -244,13 +230,6 @@ public class ExecutionPolicyApi {
    *     </table>
    */
   public ApiResponse<Void> deleteExecutionPolicyWithHttpInfo(String policyId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'policyId' is set
@@ -295,16 +274,6 @@ public class ExecutionPolicyApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteExecutionPolicyWithHttpInfoAsync(
       String policyId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'policyId' is set
@@ -396,13 +365,6 @@ public class ExecutionPolicyApi {
    */
   public ApiResponse<ExecutionPolicyResponse> getExecutionPolicyWithHttpInfo(String policyId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'policyId' is set
@@ -447,16 +409,6 @@ public class ExecutionPolicyApi {
    */
   public CompletableFuture<ApiResponse<ExecutionPolicyResponse>>
       getExecutionPolicyWithHttpInfoAsync(String policyId) {
-    // Check if unstable operation is enabled
-    String operationId = "getExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ExecutionPolicyResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'policyId' is set
@@ -666,6 +618,62 @@ public class ExecutionPolicyApi {
   }
 
   /**
+   * List execution policies.
+   *
+   * <p>See {@link #listExecutionPoliciesWithHttpInfo}.
+   *
+   * @return PaginationIterable&lt;ExecutionPolicyResponseData&gt;
+   */
+  public PaginationIterable<ExecutionPolicyResponseData> listExecutionPoliciesWithPagination() {
+    ListExecutionPoliciesOptionalParameters parameters =
+        new ListExecutionPoliciesOptionalParameters();
+    return listExecutionPoliciesWithPagination(parameters);
+  }
+
+  /**
+   * List execution policies.
+   *
+   * <p>See {@link #listExecutionPoliciesWithHttpInfo}.
+   *
+   * @return ExecutionPolicyListResponse
+   */
+  public PaginationIterable<ExecutionPolicyResponseData> listExecutionPoliciesWithPagination(
+      ListExecutionPoliciesOptionalParameters parameters) {
+    String resultsPath = "getData";
+    String valueGetterPath = "";
+    String valueSetterPath = "pageNumber";
+    Boolean valueSetterParamOptional = true;
+    parameters.pageNumber(0);
+    Integer limit;
+
+    if (parameters.pageSize == null) {
+      limit = 100;
+      parameters.pageSize(limit);
+    } else {
+      limit = parameters.pageSize;
+    }
+
+    LinkedHashMap<String, Object> args = new LinkedHashMap<String, Object>();
+    args.put("optionalParams", parameters);
+
+    PaginationIterable iterator =
+        new PaginationIterable(
+            this,
+            "listExecutionPolicies",
+            resultsPath,
+            valueGetterPath,
+            valueSetterPath,
+            valueSetterParamOptional,
+            false,
+            false,
+            limit,
+            args,
+            0);
+
+    return iterator;
+  }
+
+  /**
    * Retrieve a list of execution policies for the current organization.
    *
    * @param parameters Optional parameters for the request.
@@ -683,13 +691,6 @@ public class ExecutionPolicyApi {
    */
   public ApiResponse<ExecutionPolicyListResponse> listExecutionPoliciesWithHttpInfo(
       ListExecutionPoliciesOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listExecutionPolicies";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     Integer pageSize = parameters.pageSize;
     Integer pageNumber = parameters.pageNumber;
@@ -747,17 +748,6 @@ public class ExecutionPolicyApi {
    */
   public CompletableFuture<ApiResponse<ExecutionPolicyListResponse>>
       listExecutionPoliciesWithHttpInfoAsync(ListExecutionPoliciesOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listExecutionPolicies";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ExecutionPolicyListResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     Integer pageSize = parameters.pageSize;
     Integer pageNumber = parameters.pageNumber;
@@ -867,13 +857,6 @@ public class ExecutionPolicyApi {
    */
   public ApiResponse<ExecutionPolicyResponse> updateExecutionPolicyWithHttpInfo(
       String policyId, ExecutionPolicyUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'policyId' is set
@@ -925,16 +908,6 @@ public class ExecutionPolicyApi {
    */
   public CompletableFuture<ApiResponse<ExecutionPolicyResponse>>
       updateExecutionPolicyWithHttpInfoAsync(String policyId, ExecutionPolicyUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateExecutionPolicy";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ExecutionPolicyResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'policyId' is set
