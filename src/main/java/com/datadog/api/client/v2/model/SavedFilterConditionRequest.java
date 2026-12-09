@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * An inline condition to write in a saved filter. Nested saved-filter references are not supported.
@@ -25,6 +26,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   SavedFilterConditionRequest.JSON_PROPERTY_ATTRIBUTE,
   SavedFilterConditionRequest.JSON_PROPERTY_OPERATOR,
+  SavedFilterConditionRequest.JSON_PROPERTY_SAVED_FILTER_ID,
   SavedFilterConditionRequest.JSON_PROPERTY_VALUE
 })
 @jakarta.annotation.Generated(
@@ -36,6 +38,9 @@ public class SavedFilterConditionRequest {
 
   public static final String JSON_PROPERTY_OPERATOR = "operator";
   private SavedFilterConditionOperator operator;
+
+  public static final String JSON_PROPERTY_SAVED_FILTER_ID = "saved_filter_id";
+  private JsonNullable<String> savedFilterId = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_VALUE = "value";
   private List<String> value = new ArrayList<>();
@@ -96,6 +101,38 @@ public class SavedFilterConditionRequest {
       this.unparsed = true;
     }
     this.operator = operator;
+  }
+
+  public SavedFilterConditionRequest savedFilterId(String savedFilterId) {
+    this.savedFilterId = JsonNullable.<String>of(savedFilterId);
+    return this;
+  }
+
+  /**
+   * Nested saved-filter references are not supported. Omit this field or send null. All non-null
+   * values are rejected.
+   *
+   * @return savedFilterId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public String getSavedFilterId() {
+    return savedFilterId.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_SAVED_FILTER_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getSavedFilterId_JsonNullable() {
+    return savedFilterId;
+  }
+
+  @JsonProperty(JSON_PROPERTY_SAVED_FILTER_ID)
+  public void setSavedFilterId_JsonNullable(JsonNullable<String> savedFilterId) {
+    this.savedFilterId = savedFilterId;
+  }
+
+  public void setSavedFilterId(String savedFilterId) {
+    this.savedFilterId = JsonNullable.<String>of(savedFilterId);
   }
 
   public SavedFilterConditionRequest value(List<String> value) {
@@ -182,6 +219,7 @@ public class SavedFilterConditionRequest {
     SavedFilterConditionRequest savedFilterConditionRequest = (SavedFilterConditionRequest) o;
     return Objects.equals(this.attribute, savedFilterConditionRequest.attribute)
         && Objects.equals(this.operator, savedFilterConditionRequest.operator)
+        && Objects.equals(this.savedFilterId, savedFilterConditionRequest.savedFilterId)
         && Objects.equals(this.value, savedFilterConditionRequest.value)
         && Objects.equals(
             this.additionalProperties, savedFilterConditionRequest.additionalProperties);
@@ -189,7 +227,7 @@ public class SavedFilterConditionRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(attribute, operator, value, additionalProperties);
+    return Objects.hash(attribute, operator, savedFilterId, value, additionalProperties);
   }
 
   @Override
@@ -198,6 +236,7 @@ public class SavedFilterConditionRequest {
     sb.append("class SavedFilterConditionRequest {\n");
     sb.append("    attribute: ").append(toIndentedString(attribute)).append("\n");
     sb.append("    operator: ").append(toIndentedString(operator)).append("\n");
+    sb.append("    savedFilterId: ").append(toIndentedString(savedFilterId)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

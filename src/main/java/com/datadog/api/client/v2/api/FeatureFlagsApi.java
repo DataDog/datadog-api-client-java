@@ -9,6 +9,7 @@ import com.datadog.api.client.v2.model.AllocationResponse;
 import com.datadog.api.client.v2.model.CreateAllocationsRequest;
 import com.datadog.api.client.v2.model.CreateEnvironmentRequest;
 import com.datadog.api.client.v2.model.CreateFeatureFlagRequest;
+import com.datadog.api.client.v2.model.CreateSavedFilterRequest;
 import com.datadog.api.client.v2.model.CreateVariantRequest;
 import com.datadog.api.client.v2.model.EnvironmentResponse;
 import com.datadog.api.client.v2.model.FeatureFlagDistributionChannel;
@@ -208,6 +209,151 @@ public class FeatureFlagsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FeatureFlagResponse>() {});
+  }
+
+  /**
+   * Archive a saved filter.
+   *
+   * <p>See {@link #archiveSavedFilterWithHttpInfo}.
+   *
+   * @param savedFilterId The ID of the saved filter to archive. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void archiveSavedFilter(UUID savedFilterId) throws ApiException {
+    archiveSavedFilterWithHttpInfo(savedFilterId);
+  }
+
+  /**
+   * Archive a saved filter.
+   *
+   * <p>See {@link #archiveSavedFilterWithHttpInfoAsync}.
+   *
+   * @param savedFilterId The ID of the saved filter to archive. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> archiveSavedFilterAsync(UUID savedFilterId) {
+    return archiveSavedFilterWithHttpInfoAsync(savedFilterId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Archives a saved filter. Archived saved filters are hidden from the default saved-filter list
+   * and cannot be newly referenced by feature flags. Feature flags that already reference the
+   * filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+   *
+   * <p>Archiving an already archived saved filter succeeds without changing its original archive
+   * timestamp. Saved filters that are deleted or belong to another organization return a not found
+   * error. No request body is required. A successful request returns no response body.
+   *
+   * @param savedFilterId The ID of the saved filter to archive. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> archiveSavedFilterWithHttpInfo(UUID savedFilterId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'savedFilterId' is set
+    if (savedFilterId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'savedFilterId' when calling archiveSavedFilter");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive"
+            .replaceAll(
+                "\\{" + "saved_filter_id" + "\\}",
+                apiClient.escapeString(savedFilterId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FeatureFlagsApi.archiveSavedFilter",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Archive a saved filter.
+   *
+   * <p>See {@link #archiveSavedFilterWithHttpInfo}.
+   *
+   * @param savedFilterId The ID of the saved filter to archive. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> archiveSavedFilterWithHttpInfoAsync(
+      UUID savedFilterId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'savedFilterId' is set
+    if (savedFilterId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'savedFilterId' when calling archiveSavedFilter"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive"
+            .replaceAll(
+                "\\{" + "saved_filter_id" + "\\}",
+                apiClient.escapeString(savedFilterId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FeatureFlagsApi.archiveSavedFilter",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
   }
 
   /**
@@ -680,6 +826,150 @@ public class FeatureFlagsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<EnvironmentResponse>() {});
+  }
+
+  /**
+   * Create a saved filter.
+   *
+   * <p>See {@link #createSavedFilterWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return SavedFilterResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SavedFilterResponse createSavedFilter(CreateSavedFilterRequest body) throws ApiException {
+    return createSavedFilterWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a saved filter.
+   *
+   * <p>See {@link #createSavedFilterWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;SavedFilterResponse&gt;
+   */
+  public CompletableFuture<SavedFilterResponse> createSavedFilterAsync(
+      CreateSavedFilterRequest body) {
+    return createSavedFilterWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Creates a reusable saved filter with targeting rules and inline conditions. Both saved lists
+   * (LIST) and saved rules (RULES) use the same targeting-rule structure. If creation_type is
+   * omitted, null, or empty, the saved filter is created as RULES.
+   *
+   * <p>Targeting values must satisfy the selected operator and organization targeting limits. For
+   * EQUALS, ONE_OF, and NOT_ONE_OF conditions, values must satisfy a matching saved attribute's
+   * number or semantic version type. Values for a STRICT saved attribute must also match its saved
+   * choices exactly. Saved filters cannot reference other saved filters.
+   *
+   * <p>The response includes server-generated identifiers and audit timestamps. Targeting rules can
+   * be returned in a different order from the request. Optional migration_metadata is stored for
+   * client-side tracking and does not provide server-side deduplication.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;SavedFilterResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SavedFilterResponse> createSavedFilterWithHttpInfo(
+      CreateSavedFilterRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createSavedFilter");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FeatureFlagsApi.createSavedFilter",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SavedFilterResponse>() {});
+  }
+
+  /**
+   * Create a saved filter.
+   *
+   * <p>See {@link #createSavedFilterWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SavedFilterResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SavedFilterResponse>> createSavedFilterWithHttpInfoAsync(
+      CreateSavedFilterRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SavedFilterResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createSavedFilter"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FeatureFlagsApi.createSavedFilter",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SavedFilterResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SavedFilterResponse>() {});
   }
 
   /**
