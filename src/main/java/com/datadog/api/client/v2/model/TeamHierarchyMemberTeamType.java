@@ -18,7 +18,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Requested team resource type. */
+/** Team resource type. */
 @JsonSerialize(using = TeamHierarchyMemberTeamType.TeamHierarchyMemberTeamTypeSerializer.class)
 public class TeamHierarchyMemberTeamType extends ModelEnum<String> {
 

@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
-/** A user included in the hierarchy members response. */
+/** An included user. */
 @JsonPropertyOrder({
   TeamHierarchyMemberUser.JSON_PROPERTY_ATTRIBUTES,
   TeamHierarchyMemberUser.JSON_PROPERTY_ID,
