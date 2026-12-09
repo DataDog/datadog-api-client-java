@@ -203,7 +203,9 @@ public class APMTraceSpan {
 
   /**
    * String-valued tags attached to the span. Tag keys starting with <code>_</code> are filtered out
-   * of the response.
+   * of the response. When the span carries error details, they are flat keys here. These may
+   * include <code>error.message</code>, <code>error.type</code>, <code>error.stack</code>, and
+   * <code>error.handling_stack</code>, depending on the tracing library and the span.
    *
    * @return meta
    */
