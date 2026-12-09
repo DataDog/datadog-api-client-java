@@ -281,8 +281,12 @@ public class SpansApi {
    * List endpoint returns spans that match a span search query. <a
    * href="/logs/guide/collect-multiple-logs-with-pagination?tab=v2api">Results are paginated</a>.
    *
-   * <p>Use this endpoint to build complex spans filtering and search. This endpoint is rate limited
-   * to <code>50</code> requests per minute per organization.
+   * <p>Use this endpoint to build complex spans filtering and search. Set <code>sort</code> to
+   * <code>timestamp</code> (oldest first) or <code>-timestamp</code> (newest first). Omit <code>
+   * page.cursor</code> for the first page. For subsequent pages, pass the response <code>
+   * meta.page.after</code> as <code>page.cursor</code> with the same filters and sort, until no
+   * cursor is returned. This endpoint is rate limited to <code>50</code> requests per minute per
+   * organization.
    *
    * @param body (required)
    * @return ApiResponse&lt;SpansListResponse&gt;
@@ -418,7 +422,9 @@ public class SpansApi {
      * Set filterFrom.
      *
      * @param filterFrom Minimum timestamp for requested spans. Supports date-time ISO8601, date
-     *     math, and regular timestamps (milliseconds). (optional)
+     *     math, and regular timestamps (milliseconds). Pass a string, such as <code>"now-15m"
+     *     </code> or an ISO8601 timestamp. In JavaScript, use <code>startDate.toISOString()</code>
+     *     to convert the start <code>Date</code> to a string before passing it. (optional)
      * @return ListSpansGetOptionalParameters
      */
     public ListSpansGetOptionalParameters filterFrom(String filterFrom) {
@@ -430,7 +436,9 @@ public class SpansApi {
      * Set filterTo.
      *
      * @param filterTo Maximum timestamp for requested spans. Supports date-time ISO8601, date math,
-     *     and regular timestamps (milliseconds). (optional)
+     *     and regular timestamps (milliseconds). Pass a string, such as <code>"now"</code> or an
+     *     ISO8601 timestamp. In JavaScript, use <code>endDate.toISOString()</code> to convert the
+     *     end <code>Date</code> to a string before passing it. (optional)
      * @return ListSpansGetOptionalParameters
      */
     public ListSpansGetOptionalParameters filterTo(String filterTo) {
@@ -441,7 +449,8 @@ public class SpansApi {
     /**
      * Set sort.
      *
-     * @param sort Order of spans in results. (optional)
+     * @param sort Sort by <code>timestamp</code> for oldest first or <code>-timestamp</code> for
+     *     newest first. (optional)
      * @return ListSpansGetOptionalParameters
      */
     public ListSpansGetOptionalParameters sort(SpansSort sort) {
@@ -464,7 +473,8 @@ public class SpansApi {
     /**
      * Set pageLimit.
      *
-     * @param pageLimit Maximum number of spans in the response. (optional, default to 10)
+     * @param pageLimit Maximum number of spans in the response. Use an integer, such as <code>25
+     *     </code>, not a quoted number or a fractional value. (optional, default to 10)
      * @return ListSpansGetOptionalParameters
      */
     public ListSpansGetOptionalParameters pageLimit(Integer pageLimit) {
@@ -589,8 +599,10 @@ public class SpansApi {
    * List endpoint returns spans that match a span search query. <a
    * href="/logs/guide/collect-multiple-logs-with-pagination?tab=v2api">Results are paginated</a>.
    *
-   * <p>Use this endpoint to see your latest spans. This endpoint is rate limited to <code>50</code>
-   * requests per minute per organization.
+   * <p>Use this endpoint to see your latest spans. Omit <code>page[cursor]</code> for the first
+   * page. For subsequent pages, pass the response <code>meta.page.after</code> as <code>
+   * page[cursor]</code> with the same filters and sort, until no cursor is returned. This endpoint
+   * is rate limited to <code>50</code> requests per minute per organization.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SpansListResponse&gt;

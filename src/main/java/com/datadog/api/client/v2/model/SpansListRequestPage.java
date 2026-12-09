@@ -58,7 +58,8 @@ public class SpansListRequestPage {
   }
 
   /**
-   * Maximum number of spans in the response. maximum: 1000
+   * Maximum number of spans in the response. Use an integer, such as <code>25</code>, not a quoted
+   * number or a fractional value. maximum: 1000
    *
    * @return limit
    */
