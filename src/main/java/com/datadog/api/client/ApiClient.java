@@ -1325,7 +1325,9 @@ public class ApiClient {
           put("v2.getAllDatasets", false);
           put("v2.getDataset", false);
           put("v2.updateDataset", false);
+          put("v2.getErrorTrackingIngestionSummary", false);
           put("v2.getIssueImpact", false);
+          put("v2.listErrorTrackingSkipReasons", false);
           put("v2.snoozeIssue", false);
           put("v2.getEUDMDevice", false);
           put("v2.getEUDMDevices", false);
