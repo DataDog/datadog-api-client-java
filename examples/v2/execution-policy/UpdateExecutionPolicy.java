@@ -17,7 +17,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
-    defaultClient.setUnstableOperationEnabled("v2.updateExecutionPolicy", true);
     ExecutionPolicyApi apiInstance = new ExecutionPolicyApi(defaultClient);
 
     // there is a valid "execution_policy" in the system

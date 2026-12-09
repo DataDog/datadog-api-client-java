@@ -58,8 +58,8 @@ public class ExecutionPolicyActionPattern {
 
   /**
    * The fully qualified action names this policy matches. Use <code>*</code> to match all actions
-   * of the integration, or a fully qualified name prefixed with the integration's action namespace
-   * (for example <code>com.datadoghq.script.*</code> for the Script integration).
+   * of the integration, or a fully qualified name prefixed with the action namespace of the
+   * integration (for example <code>com.datadoghq.script.*</code> for the Script integration).
    *
    * @return actionFqns
    */

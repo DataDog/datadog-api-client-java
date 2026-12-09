@@ -137,7 +137,7 @@ public class ExecutionPolicyWriteAttributes {
 
   /**
    * Restricts where the policy applies. At most one scope type can be set, and it must match the
-   * action pattern's integration. An empty object means the policy has no scope restriction.
+   * integration of the action pattern. An empty object means the policy has no scope restriction.
    *
    * @return scope
    */
