@@ -91,7 +91,8 @@ public class RumRecoveryApi {
    * recovery request for progress. Batch creation checks a fresh recoverable-session estimate
    * against the configured maximum (100,000 by default), accepting estimates equal to the maximum.
    * Use the count operation to check the current maximum; creation can still reject a changed
-   * estimate. Narrow the query or time range if the maximum is exceeded.
+   * estimate. Narrow the query or time range if the maximum is exceeded. Returns <code>429</code>
+   * when rate limited or when the batch recovery queue is full.
    *
    * <p>Creation is not idempotent. After an uncertain response, check session search or batch
    * listing before retrying.
@@ -109,7 +110,7 @@ public class RumRecoveryApi {
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Conflict. Targeted sessions are already retained, in flight, or previously failed, or a concurrent batch was created. </td><td>  -  </td></tr>
-   *       <tr><td> 429 </td><td> Too many requests, or the batch recovery queue is full. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<RumRecoveryCreateResponse> createRUMRecoveryRequestWithHttpInfo(
@@ -243,7 +244,7 @@ public class RumRecoveryApi {
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
-   *       <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<RumRecoveryRequestResponse> getRUMRecoveryRequestWithHttpInfo(UUID requestId)
@@ -386,7 +387,7 @@ public class RumRecoveryApi {
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
-   *       <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<RumRecoveryCountResponse> getRUMRecoverySessionCountWithHttpInfo(
@@ -639,7 +640,7 @@ public class RumRecoveryApi {
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
-   *       <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<RumRecoveryBatchListResponse> listRUMRecoveryBatchRequestsWithHttpInfo(
@@ -806,7 +807,7 @@ public class RumRecoveryApi {
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
-   *       <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<RumArchiveSessionsResponse> searchRUMArchiveSessionsWithHttpInfo(
@@ -946,7 +947,7 @@ public class RumRecoveryApi {
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-   *       <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<RumRecoveryCancelResponse> updateRUMRecoveryBatchRequestWithHttpInfo(
