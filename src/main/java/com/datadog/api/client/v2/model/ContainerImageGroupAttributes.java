@@ -33,7 +33,7 @@ public class ContainerImageGroupAttributes {
   private String name;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
-  private Object tags;
+  private Map<String, String> tags = null;
 
   public ContainerImageGroupAttributes count(Long count) {
     this.count = count;
@@ -79,8 +79,16 @@ public class ContainerImageGroupAttributes {
     this.name = name;
   }
 
-  public ContainerImageGroupAttributes tags(Object tags) {
+  public ContainerImageGroupAttributes tags(Map<String, String> tags) {
     this.tags = tags;
+    return this;
+  }
+
+  public ContainerImageGroupAttributes putTagsItem(String key, String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new HashMap<>();
+    }
+    this.tags.put(key, tagsItem);
     return this;
   }
 
@@ -92,11 +100,11 @@ public class ContainerImageGroupAttributes {
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_TAGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Object getTags() {
+  public Map<String, String> getTags() {
     return tags;
   }
 
-  public void setTags(Object tags) {
+  public void setTags(Map<String, String> tags) {
     this.tags = tags;
   }
 
