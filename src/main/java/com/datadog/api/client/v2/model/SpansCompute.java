@@ -21,7 +21,12 @@ import java.util.Objects;
  * A compute rule to compute metrics or timeseries. All computes in a request must have the same
  * <code>type</code> (defaults to <code>total</code> when omitted), and <code>timeseries</code>
  * computes must use the same <code>interval</code>. To get both totals and timeseries, send
- * separate requests.
+ * separate requests. In a timeseries compute, time buckets with no matching spans are omitted
+ * rather than returned as zero, and a query that matches nothing returns no bucket. A measure
+ * compute over spans that do not carry the measure, including a misspelled measure name, returns no
+ * bucket and no error. To tell the two cases apart, add a <code>count</code> compute. Buckets then
+ * come back with their count, and the measure's value is left out of <code>compute</code> for
+ * groups that lack it.
  */
 @JsonPropertyOrder({
   SpansCompute.JSON_PROPERTY_AGGREGATION,
