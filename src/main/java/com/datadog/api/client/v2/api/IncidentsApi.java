@@ -2184,9 +2184,11 @@ public class IncidentsApi {
   /**
    * Create a postmortem attachment for an incident.
    *
-   * <p>The endpoint accepts markdown for notebooks created in Confluence or Google Docs.
-   * Postmortems created from notebooks need to be formatted using frontend notebook cells, in
-   * addition to markdown format.
+   * <p>For a template stored in Confluence or Google Docs, send the postmortem as Markdown in
+   * <code>content</code>. For a template stored in Datadog Notebooks, send the postmortem as <code>
+   * cells</code>, in the cell format of the <a
+   * href="https://docs.datadoghq.com/api/latest/notebooks/">Notebooks API</a>. This schema models
+   * Markdown cells. <code>content</code> is still read to detect AI template variables.
    *
    * @param incidentId The ID of the incident (required)
    * @param body (required)

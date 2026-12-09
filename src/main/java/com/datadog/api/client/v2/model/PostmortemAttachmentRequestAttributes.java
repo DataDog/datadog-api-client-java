@@ -61,7 +61,7 @@ public class PostmortemAttachmentRequestAttributes {
   }
 
   /**
-   * The cells of the postmortem
+   * The cells of a postmortem stored in Datadog Notebooks
    *
    * @return cells
    */
@@ -129,7 +129,8 @@ public class PostmortemAttachmentRequestAttributes {
   }
 
   /**
-   * The title of the postmortem
+   * The title of the postmortem. Ignored for Datadog Notebooks postmortems, which are named <code>
+   * Postmortem IR-&lt;number&gt;: &lt;incident title&gt;</code>.
    *
    * @return title
    */
