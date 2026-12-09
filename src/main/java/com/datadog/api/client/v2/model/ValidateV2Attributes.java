@@ -23,6 +23,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   ValidateV2Attributes.JSON_PROPERTY_API_KEY_ID,
   ValidateV2Attributes.JSON_PROPERTY_API_KEY_SCOPES,
+  ValidateV2Attributes.JSON_PROPERTY_ORG_UUID,
   ValidateV2Attributes.JSON_PROPERTY_VALID
 })
 @jakarta.annotation.Generated(
@@ -34,6 +35,9 @@ public class ValidateV2Attributes {
 
   public static final String JSON_PROPERTY_API_KEY_SCOPES = "api_key_scopes";
   private List<String> apiKeyScopes = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ORG_UUID = "org_uuid";
+  private String orgUuid;
 
   public static final String JSON_PROPERTY_VALID = "valid";
   private Boolean valid;
@@ -94,6 +98,27 @@ public class ValidateV2Attributes {
 
   public void setApiKeyScopes(List<String> apiKeyScopes) {
     this.apiKeyScopes = apiKeyScopes;
+  }
+
+  public ValidateV2Attributes orgUuid(String orgUuid) {
+    this.orgUuid = orgUuid;
+    return this;
+  }
+
+  /**
+   * The UUID of the organization that owns the API key. Matches <code>data.id</code>.
+   *
+   * @return orgUuid
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ORG_UUID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getOrgUuid() {
+    return orgUuid;
+  }
+
+  public void setOrgUuid(String orgUuid) {
+    this.orgUuid = orgUuid;
   }
 
   public ValidateV2Attributes valid(Boolean valid) {
@@ -174,13 +199,14 @@ public class ValidateV2Attributes {
     ValidateV2Attributes validateV2Attributes = (ValidateV2Attributes) o;
     return Objects.equals(this.apiKeyId, validateV2Attributes.apiKeyId)
         && Objects.equals(this.apiKeyScopes, validateV2Attributes.apiKeyScopes)
+        && Objects.equals(this.orgUuid, validateV2Attributes.orgUuid)
         && Objects.equals(this.valid, validateV2Attributes.valid)
         && Objects.equals(this.additionalProperties, validateV2Attributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(apiKeyId, apiKeyScopes, valid, additionalProperties);
+    return Objects.hash(apiKeyId, apiKeyScopes, orgUuid, valid, additionalProperties);
   }
 
   @Override
@@ -189,6 +215,7 @@ public class ValidateV2Attributes {
     sb.append("class ValidateV2Attributes {\n");
     sb.append("    apiKeyId: ").append(toIndentedString(apiKeyId)).append("\n");
     sb.append("    apiKeyScopes: ").append(toIndentedString(apiKeyScopes)).append("\n");
+    sb.append("    orgUuid: ").append(toIndentedString(orgUuid)).append("\n");
     sb.append("    valid: ").append(toIndentedString(valid)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
