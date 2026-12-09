@@ -32,6 +32,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   EnvironmentAttributes.JSON_PROPERTY_REQUIRE_FEATURE_FLAG_APPROVAL,
   EnvironmentAttributes.JSON_PROPERTY_SUBJECT_AUTHORIZATION_OIDC_PROVIDER_ID,
   EnvironmentAttributes.JSON_PROPERTY_SUBJECT_AUTHORIZATION_STATE,
+  EnvironmentAttributes.JSON_PROPERTY_TERRAFORM_MANAGED,
   EnvironmentAttributes.JSON_PROPERTY_UPDATED_AT
 })
 @jakarta.annotation.Generated(
@@ -65,6 +66,9 @@ public class EnvironmentAttributes {
   public static final String JSON_PROPERTY_SUBJECT_AUTHORIZATION_STATE =
       "subject_authorization_state";
   private EnvironmentSubjectAuthorizationState subjectAuthorizationState;
+
+  public static final String JSON_PROPERTY_TERRAFORM_MANAGED = "terraform_managed";
+  private Boolean terraformManaged;
 
   public static final String JSON_PROPERTY_UPDATED_AT = "updated_at";
   private OffsetDateTime updatedAt;
@@ -281,6 +285,18 @@ public class EnvironmentAttributes {
     this.subjectAuthorizationState = subjectAuthorizationState;
   }
 
+  /**
+   * Indicates whether this environment is managed by Terraform.
+   *
+   * @return terraformManaged
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TERRAFORM_MANAGED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getTerraformManaged() {
+    return terraformManaged;
+  }
+
   public EnvironmentAttributes updatedAt(OffsetDateTime updatedAt) {
     this.updatedAt = updatedAt;
     return this;
@@ -371,6 +387,7 @@ public class EnvironmentAttributes {
             environmentAttributes.subjectAuthorizationOidcProviderId)
         && Objects.equals(
             this.subjectAuthorizationState, environmentAttributes.subjectAuthorizationState)
+        && Objects.equals(this.terraformManaged, environmentAttributes.terraformManaged)
         && Objects.equals(this.updatedAt, environmentAttributes.updatedAt)
         && Objects.equals(this.additionalProperties, environmentAttributes.additionalProperties);
   }
@@ -386,6 +403,7 @@ public class EnvironmentAttributes {
         requireFeatureFlagApproval,
         subjectAuthorizationOidcProviderId,
         subjectAuthorizationState,
+        terraformManaged,
         updatedAt,
         additionalProperties);
   }
@@ -410,6 +428,7 @@ public class EnvironmentAttributes {
     sb.append("    subjectAuthorizationState: ")
         .append(toIndentedString(subjectAuthorizationState))
         .append("\n");
+    sb.append("    terraformManaged: ").append(toIndentedString(terraformManaged)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
