@@ -690,7 +690,7 @@ public class SecurityMonitoringApi {
    * Attach security findings to a case. Identify the existing Case Management case with the <code>
    * case_id</code> path parameter, using the case <code>id</code> or <code>key</code> that <code>
    * SearchCases</code> or <code>CreateCases</code> returns. To open a new case for security
-   * findings, use <code>CreateCases</code> instead. You can attach up to 50 security findings per
+   * findings, use <code>CreateCases</code> instead. You can attach up to 100 security findings per
    * case. Security findings that are already attached to another case will be detached from their
    * previous case and attached to the specified case.
    *
@@ -844,7 +844,7 @@ public class SecurityMonitoringApi {
 
   /**
    * Attach security findings to a Jira issue by providing the Jira issue URL. You can attach up to
-   * 50 security findings per Jira issue. If the Jira issue is not linked to any case, this
+   * 100 security findings per Jira issue. If the Jira issue is not linked to any case, this
    * operation will create a case for the security findings and link the Jira issue to the newly
    * created case. To configure the Jira integration, see <a
    * href="https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira">Bidirectional
@@ -982,7 +982,7 @@ public class SecurityMonitoringApi {
 
   /**
    * Attach security findings to a Linear issue by providing the Linear issue URL. You can attach up
-   * to 50 security findings per Linear issue. If the Linear issue is not linked to any case, this
+   * to 100 security findings per Linear issue. If the Linear issue is not linked to any case, this
    * operation will create a case for the security findings and link the Linear issue to the newly
    * created case. Security findings that are already attached to another Linear issue will be
    * detached from their previous Linear issue and attached to the specified Linear issue.
@@ -1119,8 +1119,8 @@ public class SecurityMonitoringApi {
 
   /**
    * Attach security findings to a ServiceNow ticket by providing the ServiceNow ticket URL. You can
-   * attach up to 50 security findings per ServiceNow ticket. If the ServiceNow ticket is not linked
-   * to any case, this operation will create a case for the security findings and link the
+   * attach up to 100 security findings per ServiceNow ticket. If the ServiceNow ticket is not
+   * linked to any case, this operation will create a case for the security findings and link the
    * ServiceNow ticket to the newly created case. Security findings that are already attached to
    * another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached
    * to the specified ServiceNow ticket.
@@ -3603,8 +3603,8 @@ public class SecurityMonitoringApi {
   /**
    * Create cases for security findings. To add security findings to a case that already exists, use
    * <code>AttachCase</code> instead. You can create up to 50 cases per request and associate up to
-   * 50 security findings per case. Security findings that are already attached to another case will
-   * be detached from their previous case and attached to the newly created case.
+   * 100 security findings per case. Security findings that are already attached to another case
+   * will be detached from their previous case and attached to the newly created case.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponseArray&gt;
@@ -4027,7 +4027,7 @@ public class SecurityMonitoringApi {
    * Jira integration, see <a
    * href="https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira">Bidirectional
    * ticket syncing with Jira</a>. You can create up to 50 Jira issues per request and associate up
-   * to 50 security findings per Jira issue. Security findings that are already attached to another
+   * to 100 security findings per Jira issue. Security findings that are already attached to another
    * Jira issue will be detached from their previous Jira issue and attached to the newly created
    * Jira issue.
    *
@@ -4164,7 +4164,7 @@ public class SecurityMonitoringApi {
   /**
    * Create Linear issues for security findings. This operation creates a case in Datadog and a
    * Linear issue linked to that case for bidirectional sync between Datadog and Linear. You can
-   * create up to 50 Linear issues per request and associate up to 50 security findings per Linear
+   * create up to 50 Linear issues per request and associate up to 100 security findings per Linear
    * issue. Security findings that are already attached to another Linear issue will be detached
    * from their previous Linear issue and attached to the newly created Linear issue.
    *
@@ -6537,10 +6537,10 @@ public class SecurityMonitoringApi {
   /**
    * Create ServiceNow tickets for security findings. This operation creates a case in Datadog and a
    * ServiceNow ticket linked to that case for bidirectional sync between Datadog and ServiceNow.
-   * You can create up to 50 ServiceNow tickets per request and associate up to 50 security findings
-   * per ServiceNow ticket. Security findings that are already attached to another ServiceNow ticket
-   * will be detached from their previous ServiceNow ticket and attached to the newly created
-   * ServiceNow ticket.
+   * You can create up to 50 ServiceNow tickets per request and associate up to 100 security
+   * findings per ServiceNow ticket. Security findings that are already attached to another
+   * ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the
+   * newly created ServiceNow ticket.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponseArray&gt;
@@ -10469,8 +10469,8 @@ public class SecurityMonitoringApi {
    * their associated cases without deleting the cases themselves. List the security findings to
    * detach in <code>data.relationships.findings</code>. The API detaches each one from its current
    * case, so you don't need to pass a case ID. You can detach security findings from multiple
-   * different cases in a single request, with a limit of 50 security findings per request. Security
-   * findings that are not currently attached to any case will be ignored.
+   * different cases in a single request, with a limit of 100 security findings per request.
+   * Security findings that are not currently attached to any case will be ignored.
    *
    * @param body (required)
    * @return ApiResponse&lt;Void&gt;
