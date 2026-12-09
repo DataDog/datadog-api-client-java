@@ -31,7 +31,10 @@ public class Example {
                                         .tags(Collections.singletonList("test:example-monitor"))))
                             .name("test rule")
                             .recipients(Collections.singletonList("slack-test-channel"))
-                            .bundleConfig(new MonitorNotificationRuleBundleConfig().duration(3600)))
+                            .bundleConfig(
+                                new MonitorNotificationRuleBundleConfig()
+                                    .enabled(true)
+                                    .duration(3600)))
                     .type(MonitorNotificationRuleResourceType.MONITOR_NOTIFICATION_RULE));
 
     try {
