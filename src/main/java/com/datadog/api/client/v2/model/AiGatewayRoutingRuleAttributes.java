@@ -25,6 +25,7 @@ import java.util.Objects;
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_CREATED_AT,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_DESCRIPTION,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_DISPLAY_NAME,
+  AiGatewayRoutingRuleAttributes.JSON_PROPERTY_FALLBACK_STATUS_CODES,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_ROUTE_ID,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_TIERS,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_UPDATED_AT
@@ -41,6 +42,9 @@ public class AiGatewayRoutingRuleAttributes {
 
   public static final String JSON_PROPERTY_DISPLAY_NAME = "display_name";
   private String displayName;
+
+  public static final String JSON_PROPERTY_FALLBACK_STATUS_CODES = "fallback_status_codes";
+  private List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes = null;
 
   public static final String JSON_PROPERTY_ROUTE_ID = "route_id";
   private Long routeId;
@@ -129,6 +133,41 @@ public class AiGatewayRoutingRuleAttributes {
 
   public void setDisplayName(String displayName) {
     this.displayName = displayName;
+  }
+
+  public AiGatewayRoutingRuleAttributes fallbackStatusCodes(
+      List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes) {
+    this.fallbackStatusCodes = fallbackStatusCodes;
+    return this;
+  }
+
+  public AiGatewayRoutingRuleAttributes addFallbackStatusCodesItem(
+      AiGatewayRoutingRuleFallbackStatusCode fallbackStatusCodesItem) {
+    if (this.fallbackStatusCodes == null) {
+      this.fallbackStatusCodes = new ArrayList<>();
+    }
+    this.fallbackStatusCodes.add(fallbackStatusCodesItem);
+    this.unparsed |= !fallbackStatusCodesItem.isValid();
+    return this;
+  }
+
+  /**
+   * Provider statuses on which a request moves on to the rule's next target, as it does for 429 and
+   * 5xx. Empty keeps the default behavior, where these statuses are returned to the caller. Older
+   * versions of the API omit it, which also means none.
+   *
+   * @return fallbackStatusCodes
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_FALLBACK_STATUS_CODES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<AiGatewayRoutingRuleFallbackStatusCode> getFallbackStatusCodes() {
+    return fallbackStatusCodes;
+  }
+
+  public void setFallbackStatusCodes(
+      List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes) {
+    this.fallbackStatusCodes = fallbackStatusCodes;
   }
 
   public AiGatewayRoutingRuleAttributes routeId(Long routeId) {
@@ -266,6 +305,8 @@ public class AiGatewayRoutingRuleAttributes {
     return Objects.equals(this.createdAt, aiGatewayRoutingRuleAttributes.createdAt)
         && Objects.equals(this.description, aiGatewayRoutingRuleAttributes.description)
         && Objects.equals(this.displayName, aiGatewayRoutingRuleAttributes.displayName)
+        && Objects.equals(
+            this.fallbackStatusCodes, aiGatewayRoutingRuleAttributes.fallbackStatusCodes)
         && Objects.equals(this.routeId, aiGatewayRoutingRuleAttributes.routeId)
         && Objects.equals(this.tiers, aiGatewayRoutingRuleAttributes.tiers)
         && Objects.equals(this.updatedAt, aiGatewayRoutingRuleAttributes.updatedAt)
@@ -276,7 +317,14 @@ public class AiGatewayRoutingRuleAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        createdAt, description, displayName, routeId, tiers, updatedAt, additionalProperties);
+        createdAt,
+        description,
+        displayName,
+        fallbackStatusCodes,
+        routeId,
+        tiers,
+        updatedAt,
+        additionalProperties);
   }
 
   @Override
@@ -286,6 +334,9 @@ public class AiGatewayRoutingRuleAttributes {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
+    sb.append("    fallbackStatusCodes: ")
+        .append(toIndentedString(fallbackStatusCodes))
+        .append("\n");
     sb.append("    routeId: ").append(toIndentedString(routeId)).append("\n");
     sb.append("    tiers: ").append(toIndentedString(tiers)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
