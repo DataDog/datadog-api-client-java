@@ -26,6 +26,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   UpdateFeatureFlagAttributes.JSON_PROPERTY_JSON_SCHEMA,
   UpdateFeatureFlagAttributes.JSON_PROPERTY_NAME,
   UpdateFeatureFlagAttributes.JSON_PROPERTY_REQUIRE_APPROVAL,
+  UpdateFeatureFlagAttributes.JSON_PROPERTY_STALENESS_STATUS,
   UpdateFeatureFlagAttributes.JSON_PROPERTY_TAGS,
   UpdateFeatureFlagAttributes.JSON_PROPERTY_VARIANTS
 })
@@ -47,6 +48,9 @@ public class UpdateFeatureFlagAttributes {
 
   public static final String JSON_PROPERTY_REQUIRE_APPROVAL = "require_approval";
   private Boolean requireApproval;
+
+  public static final String JSON_PROPERTY_STALENESS_STATUS = "staleness_status";
+  private UpdateFeatureFlagStalenessStatus stalenessStatus;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = null;
@@ -173,6 +177,35 @@ public class UpdateFeatureFlagAttributes {
 
   public void setRequireApproval(Boolean requireApproval) {
     this.requireApproval = requireApproval;
+  }
+
+  public UpdateFeatureFlagAttributes stalenessStatus(
+      UpdateFeatureFlagStalenessStatus stalenessStatus) {
+    this.stalenessStatus = stalenessStatus;
+    this.unparsed |= !stalenessStatus.isValid();
+    return this;
+  }
+
+  /**
+   * The lifecycle to set. <code>ACTIVE</code> makes the flag temporary; <code>PERMANENT</code>
+   * excludes it from staleness detection. Either value clears any snooze; omit the field to keep
+   * the lifecycle. Do not copy the top-level <code>staleness_status</code> from a response into
+   * this field: that legacy response field is always <code>ACTIVE</code>.
+   *
+   * @return stalenessStatus
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_STALENESS_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UpdateFeatureFlagStalenessStatus getStalenessStatus() {
+    return stalenessStatus;
+  }
+
+  public void setStalenessStatus(UpdateFeatureFlagStalenessStatus stalenessStatus) {
+    if (!stalenessStatus.isValid()) {
+      this.unparsed = true;
+    }
+    this.stalenessStatus = stalenessStatus;
   }
 
   public UpdateFeatureFlagAttributes tags(List<String> tags) {
@@ -312,6 +345,7 @@ public class UpdateFeatureFlagAttributes {
         && Objects.equals(this.jsonSchema, updateFeatureFlagAttributes.jsonSchema)
         && Objects.equals(this.name, updateFeatureFlagAttributes.name)
         && Objects.equals(this.requireApproval, updateFeatureFlagAttributes.requireApproval)
+        && Objects.equals(this.stalenessStatus, updateFeatureFlagAttributes.stalenessStatus)
         && Objects.equals(this.tags, updateFeatureFlagAttributes.tags)
         && Objects.equals(this.variants, updateFeatureFlagAttributes.variants)
         && Objects.equals(
@@ -326,6 +360,7 @@ public class UpdateFeatureFlagAttributes {
         jsonSchema,
         name,
         requireApproval,
+        stalenessStatus,
         tags,
         variants,
         additionalProperties);
@@ -342,6 +377,7 @@ public class UpdateFeatureFlagAttributes {
     sb.append("    jsonSchema: ").append(toIndentedString(jsonSchema)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    requireApproval: ").append(toIndentedString(requireApproval)).append("\n");
+    sb.append("    stalenessStatus: ").append(toIndentedString(stalenessStatus)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    variants: ").append(toIndentedString(variants)).append("\n");
     sb.append("    additionalProperties: ")
