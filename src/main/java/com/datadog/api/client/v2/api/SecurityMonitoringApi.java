@@ -21159,9 +21159,9 @@ public class SecurityMonitoringApi {
      *
      * @param filterAssetType The type of the assets for the SBOM request. Required for initial
      *     requests (when no <code>page[token]</code> is provided). Infrastructure types (<code>Host
-     *     </code>, <code>HostImage</code>, <code>Image</code>, <code>ServerlessFunction</code>) and
-     *     code types (<code>Repository</code>, <code>Service</code>) cannot be mixed in the same
-     *     request. (optional)
+     *     </code>, <code>HostImage</code>, <code>Image</code>, <code>ServerlessFunctionCode</code>)
+     *     and code types (<code>Repository</code>, <code>Service</code>) cannot be mixed in the
+     *     same request. (optional)
      * @return ListAssetsSBOMsOptionalParameters
      */
     public ListAssetsSBOMsOptionalParameters filterAssetType(AssetType filterAssetType) {
@@ -21295,8 +21295,8 @@ public class SecurityMonitoringApi {
    * <code>page[token]</code> is provided). Subsequent pages encode the asset type in the pagination
    * token, so <code>filter[asset_type]</code> is not required for paginated requests. Mixing
    * infrastructure asset types (<code>Host</code>, <code>HostImage</code>, <code>Image</code>,
-   * <code>ServerlessFunction</code>) with code asset types (<code>Repository</code>, <code>Service
-   * </code>) in the same request is not supported and returns a 400 error.
+   * <code>ServerlessFunctionCode</code>) with code asset types (<code>Repository</code>, <code>
+   * Service</code>) in the same request is not supported and returns a 400 error.
    *
    * <h3>Pagination</h3>
    *

@@ -225,7 +225,8 @@ public class AssetAttributes {
   }
 
   /**
-   * The asset type
+   * The asset type. <code>ServerlessFunction</code> is deprecated and no longer returned or
+   * accepted by the API; use <code>ServerlessFunctionCode</code> instead.
    *
    * @return type
    */

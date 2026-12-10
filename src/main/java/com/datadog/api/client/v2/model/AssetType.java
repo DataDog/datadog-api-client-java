@@ -18,14 +18,23 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** The asset type */
+/**
+ * The asset type. <code>ServerlessFunction</code> is deprecated and no longer returned or accepted
+ * by the API; use <code>ServerlessFunctionCode</code> instead.
+ */
 @JsonSerialize(using = AssetType.AssetTypeSerializer.class)
 public class AssetType extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
       new HashSet<String>(
           Arrays.asList(
-              "Repository", "Service", "Host", "HostImage", "Image", "ServerlessFunction"));
+              "Repository",
+              "Service",
+              "Host",
+              "HostImage",
+              "Image",
+              "ServerlessFunction",
+              "ServerlessFunctionCode"));
 
   public static final AssetType REPOSITORY = new AssetType("Repository");
   public static final AssetType SERVICE = new AssetType("Service");
@@ -33,6 +42,7 @@ public class AssetType extends ModelEnum<String> {
   public static final AssetType HOSTIMAGE = new AssetType("HostImage");
   public static final AssetType IMAGE = new AssetType("Image");
   public static final AssetType SERVERLESSFUNCTION = new AssetType("ServerlessFunction");
+  public static final AssetType SERVERLESSFUNCTIONCODE = new AssetType("ServerlessFunctionCode");
 
   AssetType(String value) {
     super(value, allowedValues);
