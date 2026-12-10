@@ -1558,6 +1558,7 @@ public class ApiClient {
           put("v2.previewAWSMetricNameFilter", false);
           put("v2.updateAWSAccountCCMConfig", false);
           put("v2.validateAWSCCMConfig", false);
+          put("v2.validateAWSManagedPolicy", false);
           put("v2.createJiraIssueTemplate", false);
           put("v2.deleteJiraAccount", false);
           put("v2.deleteJiraIssueTemplate", false);

@@ -18,6 +18,8 @@ import com.datadog.api.client.v2.model.AWSEventBridgeDeleteRequest;
 import com.datadog.api.client.v2.model.AWSEventBridgeDeleteResponse;
 import com.datadog.api.client.v2.model.AWSEventBridgeListResponse;
 import com.datadog.api.client.v2.model.AWSIntegrationIamPermissionsResponse;
+import com.datadog.api.client.v2.model.AWSManagedPolicyValidationRequest;
+import com.datadog.api.client.v2.model.AWSManagedPolicyValidationResponse;
 import com.datadog.api.client.v2.model.AWSMetricNameFilterPreviewRequest;
 import com.datadog.api.client.v2.model.AWSMetricNameFilterPreviewResponse;
 import com.datadog.api.client.v2.model.AWSNamespacesResponse;
@@ -3076,5 +3078,165 @@ public class AwsIntegrationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<AWSCcmConfigValidationResponse>() {});
+  }
+
+  /**
+   * Validate AWS managed policy.
+   *
+   * <p>See {@link #validateAWSManagedPolicyWithHttpInfo}.
+   *
+   * @param body The AWS account and the managed policy to check. (required)
+   * @return AWSManagedPolicyValidationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AWSManagedPolicyValidationResponse validateAWSManagedPolicy(
+      AWSManagedPolicyValidationRequest body) throws ApiException {
+    return validateAWSManagedPolicyWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Validate AWS managed policy.
+   *
+   * <p>See {@link #validateAWSManagedPolicyWithHttpInfoAsync}.
+   *
+   * @param body The AWS account and the managed policy to check. (required)
+   * @return CompletableFuture&lt;AWSManagedPolicyValidationResponse&gt;
+   */
+  public CompletableFuture<AWSManagedPolicyValidationResponse> validateAWSManagedPolicyAsync(
+      AWSManagedPolicyValidationRequest body) {
+    return validateAWSManagedPolicyWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Check whether an AWS managed IAM policy, such as <code>SecurityAudit</code>, is attached to the
+   * IAM role or IAM user that Datadog uses for an AWS account integration. The check runs live
+   * against AWS and does not change the integration.
+   *
+   * <p>A <code>status</code> of <code>VALIDATION_STATUS_CREDENTIAL_ERROR</code> or <code>
+   * VALIDATION_STATUS_PERMISSION_ERROR</code> means Datadog could not complete the check, not that
+   * the policy is missing.
+   *
+   * @param body The AWS account and the managed policy to check. (required)
+   * @return ApiResponse&lt;AWSManagedPolicyValidationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> AWS managed policy validation result </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> The validation did not finish within the request timeout. Retry the request. </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<AWSManagedPolicyValidationResponse> validateAWSManagedPolicyWithHttpInfo(
+      AWSManagedPolicyValidationRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "validateAWSManagedPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling validateAWSManagedPolicy");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/integration/aws/validate_managed_policy";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AwsIntegrationApi.validateAWSManagedPolicy",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<AWSManagedPolicyValidationResponse>() {});
+  }
+
+  /**
+   * Validate AWS managed policy.
+   *
+   * <p>See {@link #validateAWSManagedPolicyWithHttpInfo}.
+   *
+   * @param body The AWS account and the managed policy to check. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;AWSManagedPolicyValidationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<AWSManagedPolicyValidationResponse>>
+      validateAWSManagedPolicyWithHttpInfoAsync(AWSManagedPolicyValidationRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "validateAWSManagedPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<AWSManagedPolicyValidationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<AWSManagedPolicyValidationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling validateAWSManagedPolicy"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/integration/aws/validate_managed_policy";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AwsIntegrationApi.validateAWSManagedPolicy",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<AWSManagedPolicyValidationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<AWSManagedPolicyValidationResponse>() {});
   }
 }
