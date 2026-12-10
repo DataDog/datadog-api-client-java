@@ -270,7 +270,7 @@ public class SLOHistoryResponseData {
   }
 
   /**
-   * mapping of string timeframe to the SLO threshold.
+   * Mapping of string timeframe to the SLO threshold.
    *
    * @return thresholds
    */
