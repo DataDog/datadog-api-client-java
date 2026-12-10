@@ -19,6 +19,7 @@ import com.datadog.api.client.v2.model.ConvertJobResultsToSignalsRequest;
 import com.datadog.api.client.v2.model.CreateCaseRequestArray;
 import com.datadog.api.client.v2.model.CreateCustomFrameworkRequest;
 import com.datadog.api.client.v2.model.CreateCustomFrameworkResponse;
+import com.datadog.api.client.v2.model.CreateFindingNotificationRuleRequest;
 import com.datadog.api.client.v2.model.CreateJiraIssueRequestArray;
 import com.datadog.api.client.v2.model.CreateLinearIssueRequestArray;
 import com.datadog.api.client.v2.model.CreateNotificationRuleParameters;
@@ -42,6 +43,9 @@ import com.datadog.api.client.v2.model.Finding;
 import com.datadog.api.client.v2.model.FindingCaseResponse;
 import com.datadog.api.client.v2.model.FindingCaseResponseArray;
 import com.datadog.api.client.v2.model.FindingEvaluation;
+import com.datadog.api.client.v2.model.FindingNotificationPreviewResponse;
+import com.datadog.api.client.v2.model.FindingNotificationRuleListResponse;
+import com.datadog.api.client.v2.model.FindingNotificationRuleResponse;
 import com.datadog.api.client.v2.model.FindingStatus;
 import com.datadog.api.client.v2.model.FindingVulnerabilityType;
 import com.datadog.api.client.v2.model.GetAstRequest;
@@ -87,6 +91,7 @@ import com.datadog.api.client.v2.model.NotificationRulePreviewResponse;
 import com.datadog.api.client.v2.model.NotificationRuleResponse;
 import com.datadog.api.client.v2.model.NotificationRulesListResponse;
 import com.datadog.api.client.v2.model.PatchNotificationRuleParameters;
+import com.datadog.api.client.v2.model.PreviewFindingNotificationRuleRequest;
 import com.datadog.api.client.v2.model.RecentlyUpdatedEntitiesResponse;
 import com.datadog.api.client.v2.model.RemediationGroupData;
 import com.datadog.api.client.v2.model.RemediationGroupFindingType;
@@ -212,6 +217,7 @@ import com.datadog.api.client.v2.model.TicketCreationRuleUpdateRequest;
 import com.datadog.api.client.v2.model.TicketCreationRulesResponse;
 import com.datadog.api.client.v2.model.UpdateCustomFrameworkRequest;
 import com.datadog.api.client.v2.model.UpdateCustomFrameworkResponse;
+import com.datadog.api.client.v2.model.UpdateFindingNotificationRuleRequest;
 import com.datadog.api.client.v2.model.UpdateResourceEvaluationFiltersRequest;
 import com.datadog.api.client.v2.model.UpdateResourceEvaluationFiltersResponse;
 import com.datadog.api.client.v2.model.VulnerabilityEcosystem;
@@ -5399,6 +5405,170 @@ public class SecurityMonitoringApi {
   }
 
   /**
+   * Create a findings notification rule.
+   *
+   * <p>See {@link #createSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return FindingNotificationRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FindingNotificationRuleResponse createSecurityFindingsNotificationRule(
+      CreateFindingNotificationRuleRequest body) throws ApiException {
+    return createSecurityFindingsNotificationRuleWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a findings notification rule.
+   *
+   * <p>See {@link #createSecurityFindingsNotificationRuleWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;FindingNotificationRuleResponse&gt;
+   */
+  public CompletableFuture<FindingNotificationRuleResponse>
+      createSecurityFindingsNotificationRuleAsync(CreateFindingNotificationRuleRequest body) {
+    return createSecurityFindingsNotificationRuleWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a notification rule for security findings and return the created rule. An organization
+   * can have at most 1,000 findings notification rules; past that, the request returns 429. Rule
+   * names must be unique in the organization (case-insensitive); a duplicate name returns 409.
+   * Trial organizations can't use email address targets: the request returns 400.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;FindingNotificationRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Successfully created the notification rule </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FindingNotificationRuleResponse>
+      createSecurityFindingsNotificationRuleWithHttpInfo(CreateFindingNotificationRuleRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " createSecurityFindingsNotificationRule");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security/findings/notification_rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.createSecurityFindingsNotificationRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleResponse>() {});
+  }
+
+  /**
+   * Create a findings notification rule.
+   *
+   * <p>See {@link #createSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FindingNotificationRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FindingNotificationRuleResponse>>
+      createSecurityFindingsNotificationRuleWithHttpInfoAsync(
+          CreateFindingNotificationRuleRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " createSecurityFindingsNotificationRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security/findings/notification_rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.createSecurityFindingsNotificationRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleResponse>() {});
+  }
+
+  /**
    * Create a batch migration.
    *
    * <p>See {@link #createSecurityMonitoringBatchMigrationWithHttpInfo}.
@@ -9039,6 +9209,175 @@ public class SecurityMonitoringApi {
       builder =
           apiClient.createBuilder(
               "v2.SecurityMonitoringApi.deleteSecurityFindingsAutomationTicketCreationRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a findings notification rule.
+   *
+   * <p>See {@link #deleteSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSecurityFindingsNotificationRule(String notificationRuleId)
+      throws ApiException {
+    deleteSecurityFindingsNotificationRuleWithHttpInfo(notificationRuleId);
+  }
+
+  /**
+   * Delete a findings notification rule.
+   *
+   * <p>See {@link #deleteSecurityFindingsNotificationRuleWithHttpInfoAsync}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteSecurityFindingsNotificationRuleAsync(
+      String notificationRuleId) {
+    return deleteSecurityFindingsNotificationRuleWithHttpInfoAsync(notificationRuleId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a notification rule for security findings.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> Successfully deleted the notification rule </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteSecurityFindingsNotificationRuleWithHttpInfo(
+      String notificationRuleId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'notificationRuleId' is set
+    if (notificationRuleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'notificationRuleId' when calling"
+              + " deleteSecurityFindingsNotificationRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+            .replaceAll(
+                "\\{" + "notification_rule_id" + "\\}",
+                apiClient.escapeString(notificationRuleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.deleteSecurityFindingsNotificationRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a findings notification rule.
+   *
+   * <p>See {@link #deleteSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>>
+      deleteSecurityFindingsNotificationRuleWithHttpInfoAsync(String notificationRuleId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'notificationRuleId' is set
+    if (notificationRuleId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'notificationRuleId' when calling"
+                  + " deleteSecurityFindingsNotificationRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+            .replaceAll(
+                "\\{" + "notification_rule_id" + "\\}",
+                apiClient.escapeString(notificationRuleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.deleteSecurityFindingsNotificationRule",
               localVarPath,
               new ArrayList<Pair>(),
               localVarHeaderParams,
@@ -16049,6 +16388,181 @@ public class SecurityMonitoringApi {
   }
 
   /**
+   * Get a findings notification rule.
+   *
+   * <p>See {@link #getSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @return FindingNotificationRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FindingNotificationRuleResponse getSecurityFindingsNotificationRule(
+      String notificationRuleId) throws ApiException {
+    return getSecurityFindingsNotificationRuleWithHttpInfo(notificationRuleId).getData();
+  }
+
+  /**
+   * Get a findings notification rule.
+   *
+   * <p>See {@link #getSecurityFindingsNotificationRuleWithHttpInfoAsync}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @return CompletableFuture&lt;FindingNotificationRuleResponse&gt;
+   */
+  public CompletableFuture<FindingNotificationRuleResponse>
+      getSecurityFindingsNotificationRuleAsync(String notificationRuleId) {
+    return getSecurityFindingsNotificationRuleWithHttpInfoAsync(notificationRuleId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the details of a notification rule for security findings.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @return ApiResponse&lt;FindingNotificationRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> Successfully retrieved the notification rule </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FindingNotificationRuleResponse>
+      getSecurityFindingsNotificationRuleWithHttpInfo(String notificationRuleId)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'notificationRuleId' is set
+    if (notificationRuleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'notificationRuleId' when calling"
+              + " getSecurityFindingsNotificationRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+            .replaceAll(
+                "\\{" + "notification_rule_id" + "\\}",
+                apiClient.escapeString(notificationRuleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.getSecurityFindingsNotificationRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleResponse>() {});
+  }
+
+  /**
+   * Get a findings notification rule.
+   *
+   * <p>See {@link #getSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FindingNotificationRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FindingNotificationRuleResponse>>
+      getSecurityFindingsNotificationRuleWithHttpInfoAsync(String notificationRuleId) {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'notificationRuleId' is set
+    if (notificationRuleId == null) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'notificationRuleId' when calling"
+                  + " getSecurityFindingsNotificationRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+            .replaceAll(
+                "\\{" + "notification_rule_id" + "\\}",
+                apiClient.escapeString(notificationRuleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.getSecurityFindingsNotificationRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleResponse>() {});
+  }
+
+  /**
    * Get a critical asset.
    *
    * <p>See {@link #getSecurityMonitoringCriticalAssetWithHttpInfo}.
@@ -20645,9 +21159,9 @@ public class SecurityMonitoringApi {
      *
      * @param filterAssetType The type of the assets for the SBOM request. Required for initial
      *     requests (when no <code>page[token]</code> is provided). Infrastructure types (<code>Host
-     *     </code>, <code>HostImage</code>, <code>Image</code>, <code>ServerlessFunction</code>) and
-     *     code types (<code>Repository</code>, <code>Service</code>) cannot be mixed in the same
-     *     request. (optional)
+     *     </code>, <code>HostImage</code>, <code>Image</code>, <code>ServerlessFunctionCode</code>)
+     *     and code types (<code>Repository</code>, <code>Service</code>) cannot be mixed in the
+     *     same request. (optional)
      * @return ListAssetsSBOMsOptionalParameters
      */
     public ListAssetsSBOMsOptionalParameters filterAssetType(AssetType filterAssetType) {
@@ -20781,8 +21295,8 @@ public class SecurityMonitoringApi {
    * <code>page[token]</code> is provided). Subsequent pages encode the asset type in the pagination
    * token, so <code>filter[asset_type]</code> is not required for paginated requests. Mixing
    * infrastructure asset types (<code>Host</code>, <code>HostImage</code>, <code>Image</code>,
-   * <code>ServerlessFunction</code>) with code asset types (<code>Repository</code>, <code>Service
-   * </code>) in the same request is not supported and returns a 400 error.
+   * <code>ServerlessFunctionCode</code>) with code asset types (<code>Repository</code>, <code>
+   * Service</code>) in the same request is not supported and returns a 400 error.
    *
    * <h3>Pagination</h3>
    *
@@ -24146,8 +24660,8 @@ public class SecurityMonitoringApi {
    * and ticket creation rules, so those rules see the modified severity. To override the severity
    * of specific findings by ID, use <code>UpdateFindingsSeverity</code> instead. The response lists
    * rules in evaluation order: Datadog checks each finding against the severity modifier rules in
-   * this order and applies the first one that would change the finding's severity. To change the
-   * order, use <code>ReorderSecurityFindingsAutomationSeverityModifierRules</code>.
+   * this order and applies the first one that would change the severity of the finding. To change
+   * the order, use <code>ReorderSecurityFindingsAutomationSeverityModifierRules</code>.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SeverityModifierRulesResponse&gt;
@@ -24488,6 +25002,220 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<TicketCreationRulesResponse>() {});
+  }
+
+  /** Manage optional parameters to listSecurityFindingsNotificationRules. */
+  public static class ListSecurityFindingsNotificationRulesOptionalParameters {
+    private Long pageSize;
+    private Long pageNumber;
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize The number of notification rules per page. Maximum is 1000. (optional,
+     *     default to 1000)
+     * @return ListSecurityFindingsNotificationRulesOptionalParameters
+     */
+    public ListSecurityFindingsNotificationRulesOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber The page number to return, starting at 0. (optional, default to 0)
+     * @return ListSecurityFindingsNotificationRulesOptionalParameters
+     */
+    public ListSecurityFindingsNotificationRulesOptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+  }
+
+  /**
+   * Get all findings notification rules.
+   *
+   * <p>See {@link #listSecurityFindingsNotificationRulesWithHttpInfo}.
+   *
+   * @return FindingNotificationRuleListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FindingNotificationRuleListResponse listSecurityFindingsNotificationRules()
+      throws ApiException {
+    return listSecurityFindingsNotificationRulesWithHttpInfo(
+            new ListSecurityFindingsNotificationRulesOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get all findings notification rules.
+   *
+   * <p>See {@link #listSecurityFindingsNotificationRulesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;FindingNotificationRuleListResponse&gt;
+   */
+  public CompletableFuture<FindingNotificationRuleListResponse>
+      listSecurityFindingsNotificationRulesAsync() {
+    return listSecurityFindingsNotificationRulesWithHttpInfoAsync(
+            new ListSecurityFindingsNotificationRulesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get all findings notification rules.
+   *
+   * <p>See {@link #listSecurityFindingsNotificationRulesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return FindingNotificationRuleListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FindingNotificationRuleListResponse listSecurityFindingsNotificationRules(
+      ListSecurityFindingsNotificationRulesOptionalParameters parameters) throws ApiException {
+    return listSecurityFindingsNotificationRulesWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * Get all findings notification rules.
+   *
+   * <p>See {@link #listSecurityFindingsNotificationRulesWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;FindingNotificationRuleListResponse&gt;
+   */
+  public CompletableFuture<FindingNotificationRuleListResponse>
+      listSecurityFindingsNotificationRulesAsync(
+          ListSecurityFindingsNotificationRulesOptionalParameters parameters) {
+    return listSecurityFindingsNotificationRulesWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Returns the list of notification rules for security findings. Invalid <code>page[number]</code>
+   * or <code>page[size]</code> values return a 400.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;FindingNotificationRuleListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> Successfully retrieved the list of notification rules </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FindingNotificationRuleListResponse>
+      listSecurityFindingsNotificationRulesWithHttpInfo(
+          ListSecurityFindingsNotificationRulesOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityFindingsNotificationRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    Long pageSize = parameters.pageSize;
+    Long pageNumber = parameters.pageNumber;
+    // create path and map variables
+    String localVarPath = "/api/v2/security/findings/notification_rules";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.listSecurityFindingsNotificationRules",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleListResponse>() {});
+  }
+
+  /**
+   * Get all findings notification rules.
+   *
+   * <p>See {@link #listSecurityFindingsNotificationRulesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;FindingNotificationRuleListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FindingNotificationRuleListResponse>>
+      listSecurityFindingsNotificationRulesWithHttpInfoAsync(
+          ListSecurityFindingsNotificationRulesOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityFindingsNotificationRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FindingNotificationRuleListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    Long pageSize = parameters.pageSize;
+    Long pageNumber = parameters.pageNumber;
+    // create path and map variables
+    String localVarPath = "/api/v2/security/findings/notification_rules";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.listSecurityFindingsNotificationRules",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleListResponse>() {});
   }
 
   /** Manage optional parameters to listSecurityMonitoringBatchMigrationResources. */
@@ -29641,11 +30369,12 @@ public class SecurityMonitoringApi {
   /**
    * Set the order in which severity modifier rules are evaluated for the current organization.
    * Datadog checks each finding against the severity modifier rules in this order and applies only
-   * the first rule that would change the finding's severity. The first item in <code>data</code> is
-   * evaluated first. <code>data</code> must list every severity modifier rule exactly once, using
-   * the IDs that <code>ListSecurityFindingsAutomationSeverityModifierRules</code> returns. If a
-   * rule is missing, unknown, or listed twice, the request fails with a <code>422</code> error and
-   * the order doesn't change. Datadog adds rules created later to the end of the order.
+   * the first rule that would change the severity of the finding. The first item in <code>data
+   * </code> is evaluated first. <code>data</code> must list every severity modifier rule exactly
+   * once, using the IDs that <code>ListSecurityFindingsAutomationSeverityModifierRules</code>
+   * returns. If a rule is missing, unknown, or listed twice, the request fails with a <code>422
+   * </code> error and the order doesn't change. Datadog adds rules created later to the end of the
+   * order.
    *
    * @param body (required)
    * @return ApiResponse&lt;SeverityModifierRuleReorderResponse&gt;
@@ -31305,6 +32034,174 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityMonitoringSignalsListResponse>() {});
+  }
+
+  /**
+   * Send a findings notification preview.
+   *
+   * <p>See {@link #sendSecurityFindingsNotificationPreviewWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return FindingNotificationPreviewResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FindingNotificationPreviewResponse sendSecurityFindingsNotificationPreview(
+      PreviewFindingNotificationRuleRequest body) throws ApiException {
+    return sendSecurityFindingsNotificationPreviewWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Send a findings notification preview.
+   *
+   * <p>See {@link #sendSecurityFindingsNotificationPreviewWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;FindingNotificationPreviewResponse&gt;
+   */
+  public CompletableFuture<FindingNotificationPreviewResponse>
+      sendSecurityFindingsNotificationPreviewAsync(PreviewFindingNotificationRuleRequest body) {
+    return sendSecurityFindingsNotificationPreviewWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Send a test notification for an unsaved notification rule, to check that its targets are
+   * configured correctly. No rule is saved. Trial organizations can't use email address targets:
+   * the request returns 400. For dynamic routing, the test notification is sent to the fallback
+   * target. The response has one preview result per finding type in the rule. <code>success</code>
+   * means a matching finding was found and the test notification was queued. <code>default</code>
+   * means no matching finding was found and a placeholder test notification was queued instead.
+   * <code>error</code> means the test notification couldn't be built or queued. A queued
+   * notification can still fail to reach its target later, for example when the target's
+   * integration isn't configured, and the response doesn't report it.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;FindingNotificationPreviewResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> Successfully sent the notification preview </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FindingNotificationPreviewResponse>
+      sendSecurityFindingsNotificationPreviewWithHttpInfo(
+          PreviewFindingNotificationRuleRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "sendSecurityFindingsNotificationPreview";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " sendSecurityFindingsNotificationPreview");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security/findings/notification_rules/preview";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.sendSecurityFindingsNotificationPreview",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationPreviewResponse>() {});
+  }
+
+  /**
+   * Send a findings notification preview.
+   *
+   * <p>See {@link #sendSecurityFindingsNotificationPreviewWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FindingNotificationPreviewResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FindingNotificationPreviewResponse>>
+      sendSecurityFindingsNotificationPreviewWithHttpInfoAsync(
+          PreviewFindingNotificationRuleRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "sendSecurityFindingsNotificationPreview";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FindingNotificationPreviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<FindingNotificationPreviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " sendSecurityFindingsNotificationPreview"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security/findings/notification_rules/preview";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.sendSecurityFindingsNotificationPreview",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FindingNotificationPreviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationPreviewResponse>() {});
   }
 
   /**
@@ -33901,6 +34798,212 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<TicketCreationRuleResponse>() {});
+  }
+
+  /**
+   * Update a findings notification rule.
+   *
+   * <p>See {@link #updateSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @param body (required)
+   * @return FindingNotificationRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FindingNotificationRuleResponse updateSecurityFindingsNotificationRule(
+      String notificationRuleId, UpdateFindingNotificationRuleRequest body) throws ApiException {
+    return updateSecurityFindingsNotificationRuleWithHttpInfo(notificationRuleId, body).getData();
+  }
+
+  /**
+   * Update a findings notification rule.
+   *
+   * <p>See {@link #updateSecurityFindingsNotificationRuleWithHttpInfoAsync}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;FindingNotificationRuleResponse&gt;
+   */
+  public CompletableFuture<FindingNotificationRuleResponse>
+      updateSecurityFindingsNotificationRuleAsync(
+          String notificationRuleId, UpdateFindingNotificationRuleRequest body) {
+    return updateSecurityFindingsNotificationRuleWithHttpInfoAsync(notificationRuleId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update a notification rule for security findings by replacing all of its attributes. Rule names
+   * must be unique in the organization (case-insensitive); a duplicate name returns 409. Trial
+   * organizations can't use email address targets: the request returns 400.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;FindingNotificationRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> Successfully updated the notification rule </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FindingNotificationRuleResponse>
+      updateSecurityFindingsNotificationRuleWithHttpInfo(
+          String notificationRuleId, UpdateFindingNotificationRuleRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'notificationRuleId' is set
+    if (notificationRuleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'notificationRuleId' when calling"
+              + " updateSecurityFindingsNotificationRule");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " updateSecurityFindingsNotificationRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+            .replaceAll(
+                "\\{" + "notification_rule_id" + "\\}",
+                apiClient.escapeString(notificationRuleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.updateSecurityFindingsNotificationRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleResponse>() {});
+  }
+
+  /**
+   * Update a findings notification rule.
+   *
+   * <p>See {@link #updateSecurityFindingsNotificationRuleWithHttpInfo}.
+   *
+   * @param notificationRuleId The ID of the notification rule, as returned in <code>data[].id
+   *     </code> by <code>ListSecurityFindingsNotificationRules</code> or <code>
+   *     CreateSecurityFindingsNotificationRule</code>. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FindingNotificationRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FindingNotificationRuleResponse>>
+      updateSecurityFindingsNotificationRuleWithHttpInfoAsync(
+          String notificationRuleId, UpdateFindingNotificationRuleRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityFindingsNotificationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'notificationRuleId' is set
+    if (notificationRuleId == null) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'notificationRuleId' when calling"
+                  + " updateSecurityFindingsNotificationRule"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateSecurityFindingsNotificationRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/findings/notification_rules/{notification_rule_id}"
+            .replaceAll(
+                "\\{" + "notification_rule_id" + "\\}",
+                apiClient.escapeString(notificationRuleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.updateSecurityFindingsNotificationRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FindingNotificationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FindingNotificationRuleResponse>() {});
   }
 
   /**

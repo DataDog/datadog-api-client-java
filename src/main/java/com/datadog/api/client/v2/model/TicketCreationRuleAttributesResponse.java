@@ -115,7 +115,7 @@ public class TicketCreationRuleAttributesResponse {
   }
 
   /**
-   * The Unix timestamp in milliseconds when the rule was created.
+   * The Unix timestamp in milliseconds (UTC) when the rule was created.
    *
    * @return createdAt
    */
@@ -179,7 +179,7 @@ public class TicketCreationRuleAttributesResponse {
   }
 
   /**
-   * The Unix timestamp in milliseconds when the rule was last modified.
+   * The Unix timestamp in milliseconds (UTC) when the rule was last modified.
    *
    * @return modifiedAt
    */

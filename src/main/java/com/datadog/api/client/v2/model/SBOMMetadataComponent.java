@@ -18,6 +18,7 @@ import java.util.Objects;
 
 /** The component that the BOM describes. */
 @JsonPropertyOrder({
+  SBOMMetadataComponent.JSON_PROPERTY_BOM_REF,
   SBOMMetadataComponent.JSON_PROPERTY_NAME,
   SBOMMetadataComponent.JSON_PROPERTY_TYPE
 })
@@ -25,11 +26,36 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class SBOMMetadataComponent {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_BOM_REF = "bom-ref";
+  private String bomRef;
+
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private String type;
+
+  public SBOMMetadataComponent bomRef(String bomRef) {
+    this.bomRef = bomRef;
+    return this;
+  }
+
+  /**
+   * An identifier that can be used to reference the component elsewhere in the BOM. It is built as
+   * <code>&lt;asset_type&gt;|&lt;asset_name&gt;</code>.
+   *
+   * @return bomRef
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_BOM_REF)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getBomRef() {
+    return bomRef;
+  }
+
+  public void setBomRef(String bomRef) {
+    this.bomRef = bomRef;
+  }
 
   public SBOMMetadataComponent name(String name) {
     this.name = name;
@@ -129,20 +155,22 @@ public class SBOMMetadataComponent {
       return false;
     }
     SBOMMetadataComponent sbomMetadataComponent = (SBOMMetadataComponent) o;
-    return Objects.equals(this.name, sbomMetadataComponent.name)
+    return Objects.equals(this.bomRef, sbomMetadataComponent.bomRef)
+        && Objects.equals(this.name, sbomMetadataComponent.name)
         && Objects.equals(this.type, sbomMetadataComponent.type)
         && Objects.equals(this.additionalProperties, sbomMetadataComponent.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, type, additionalProperties);
+    return Objects.hash(bomRef, name, type, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SBOMMetadataComponent {\n");
+    sb.append("    bomRef: ").append(toIndentedString(bomRef)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
