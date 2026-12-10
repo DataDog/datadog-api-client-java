@@ -1698,6 +1698,7 @@ public class ApiClient {
           put("v2.addSTIXThreatIntel", false);
           put("v2.addSecurityAgentOutreachPolicyDomain", false);
           put("v2.countSecurityAgentInvestigations", false);
+          put("v2.createSecurityAgentInvestigation", false);
           put("v2.getSecurityAgentInvestigation", false);
           put("v2.getSecurityAgentOutreachPolicy", false);
           put("v2.listSecurityAgentInvestigations", false);
