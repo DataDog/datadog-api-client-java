@@ -23,7 +23,9 @@ import java.util.Objects;
 @JsonPropertyOrder({
   SensitiveDataScannerTargetGroupAttributes.JSON_PROPERTY_DESCRIPTION,
   SensitiveDataScannerTargetGroupAttributes.JSON_PROPERTY_IS_ENABLED,
+  SensitiveDataScannerTargetGroupAttributes.JSON_PROPERTY_MANAGEMENT_MODE,
   SensitiveDataScannerTargetGroupAttributes.JSON_PROPERTY_NAME,
+  SensitiveDataScannerTargetGroupAttributes.JSON_PROPERTY_SUBSCRIBED_RULE_LABELS,
   SensitiveDataScannerTargetGroupAttributes.JSON_PROPERTY_TARGETS
 })
 @jakarta.annotation.Generated(
@@ -36,8 +38,14 @@ public class SensitiveDataScannerTargetGroupAttributes {
   public static final String JSON_PROPERTY_IS_ENABLED = "is_enabled";
   private Boolean isEnabled;
 
+  public static final String JSON_PROPERTY_MANAGEMENT_MODE = "management_mode";
+  private SensitiveDataScannerGroupManagementMode managementMode;
+
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
+
+  public static final String JSON_PROPERTY_SUBSCRIBED_RULE_LABELS = "subscribed_rule_labels";
+  private List<String> subscribedRuleLabels = null;
 
   public static final String JSON_PROPERTY_TARGETS = "targets";
   private List<SensitiveDataScannerGroupTarget> targets = new ArrayList<>();
@@ -100,6 +108,34 @@ public class SensitiveDataScannerTargetGroupAttributes {
     this.isEnabled = isEnabled;
   }
 
+  public SensitiveDataScannerTargetGroupAttributes managementMode(
+      SensitiveDataScannerGroupManagementMode managementMode) {
+    this.managementMode = managementMode;
+    this.unparsed |= !managementMode.isValid();
+    return this;
+  }
+
+  /**
+   * How the rules of the scanning group are managed. A <code>managed</code> group includes every
+   * library rule with one of its subscribed rule labels. A <code>user</code> group only includes
+   * the rules added to it.
+   *
+   * @return managementMode
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MANAGEMENT_MODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SensitiveDataScannerGroupManagementMode getManagementMode() {
+    return managementMode;
+  }
+
+  public void setManagementMode(SensitiveDataScannerGroupManagementMode managementMode) {
+    if (!managementMode.isValid()) {
+      this.unparsed = true;
+    }
+    this.managementMode = managementMode;
+  }
+
   public SensitiveDataScannerTargetGroupAttributes name(String name) {
     this.name = name;
     return this;
@@ -118,6 +154,37 @@ public class SensitiveDataScannerTargetGroupAttributes {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public SensitiveDataScannerTargetGroupAttributes subscribedRuleLabels(
+      List<String> subscribedRuleLabels) {
+    this.subscribedRuleLabels = subscribedRuleLabels;
+    return this;
+  }
+
+  public SensitiveDataScannerTargetGroupAttributes addSubscribedRuleLabelsItem(
+      String subscribedRuleLabelsItem) {
+    if (this.subscribedRuleLabels == null) {
+      this.subscribedRuleLabels = new ArrayList<>();
+    }
+    this.subscribedRuleLabels.add(subscribedRuleLabelsItem);
+    return this;
+  }
+
+  /**
+   * Labels of the library rules included in a managed group. Empty for a user group.
+   *
+   * @return subscribedRuleLabels
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SUBSCRIBED_RULE_LABELS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getSubscribedRuleLabels() {
+    return subscribedRuleLabels;
+  }
+
+  public void setSubscribedRuleLabels(List<String> subscribedRuleLabels) {
+    this.subscribedRuleLabels = subscribedRuleLabels;
   }
 
   public SensitiveDataScannerTargetGroupAttributes targets(
@@ -215,7 +282,12 @@ public class SensitiveDataScannerTargetGroupAttributes {
         (SensitiveDataScannerTargetGroupAttributes) o;
     return Objects.equals(this.description, sensitiveDataScannerTargetGroupAttributes.description)
         && Objects.equals(this.isEnabled, sensitiveDataScannerTargetGroupAttributes.isEnabled)
+        && Objects.equals(
+            this.managementMode, sensitiveDataScannerTargetGroupAttributes.managementMode)
         && Objects.equals(this.name, sensitiveDataScannerTargetGroupAttributes.name)
+        && Objects.equals(
+            this.subscribedRuleLabels,
+            sensitiveDataScannerTargetGroupAttributes.subscribedRuleLabels)
         && Objects.equals(this.targets, sensitiveDataScannerTargetGroupAttributes.targets)
         && Objects.equals(
             this.additionalProperties,
@@ -224,7 +296,14 @@ public class SensitiveDataScannerTargetGroupAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, isEnabled, name, targets, additionalProperties);
+    return Objects.hash(
+        description,
+        isEnabled,
+        managementMode,
+        name,
+        subscribedRuleLabels,
+        targets,
+        additionalProperties);
   }
 
   @Override
@@ -233,7 +312,11 @@ public class SensitiveDataScannerTargetGroupAttributes {
     sb.append("class SensitiveDataScannerTargetGroupAttributes {\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
+    sb.append("    managementMode: ").append(toIndentedString(managementMode)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    subscribedRuleLabels: ")
+        .append(toIndentedString(subscribedRuleLabels))
+        .append("\n");
     sb.append("    targets: ").append(toIndentedString(targets)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
