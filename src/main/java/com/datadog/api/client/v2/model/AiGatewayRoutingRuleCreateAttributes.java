@@ -24,6 +24,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 @JsonPropertyOrder({
   AiGatewayRoutingRuleCreateAttributes.JSON_PROPERTY_DESCRIPTION,
   AiGatewayRoutingRuleCreateAttributes.JSON_PROPERTY_DISPLAY_NAME,
+  AiGatewayRoutingRuleCreateAttributes.JSON_PROPERTY_FALLBACK_STATUS_CODES,
   AiGatewayRoutingRuleCreateAttributes.JSON_PROPERTY_INITIAL_BINDINGS,
   AiGatewayRoutingRuleCreateAttributes.JSON_PROPERTY_SLUG,
   AiGatewayRoutingRuleCreateAttributes.JSON_PROPERTY_TIERS
@@ -37,6 +38,9 @@ public class AiGatewayRoutingRuleCreateAttributes {
 
   public static final String JSON_PROPERTY_DISPLAY_NAME = "display_name";
   private JsonNullable<String> displayName = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_FALLBACK_STATUS_CODES = "fallback_status_codes";
+  private List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes = null;
 
   public static final String JSON_PROPERTY_INITIAL_BINDINGS = "initial_bindings";
   private List<AiGatewayProviderInitialBinding> initialBindings = null;
@@ -123,6 +127,41 @@ public class AiGatewayRoutingRuleCreateAttributes {
 
   public void setDisplayName(String displayName) {
     this.displayName = JsonNullable.<String>of(displayName);
+  }
+
+  public AiGatewayRoutingRuleCreateAttributes fallbackStatusCodes(
+      List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes) {
+    this.fallbackStatusCodes = fallbackStatusCodes;
+    return this;
+  }
+
+  public AiGatewayRoutingRuleCreateAttributes addFallbackStatusCodesItem(
+      AiGatewayRoutingRuleFallbackStatusCode fallbackStatusCodesItem) {
+    if (this.fallbackStatusCodes == null) {
+      this.fallbackStatusCodes = new ArrayList<>();
+    }
+    this.fallbackStatusCodes.add(fallbackStatusCodesItem);
+    this.unparsed |= !fallbackStatusCodesItem.isValid();
+    return this;
+  }
+
+  /**
+   * Provider statuses on which a request moves on to the rule's next target, as it does for 429 and
+   * 5xx. Omit it or send an empty array to keep the default behavior, where these statuses are
+   * returned to the caller. A request that every target rejects returns the last target's response.
+   *
+   * @return fallbackStatusCodes
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_FALLBACK_STATUS_CODES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<AiGatewayRoutingRuleFallbackStatusCode> getFallbackStatusCodes() {
+    return fallbackStatusCodes;
+  }
+
+  public void setFallbackStatusCodes(
+      List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes) {
+    this.fallbackStatusCodes = fallbackStatusCodes;
   }
 
   public AiGatewayRoutingRuleCreateAttributes initialBindings(
@@ -284,6 +323,8 @@ public class AiGatewayRoutingRuleCreateAttributes {
     return Objects.equals(this.description, aiGatewayRoutingRuleCreateAttributes.description)
         && Objects.equals(this.displayName, aiGatewayRoutingRuleCreateAttributes.displayName)
         && Objects.equals(
+            this.fallbackStatusCodes, aiGatewayRoutingRuleCreateAttributes.fallbackStatusCodes)
+        && Objects.equals(
             this.initialBindings, aiGatewayRoutingRuleCreateAttributes.initialBindings)
         && Objects.equals(this.slug, aiGatewayRoutingRuleCreateAttributes.slug)
         && Objects.equals(this.tiers, aiGatewayRoutingRuleCreateAttributes.tiers)
@@ -294,7 +335,13 @@ public class AiGatewayRoutingRuleCreateAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        description, displayName, initialBindings, slug, tiers, additionalProperties);
+        description,
+        displayName,
+        fallbackStatusCodes,
+        initialBindings,
+        slug,
+        tiers,
+        additionalProperties);
   }
 
   @Override
@@ -303,6 +350,9 @@ public class AiGatewayRoutingRuleCreateAttributes {
     sb.append("class AiGatewayRoutingRuleCreateAttributes {\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
+    sb.append("    fallbackStatusCodes: ")
+        .append(toIndentedString(fallbackStatusCodes))
+        .append("\n");
     sb.append("    initialBindings: ").append(toIndentedString(initialBindings)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("    tiers: ").append(toIndentedString(tiers)).append("\n");

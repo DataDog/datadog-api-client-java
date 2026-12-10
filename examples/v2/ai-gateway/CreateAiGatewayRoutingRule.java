@@ -11,6 +11,7 @@ import com.datadog.api.client.v2.model.AiGatewayRoutingReasoningLevel;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleCreateAttributes;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleCreateData;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleCreateRequest;
+import com.datadog.api.client.v2.model.AiGatewayRoutingRuleFallbackStatusCode;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleResponse;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleTargetRequest;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleTargetType;
@@ -33,6 +34,9 @@ public class Example {
                         new AiGatewayRoutingRuleCreateAttributes()
                             .description("Routes coding traffic to the fastest available model.")
                             .displayName("Coding fallback")
+                            .fallbackStatusCodes(
+                                Collections.singletonList(
+                                    AiGatewayRoutingRuleFallbackStatusCode.BAD_REQUEST))
                             .initialBindings(
                                 Collections.singletonList(
                                     new AiGatewayProviderInitialBinding()

@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** A single finding with with message and resource configuration. */
+/** A single finding with message and resource configuration. */
 @JsonPropertyOrder({
   DetailedFinding.JSON_PROPERTY_ATTRIBUTES,
   DetailedFinding.JSON_PROPERTY_ID,

@@ -186,8 +186,8 @@ public class OIDCCloudAuthProviderAttributesResponse {
   }
 
   /**
-   * HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located
-   * through the issuer discovery document.
+   * HTTPS issuer URL that must match the token issuer. For <code>oidc_discovery</code>, signing
+   * keys are located through the issuer discovery document.
    *
    * @return issuerUrl
    */
