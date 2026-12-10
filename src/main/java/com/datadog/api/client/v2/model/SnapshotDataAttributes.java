@@ -16,6 +16,7 @@ import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Attributes of a heatmap snapshot, including view context, device information, and audit metadata.
@@ -42,7 +43,7 @@ import java.util.Objects;
 public class SnapshotDataAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_APPLICATION_ID = "application_id";
-  private String applicationId;
+  private UUID applicationId;
 
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   private OffsetDateTime createdAt;
@@ -87,24 +88,24 @@ public class SnapshotDataAttributes {
   public static final String JSON_PROPERTY_VIEW_NAME = "view_name";
   private String viewName;
 
-  public SnapshotDataAttributes applicationId(String applicationId) {
+  public SnapshotDataAttributes applicationId(UUID applicationId) {
     this.applicationId = applicationId;
     return this;
   }
 
   /**
-   * Unique identifier of the RUM application.
+   * RUM application ID.
    *
    * @return applicationId
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_APPLICATION_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getApplicationId() {
+  public UUID getApplicationId() {
     return applicationId;
   }
 
-  public void setApplicationId(String applicationId) {
+  public void setApplicationId(UUID applicationId) {
     this.applicationId = applicationId;
   }
 

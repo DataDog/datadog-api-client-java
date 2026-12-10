@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The retention filter object . */
+/** The retention filter object. */
 @JsonPropertyOrder({
   RetentionFilterWithoutAttributes.JSON_PROPERTY_ID,
   RetentionFilterWithoutAttributes.JSON_PROPERTY_TYPE
