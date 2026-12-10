@@ -21,8 +21,8 @@ import java.util.Objects;
  * Shifts matched findings up or down by one severity rank. Shifting down stops at the lowest
  * severity available for the finding type, for example <code>low</code> for <code>
  * iac_misconfiguration</code>, <code>runtime_code_vulnerability</code>, <code>secret</code>, and
- * <code>static_code_vulnerability</code> findings. A rule that wouldn't change a finding's severity
- * doesn't match it, so Datadog checks the next rule.
+ * <code>static_code_vulnerability</code> findings. A rule that wouldn't change the severity of the
+ * matched finding doesn't match it, so Datadog checks the next rule.
  */
 @JsonPropertyOrder({
   SeverityModifierRuleShiftAction.JSON_PROPERTY_DESCRIPTION,
