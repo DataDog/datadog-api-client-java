@@ -13,7 +13,7 @@ public class Example {
 
     try {
       RumArchiveConfigResponse result =
-          apiInstance.getRUMArchiveConfig(UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"));
+          apiInstance.getRUMArchiveConfig(UUID.fromString("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"));
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumManagedArchivesApi#getRUMArchiveConfig");

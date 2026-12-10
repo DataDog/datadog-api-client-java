@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /** RUM application list attributes. */
 @JsonPropertyOrder({
@@ -62,7 +63,7 @@ public class RUMApplicationListAttributes {
   private Double apmRumFlatSamplingReplaySampleRate;
 
   public static final String JSON_PROPERTY_APPLICATION_ID = "application_id";
-  private String applicationId;
+  private UUID applicationId;
 
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   private Long createdAt;
@@ -131,7 +132,7 @@ public class RUMApplicationListAttributes {
 
   @JsonCreator
   public RUMApplicationListAttributes(
-      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) String applicationId,
+      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) UUID applicationId,
       @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_AT) Long createdAt,
       @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_BY_HANDLE)
           String createdByHandle,
@@ -217,23 +218,23 @@ public class RUMApplicationListAttributes {
     this.apmRumFlatSamplingReplaySampleRate = apmRumFlatSamplingReplaySampleRate;
   }
 
-  public RUMApplicationListAttributes applicationId(String applicationId) {
+  public RUMApplicationListAttributes applicationId(UUID applicationId) {
     this.applicationId = applicationId;
     return this;
   }
 
   /**
-   * ID of the RUM application.
+   * RUM application ID.
    *
    * @return applicationId
    */
   @JsonProperty(JSON_PROPERTY_APPLICATION_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public String getApplicationId() {
+  public UUID getApplicationId() {
     return applicationId;
   }
 
-  public void setApplicationId(String applicationId) {
+  public void setApplicationId(UUID applicationId) {
     this.applicationId = applicationId;
   }
 
