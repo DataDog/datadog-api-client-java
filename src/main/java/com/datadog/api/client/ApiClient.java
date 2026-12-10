@@ -1165,6 +1165,7 @@ public class ApiClient {
           put("v2.createSecurityFindingsAutomationMuteRule", false);
           put("v2.createSecurityFindingsAutomationSeverityModifierRule", false);
           put("v2.createSecurityFindingsAutomationTicketCreationRule", false);
+          put("v2.createSecurityFindingsNotificationRule", false);
           put("v2.createSecurityMonitoringBatchMigration", false);
           put("v2.createSecurityMonitoringBatchMigrationResources", false);
           put("v2.createSecurityMonitoringDataset", false);
@@ -1180,6 +1181,7 @@ public class ApiClient {
           put("v2.deleteSecurityFindingsAutomationMuteRule", false);
           put("v2.deleteSecurityFindingsAutomationSeverityModifierRule", false);
           put("v2.deleteSecurityFindingsAutomationTicketCreationRule", false);
+          put("v2.deleteSecurityFindingsNotificationRule", false);
           put("v2.deleteSecurityMonitoringBatchMigration", false);
           put("v2.deleteSecurityMonitoringBatchMigrationResources", false);
           put("v2.deleteSecurityMonitoringDataset", false);
@@ -1203,6 +1205,7 @@ public class ApiClient {
           put("v2.getSecurityFindingsAutomationMuteRule", false);
           put("v2.getSecurityFindingsAutomationSeverityModifierRule", false);
           put("v2.getSecurityFindingsAutomationTicketCreationRule", false);
+          put("v2.getSecurityFindingsNotificationRule", false);
           put("v2.getSecurityMonitoringDataset", false);
           put("v2.getSecurityMonitoringDatasetByVersion", false);
           put("v2.getSecurityMonitoringDatasetVersionHistory", false);
@@ -1229,6 +1232,7 @@ public class ApiClient {
           put("v2.listSecurityFindingsAutomationMuteRules", false);
           put("v2.listSecurityFindingsAutomationSeverityModifierRules", false);
           put("v2.listSecurityFindingsAutomationTicketCreationRules", false);
+          put("v2.listSecurityFindingsNotificationRules", false);
           put("v2.listSecurityMonitoringBatchMigrationResources", false);
           put("v2.listSecurityMonitoringBatchMigrations", false);
           put("v2.listSecurityMonitoringDatasets", false);
@@ -1246,6 +1250,7 @@ public class ApiClient {
           put("v2.runHistoricalJob", false);
           put("v2.searchRemediationGroups", false);
           put("v2.searchSecurityMonitoringHistsignals", false);
+          put("v2.sendSecurityFindingsNotificationPreview", false);
           put("v2.startSecurityMonitoringBatchMigration", false);
           put("v2.startSecurityMonitoringRuleProposal", false);
           put("v2.updateSecurityFindingsAutomationDueDateRule", false);
@@ -1253,6 +1258,7 @@ public class ApiClient {
           put("v2.updateSecurityFindingsAutomationMuteRule", false);
           put("v2.updateSecurityFindingsAutomationSeverityModifierRule", false);
           put("v2.updateSecurityFindingsAutomationTicketCreationRule", false);
+          put("v2.updateSecurityFindingsNotificationRule", false);
           put("v2.updateSecurityMonitoringBatchMigration", false);
           put("v2.updateSecurityMonitoringBatchMigrationResource", false);
           put("v2.updateSecurityMonitoringDataset", false);
@@ -1779,6 +1785,7 @@ public class ApiClient {
           put("v2.listOIDCCloudAuthPersonaMappings", false);
           put("v2.listOIDCCloudAuthProviders", false);
           put("v2.listTerraformCloudAuthPersonaMappings", false);
+          put("v2.updateAWSCloudAuthIntakeMapping", false);
         }
       };
   protected static final java.util.logging.Logger logger =
