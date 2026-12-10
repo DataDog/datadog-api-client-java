@@ -20,19 +20,22 @@ import java.util.Set;
 
 /**
  * Type of target whose scanning groups are served by the target-scoped group routes. <code>
- * llm_observability</code> is Agent Observability, <code>ai_guard</code> is AI Guard.
+ * llm_observability</code> is Agent Observability, <code>ai_guard</code> is AI Guard, <code>code
+ * </code> is Code Security secret scanning.
  */
 @JsonSerialize(
     using = SensitiveDataScannerGroupTargetType.SensitiveDataScannerGroupTargetTypeSerializer.class)
 public class SensitiveDataScannerGroupTargetType extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("llm_observability", "ai_guard"));
+      new HashSet<String>(Arrays.asList("llm_observability", "ai_guard", "code"));
 
   public static final SensitiveDataScannerGroupTargetType LLM_OBSERVABILITY =
       new SensitiveDataScannerGroupTargetType("llm_observability");
   public static final SensitiveDataScannerGroupTargetType AI_GUARD =
       new SensitiveDataScannerGroupTargetType("ai_guard");
+  public static final SensitiveDataScannerGroupTargetType CODE =
+      new SensitiveDataScannerGroupTargetType("code");
 
   SensitiveDataScannerGroupTargetType(String value) {
     super(value, allowedValues);
