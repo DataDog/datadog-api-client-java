@@ -375,7 +375,7 @@ public class SearchServiceLevelObjectiveAttributes {
   }
 
   /**
-   * calculated status and error budget remaining.
+   * Calculated status and error budget remaining.
    *
    * @return overallStatus
    */
