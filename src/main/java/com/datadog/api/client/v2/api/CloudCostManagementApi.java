@@ -66,6 +66,8 @@ import com.datadog.api.client.v2.model.GCPUsageCostConfigsResponse;
 import com.datadog.api.client.v2.model.GcpUcConfigResponse;
 import com.datadog.api.client.v2.model.GenerateCostTagDescriptionResponse;
 import com.datadog.api.client.v2.model.OCIConfigsResponse;
+import com.datadog.api.client.v2.model.RecommendationsAggregateRequest;
+import com.datadog.api.client.v2.model.RecommendationsAggregateResponse;
 import com.datadog.api.client.v2.model.RecommendationsFilterRequest;
 import com.datadog.api.client.v2.model.ReorderRuleResourceArray;
 import com.datadog.api.client.v2.model.ReorderRulesetResourceArray;
@@ -120,6 +122,201 @@ public class CloudCostManagementApi {
    */
   public void setApiClient(ApiClient apiClient) {
     this.apiClient = apiClient;
+  }
+
+  /**
+   * Aggregate cost recommendations.
+   *
+   * <p>See {@link #aggregateCostRecommendationsWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return RecommendationsAggregateResponse
+   * @throws ApiException if fails to make API call
+   */
+  public RecommendationsAggregateResponse aggregateCostRecommendations(
+      RecommendationsAggregateRequest body) throws ApiException {
+    return aggregateCostRecommendationsWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Aggregate cost recommendations.
+   *
+   * <p>See {@link #aggregateCostRecommendationsWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;RecommendationsAggregateResponse&gt;
+   */
+  public CompletableFuture<RecommendationsAggregateResponse> aggregateCostRecommendationsAsync(
+      RecommendationsAggregateRequest body) {
+    return aggregateCostRecommendationsWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Compute counts, sums, and other aggregations over cost recommendations, grouped by fields and
+   * optionally over time. Use it for totals and breakdowns, and <code>SearchCostRecommendations
+   * </code> to list the recommendations themselves.
+   *
+   * <p>Recommendations are generated once a day for each organization. Each run, called a
+   * generation, is a complete snapshot of the organization's recommendations, and all of its events
+   * carry the time of the run. The request aggregates the events with <code>from</code> &lt;=
+   * timestamp &lt; <code>to</code> (returned in <code>meta.window</code>). Any 24-hour range holds
+   * exactly one generation, so the default range, the last 24 hours, aggregates the current
+   * recommendations. A compute without <code>type</code> is a <code>total</code>, one value per
+   * bucket, unless it sets <code>interval</code> or the range holds more than one generation; then
+   * it is a <code>timeseries</code>. With <code>interval: 1d</code>, the default, each point is one
+   * generation, and its <code>time</code> is 00:00 UTC on the day of that generation. <code>
+   * interval</code> is a whole number of days, and a timeseries can have at most 100 points. A
+   * <code>type: total</code> compute over more than one generation aggregates every generation in
+   * the range, so <code>count</code> counts each recommendation once per generation it is in; use
+   * <code>cardinality</code> of <code>@id</code> to count distinct recommendations.
+   *
+   * <p><code>@a.b</code> refers to the recommendation attribute <code>a.b</code> (<code>custom.a.b
+   * </code> in a search <code>projection</code>), and a bare <code>a</code> refers to the tag
+   * <code>a</code> (<code>tag.a</code> in a search <code>projection</code>). Group by <code>
+   * @cloud_provider</code> along with <code>@resource_type</code>, because a resource type name
+   * isn't unique across cloud providers.
+   *
+   * <p>Savings and costs are daily amounts, so a <code>sum</code> over one generation, such as the
+   * default range or a point with <code>interval: 1d</code>, is a daily total: multiply it by 30
+   * for a monthly amount or by 365 for a yearly amount. A <code>sum</code> over several generations
+   * adds up each generation's daily amount. Any compute on <code>@potential_daily_savings</code> or
+   * <code>@daily_cost</code>, except <code>count</code> and <code>cardinality</code>, is monetary.
+   * Datadog never combines amounts in different currencies, so the response also groups the buckets
+   * by currency and gives it in each bucket's <code>currency</code>. Computes on other money
+   * attributes aren't grouped by currency; add their currency attribute to <code>group_by</code>
+   * yourself.
+   *
+   * <p>Buckets use the status recorded with each recommendation, which can take up to about 3
+   * minutes to reflect a dismissal or work item change. <code>meta.recently_changed</code> says how
+   * many matching recommendations changed status in that time, so may be counted under their
+   * previous status.
+   *
+   * <p>The response isn't paginated: each <code>group_by</code> field returns at most its <code>
+   * limit</code> buckets. A request that doesn't complete in time returns a 504 error; retry it
+   * later.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;RecommendationsAggregateResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<RecommendationsAggregateResponse> aggregateCostRecommendationsWithHttpInfo(
+      RecommendationsAggregateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "aggregateCostRecommendations";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling aggregateCostRecommendations");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/cost/recommendations/aggregate";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.CloudCostManagementApi.aggregateCostRecommendations",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RecommendationsAggregateResponse>() {});
+  }
+
+  /**
+   * Aggregate cost recommendations.
+   *
+   * <p>See {@link #aggregateCostRecommendationsWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;RecommendationsAggregateResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<RecommendationsAggregateResponse>>
+      aggregateCostRecommendationsWithHttpInfoAsync(RecommendationsAggregateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "aggregateCostRecommendations";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<RecommendationsAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<RecommendationsAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling aggregateCostRecommendations"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/cost/recommendations/aggregate";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.CloudCostManagementApi.aggregateCostRecommendations",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<RecommendationsAggregateResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RecommendationsAggregateResponse>() {});
   }
 
   /**
@@ -11607,7 +11804,8 @@ public class CloudCostManagementApi {
    *
    * <p>Savings and costs are daily amounts in the organization's Cloud Cost Management display
    * currency, the same amounts as the <code>@potential_daily_savings</code> and <code>@daily_cost
-   * </code> attributes. Multiply them by 30 for a monthly amount or by 365 for a yearly amount.
+   * </code> attributes and the monetary computes of <code>AggregateCostRecommendations</code>.
+   * Multiply them by 30 for a monthly amount or by 365 for a yearly amount.
    *
    * <p>Status is live when the time range holds only the latest generation, as the default range
    * does: the <code>status</code> attribute, <code>view</code>, and a projected <code>@status

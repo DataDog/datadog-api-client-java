@@ -1266,6 +1266,7 @@ public class ApiClient {
           put("v2.validateSecurityMonitoringIntegrationConfig", false);
           put("v2.validateSecurityMonitoringIntegrationCredentials", false);
           put("v2.getRuleBasedView", false);
+          put("v2.aggregateCostRecommendations", false);
           put("v2.createUnitCost", false);
           put("v2.deleteUnitCost", false);
           put("v2.getCommitmentsCommitmentList", false);

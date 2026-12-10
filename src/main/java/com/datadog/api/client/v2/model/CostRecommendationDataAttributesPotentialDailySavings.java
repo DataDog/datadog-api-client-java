@@ -65,7 +65,8 @@ public class CostRecommendationDataAttributesPotentialDailySavings {
   /**
    * ISO 4217 currency code for the amount, the organization's Cloud Cost Management display
    * currency (the <code>@potential_daily_savings_currency</code> attribute). It is the same
-   * currency as <code>daily_cost</code>.
+   * currency as <code>daily_cost</code> and the monetary computes of <code>
+   * AggregateCostRecommendations</code>.
    *
    * @return currency
    */
