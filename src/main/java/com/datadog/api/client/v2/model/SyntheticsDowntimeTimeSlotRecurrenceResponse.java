@@ -21,6 +21,7 @@ import java.util.Objects;
 
 /** Recurrence settings returned in a Synthetics downtime time slot response. */
 @JsonPropertyOrder({
+  SyntheticsDowntimeTimeSlotRecurrenceResponse.JSON_PROPERTY_END,
   SyntheticsDowntimeTimeSlotRecurrenceResponse.JSON_PROPERTY_FREQUENCY,
   SyntheticsDowntimeTimeSlotRecurrenceResponse.JSON_PROPERTY_INTERVAL,
   SyntheticsDowntimeTimeSlotRecurrenceResponse.JSON_PROPERTY_UNTIL,
@@ -31,6 +32,9 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class SyntheticsDowntimeTimeSlotRecurrenceResponse {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_END = "end";
+  private SyntheticsDowntimeTimeSlotDate end;
+
   public static final String JSON_PROPERTY_FREQUENCY = "frequency";
   private SyntheticsDowntimeFrequency frequency;
 
@@ -59,6 +63,31 @@ public class SyntheticsDowntimeTimeSlotRecurrenceResponse {
     this.unparsed |= !frequency.isValid();
     this.interval = interval;
     this.weekdays = weekdays;
+  }
+
+  public SyntheticsDowntimeTimeSlotRecurrenceResponse end(SyntheticsDowntimeTimeSlotDate end) {
+    this.end = end;
+    this.unparsed |= end.unparsed;
+    return this;
+  }
+
+  /**
+   * A specific date and time used to define the start or end of a Synthetics downtime time slot.
+   *
+   * @return end
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_END)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SyntheticsDowntimeTimeSlotDate getEnd() {
+    return end;
+  }
+
+  public void setEnd(SyntheticsDowntimeTimeSlotDate end) {
+    this.end = end;
+    if (end != null) {
+      this.unparsed |= end.unparsed;
+    }
   }
 
   public SyntheticsDowntimeTimeSlotRecurrenceResponse frequency(
@@ -251,7 +280,8 @@ public class SyntheticsDowntimeTimeSlotRecurrenceResponse {
     }
     SyntheticsDowntimeTimeSlotRecurrenceResponse syntheticsDowntimeTimeSlotRecurrenceResponse =
         (SyntheticsDowntimeTimeSlotRecurrenceResponse) o;
-    return Objects.equals(this.frequency, syntheticsDowntimeTimeSlotRecurrenceResponse.frequency)
+    return Objects.equals(this.end, syntheticsDowntimeTimeSlotRecurrenceResponse.end)
+        && Objects.equals(this.frequency, syntheticsDowntimeTimeSlotRecurrenceResponse.frequency)
         && Objects.equals(this.interval, syntheticsDowntimeTimeSlotRecurrenceResponse.interval)
         && Objects.equals(this.until, syntheticsDowntimeTimeSlotRecurrenceResponse.until)
         && Objects.equals(
@@ -265,13 +295,14 @@ public class SyntheticsDowntimeTimeSlotRecurrenceResponse {
   @Override
   public int hashCode() {
     return Objects.hash(
-        frequency, interval, until, weekdayPositions, weekdays, additionalProperties);
+        end, frequency, interval, until, weekdayPositions, weekdays, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SyntheticsDowntimeTimeSlotRecurrenceResponse {\n");
+    sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    frequency: ").append(toIndentedString(frequency)).append("\n");
     sb.append("    interval: ").append(toIndentedString(interval)).append("\n");
     sb.append("    until: ").append(toIndentedString(until)).append("\n");
