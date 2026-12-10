@@ -290,7 +290,9 @@ public class EntityRiskScoresApi {
      * Set filterQuery.
      *
      * @param filterQuery Supports filtering by entity attributes, risk scores, severity, and more.
-     *     Example: <code>severity:critical AND entityType:aws_iam_user</code> (optional)
+     *     Terms take the form <code>field:value</code> and can be combined with the boolean
+     *     operators <code>AND</code> and <code>OR</code>. Example: <code>
+     *     severity:critical AND entityType:aws_iam_user</code> (optional)
      * @return ListEntityRiskScoresOptionalParameters
      */
     public ListEntityRiskScoresOptionalParameters filterQuery(String filterQuery) {
