@@ -16,7 +16,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
 
 /** JSON:API resource. */
 @JsonPropertyOrder({
@@ -32,7 +31,7 @@ public class RumArchiveConfigUpsertData {
   private RumArchiveConfigUpsertAttributes attributes;
 
   public static final String JSON_PROPERTY_ID = "id";
-  private UUID id;
+  private String id;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private RumArchiveConfigType type;
@@ -43,7 +42,7 @@ public class RumArchiveConfigUpsertData {
   public RumArchiveConfigUpsertData(
       @JsonProperty(required = true, value = JSON_PROPERTY_ATTRIBUTES)
           RumArchiveConfigUpsertAttributes attributes,
-      @JsonProperty(required = true, value = JSON_PROPERTY_ID) UUID id,
+      @JsonProperty(required = true, value = JSON_PROPERTY_ID) String id,
       @JsonProperty(required = true, value = JSON_PROPERTY_TYPE) RumArchiveConfigType type) {
     this.attributes = attributes;
     this.unparsed |= attributes.unparsed;
@@ -77,23 +76,23 @@ public class RumArchiveConfigUpsertData {
     }
   }
 
-  public RumArchiveConfigUpsertData id(UUID id) {
+  public RumArchiveConfigUpsertData id(String id) {
     this.id = id;
     return this;
   }
 
   /**
-   * RUM application ID.
+   * Resource identifier.
    *
    * @return id
    */
   @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public UUID getId() {
+  public String getId() {
     return id;
   }
 
-  public void setId(UUID id) {
+  public void setId(String id) {
     this.id = id;
   }
 

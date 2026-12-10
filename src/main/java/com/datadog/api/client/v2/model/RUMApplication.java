@@ -16,7 +16,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
 
 /** RUM application. */
 @JsonPropertyOrder({
@@ -32,7 +31,7 @@ public class RUMApplication {
   private RUMApplicationAttributes attributes;
 
   public static final String JSON_PROPERTY_ID = "id";
-  private UUID id;
+  private String id;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private RUMApplicationType type = RUMApplicationType.RUM_APPLICATION;
@@ -43,7 +42,7 @@ public class RUMApplication {
   public RUMApplication(
       @JsonProperty(required = true, value = JSON_PROPERTY_ATTRIBUTES)
           RUMApplicationAttributes attributes,
-      @JsonProperty(required = true, value = JSON_PROPERTY_ID) UUID id,
+      @JsonProperty(required = true, value = JSON_PROPERTY_ID) String id,
       @JsonProperty(required = true, value = JSON_PROPERTY_TYPE) RUMApplicationType type) {
     this.attributes = attributes;
     this.unparsed |= attributes.unparsed;
@@ -76,7 +75,7 @@ public class RUMApplication {
     }
   }
 
-  public RUMApplication id(UUID id) {
+  public RUMApplication id(String id) {
     this.id = id;
     return this;
   }
@@ -88,11 +87,11 @@ public class RUMApplication {
    */
   @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public UUID getId() {
+  public String getId() {
     return id;
   }
 
-  public void setId(UUID id) {
+  public void setId(String id) {
     this.id = id;
   }
 

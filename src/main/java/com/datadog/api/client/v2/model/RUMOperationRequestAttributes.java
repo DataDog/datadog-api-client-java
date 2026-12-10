@@ -80,7 +80,7 @@ public class RUMOperationRequestAttributes {
   }
 
   /**
-   * RUM application ID.
+   * The RUM application ID the operation belongs to.
    *
    * @return applicationId
    */

@@ -70,7 +70,7 @@ public class RUMOperationStrongLinkCreateRequestAttributes {
   }
 
   /**
-   * RUM application ID.
+   * The RUM application ID used when creating a stub operation from <code>operation_name</code>.
    *
    * @return applicationId
    */

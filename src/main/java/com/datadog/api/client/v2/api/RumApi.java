@@ -662,7 +662,7 @@ public class RumApi {
    *     GetRUMApplications</code> and <code>CreateRUMApplication</code>. (required)
    * @throws ApiException if fails to make API call
    */
-  public void deleteRUMApplication(UUID id) throws ApiException {
+  public void deleteRUMApplication(String id) throws ApiException {
     deleteRUMApplicationWithHttpInfo(id);
   }
 
@@ -675,7 +675,7 @@ public class RumApi {
    *     GetRUMApplications</code> and <code>CreateRUMApplication</code>. (required)
    * @return CompletableFuture
    */
-  public CompletableFuture<Void> deleteRUMApplicationAsync(UUID id) {
+  public CompletableFuture<Void> deleteRUMApplicationAsync(String id) {
     return deleteRUMApplicationWithHttpInfoAsync(id)
         .thenApply(
             response -> {
@@ -705,7 +705,7 @@ public class RumApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<Void> deleteRUMApplicationWithHttpInfo(UUID id) throws ApiException {
+  public ApiResponse<Void> deleteRUMApplicationWithHttpInfo(String id) throws ApiException {
     Object localVarPostBody = null;
 
     // verify the required parameter 'id' is set
@@ -749,7 +749,7 @@ public class RumApi {
    *     GetRUMApplications</code> and <code>CreateRUMApplication</code>. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<Void>> deleteRUMApplicationWithHttpInfoAsync(UUID id) {
+  public CompletableFuture<ApiResponse<Void>> deleteRUMApplicationWithHttpInfoAsync(String id) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'id' is set
@@ -1388,7 +1388,7 @@ public class RumApi {
    * @return RUMApplicationResponse
    * @throws ApiException if fails to make API call
    */
-  public RUMApplicationResponse getRUMApplication(UUID id) throws ApiException {
+  public RUMApplicationResponse getRUMApplication(String id) throws ApiException {
     return getRUMApplicationWithHttpInfo(id).getData();
   }
 
@@ -1401,7 +1401,7 @@ public class RumApi {
    *     GetRUMApplications</code> and <code>CreateRUMApplication</code>. (required)
    * @return CompletableFuture&lt;RUMApplicationResponse&gt;
    */
-  public CompletableFuture<RUMApplicationResponse> getRUMApplicationAsync(UUID id) {
+  public CompletableFuture<RUMApplicationResponse> getRUMApplicationAsync(String id) {
     return getRUMApplicationWithHttpInfoAsync(id)
         .thenApply(
             response -> {
@@ -1428,7 +1428,7 @@ public class RumApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RUMApplicationResponse> getRUMApplicationWithHttpInfo(UUID id)
+  public ApiResponse<RUMApplicationResponse> getRUMApplicationWithHttpInfo(String id)
       throws ApiException {
     Object localVarPostBody = null;
 
@@ -1474,7 +1474,7 @@ public class RumApi {
    * @return CompletableFuture&lt;ApiResponse&lt;RUMApplicationResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<RUMApplicationResponse>> getRUMApplicationWithHttpInfoAsync(
-      UUID id) {
+      String id) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'id' is set
@@ -4226,7 +4226,7 @@ public class RumApi {
    * @return RUMApplicationResponse
    * @throws ApiException if fails to make API call
    */
-  public RUMApplicationResponse updateRUMApplication(UUID id, RUMApplicationUpdateRequest body)
+  public RUMApplicationResponse updateRUMApplication(String id, RUMApplicationUpdateRequest body)
       throws ApiException {
     return updateRUMApplicationWithHttpInfo(id, body).getData();
   }
@@ -4242,7 +4242,7 @@ public class RumApi {
    * @return CompletableFuture&lt;RUMApplicationResponse&gt;
    */
   public CompletableFuture<RUMApplicationResponse> updateRUMApplicationAsync(
-      UUID id, RUMApplicationUpdateRequest body) {
+      String id, RUMApplicationUpdateRequest body) {
     return updateRUMApplicationWithHttpInfoAsync(id, body)
         .thenApply(
             response -> {
@@ -4273,7 +4273,7 @@ public class RumApi {
    *     </table>
    */
   public ApiResponse<RUMApplicationResponse> updateRUMApplicationWithHttpInfo(
-      UUID id, RUMApplicationUpdateRequest body) throws ApiException {
+      String id, RUMApplicationUpdateRequest body) throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'id' is set
@@ -4325,7 +4325,7 @@ public class RumApi {
    * @return CompletableFuture&lt;ApiResponse&lt;RUMApplicationResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<RUMApplicationResponse>>
-      updateRUMApplicationWithHttpInfoAsync(UUID id, RUMApplicationUpdateRequest body) {
+      updateRUMApplicationWithHttpInfoAsync(String id, RUMApplicationUpdateRequest body) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'id' is set

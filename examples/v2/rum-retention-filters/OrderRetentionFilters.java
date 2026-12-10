@@ -8,7 +8,6 @@ import com.datadog.api.client.v2.model.RumRetentionFiltersOrderData;
 import com.datadog.api.client.v2.model.RumRetentionFiltersOrderRequest;
 import com.datadog.api.client.v2.model.RumRetentionFiltersOrderResponse;
 import java.util.Arrays;
-import java.util.UUID;
 
 public class Example {
   public static void main(String[] args) {
@@ -32,8 +31,7 @@ public class Example {
 
     try {
       RumRetentionFiltersOrderResponse result =
-          apiInstance.orderRetentionFilters(
-              UUID.fromString("1d4b9c34-7ac4-423a-91cf-9902d926e9b3"), body);
+          apiInstance.orderRetentionFilters("1d4b9c34-7ac4-423a-91cf-9902d926e9b3", body);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRetentionFiltersApi#orderRetentionFilters");

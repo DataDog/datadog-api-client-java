@@ -8,7 +8,6 @@ import com.datadog.api.client.v2.model.WatchData;
 import com.datadog.api.client.v2.model.WatchDataAttributes;
 import com.datadog.api.client.v2.model.WatchDataType;
 import java.time.OffsetDateTime;
-import java.util.UUID;
 
 public class Example {
   public static void main(String[] args) {
@@ -22,7 +21,7 @@ public class Example {
                 new WatchData()
                     .attributes(
                         new WatchDataAttributes()
-                            .applicationId(UUID.fromString("abcd1234-0000-0000-abcd-1234abcd5678"))
+                            .applicationId("aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb")
                             .eventId("11111111-2222-3333-4444-555555555555")
                             .timestamp(OffsetDateTime.parse("2026-01-13T17:15:53.208340Z")))
                     .type(WatchDataType.RUM_REPLAY_WATCH));
