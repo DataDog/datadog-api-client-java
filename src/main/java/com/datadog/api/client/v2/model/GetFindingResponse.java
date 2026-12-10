@@ -42,7 +42,7 @@ public class GetFindingResponse {
   }
 
   /**
-   * A single finding with with message and resource configuration.
+   * A single finding with message and resource configuration.
    *
    * @return data
    */
