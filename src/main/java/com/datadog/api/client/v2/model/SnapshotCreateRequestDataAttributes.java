@@ -16,7 +16,6 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
 
 /**
  * Attributes for creating a heatmap snapshot, including the view, session, event, and device
@@ -38,7 +37,7 @@ import java.util.UUID;
 public class SnapshotCreateRequestDataAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_APPLICATION_ID = "application_id";
-  private UUID applicationId;
+  private String applicationId;
 
   public static final String JSON_PROPERTY_DEVICE_TYPE = "device_type";
   private String deviceType;
@@ -69,7 +68,7 @@ public class SnapshotCreateRequestDataAttributes {
 
   @JsonCreator
   public SnapshotCreateRequestDataAttributes(
-      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) UUID applicationId,
+      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) String applicationId,
       @JsonProperty(required = true, value = JSON_PROPERTY_DEVICE_TYPE) String deviceType,
       @JsonProperty(required = true, value = JSON_PROPERTY_EVENT_ID) String eventId,
       @JsonProperty(required = true, value = JSON_PROPERTY_IS_DEVICE_TYPE_SELECTED_BY_USER)
@@ -86,23 +85,23 @@ public class SnapshotCreateRequestDataAttributes {
     this.viewName = viewName;
   }
 
-  public SnapshotCreateRequestDataAttributes applicationId(UUID applicationId) {
+  public SnapshotCreateRequestDataAttributes applicationId(String applicationId) {
     this.applicationId = applicationId;
     return this;
   }
 
   /**
-   * RUM application ID.
+   * Unique identifier of the RUM application.
    *
    * @return applicationId
    */
   @JsonProperty(JSON_PROPERTY_APPLICATION_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public UUID getApplicationId() {
+  public String getApplicationId() {
     return applicationId;
   }
 
-  public void setApplicationId(UUID applicationId) {
+  public void setApplicationId(String applicationId) {
     this.applicationId = applicationId;
   }
 

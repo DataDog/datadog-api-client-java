@@ -67,7 +67,7 @@ public class RumRecoveredSession {
   }
 
   /**
-   * RUM application ID.
+   * Application UUID.
    *
    * @return applicationId
    */

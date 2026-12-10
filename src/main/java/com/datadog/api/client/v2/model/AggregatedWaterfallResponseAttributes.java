@@ -103,7 +103,7 @@ public class AggregatedWaterfallResponseAttributes {
   }
 
   /**
-   * RUM application ID.
+   * The RUM application ID that was analyzed.
    *
    * @return applicationId
    */

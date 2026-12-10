@@ -97,7 +97,7 @@ public class AggregatedLongTasksResponseAttributes {
   }
 
   /**
-   * RUM application ID.
+   * The RUM application ID that was analyzed.
    *
    * @return applicationId
    */

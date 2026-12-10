@@ -49,7 +49,7 @@ public class RumRecoverySessionInput {
   }
 
   /**
-   * RUM application ID.
+   * Application UUID.
    *
    * @return applicationId
    */

@@ -18,7 +18,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
 
 /** The attributes of a teams ownership rule. */
 @JsonPropertyOrder({
@@ -33,7 +32,7 @@ import java.util.UUID;
 public class TeamsOwnershipRuleResponseAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_APPLICATION_ID = "application_id";
-  private UUID applicationId;
+  private String applicationId;
 
   public static final String JSON_PROPERTY_MATCH_TYPE = "match_type";
   private TeamsOwnershipMatchType matchType = TeamsOwnershipMatchType.EXACT;
@@ -51,7 +50,7 @@ public class TeamsOwnershipRuleResponseAttributes {
 
   @JsonCreator
   public TeamsOwnershipRuleResponseAttributes(
-      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) UUID applicationId,
+      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) String applicationId,
       @JsonProperty(required = true, value = JSON_PROPERTY_MATCH_TYPE)
           TeamsOwnershipMatchType matchType,
       @JsonProperty(required = true, value = JSON_PROPERTY_SERVICE) String service,
@@ -69,7 +68,7 @@ public class TeamsOwnershipRuleResponseAttributes {
     this.viewName = viewName;
   }
 
-  public TeamsOwnershipRuleResponseAttributes applicationId(UUID applicationId) {
+  public TeamsOwnershipRuleResponseAttributes applicationId(String applicationId) {
     this.applicationId = applicationId;
     return this;
   }
@@ -84,11 +83,11 @@ public class TeamsOwnershipRuleResponseAttributes {
    */
   @JsonProperty(JSON_PROPERTY_APPLICATION_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public UUID getApplicationId() {
+  public String getApplicationId() {
     return applicationId;
   }
 
-  public void setApplicationId(UUID applicationId) {
+  public void setApplicationId(String applicationId) {
     this.applicationId = applicationId;
   }
 

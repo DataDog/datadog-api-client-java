@@ -17,7 +17,6 @@ import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
 
 /** The attributes of a teams ownership mapping. */
 @JsonPropertyOrder({
@@ -35,7 +34,7 @@ import java.util.UUID;
 public class TeamsOwnershipMappingResponseAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_APPLICATION_ID = "application_id";
-  private UUID applicationId;
+  private String applicationId;
 
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   private OffsetDateTime createdAt;
@@ -62,7 +61,7 @@ public class TeamsOwnershipMappingResponseAttributes {
 
   @JsonCreator
   public TeamsOwnershipMappingResponseAttributes(
-      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) UUID applicationId,
+      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) String applicationId,
       @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
       @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_BY) String createdBy,
       @JsonProperty(required = true, value = JSON_PROPERTY_MATCH_TYPE)
@@ -82,7 +81,7 @@ public class TeamsOwnershipMappingResponseAttributes {
     this.viewName = viewName;
   }
 
-  public TeamsOwnershipMappingResponseAttributes applicationId(UUID applicationId) {
+  public TeamsOwnershipMappingResponseAttributes applicationId(String applicationId) {
     this.applicationId = applicationId;
     return this;
   }
@@ -97,11 +96,11 @@ public class TeamsOwnershipMappingResponseAttributes {
    */
   @JsonProperty(JSON_PROPERTY_APPLICATION_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public UUID getApplicationId() {
+  public String getApplicationId() {
     return applicationId;
   }
 
-  public void setApplicationId(UUID applicationId) {
+  public void setApplicationId(String applicationId) {
     this.applicationId = applicationId;
   }
 

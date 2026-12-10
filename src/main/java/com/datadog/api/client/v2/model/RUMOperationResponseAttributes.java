@@ -102,7 +102,7 @@ public class RUMOperationResponseAttributes {
   }
 
   /**
-   * RUM application ID.
+   * The RUM application ID the operation belongs to.
    *
    * @return applicationId
    */

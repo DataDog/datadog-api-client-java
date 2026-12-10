@@ -9,7 +9,6 @@ import com.datadog.api.client.v2.model.RumExclusionFilterCreateRequest;
 import com.datadog.api.client.v2.model.RumExclusionFilterEventType;
 import com.datadog.api.client.v2.model.RumExclusionFilterResponse;
 import com.datadog.api.client.v2.model.RumExclusionFilterType;
-import java.util.UUID;
 
 public class Example {
   public static void main(String[] args) {
@@ -31,8 +30,7 @@ public class Example {
 
     try {
       RumExclusionFilterResponse result =
-          apiInstance.createExclusionFilter(
-              UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body);
+          apiInstance.createExclusionFilter("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690", body);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRetentionFiltersApi#createExclusionFilter");

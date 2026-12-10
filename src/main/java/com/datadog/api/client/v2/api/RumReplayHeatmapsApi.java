@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -319,7 +318,7 @@ public class RumReplayHeatmapsApi {
   public static class ListReplayHeatmapSnapshotsOptionalParameters {
     private String filterDeviceType;
     private Long pageLimit;
-    private UUID filterApplicationId;
+    private String filterApplicationId;
 
     /**
      * Set filterDeviceType.
@@ -350,7 +349,7 @@ public class RumReplayHeatmapsApi {
      * @return ListReplayHeatmapSnapshotsOptionalParameters
      */
     public ListReplayHeatmapSnapshotsOptionalParameters filterApplicationId(
-        UUID filterApplicationId) {
+        String filterApplicationId) {
       this.filterApplicationId = filterApplicationId;
       return this;
     }
@@ -451,7 +450,7 @@ public class RumReplayHeatmapsApi {
     }
     String filterDeviceType = parameters.filterDeviceType;
     Long pageLimit = parameters.pageLimit;
-    UUID filterApplicationId = parameters.filterApplicationId;
+    String filterApplicationId = parameters.filterApplicationId;
     // create path and map variables
     String localVarPath = "/api/v2/replay/heatmap/snapshots";
 
@@ -510,7 +509,7 @@ public class RumReplayHeatmapsApi {
     }
     String filterDeviceType = parameters.filterDeviceType;
     Long pageLimit = parameters.pageLimit;
-    UUID filterApplicationId = parameters.filterApplicationId;
+    String filterApplicationId = parameters.filterApplicationId;
     // create path and map variables
     String localVarPath = "/api/v2/replay/heatmap/snapshots";
 

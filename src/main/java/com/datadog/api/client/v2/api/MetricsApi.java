@@ -3033,6 +3033,8 @@ public class MetricsApi {
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+   *       <tr><td> 500 </td><td> Internal Server Error. A backend read failed; the response never omits fields instead. </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable. The check of which requested metrics belong to your organization couldn&#39;t run. Retry the request. </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<MetricMetadataListResponse> listMetricMetadataWithHttpInfo(
