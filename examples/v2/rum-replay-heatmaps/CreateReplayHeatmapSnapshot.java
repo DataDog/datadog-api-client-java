@@ -8,6 +8,7 @@ import com.datadog.api.client.v2.model.SnapshotCreateRequest;
 import com.datadog.api.client.v2.model.SnapshotCreateRequestData;
 import com.datadog.api.client.v2.model.SnapshotCreateRequestDataAttributes;
 import com.datadog.api.client.v2.model.SnapshotUpdateRequestDataType;
+import java.util.UUID;
 
 public class Example {
   public static void main(String[] args) {
@@ -21,7 +22,7 @@ public class Example {
                 new SnapshotCreateRequestData()
                     .attributes(
                         new SnapshotCreateRequestDataAttributes()
-                            .applicationId("aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb")
+                            .applicationId(UUID.fromString("abcd1234-0000-0000-abcd-1234abcd5678"))
                             .deviceType("desktop")
                             .eventId("11111111-2222-3333-4444-555555555555")
                             .isDeviceTypeSelectedByUser(false)

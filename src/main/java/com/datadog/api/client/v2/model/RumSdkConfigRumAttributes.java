@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /** The RUM SDK settings for a configuration. */
 @JsonPropertyOrder({
@@ -47,7 +48,7 @@ public class RumSdkConfigRumAttributes {
   private List<RumSdkConfigMatchOption> allowedTrackingOrigins = null;
 
   public static final String JSON_PROPERTY_APPLICATION_ID = "application_id";
-  private String applicationId;
+  private UUID applicationId;
 
   public static final String JSON_PROPERTY_CONTEXT = "context";
   private List<RumSdkConfigDynamicOptionPair> context = null;
@@ -89,7 +90,7 @@ public class RumSdkConfigRumAttributes {
 
   @JsonCreator
   public RumSdkConfigRumAttributes(
-      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) String applicationId,
+      @JsonProperty(required = true, value = JSON_PROPERTY_APPLICATION_ID) UUID applicationId,
       @JsonProperty(required = true, value = JSON_PROPERTY_DEFAULT_PRIVACY_LEVEL)
           String defaultPrivacyLevel,
       @JsonProperty(required = true, value = JSON_PROPERTY_ENABLE_PRIVACY_FOR_ACTION_NAME)
@@ -189,23 +190,23 @@ public class RumSdkConfigRumAttributes {
     }
   }
 
-  public RumSdkConfigRumAttributes applicationId(String applicationId) {
+  public RumSdkConfigRumAttributes applicationId(UUID applicationId) {
     this.applicationId = applicationId;
     return this;
   }
 
   /**
-   * The ID of the RUM application this configuration belongs to.
+   * RUM application ID.
    *
    * @return applicationId
    */
   @JsonProperty(JSON_PROPERTY_APPLICATION_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public String getApplicationId() {
+  public UUID getApplicationId() {
     return applicationId;
   }
 
-  public void setApplicationId(String applicationId) {
+  public void setApplicationId(UUID applicationId) {
     this.applicationId = applicationId;
   }
 
