@@ -6,6 +6,7 @@ import com.datadog.api.client.v2.api.AiGatewayApi;
 import com.datadog.api.client.v2.model.AiGatewayNullableRoutingRuleTierOrdering;
 import com.datadog.api.client.v2.model.AiGatewayRoutingClassifierRequest;
 import com.datadog.api.client.v2.model.AiGatewayRoutingReasoningLevel;
+import com.datadog.api.client.v2.model.AiGatewayRoutingRuleFallbackStatusCode;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleReplaceAttributes;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleReplaceData;
 import com.datadog.api.client.v2.model.AiGatewayRoutingRuleReplaceRequest;
@@ -33,6 +34,9 @@ public class Example {
                             .description("Routes coding traffic to the fastest available model.")
                             .displayName("Coding fallback")
                             .expectedUpdatedAt(OffsetDateTime.parse("2026-08-24T12:00:00Z"))
+                            .fallbackStatusCodes(
+                                Collections.singletonList(
+                                    AiGatewayRoutingRuleFallbackStatusCode.BAD_REQUEST))
                             .removedTargetIds(Collections.singletonList(901L))
                             .tiers(
                                 Collections.singletonList(

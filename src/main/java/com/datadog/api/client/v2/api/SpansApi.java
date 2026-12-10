@@ -85,7 +85,7 @@ public class SpansApi {
 
   /**
    * The API endpoint to aggregate spans into buckets and compute metrics and timeseries. This
-   * endpoint is rate limited to <code>50</code> requests per minute per organization.
+   * endpoint is rate limited to <code>300</code> requests per minute per organization.
    *
    * <p>A request can generate at most 10,000 groups across all <code>group_by</code> entries, or
    * 400,000 groups including time buckets when a <code>timeseries</code> compute is used. Set
@@ -285,7 +285,7 @@ public class SpansApi {
    * <code>timestamp</code> (oldest first) or <code>-timestamp</code> (newest first). Omit <code>
    * page.cursor</code> for the first page. For subsequent pages, pass the response <code>
    * meta.page.after</code> as <code>page.cursor</code> with the same filters and sort, until no
-   * cursor is returned. This endpoint is rate limited to <code>50</code> requests per minute per
+   * cursor is returned. This endpoint is rate limited to <code>300</code> requests per minute per
    * organization.
    *
    * @param body (required)
@@ -602,7 +602,7 @@ public class SpansApi {
    * <p>Use this endpoint to see your latest spans. Omit <code>page[cursor]</code> for the first
    * page. For subsequent pages, pass the response <code>meta.page.after</code> as <code>
    * page[cursor]</code> with the same filters and sort, until no cursor is returned. This endpoint
-   * is rate limited to <code>50</code> requests per minute per organization.
+   * is rate limited to <code>300</code> requests per minute per organization.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SpansListResponse&gt;
