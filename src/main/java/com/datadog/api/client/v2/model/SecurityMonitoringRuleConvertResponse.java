@@ -37,7 +37,7 @@ public class SecurityMonitoringRuleConvertResponse {
   }
 
   /**
-   * the ID of the rule.
+   * The ID of the rule.
    *
    * @return ruleId
    */

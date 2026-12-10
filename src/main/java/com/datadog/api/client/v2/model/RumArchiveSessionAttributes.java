@@ -150,7 +150,7 @@ public class RumArchiveSessionAttributes {
   }
 
   /**
-   * Application UUID.
+   * RUM application ID.
    *
    * @return applicationId
    */

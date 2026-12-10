@@ -21,13 +21,13 @@ public class Example {
                 new RumArchiveConfigUpsertData()
                     .attributes(
                         new RumArchiveConfigUpsertAttributes().enabled(true).retentionDays(90))
-                    .id("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690")
+                    .id(UUID.fromString("abcd1234-0000-0000-abcd-1234abcd5678"))
                     .type(RumArchiveConfigType.RUM_ARCHIVE_CONFIG));
 
     try {
       RumArchiveConfigResponse result =
           apiInstance.updateRUMArchiveConfig(
-              UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body);
+              UUID.fromString("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"), body);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumManagedArchivesApi#updateRUMArchiveConfig");

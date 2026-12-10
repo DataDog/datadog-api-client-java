@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -561,7 +562,7 @@ public class RumReplayViewershipApi {
     private Long filterWatchedAtEnd;
     private String filterSessionIds;
     private Long pageSize;
-    private String filterApplicationId;
+    private UUID filterApplicationId;
 
     /**
      * Set filterWatchedAtStart.
@@ -641,7 +642,7 @@ public class RumReplayViewershipApi {
      * @return ListRumReplayViewershipHistorySessionsOptionalParameters
      */
     public ListRumReplayViewershipHistorySessionsOptionalParameters filterApplicationId(
-        String filterApplicationId) {
+        UUID filterApplicationId) {
       this.filterApplicationId = filterApplicationId;
       return this;
     }
@@ -735,7 +736,7 @@ public class RumReplayViewershipApi {
     Long filterWatchedAtEnd = parameters.filterWatchedAtEnd;
     String filterSessionIds = parameters.filterSessionIds;
     Long pageSize = parameters.pageSize;
-    String filterApplicationId = parameters.filterApplicationId;
+    UUID filterApplicationId = parameters.filterApplicationId;
     // create path and map variables
     String localVarPath = "/api/v2/rum/replay/viewership-history/sessions";
 
@@ -793,7 +794,7 @@ public class RumReplayViewershipApi {
     Long filterWatchedAtEnd = parameters.filterWatchedAtEnd;
     String filterSessionIds = parameters.filterSessionIds;
     Long pageSize = parameters.pageSize;
-    String filterApplicationId = parameters.filterApplicationId;
+    UUID filterApplicationId = parameters.filterApplicationId;
     // create path and map variables
     String localVarPath = "/api/v2/rum/replay/viewership-history/sessions";
 
