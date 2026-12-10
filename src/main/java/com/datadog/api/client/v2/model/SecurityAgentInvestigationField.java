@@ -30,11 +30,17 @@ public class SecurityAgentInvestigationField extends ModelEnum<String> {
               "rule_id",
               "state",
               "verdict",
+              "verdict_category",
               "conclusion",
+              "verdict_reasoning",
               "signal",
+              "signal_occurrences",
               "key_entities",
               "key_evidence",
               "steps",
+              "step_details",
+              "process_lineage",
+              "context_knowledge",
               "response_suggestions",
               "created_at",
               "updated_at"));
@@ -47,16 +53,28 @@ public class SecurityAgentInvestigationField extends ModelEnum<String> {
       new SecurityAgentInvestigationField("state");
   public static final SecurityAgentInvestigationField VERDICT =
       new SecurityAgentInvestigationField("verdict");
+  public static final SecurityAgentInvestigationField VERDICT_CATEGORY =
+      new SecurityAgentInvestigationField("verdict_category");
   public static final SecurityAgentInvestigationField CONCLUSION =
       new SecurityAgentInvestigationField("conclusion");
+  public static final SecurityAgentInvestigationField VERDICT_REASONING =
+      new SecurityAgentInvestigationField("verdict_reasoning");
   public static final SecurityAgentInvestigationField SIGNAL =
       new SecurityAgentInvestigationField("signal");
+  public static final SecurityAgentInvestigationField SIGNAL_OCCURRENCES =
+      new SecurityAgentInvestigationField("signal_occurrences");
   public static final SecurityAgentInvestigationField KEY_ENTITIES =
       new SecurityAgentInvestigationField("key_entities");
   public static final SecurityAgentInvestigationField KEY_EVIDENCE =
       new SecurityAgentInvestigationField("key_evidence");
   public static final SecurityAgentInvestigationField STEPS =
       new SecurityAgentInvestigationField("steps");
+  public static final SecurityAgentInvestigationField STEP_DETAILS =
+      new SecurityAgentInvestigationField("step_details");
+  public static final SecurityAgentInvestigationField PROCESS_LINEAGE =
+      new SecurityAgentInvestigationField("process_lineage");
+  public static final SecurityAgentInvestigationField CONTEXT_KNOWLEDGE =
+      new SecurityAgentInvestigationField("context_knowledge");
   public static final SecurityAgentInvestigationField RESPONSE_SUGGESTIONS =
       new SecurityAgentInvestigationField("response_suggestions");
   public static final SecurityAgentInvestigationField CREATED_AT =
