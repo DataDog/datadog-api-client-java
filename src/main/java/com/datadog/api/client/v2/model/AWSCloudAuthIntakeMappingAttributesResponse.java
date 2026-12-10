@@ -13,16 +13,13 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** Attributes for AWS cloud authentication intake mapping response. */
 @JsonPropertyOrder({
   AWSCloudAuthIntakeMappingAttributesResponse.JSON_PROPERTY_ARN_PATTERN,
-  AWSCloudAuthIntakeMappingAttributesResponse.JSON_PROPERTY_CAPABILITIES,
   AWSCloudAuthIntakeMappingAttributesResponse.JSON_PROPERTY_PAR_ENROLLMENT_ENABLED
 })
 @jakarta.annotation.Generated(
@@ -31,9 +28,6 @@ public class AWSCloudAuthIntakeMappingAttributesResponse {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_ARN_PATTERN = "arn_pattern";
   private String arnPattern;
-
-  public static final String JSON_PROPERTY_CAPABILITIES = "capabilities";
-  private List<String> capabilities = null;
 
   public static final String JSON_PROPERTY_PAR_ENROLLMENT_ENABLED = "par_enrollment_enabled";
   private Boolean parEnrollmentEnabled;
@@ -68,55 +62,18 @@ public class AWSCloudAuthIntakeMappingAttributesResponse {
     this.arnPattern = arnPattern;
   }
 
-  public AWSCloudAuthIntakeMappingAttributesResponse capabilities(List<String> capabilities) {
-    this.capabilities = capabilities;
-    return this;
-  }
-
-  public AWSCloudAuthIntakeMappingAttributesResponse addCapabilitiesItem(String capabilitiesItem) {
-    if (this.capabilities == null) {
-      this.capabilities = new ArrayList<>();
-    }
-    this.capabilities.add(capabilitiesItem);
-    return this;
-  }
-
   /**
-   * Workload capabilities enabled on the intake mapping. The only supported value is <code>
-   * par_enrollment</code>, which allows Private Action Runner enrollment through this mapping.
-   * Adding or removing it requires the <code>on_prem_runner_write</code> permission in addition to
-   * the permission to edit the mapping. If you omit this field when you create a mapping, no
-   * capabilities are enabled. The API rejects unknown and duplicate values.
-   *
-   * @return capabilities
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_CAPABILITIES)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<String> getCapabilities() {
-    return capabilities;
-  }
-
-  public void setCapabilities(List<String> capabilities) {
-    this.capabilities = capabilities;
-  }
-
-  /**
-   * Deprecated. Use <code>capabilities</code> instead. Whether Private Action Runner enrollment is
-   * enabled for this mapping.
+   * Whether the mapping allows Private Action Runner enrollment. This attribute may be omitted when
+   * enrollment is disabled. Enrollment permission is managed separately from the ARN pattern.
    *
    * @return parEnrollmentEnabled
-   * @deprecated
    */
-  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_PAR_ENROLLMENT_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public Boolean getParEnrollmentEnabled() {
     return parEnrollmentEnabled;
   }
-
-  @Deprecated
 
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
@@ -178,8 +135,6 @@ public class AWSCloudAuthIntakeMappingAttributesResponse {
         (AWSCloudAuthIntakeMappingAttributesResponse) o;
     return Objects.equals(this.arnPattern, awsCloudAuthIntakeMappingAttributesResponse.arnPattern)
         && Objects.equals(
-            this.capabilities, awsCloudAuthIntakeMappingAttributesResponse.capabilities)
-        && Objects.equals(
             this.parEnrollmentEnabled,
             awsCloudAuthIntakeMappingAttributesResponse.parEnrollmentEnabled)
         && Objects.equals(
@@ -189,7 +144,7 @@ public class AWSCloudAuthIntakeMappingAttributesResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(arnPattern, capabilities, parEnrollmentEnabled, additionalProperties);
+    return Objects.hash(arnPattern, parEnrollmentEnabled, additionalProperties);
   }
 
   @Override
@@ -197,7 +152,6 @@ public class AWSCloudAuthIntakeMappingAttributesResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class AWSCloudAuthIntakeMappingAttributesResponse {\n");
     sb.append("    arnPattern: ").append(toIndentedString(arnPattern)).append("\n");
-    sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     sb.append("    parEnrollmentEnabled: ")
         .append(toIndentedString(parEnrollmentEnabled))
         .append("\n");
