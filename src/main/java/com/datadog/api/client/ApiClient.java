@@ -1542,6 +1542,7 @@ public class ApiClient {
           put("v2.listJiraAccounts", false);
           put("v2.listJiraIssueTemplates", false);
           put("v2.updateJiraIssueTemplate", false);
+          put("v2.getClusterAutoscalingPeriodicRecommendations", false);
           put("v2.cancelArchiveSearch", false);
           put("v2.createArchiveSearch", false);
           put("v2.getArchiveSearch", false);
