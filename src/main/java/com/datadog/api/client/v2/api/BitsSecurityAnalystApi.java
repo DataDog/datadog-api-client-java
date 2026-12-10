@@ -805,8 +805,10 @@ public class BitsSecurityAnalystApi {
     /**
      * Set fieldsInvestigations.
      *
-     * @param fieldsInvestigations Attributes to return, comma-separated. Defaults to all
-     *     attributes. (optional)
+     * @param fieldsInvestigations Attributes to return, comma-separated. Defaults to every
+     *     attribute except <code>verdict_reasoning</code>, <code>step_details</code>, <code>
+     *     process_lineage</code>, and <code>context_knowledge</code>, which are only returned when
+     *     requested. (optional)
      * @return GetSecurityAgentInvestigationOptionalParameters
      */
     public GetSecurityAgentInvestigationOptionalParameters fieldsInvestigations(
@@ -886,8 +888,11 @@ public class BitsSecurityAnalystApi {
 
   /**
    * Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence,
-   * steps, and response suggestions. While the investigation is running, the response has a <code>
-   * Retry-After</code> header.
+   * steps, and response suggestions. To also get the full reasoning behind the verdict, the
+   * analysis of each step, the process trees, or the context knowledge the verdict used, request
+   * <code>verdict_reasoning</code>, <code>step_details</code>, <code>process_lineage</code>, or
+   * <code>context_knowledge</code> in <code>fields[investigations]</code>. While the investigation
+   * is running, the response has a <code>Retry-After</code> header.
    *
    * @param investigationId The ID of the investigation, as returned by the list. (required)
    * @param parameters Optional parameters for the request.

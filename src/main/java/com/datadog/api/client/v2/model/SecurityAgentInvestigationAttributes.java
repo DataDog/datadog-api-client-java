@@ -25,17 +25,23 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_CONCLUSION,
+  SecurityAgentInvestigationAttributes.JSON_PROPERTY_CONTEXT_KNOWLEDGE,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_CREATED_AT,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_KEY_ENTITIES,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_KEY_EVIDENCE,
+  SecurityAgentInvestigationAttributes.JSON_PROPERTY_PROCESS_LINEAGE,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_RESPONSE_SUGGESTIONS,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_RULE_ID,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_SIGNAL,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_SIGNAL_ID,
+  SecurityAgentInvestigationAttributes.JSON_PROPERTY_SIGNAL_OCCURRENCES,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_STATE,
+  SecurityAgentInvestigationAttributes.JSON_PROPERTY_STEP_DETAILS,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_STEPS,
   SecurityAgentInvestigationAttributes.JSON_PROPERTY_UPDATED_AT,
-  SecurityAgentInvestigationAttributes.JSON_PROPERTY_VERDICT
+  SecurityAgentInvestigationAttributes.JSON_PROPERTY_VERDICT,
+  SecurityAgentInvestigationAttributes.JSON_PROPERTY_VERDICT_CATEGORY,
+  SecurityAgentInvestigationAttributes.JSON_PROPERTY_VERDICT_REASONING
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -43,6 +49,9 @@ public class SecurityAgentInvestigationAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_CONCLUSION = "conclusion";
   private String conclusion;
+
+  public static final String JSON_PROPERTY_CONTEXT_KNOWLEDGE = "context_knowledge";
+  private List<SecurityAgentInvestigationContextKnowledge> contextKnowledge = null;
 
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   private OffsetDateTime createdAt;
@@ -52,6 +61,9 @@ public class SecurityAgentInvestigationAttributes {
 
   public static final String JSON_PROPERTY_KEY_EVIDENCE = "key_evidence";
   private List<SecurityAgentInvestigationKeyEvidence> keyEvidence = null;
+
+  public static final String JSON_PROPERTY_PROCESS_LINEAGE = "process_lineage";
+  private List<SecurityAgentInvestigationProcessLineage> processLineage = null;
 
   public static final String JSON_PROPERTY_RESPONSE_SUGGESTIONS = "response_suggestions";
   private SecurityAgentInvestigationResponseSuggestions responseSuggestions;
@@ -65,8 +77,14 @@ public class SecurityAgentInvestigationAttributes {
   public static final String JSON_PROPERTY_SIGNAL_ID = "signal_id";
   private String signalId;
 
+  public static final String JSON_PROPERTY_SIGNAL_OCCURRENCES = "signal_occurrences";
+  private SecurityAgentInvestigationSignalOccurrences signalOccurrences;
+
   public static final String JSON_PROPERTY_STATE = "state";
   private SecurityAgentInvestigationState state;
+
+  public static final String JSON_PROPERTY_STEP_DETAILS = "step_details";
+  private List<SecurityAgentInvestigationStepDetail> stepDetails = null;
 
   public static final String JSON_PROPERTY_STEPS = "steps";
   private List<SecurityAgentInvestigationStep> steps = null;
@@ -76,6 +94,12 @@ public class SecurityAgentInvestigationAttributes {
 
   public static final String JSON_PROPERTY_VERDICT = "verdict";
   private SecurityAgentInvestigationVerdict verdict;
+
+  public static final String JSON_PROPERTY_VERDICT_CATEGORY = "verdict_category";
+  private String verdictCategory;
+
+  public static final String JSON_PROPERTY_VERDICT_REASONING = "verdict_reasoning";
+  private String verdictReasoning;
 
   public SecurityAgentInvestigationAttributes conclusion(String conclusion) {
     this.conclusion = conclusion;
@@ -96,6 +120,50 @@ public class SecurityAgentInvestigationAttributes {
 
   public void setConclusion(String conclusion) {
     this.conclusion = conclusion;
+  }
+
+  public SecurityAgentInvestigationAttributes contextKnowledge(
+      List<SecurityAgentInvestigationContextKnowledge> contextKnowledge) {
+    this.contextKnowledge = contextKnowledge;
+    if (contextKnowledge != null) {
+      for (SecurityAgentInvestigationContextKnowledge item : contextKnowledge) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public SecurityAgentInvestigationAttributes addContextKnowledgeItem(
+      SecurityAgentInvestigationContextKnowledge contextKnowledgeItem) {
+    if (this.contextKnowledge == null) {
+      this.contextKnowledge = new ArrayList<>();
+    }
+    this.contextKnowledge.add(contextKnowledgeItem);
+    this.unparsed |= contextKnowledgeItem.unparsed;
+    return this;
+  }
+
+  /**
+   * The organization's context knowledge that the verdict relied on. Only returned when requested
+   * in <code>fields[investigations]</code>.
+   *
+   * @return contextKnowledge
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CONTEXT_KNOWLEDGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<SecurityAgentInvestigationContextKnowledge> getContextKnowledge() {
+    return contextKnowledge;
+  }
+
+  public void setContextKnowledge(
+      List<SecurityAgentInvestigationContextKnowledge> contextKnowledge) {
+    this.contextKnowledge = contextKnowledge;
+    if (contextKnowledge != null) {
+      for (SecurityAgentInvestigationContextKnowledge item : contextKnowledge) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public SecurityAgentInvestigationAttributes createdAt(OffsetDateTime createdAt) {
@@ -182,6 +250,49 @@ public class SecurityAgentInvestigationAttributes {
     this.keyEvidence = keyEvidence;
     if (keyEvidence != null) {
       for (SecurityAgentInvestigationKeyEvidence item : keyEvidence) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
+  public SecurityAgentInvestigationAttributes processLineage(
+      List<SecurityAgentInvestigationProcessLineage> processLineage) {
+    this.processLineage = processLineage;
+    if (processLineage != null) {
+      for (SecurityAgentInvestigationProcessLineage item : processLineage) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public SecurityAgentInvestigationAttributes addProcessLineageItem(
+      SecurityAgentInvestigationProcessLineage processLineageItem) {
+    if (this.processLineage == null) {
+      this.processLineage = new ArrayList<>();
+    }
+    this.processLineage.add(processLineageItem);
+    this.unparsed |= processLineageItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Process trees around the processes the alert was raised on, for endpoint detection signals.
+   * Only returned when requested in <code>fields[investigations]</code>.
+   *
+   * @return processLineage
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PROCESS_LINEAGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<SecurityAgentInvestigationProcessLineage> getProcessLineage() {
+    return processLineage;
+  }
+
+  public void setProcessLineage(List<SecurityAgentInvestigationProcessLineage> processLineage) {
+    this.processLineage = processLineage;
+    if (processLineage != null) {
+      for (SecurityAgentInvestigationProcessLineage item : processLineage) {
         this.unparsed |= item.unparsed;
       }
     }
@@ -281,6 +392,33 @@ public class SecurityAgentInvestigationAttributes {
     this.signalId = signalId;
   }
 
+  public SecurityAgentInvestigationAttributes signalOccurrences(
+      SecurityAgentInvestigationSignalOccurrences signalOccurrences) {
+    this.signalOccurrences = signalOccurrences;
+    this.unparsed |= signalOccurrences.unparsed;
+    return this;
+  }
+
+  /**
+   * Signals the same detection rule generated in the 30 days up to the investigation, including
+   * this one. Absent when the count is unavailable.
+   *
+   * @return signalOccurrences
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SIGNAL_OCCURRENCES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SecurityAgentInvestigationSignalOccurrences getSignalOccurrences() {
+    return signalOccurrences;
+  }
+
+  public void setSignalOccurrences(SecurityAgentInvestigationSignalOccurrences signalOccurrences) {
+    this.signalOccurrences = signalOccurrences;
+    if (signalOccurrences != null) {
+      this.unparsed |= signalOccurrences.unparsed;
+    }
+  }
+
   public SecurityAgentInvestigationAttributes state(SecurityAgentInvestigationState state) {
     this.state = state;
     this.unparsed |= !state.isValid();
@@ -305,6 +443,49 @@ public class SecurityAgentInvestigationAttributes {
       this.unparsed = true;
     }
     this.state = state;
+  }
+
+  public SecurityAgentInvestigationAttributes stepDetails(
+      List<SecurityAgentInvestigationStepDetail> stepDetails) {
+    this.stepDetails = stepDetails;
+    if (stepDetails != null) {
+      for (SecurityAgentInvestigationStepDetail item : stepDetails) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public SecurityAgentInvestigationAttributes addStepDetailsItem(
+      SecurityAgentInvestigationStepDetail stepDetailsItem) {
+    if (this.stepDetails == null) {
+      this.stepDetails = new ArrayList<>();
+    }
+    this.stepDetails.add(stepDetailsItem);
+    this.unparsed |= stepDetailsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * The full analysis of each step and the entities it looked at, in the order of <code>steps
+   * </code>. Only returned when requested in <code>fields[investigations]</code>.
+   *
+   * @return stepDetails
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_STEP_DETAILS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<SecurityAgentInvestigationStepDetail> getStepDetails() {
+    return stepDetails;
+  }
+
+  public void setStepDetails(List<SecurityAgentInvestigationStepDetail> stepDetails) {
+    this.stepDetails = stepDetails;
+    if (stepDetails != null) {
+      for (SecurityAgentInvestigationStepDetail item : stepDetails) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public SecurityAgentInvestigationAttributes steps(List<SecurityAgentInvestigationStep> steps) {
@@ -394,6 +575,50 @@ public class SecurityAgentInvestigationAttributes {
     this.verdict = verdict;
   }
 
+  public SecurityAgentInvestigationAttributes verdictCategory(String verdictCategory) {
+    this.verdictCategory = verdictCategory;
+    return this;
+  }
+
+  /**
+   * Subcategory of the verdict, such as <code>sample_or_testing_activity</code> or <code>spam
+   * </code>. Absent when none applies, or when it only repeats the verdict.
+   *
+   * @return verdictCategory
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_VERDICT_CATEGORY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getVerdictCategory() {
+    return verdictCategory;
+  }
+
+  public void setVerdictCategory(String verdictCategory) {
+    this.verdictCategory = verdictCategory;
+  }
+
+  public SecurityAgentInvestigationAttributes verdictReasoning(String verdictReasoning) {
+    this.verdictReasoning = verdictReasoning;
+    return this;
+  }
+
+  /**
+   * The full reasoning behind the verdict. Only returned when requested in <code>
+   * fields[investigations]</code>.
+   *
+   * @return verdictReasoning
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_VERDICT_REASONING)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getVerdictReasoning() {
+    return verdictReasoning;
+  }
+
+  public void setVerdictReasoning(String verdictReasoning) {
+    this.verdictReasoning = verdictReasoning;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -452,18 +677,28 @@ public class SecurityAgentInvestigationAttributes {
     SecurityAgentInvestigationAttributes securityAgentInvestigationAttributes =
         (SecurityAgentInvestigationAttributes) o;
     return Objects.equals(this.conclusion, securityAgentInvestigationAttributes.conclusion)
+        && Objects.equals(
+            this.contextKnowledge, securityAgentInvestigationAttributes.contextKnowledge)
         && Objects.equals(this.createdAt, securityAgentInvestigationAttributes.createdAt)
         && Objects.equals(this.keyEntities, securityAgentInvestigationAttributes.keyEntities)
         && Objects.equals(this.keyEvidence, securityAgentInvestigationAttributes.keyEvidence)
+        && Objects.equals(this.processLineage, securityAgentInvestigationAttributes.processLineage)
         && Objects.equals(
             this.responseSuggestions, securityAgentInvestigationAttributes.responseSuggestions)
         && Objects.equals(this.ruleId, securityAgentInvestigationAttributes.ruleId)
         && Objects.equals(this.signal, securityAgentInvestigationAttributes.signal)
         && Objects.equals(this.signalId, securityAgentInvestigationAttributes.signalId)
+        && Objects.equals(
+            this.signalOccurrences, securityAgentInvestigationAttributes.signalOccurrences)
         && Objects.equals(this.state, securityAgentInvestigationAttributes.state)
+        && Objects.equals(this.stepDetails, securityAgentInvestigationAttributes.stepDetails)
         && Objects.equals(this.steps, securityAgentInvestigationAttributes.steps)
         && Objects.equals(this.updatedAt, securityAgentInvestigationAttributes.updatedAt)
         && Objects.equals(this.verdict, securityAgentInvestigationAttributes.verdict)
+        && Objects.equals(
+            this.verdictCategory, securityAgentInvestigationAttributes.verdictCategory)
+        && Objects.equals(
+            this.verdictReasoning, securityAgentInvestigationAttributes.verdictReasoning)
         && Objects.equals(
             this.additionalProperties, securityAgentInvestigationAttributes.additionalProperties);
   }
@@ -472,17 +707,23 @@ public class SecurityAgentInvestigationAttributes {
   public int hashCode() {
     return Objects.hash(
         conclusion,
+        contextKnowledge,
         createdAt,
         keyEntities,
         keyEvidence,
+        processLineage,
         responseSuggestions,
         ruleId,
         signal,
         signalId,
+        signalOccurrences,
         state,
+        stepDetails,
         steps,
         updatedAt,
         verdict,
+        verdictCategory,
+        verdictReasoning,
         additionalProperties);
   }
 
@@ -491,19 +732,25 @@ public class SecurityAgentInvestigationAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class SecurityAgentInvestigationAttributes {\n");
     sb.append("    conclusion: ").append(toIndentedString(conclusion)).append("\n");
+    sb.append("    contextKnowledge: ").append(toIndentedString(contextKnowledge)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    keyEntities: ").append(toIndentedString(keyEntities)).append("\n");
     sb.append("    keyEvidence: ").append(toIndentedString(keyEvidence)).append("\n");
+    sb.append("    processLineage: ").append(toIndentedString(processLineage)).append("\n");
     sb.append("    responseSuggestions: ")
         .append(toIndentedString(responseSuggestions))
         .append("\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
     sb.append("    signal: ").append(toIndentedString(signal)).append("\n");
     sb.append("    signalId: ").append(toIndentedString(signalId)).append("\n");
+    sb.append("    signalOccurrences: ").append(toIndentedString(signalOccurrences)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append("    stepDetails: ").append(toIndentedString(stepDetails)).append("\n");
     sb.append("    steps: ").append(toIndentedString(steps)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    verdict: ").append(toIndentedString(verdict)).append("\n");
+    sb.append("    verdictCategory: ").append(toIndentedString(verdictCategory)).append("\n");
+    sb.append("    verdictReasoning: ").append(toIndentedString(verdictReasoning)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
