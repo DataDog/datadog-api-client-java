@@ -165,6 +165,14 @@ import com.datadog.api.client.v2.model.SecurityMonitoringRuleConvertBulkPayload;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleConvertPayload;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleConvertResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleCreatePayload;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHealthBatchGetRequest;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHealthListResponse;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHealthResponse;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHealthStatus;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHygieneActionBatchRequest;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHygieneActionListResponse;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHygieneActionRequest;
+import com.datadog.api.client.v2.model.SecurityMonitoringRuleHygieneActionResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleProposalResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleProposalStartRequest;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleProposalStartResponse;
@@ -1391,6 +1399,297 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityMonitoringDatasetDependenciesResponse>() {});
+  }
+
+  /**
+   * Get the health of a batch of rules.
+   *
+   * <p>See {@link #batchGetSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return SecurityMonitoringRuleHealthListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHealthListResponse batchGetSecurityMonitoringRuleHealth(
+      SecurityMonitoringRuleHealthBatchGetRequest body) throws ApiException {
+    return batchGetSecurityMonitoringRuleHealthWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Get the health of a batch of rules.
+   *
+   * <p>See {@link #batchGetSecurityMonitoringRuleHealthWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHealthListResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHealthListResponse>
+      batchGetSecurityMonitoringRuleHealthAsync(SecurityMonitoringRuleHealthBatchGetRequest body) {
+    return batchGetSecurityMonitoringRuleHealthWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the health status of up to 500 Cloud SIEM detection rules, in the order of the requested
+   * rule IDs. A rule without health data is returned with the status <code>UNSUPPORTED</code>.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;SecurityMonitoringRuleHealthListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringRuleHealthListResponse>
+      batchGetSecurityMonitoringRuleHealthWithHttpInfo(
+          SecurityMonitoringRuleHealthBatchGetRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " batchGetSecurityMonitoringRuleHealth");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/health/batch";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.batchGetSecurityMonitoringRuleHealth",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHealthListResponse>() {});
+  }
+
+  /**
+   * Get the health of a batch of rules.
+   *
+   * <p>See {@link #batchGetSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringRuleHealthListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthListResponse>>
+      batchGetSecurityMonitoringRuleHealthWithHttpInfoAsync(
+          SecurityMonitoringRuleHealthBatchGetRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " batchGetSecurityMonitoringRuleHealth"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/health/batch";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.batchGetSecurityMonitoringRuleHealth",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHealthListResponse>() {});
+  }
+
+  /**
+   * Record hygiene actions for a batch of rules.
+   *
+   * <p>See {@link #batchRecordSecurityMonitoringRuleHygieneActionsWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return SecurityMonitoringRuleHygieneActionListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHygieneActionListResponse
+      batchRecordSecurityMonitoringRuleHygieneActions(
+          SecurityMonitoringRuleHygieneActionBatchRequest body) throws ApiException {
+    return batchRecordSecurityMonitoringRuleHygieneActionsWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Record hygiene actions for a batch of rules.
+   *
+   * <p>See {@link #batchRecordSecurityMonitoringRuleHygieneActionsWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHygieneActionListResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHygieneActionListResponse>
+      batchRecordSecurityMonitoringRuleHygieneActionsAsync(
+          SecurityMonitoringRuleHygieneActionBatchRequest body) {
+    return batchRecordSecurityMonitoringRuleHygieneActionsWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Record a hygiene action for each of up to 500 Cloud SIEM detection rules. Each rule ID can
+   * appear only once per request. If any rule has no health data, no action is recorded and the
+   * request fails with a <code>404</code>.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;SecurityMonitoringRuleHygieneActionListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringRuleHygieneActionListResponse>
+      batchRecordSecurityMonitoringRuleHygieneActionsWithHttpInfo(
+          SecurityMonitoringRuleHygieneActionBatchRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " batchRecordSecurityMonitoringRuleHygieneActions");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/hygiene/actions/batch";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.batchRecordSecurityMonitoringRuleHygieneActions",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHygieneActionListResponse>() {});
+  }
+
+  /**
+   * Record hygiene actions for a batch of rules.
+   *
+   * <p>See {@link #batchRecordSecurityMonitoringRuleHygieneActionsWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringRuleHygieneActionListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionListResponse>>
+      batchRecordSecurityMonitoringRuleHygieneActionsWithHttpInfoAsync(
+          SecurityMonitoringRuleHygieneActionBatchRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " batchRecordSecurityMonitoringRuleHygieneActions"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/hygiene/actions/batch";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.batchRecordSecurityMonitoringRuleHygieneActions",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHygieneActionListResponse>() {});
   }
 
   /**
@@ -18094,6 +18393,390 @@ public class SecurityMonitoringApi {
         new GenericType<SecurityMonitoringRuleResponse>() {});
   }
 
+  /** Manage optional parameters to getSecurityMonitoringRuleHealth. */
+  public static class GetSecurityMonitoringRuleHealthOptionalParameters {
+    private Boolean includeLogCounts;
+    private Boolean includeFieldGates;
+
+    /**
+     * Set includeLogCounts.
+     *
+     * @param includeLogCounts Set to <code>true</code> to include each field's 30-day log count
+     *     history (<code>logCounts</code>) in <code>fieldPresence</code>. (optional, default to
+     *     false)
+     * @return GetSecurityMonitoringRuleHealthOptionalParameters
+     */
+    public GetSecurityMonitoringRuleHealthOptionalParameters includeLogCounts(
+        Boolean includeLogCounts) {
+      this.includeLogCounts = includeLogCounts;
+      return this;
+    }
+
+    /**
+     * Set includeFieldGates.
+     *
+     * @param includeFieldGates Set to <code>true</code> to include each field's drift gates (<code>
+     *     gates</code>) in <code>fieldPresence</code>. (optional, default to false)
+     * @return GetSecurityMonitoringRuleHealthOptionalParameters
+     */
+    public GetSecurityMonitoringRuleHealthOptionalParameters includeFieldGates(
+        Boolean includeFieldGates) {
+      this.includeFieldGates = includeFieldGates;
+      return this;
+    }
+  }
+
+  /**
+   * Get a rule&#39;s health.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return SecurityMonitoringRuleHealthResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHealthResponse getSecurityMonitoringRuleHealth(String ruleId)
+      throws ApiException {
+    return getSecurityMonitoringRuleHealthWithHttpInfo(
+            ruleId, new GetSecurityMonitoringRuleHealthOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get a rule&#39;s health.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHealthWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHealthResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHealthResponse>
+      getSecurityMonitoringRuleHealthAsync(String ruleId) {
+    return getSecurityMonitoringRuleHealthWithHttpInfoAsync(
+            ruleId, new GetSecurityMonitoringRuleHealthOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a rule&#39;s health.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param parameters Optional parameters for the request.
+   * @return SecurityMonitoringRuleHealthResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHealthResponse getSecurityMonitoringRuleHealth(
+      String ruleId, GetSecurityMonitoringRuleHealthOptionalParameters parameters)
+      throws ApiException {
+    return getSecurityMonitoringRuleHealthWithHttpInfo(ruleId, parameters).getData();
+  }
+
+  /**
+   * Get a rule&#39;s health.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHealthWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHealthResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHealthResponse>
+      getSecurityMonitoringRuleHealthAsync(
+          String ruleId, GetSecurityMonitoringRuleHealthOptionalParameters parameters) {
+    return getSecurityMonitoringRuleHealthWithHttpInfoAsync(ruleId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the health detail of a Cloud SIEM detection rule, including the presence of each field the
+   * rule's queries rely on. The status reflects any <code>MUTED</code> or <code>ACK</code> hygiene
+   * action recorded on the rule.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SecurityMonitoringRuleHealthResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringRuleHealthResponse>
+      getSecurityMonitoringRuleHealthWithHttpInfo(
+          String ruleId, GetSecurityMonitoringRuleHealthOptionalParameters parameters)
+          throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling getSecurityMonitoringRuleHealth");
+    }
+    Boolean includeLogCounts = parameters.includeLogCounts;
+    Boolean includeFieldGates = parameters.includeFieldGates;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/health"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "includeLogCounts", includeLogCounts));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "includeFieldGates", includeFieldGates));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.getSecurityMonitoringRuleHealth",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHealthResponse>() {});
+  }
+
+  /**
+   * Get a rule&#39;s health.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringRuleHealthResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthResponse>>
+      getSecurityMonitoringRuleHealthWithHttpInfoAsync(
+          String ruleId, GetSecurityMonitoringRuleHealthOptionalParameters parameters) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " getSecurityMonitoringRuleHealth"));
+      return result;
+    }
+    Boolean includeLogCounts = parameters.includeLogCounts;
+    Boolean includeFieldGates = parameters.includeFieldGates;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/health"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "includeLogCounts", includeLogCounts));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "includeFieldGates", includeFieldGates));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.getSecurityMonitoringRuleHealth",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHealthResponse>() {});
+  }
+
+  /**
+   * Get a rule&#39;s hygiene action.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHygieneActionWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return SecurityMonitoringRuleHygieneActionResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHygieneActionResponse getSecurityMonitoringRuleHygieneAction(
+      String ruleId) throws ApiException {
+    return getSecurityMonitoringRuleHygieneActionWithHttpInfo(ruleId).getData();
+  }
+
+  /**
+   * Get a rule&#39;s hygiene action.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHygieneActionWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHygieneActionResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHygieneActionResponse>
+      getSecurityMonitoringRuleHygieneActionAsync(String ruleId) {
+    return getSecurityMonitoringRuleHygieneActionWithHttpInfoAsync(ruleId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the latest hygiene action recorded on a Cloud SIEM detection rule. A rule without any
+   * recorded action is returned with the action <code>NO_ACTION</code>.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return ApiResponse&lt;SecurityMonitoringRuleHygieneActionResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringRuleHygieneActionResponse>
+      getSecurityMonitoringRuleHygieneActionWithHttpInfo(String ruleId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling"
+              + " getSecurityMonitoringRuleHygieneAction");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.getSecurityMonitoringRuleHygieneAction",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHygieneActionResponse>() {});
+  }
+
+  /**
+   * Get a rule&#39;s hygiene action.
+   *
+   * <p>See {@link #getSecurityMonitoringRuleHygieneActionWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringRuleHygieneActionResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionResponse>>
+      getSecurityMonitoringRuleHygieneActionWithHttpInfoAsync(String ruleId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " getSecurityMonitoringRuleHygieneAction"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.getSecurityMonitoringRuleHygieneAction",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHygieneActionResponse>() {});
+  }
+
   /**
    * Get a rule proposal.
    *
@@ -26575,6 +27258,188 @@ public class SecurityMonitoringApi {
         new GenericType<SecurityMonitoringIntegrationConfigsResponse>() {});
   }
 
+  /** Manage optional parameters to listSecurityMonitoringRuleHealth. */
+  public static class ListSecurityMonitoringRuleHealthOptionalParameters {
+    private SecurityMonitoringRuleHealthStatus status;
+
+    /**
+     * Set status.
+     *
+     * @param status Filter rules by health status, case-insensitive. Filters on the status returned
+     *     in the response, after any <code>MUTED</code> or <code>ACK</code> override. (optional)
+     * @return ListSecurityMonitoringRuleHealthOptionalParameters
+     */
+    public ListSecurityMonitoringRuleHealthOptionalParameters status(
+        SecurityMonitoringRuleHealthStatus status) {
+      this.status = status;
+      return this;
+    }
+  }
+
+  /**
+   * List rule health.
+   *
+   * <p>See {@link #listSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @return SecurityMonitoringRuleHealthListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHealthListResponse listSecurityMonitoringRuleHealth()
+      throws ApiException {
+    return listSecurityMonitoringRuleHealthWithHttpInfo(
+            new ListSecurityMonitoringRuleHealthOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List rule health.
+   *
+   * <p>See {@link #listSecurityMonitoringRuleHealthWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHealthListResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHealthListResponse>
+      listSecurityMonitoringRuleHealthAsync() {
+    return listSecurityMonitoringRuleHealthWithHttpInfoAsync(
+            new ListSecurityMonitoringRuleHealthOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List rule health.
+   *
+   * <p>See {@link #listSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return SecurityMonitoringRuleHealthListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHealthListResponse listSecurityMonitoringRuleHealth(
+      ListSecurityMonitoringRuleHealthOptionalParameters parameters) throws ApiException {
+    return listSecurityMonitoringRuleHealthWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List rule health.
+   *
+   * <p>See {@link #listSecurityMonitoringRuleHealthWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHealthListResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHealthListResponse>
+      listSecurityMonitoringRuleHealthAsync(
+          ListSecurityMonitoringRuleHealthOptionalParameters parameters) {
+    return listSecurityMonitoringRuleHealthWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the health status of your organization's Cloud SIEM detection rules. The status reflects
+   * any <code>MUTED</code> or <code>ACK</code> hygiene action recorded on the rule.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SecurityMonitoringRuleHealthListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringRuleHealthListResponse>
+      listSecurityMonitoringRuleHealthWithHttpInfo(
+          ListSecurityMonitoringRuleHealthOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+    SecurityMonitoringRuleHealthStatus status = parameters.status;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/health";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "status", status));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.listSecurityMonitoringRuleHealth",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHealthListResponse>() {});
+  }
+
+  /**
+   * List rule health.
+   *
+   * <p>See {@link #listSecurityMonitoringRuleHealthWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringRuleHealthListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthListResponse>>
+      listSecurityMonitoringRuleHealthWithHttpInfoAsync(
+          ListSecurityMonitoringRuleHealthOptionalParameters parameters) {
+    Object localVarPostBody = null;
+    SecurityMonitoringRuleHealthStatus status = parameters.status;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/health";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "status", status));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.listSecurityMonitoringRuleHealth",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHealthListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHealthListResponse>() {});
+  }
+
   /** Manage optional parameters to listSecurityMonitoringRules. */
   public static class ListSecurityMonitoringRulesOptionalParameters {
     private Long pageSize;
@@ -29843,6 +30708,182 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityMonitoringBatchMigrationPublishResponse>() {});
+  }
+
+  /**
+   * Record a rule&#39;s hygiene action.
+   *
+   * <p>See {@link #recordSecurityMonitoringRuleHygieneActionWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param body (required)
+   * @return SecurityMonitoringRuleHygieneActionResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringRuleHygieneActionResponse recordSecurityMonitoringRuleHygieneAction(
+      String ruleId, SecurityMonitoringRuleHygieneActionRequest body) throws ApiException {
+    return recordSecurityMonitoringRuleHygieneActionWithHttpInfo(ruleId, body).getData();
+  }
+
+  /**
+   * Record a rule&#39;s hygiene action.
+   *
+   * <p>See {@link #recordSecurityMonitoringRuleHygieneActionWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;SecurityMonitoringRuleHygieneActionResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringRuleHygieneActionResponse>
+      recordSecurityMonitoringRuleHygieneActionAsync(
+          String ruleId, SecurityMonitoringRuleHygieneActionRequest body) {
+    return recordSecurityMonitoringRuleHygieneActionWithHttpInfoAsync(ruleId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Record a hygiene action on a Cloud SIEM detection rule. <code>MUTED</code> overrides the rule's
+   * health status for 30 days. <code>ACK</code> overrides it until the rule's detection logic
+   * changes and the rule has health data for the new version. Updates that only change the rule's
+   * name, message, tags, or notifications do not end an <code>ACK</code>. <code>NO_ACTION</code>
+   * clears any previous override.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;SecurityMonitoringRuleHygieneActionResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringRuleHygieneActionResponse>
+      recordSecurityMonitoringRuleHygieneActionWithHttpInfo(
+          String ruleId, SecurityMonitoringRuleHygieneActionRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling"
+              + " recordSecurityMonitoringRuleHygieneAction");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " recordSecurityMonitoringRuleHygieneAction");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.recordSecurityMonitoringRuleHygieneAction",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHygieneActionResponse>() {});
+  }
+
+  /**
+   * Record a rule&#39;s hygiene action.
+   *
+   * <p>See {@link #recordSecurityMonitoringRuleHygieneActionWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringRuleHygieneActionResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionResponse>>
+      recordSecurityMonitoringRuleHygieneActionWithHttpInfoAsync(
+          String ruleId, SecurityMonitoringRuleHygieneActionRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " recordSecurityMonitoringRuleHygieneAction"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " recordSecurityMonitoringRuleHygieneAction"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.recordSecurityMonitoringRuleHygieneAction",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringRuleHygieneActionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringRuleHygieneActionResponse>() {});
   }
 
   /**
