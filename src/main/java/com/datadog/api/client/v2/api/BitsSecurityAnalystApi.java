@@ -4,6 +4,8 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.SecurityAgentGlobalKnowledgeResponse;
+import com.datadog.api.client.v2.model.SecurityAgentGlobalKnowledgeUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentInvestigationCountField;
 import com.datadog.api.client.v2.model.SecurityAgentInvestigationCountsResponse;
 import com.datadog.api.client.v2.model.SecurityAgentInvestigationCreateRequest;
@@ -796,6 +798,140 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentInvestigationResponse>() {});
+  }
+
+  /**
+   * Get the global knowledge.
+   *
+   * <p>See {@link #getSecurityAgentGlobalKnowledgeWithHttpInfo}.
+   *
+   * @return SecurityAgentGlobalKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentGlobalKnowledgeResponse getSecurityAgentGlobalKnowledge()
+      throws ApiException {
+    return getSecurityAgentGlobalKnowledgeWithHttpInfo().getData();
+  }
+
+  /**
+   * Get the global knowledge.
+   *
+   * <p>See {@link #getSecurityAgentGlobalKnowledgeWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityAgentGlobalKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentGlobalKnowledgeResponse>
+      getSecurityAgentGlobalKnowledgeAsync() {
+    return getSecurityAgentGlobalKnowledgeWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the organization's global knowledge: one free-text document that Bits Security Analyst
+   * reads in every investigation. An organization that never saved it gets an empty document with
+   * <code>version</code> 0 and a null <code>knowledge_id</code>.
+   *
+   * @return ApiResponse&lt;SecurityAgentGlobalKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentGlobalKnowledgeResponse>
+      getSecurityAgentGlobalKnowledgeWithHttpInfo() throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentGlobalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/analyst_global_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.getSecurityAgentGlobalKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentGlobalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Get the global knowledge.
+   *
+   * <p>See {@link #getSecurityAgentGlobalKnowledgeWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentGlobalKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>>
+      getSecurityAgentGlobalKnowledgeWithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentGlobalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/analyst_global_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.getSecurityAgentGlobalKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentGlobalKnowledgeResponse>() {});
   }
 
   /** Manage optional parameters to getSecurityAgentInvestigation. */
@@ -1798,6 +1934,167 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Update the global knowledge.
+   *
+   * <p>See {@link #updateSecurityAgentGlobalKnowledgeWithHttpInfo}.
+   *
+   * @param body The new content of the global knowledge. (required)
+   * @return SecurityAgentGlobalKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentGlobalKnowledgeResponse updateSecurityAgentGlobalKnowledge(
+      SecurityAgentGlobalKnowledgeUpdateRequest body) throws ApiException {
+    return updateSecurityAgentGlobalKnowledgeWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Update the global knowledge.
+   *
+   * <p>See {@link #updateSecurityAgentGlobalKnowledgeWithHttpInfoAsync}.
+   *
+   * @param body The new content of the global knowledge. (required)
+   * @return CompletableFuture&lt;SecurityAgentGlobalKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentGlobalKnowledgeResponse>
+      updateSecurityAgentGlobalKnowledgeAsync(SecurityAgentGlobalKnowledgeUpdateRequest body) {
+    return updateSecurityAgentGlobalKnowledgeWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace the organization's global knowledge with the given content and return the saved
+   * document. Each change increments <code>version</code>; sending the current content again
+   * changes nothing. An empty <code>content</code> clears the document.
+   *
+   * @param body The new content of the global knowledge. (required)
+   * @return ApiResponse&lt;SecurityAgentGlobalKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentGlobalKnowledgeResponse>
+      updateSecurityAgentGlobalKnowledgeWithHttpInfo(SecurityAgentGlobalKnowledgeUpdateRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentGlobalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling updateSecurityAgentGlobalKnowledge");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/analyst_global_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.updateSecurityAgentGlobalKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentGlobalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Update the global knowledge.
+   *
+   * <p>See {@link #updateSecurityAgentGlobalKnowledgeWithHttpInfo}.
+   *
+   * @param body The new content of the global knowledge. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentGlobalKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>>
+      updateSecurityAgentGlobalKnowledgeWithHttpInfoAsync(
+          SecurityAgentGlobalKnowledgeUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentGlobalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateSecurityAgentGlobalKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/analyst_global_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.updateSecurityAgentGlobalKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentGlobalKnowledgeResponse>() {});
   }
 
   /**
