@@ -114,8 +114,8 @@ public class DefaultInboxRuleAttributesResponse {
   }
 
   /**
-   * The Unix timestamp in milliseconds when the rule definition was created. The definition is
-   * authored by Datadog.
+   * The Unix timestamp in milliseconds (UTC) when the rule definition was created. The definition
+   * is authored by Datadog.
    *
    * @return createdAt
    */
@@ -179,7 +179,7 @@ public class DefaultInboxRuleAttributesResponse {
   }
 
   /**
-   * The Unix timestamp in milliseconds when the rule was last modified.
+   * The Unix timestamp in milliseconds (UTC) when the rule was last modified.
    *
    * @return modifiedAt
    */
