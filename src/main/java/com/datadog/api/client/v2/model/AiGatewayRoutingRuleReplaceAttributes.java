@@ -29,6 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayRoutingRuleReplaceAttributes.JSON_PROPERTY_DESCRIPTION,
   AiGatewayRoutingRuleReplaceAttributes.JSON_PROPERTY_DISPLAY_NAME,
   AiGatewayRoutingRuleReplaceAttributes.JSON_PROPERTY_EXPECTED_UPDATED_AT,
+  AiGatewayRoutingRuleReplaceAttributes.JSON_PROPERTY_FALLBACK_STATUS_CODES,
   AiGatewayRoutingRuleReplaceAttributes.JSON_PROPERTY_REMOVED_TARGET_IDS,
   AiGatewayRoutingRuleReplaceAttributes.JSON_PROPERTY_TIERS
 })
@@ -44,6 +45,10 @@ public class AiGatewayRoutingRuleReplaceAttributes {
 
   public static final String JSON_PROPERTY_EXPECTED_UPDATED_AT = "expected_updated_at";
   private OffsetDateTime expectedUpdatedAt;
+
+  public static final String JSON_PROPERTY_FALLBACK_STATUS_CODES = "fallback_status_codes";
+  private JsonNullable<List<AiGatewayRoutingRuleFallbackStatusCode>> fallbackStatusCodes =
+      JsonNullable.<List<AiGatewayRoutingRuleFallbackStatusCode>>undefined();
 
   public static final String JSON_PROPERTY_REMOVED_TARGET_IDS = "removed_target_ids";
   private List<Long> removedTargetIds = null;
@@ -134,6 +139,59 @@ public class AiGatewayRoutingRuleReplaceAttributes {
 
   public void setExpectedUpdatedAt(OffsetDateTime expectedUpdatedAt) {
     this.expectedUpdatedAt = expectedUpdatedAt;
+  }
+
+  public AiGatewayRoutingRuleReplaceAttributes fallbackStatusCodes(
+      List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes) {
+    this.fallbackStatusCodes =
+        JsonNullable.<List<AiGatewayRoutingRuleFallbackStatusCode>>of(fallbackStatusCodes);
+    return this;
+  }
+
+  public AiGatewayRoutingRuleReplaceAttributes addFallbackStatusCodesItem(
+      AiGatewayRoutingRuleFallbackStatusCode fallbackStatusCodesItem) {
+    if (this.fallbackStatusCodes == null || !this.fallbackStatusCodes.isPresent()) {
+      this.fallbackStatusCodes =
+          JsonNullable.<List<AiGatewayRoutingRuleFallbackStatusCode>>of(new ArrayList<>());
+    }
+    try {
+      this.fallbackStatusCodes.get().add(fallbackStatusCodesItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Provider statuses on which a request moves on to the rule's next target, as it does for 429 and
+   * 5xx. Omit it or send null to keep the saved list. Send an empty array to restore the default
+   * behavior.
+   *
+   * @return fallbackStatusCodes
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public List<AiGatewayRoutingRuleFallbackStatusCode> getFallbackStatusCodes() {
+    return fallbackStatusCodes.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_FALLBACK_STATUS_CODES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<AiGatewayRoutingRuleFallbackStatusCode>>
+      getFallbackStatusCodes_JsonNullable() {
+    return fallbackStatusCodes;
+  }
+
+  @JsonProperty(JSON_PROPERTY_FALLBACK_STATUS_CODES)
+  public void setFallbackStatusCodes_JsonNullable(
+      JsonNullable<List<AiGatewayRoutingRuleFallbackStatusCode>> fallbackStatusCodes) {
+    this.fallbackStatusCodes = fallbackStatusCodes;
+  }
+
+  public void setFallbackStatusCodes(
+      List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes) {
+    this.fallbackStatusCodes =
+        JsonNullable.<List<AiGatewayRoutingRuleFallbackStatusCode>>of(fallbackStatusCodes);
   }
 
   public AiGatewayRoutingRuleReplaceAttributes removedTargetIds(List<Long> removedTargetIds) {
@@ -269,6 +327,8 @@ public class AiGatewayRoutingRuleReplaceAttributes {
         && Objects.equals(
             this.expectedUpdatedAt, aiGatewayRoutingRuleReplaceAttributes.expectedUpdatedAt)
         && Objects.equals(
+            this.fallbackStatusCodes, aiGatewayRoutingRuleReplaceAttributes.fallbackStatusCodes)
+        && Objects.equals(
             this.removedTargetIds, aiGatewayRoutingRuleReplaceAttributes.removedTargetIds)
         && Objects.equals(this.tiers, aiGatewayRoutingRuleReplaceAttributes.tiers)
         && Objects.equals(
@@ -278,7 +338,13 @@ public class AiGatewayRoutingRuleReplaceAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        description, displayName, expectedUpdatedAt, removedTargetIds, tiers, additionalProperties);
+        description,
+        displayName,
+        expectedUpdatedAt,
+        fallbackStatusCodes,
+        removedTargetIds,
+        tiers,
+        additionalProperties);
   }
 
   @Override
@@ -288,6 +354,9 @@ public class AiGatewayRoutingRuleReplaceAttributes {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    expectedUpdatedAt: ").append(toIndentedString(expectedUpdatedAt)).append("\n");
+    sb.append("    fallbackStatusCodes: ")
+        .append(toIndentedString(fallbackStatusCodes))
+        .append("\n");
     sb.append("    removedTargetIds: ").append(toIndentedString(removedTargetIds)).append("\n");
     sb.append("    tiers: ").append(toIndentedString(tiers)).append("\n");
     sb.append("    additionalProperties: ")
