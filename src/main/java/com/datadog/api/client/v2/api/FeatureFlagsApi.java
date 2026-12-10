@@ -11,6 +11,7 @@ import com.datadog.api.client.v2.model.CreateAllocationsRequest;
 import com.datadog.api.client.v2.model.CreateEnvironmentRequest;
 import com.datadog.api.client.v2.model.CreateFeatureFlagRequest;
 import com.datadog.api.client.v2.model.CreateFlagSuggestionRequest;
+import com.datadog.api.client.v2.model.CreateSavedFilterRequest;
 import com.datadog.api.client.v2.model.CreateVariantRequest;
 import com.datadog.api.client.v2.model.EnvironmentResponse;
 import com.datadog.api.client.v2.model.FeatureFlagCreationSource;
@@ -27,6 +28,7 @@ import com.datadog.api.client.v2.model.OverwriteAllocationsRequest;
 import com.datadog.api.client.v2.model.PatchSavedFilterRequest;
 import com.datadog.api.client.v2.model.RejectFlagSuggestionRequest;
 import com.datadog.api.client.v2.model.SavedFilterResponse;
+import com.datadog.api.client.v2.model.SavedFiltersListResponse;
 import com.datadog.api.client.v2.model.UpdateEnvironmentRequest;
 import com.datadog.api.client.v2.model.UpdateFeatureFlagApprovalsRequest;
 import com.datadog.api.client.v2.model.UpdateFeatureFlagRequest;
@@ -1372,6 +1374,149 @@ public class FeatureFlagsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FeatureFlagSuggestionResponse>() {});
+  }
+
+  /**
+   * Create a saved filter.
+   *
+   * <p>See {@link #createSavedFilterWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return SavedFilterResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SavedFilterResponse createSavedFilter(CreateSavedFilterRequest body) throws ApiException {
+    return createSavedFilterWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a saved filter.
+   *
+   * <p>See {@link #createSavedFilterWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;SavedFilterResponse&gt;
+   */
+  public CompletableFuture<SavedFilterResponse> createSavedFilterAsync(
+      CreateSavedFilterRequest body) {
+    return createSavedFilterWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Creates a saved filter: a reusable set of targeting conditions that many feature flags can
+   * reference. Datadog generates the saved filter ID; use the <code>data.id</code> returned in the
+   * response to reference the filter from dependent operations. Supports both <code>RULES</code>
+   * and <code>LIST</code> filters. Must contain at least one targeting rule. Filter names are
+   * unique within an organization, so a name that is already in use returns <code>409 Conflict
+   * </code>. Saved filters cannot reference other saved filters; a condition carrying a saved
+   * filter reference returns <code>400 Bad Request</code>. A saved filter can be referenced from a
+   * feature flag's allocation targeting rules and from experiment protocol targeting rules. The
+   * optional <code>migration_metadata</code> attribute is returned by this operation and by the
+   * list operation, which lets a migration tool recognize the filters it has already imported and
+   * make a re-run idempotent.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;SavedFilterResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SavedFilterResponse> createSavedFilterWithHttpInfo(
+      CreateSavedFilterRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createSavedFilter");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FeatureFlagsApi.createSavedFilter",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SavedFilterResponse>() {});
+  }
+
+  /**
+   * Create a saved filter.
+   *
+   * <p>See {@link #createSavedFilterWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SavedFilterResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SavedFilterResponse>> createSavedFilterWithHttpInfoAsync(
+      CreateSavedFilterRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SavedFilterResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createSavedFilter"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FeatureFlagsApi.createSavedFilter",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SavedFilterResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SavedFilterResponse>() {});
   }
 
   /** Manage optional parameters to createVariantForFeatureFlag. */
@@ -4446,6 +4591,230 @@ public class FeatureFlagsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ListEnvironmentsResponse>() {});
+  }
+
+  /** Manage optional parameters to listSavedFilters. */
+  public static class ListSavedFiltersOptionalParameters {
+    private String search;
+    private Long offset;
+    private Boolean includeArchived;
+    private Boolean includeRules;
+
+    /**
+     * Set search.
+     *
+     * @param search Filter saved filters by a case-insensitive substring match on the name.
+     *     (optional)
+     * @return ListSavedFiltersOptionalParameters
+     */
+    public ListSavedFiltersOptionalParameters search(String search) {
+      this.search = search;
+      return this;
+    }
+
+    /**
+     * Set offset.
+     *
+     * @param offset The page offset. Must be zero or greater. Page size is fixed at 50. (optional)
+     * @return ListSavedFiltersOptionalParameters
+     */
+    public ListSavedFiltersOptionalParameters offset(Long offset) {
+      this.offset = offset;
+      return this;
+    }
+
+    /**
+     * Set includeArchived.
+     *
+     * @param includeArchived If <code>true</code>, include archived saved filters. Defaults to
+     *     <code>false</code>. (optional)
+     * @return ListSavedFiltersOptionalParameters
+     */
+    public ListSavedFiltersOptionalParameters includeArchived(Boolean includeArchived) {
+      this.includeArchived = includeArchived;
+      return this;
+    }
+
+    /**
+     * Set includeRules.
+     *
+     * @param includeRules If <code>true</code>, include the full targeting rules and conditions for
+     *     each saved filter. Defaults to <code>false</code>. (optional)
+     * @return ListSavedFiltersOptionalParameters
+     */
+    public ListSavedFiltersOptionalParameters includeRules(Boolean includeRules) {
+      this.includeRules = includeRules;
+      return this;
+    }
+  }
+
+  /**
+   * List saved filters.
+   *
+   * <p>See {@link #listSavedFiltersWithHttpInfo}.
+   *
+   * @return SavedFiltersListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SavedFiltersListResponse listSavedFilters() throws ApiException {
+    return listSavedFiltersWithHttpInfo(new ListSavedFiltersOptionalParameters()).getData();
+  }
+
+  /**
+   * List saved filters.
+   *
+   * <p>See {@link #listSavedFiltersWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SavedFiltersListResponse&gt;
+   */
+  public CompletableFuture<SavedFiltersListResponse> listSavedFiltersAsync() {
+    return listSavedFiltersWithHttpInfoAsync(new ListSavedFiltersOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List saved filters.
+   *
+   * <p>See {@link #listSavedFiltersWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return SavedFiltersListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SavedFiltersListResponse listSavedFilters(ListSavedFiltersOptionalParameters parameters)
+      throws ApiException {
+    return listSavedFiltersWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List saved filters.
+   *
+   * <p>See {@link #listSavedFiltersWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SavedFiltersListResponse&gt;
+   */
+  public CompletableFuture<SavedFiltersListResponse> listSavedFiltersAsync(
+      ListSavedFiltersOptionalParameters parameters) {
+    return listSavedFiltersWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Returns a page of saved filters for the organization, each with the number of feature flags
+   * that reference it. Page size is fixed at 50; paginate by stepping <code>offset</code>. The
+   * <code>meta.total</code> field carries the full count. Each item includes <code>
+   * migration_metadata</code> when present, which lets a migration tool match filters against its
+   * source system without fetching each one individually.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SavedFiltersListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SavedFiltersListResponse> listSavedFiltersWithHttpInfo(
+      ListSavedFiltersOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+    String search = parameters.search;
+    Long offset = parameters.offset;
+    Boolean includeArchived = parameters.includeArchived;
+    Boolean includeRules = parameters.includeRules;
+    // create path and map variables
+    String localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "search", search));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "offset", offset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include_archived", includeArchived));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include_rules", includeRules));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FeatureFlagsApi.listSavedFilters",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SavedFiltersListResponse>() {});
+  }
+
+  /**
+   * List saved filters.
+   *
+   * <p>See {@link #listSavedFiltersWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;SavedFiltersListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SavedFiltersListResponse>> listSavedFiltersWithHttpInfoAsync(
+      ListSavedFiltersOptionalParameters parameters) {
+    Object localVarPostBody = null;
+    String search = parameters.search;
+    Long offset = parameters.offset;
+    Boolean includeArchived = parameters.includeArchived;
+    Boolean includeRules = parameters.includeRules;
+    // create path and map variables
+    String localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "search", search));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "offset", offset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include_archived", includeArchived));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include_rules", includeRules));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FeatureFlagsApi.listSavedFilters",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SavedFiltersListResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SavedFiltersListResponse>() {});
   }
 
   /**
