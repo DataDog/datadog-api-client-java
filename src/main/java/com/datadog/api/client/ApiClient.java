@@ -1787,6 +1787,7 @@ public class ApiClient {
           put("v2.listOIDCCloudAuthPersonaMappings", false);
           put("v2.listOIDCCloudAuthProviders", false);
           put("v2.listTerraformCloudAuthPersonaMappings", false);
+          put("v2.updateAWSCloudAuthIntakeMapping", false);
         }
       };
   protected static final java.util.logging.Logger logger =
