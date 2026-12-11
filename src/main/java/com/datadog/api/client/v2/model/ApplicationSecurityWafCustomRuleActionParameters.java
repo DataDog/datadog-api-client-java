@@ -21,18 +21,48 @@ import java.util.Objects;
  * redirect_request</code>.
  */
 @JsonPropertyOrder({
+  ApplicationSecurityWafCustomRuleActionParameters.JSON_PROPERTY_GRPC_STATUS_CODE,
   ApplicationSecurityWafCustomRuleActionParameters.JSON_PROPERTY_LOCATION,
-  ApplicationSecurityWafCustomRuleActionParameters.JSON_PROPERTY_STATUS_CODE
+  ApplicationSecurityWafCustomRuleActionParameters.JSON_PROPERTY_STATUS_CODE,
+  ApplicationSecurityWafCustomRuleActionParameters.JSON_PROPERTY_TYPE
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class ApplicationSecurityWafCustomRuleActionParameters {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_GRPC_STATUS_CODE = "grpc_status_code";
+  private Long grpcStatusCode;
+
   public static final String JSON_PROPERTY_LOCATION = "location";
   private String location;
 
   public static final String JSON_PROPERTY_STATUS_CODE = "status_code";
   private Long statusCode = 403l;
+
+  public static final String JSON_PROPERTY_TYPE = "type";
+  private String type;
+
+  public ApplicationSecurityWafCustomRuleActionParameters grpcStatusCode(Long grpcStatusCode) {
+    this.grpcStatusCode = grpcStatusCode;
+    return this;
+  }
+
+  /**
+   * The gRPC status code to return when the WAF custom rule blocks a gRPC request. Used only with
+   * <code>block_request</code>.
+   *
+   * @return grpcStatusCode
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_GRPC_STATUS_CODE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getGrpcStatusCode() {
+    return grpcStatusCode;
+  }
+
+  public void setGrpcStatusCode(Long grpcStatusCode) {
+    this.grpcStatusCode = grpcStatusCode;
+  }
 
   public ApplicationSecurityWafCustomRuleActionParameters location(String location) {
     this.location = location;
@@ -77,6 +107,28 @@ public class ApplicationSecurityWafCustomRuleActionParameters {
 
   public void setStatusCode(Long statusCode) {
     this.statusCode = statusCode;
+  }
+
+  public ApplicationSecurityWafCustomRuleActionParameters type(String type) {
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * The type of the blocking response body. Used only with <code>block_request</code>. Tracers
+   * support <code>auto</code>, <code>html</code>, and <code>json</code>.
+   *
+   * @return type
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
   }
 
   /**
@@ -138,9 +190,12 @@ public class ApplicationSecurityWafCustomRuleActionParameters {
     ApplicationSecurityWafCustomRuleActionParameters
         applicationSecurityWafCustomRuleActionParameters =
             (ApplicationSecurityWafCustomRuleActionParameters) o;
-    return Objects.equals(this.location, applicationSecurityWafCustomRuleActionParameters.location)
+    return Objects.equals(
+            this.grpcStatusCode, applicationSecurityWafCustomRuleActionParameters.grpcStatusCode)
+        && Objects.equals(this.location, applicationSecurityWafCustomRuleActionParameters.location)
         && Objects.equals(
             this.statusCode, applicationSecurityWafCustomRuleActionParameters.statusCode)
+        && Objects.equals(this.type, applicationSecurityWafCustomRuleActionParameters.type)
         && Objects.equals(
             this.additionalProperties,
             applicationSecurityWafCustomRuleActionParameters.additionalProperties);
@@ -148,15 +203,17 @@ public class ApplicationSecurityWafCustomRuleActionParameters {
 
   @Override
   public int hashCode() {
-    return Objects.hash(location, statusCode, additionalProperties);
+    return Objects.hash(grpcStatusCode, location, statusCode, type, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ApplicationSecurityWafCustomRuleActionParameters {\n");
+    sb.append("    grpcStatusCode: ").append(toIndentedString(grpcStatusCode)).append("\n");
     sb.append("    location: ").append(toIndentedString(location)).append("\n");
     sb.append("    statusCode: ").append(toIndentedString(statusCode)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

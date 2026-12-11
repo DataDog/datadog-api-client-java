@@ -18,7 +18,8 @@ import java.util.Objects;
 
 /**
  * Target WAF rules based either on an identifier or tags. When <code>rule_id</code> is set, <code>
- * tags</code> is ignored.
+ * tags</code> is ignored. An item with neither <code>rule_id</code> nor <code>tags</code> returns a
+ * <code>400</code> error.
  */
 @JsonPropertyOrder({
   ApplicationSecurityWafExclusionFilterRulesTarget.JSON_PROPERTY_RULE_ID,

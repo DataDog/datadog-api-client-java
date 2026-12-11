@@ -79,7 +79,7 @@ public class ApplicationSecurityPolicyRulesetOverride {
   }
 
   /**
-   * When false, this ruleset will not match any traffic.
+   * When false, this ruleset will not match any traffic. Responses always return <code>true</code>.
    *
    * @return enabled
    */
