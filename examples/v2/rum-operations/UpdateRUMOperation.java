@@ -4,7 +4,7 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.RumOperationsApi;
 import com.datadog.api.client.v2.model.RUMOperationJourneyNode;
-import com.datadog.api.client.v2.model.RUMOperationJourneyRum;
+import com.datadog.api.client.v2.model.RUMOperationJourneyRUM;
 import com.datadog.api.client.v2.model.RUMOperationJourneyStep;
 import com.datadog.api.client.v2.model.RUMOperationJourneyStepType;
 import com.datadog.api.client.v2.model.RUMOperationRequestAttributes;
@@ -37,7 +37,7 @@ public class Example {
                             .displayName("BDD operation updated")
                             .tags(Collections.singletonList("team:rum-backend"))
                             .journeyRum(
-                                new RUMOperationJourneyRum()
+                                new RUMOperationJourneyRUM()
                                     .rumSteps(
                                         Arrays.asList(
                                             new RUMOperationJourneyStep()

@@ -3,13 +3,13 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.RumRetentionFiltersApi;
-import com.datadog.api.client.v2.model.RumCrossProductSamplingUpdate;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterID;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterResponse;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterType;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterUpdateAttributes;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterUpdateData;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterUpdateRequest;
+import com.datadog.api.client.v2.model.RUMCrossProductSamplingUpdate;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterID;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterResponse;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterType;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterUpdateAttributes;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterUpdateData;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterUpdateRequest;
 import java.util.UUID;
 
 public class Example {
@@ -26,23 +26,23 @@ public class Example {
       System.err.println("Error parsing UUID: " + e.getMessage());
     }
 
-    RumPermanentRetentionFilterUpdateRequest body =
-        new RumPermanentRetentionFilterUpdateRequest()
+    RUMPermanentRetentionFilterUpdateRequest body =
+        new RUMPermanentRetentionFilterUpdateRequest()
             .data(
-                new RumPermanentRetentionFilterUpdateData()
-                    .id(RumPermanentRetentionFilterID.SYNTHETICS_SESSIONS)
-                    .type(RumPermanentRetentionFilterType.PERMANENT_RETENTION_FILTERS)
+                new RUMPermanentRetentionFilterUpdateData()
+                    .id(RUMPermanentRetentionFilterID.SYNTHETICS_SESSIONS)
+                    .type(RUMPermanentRetentionFilterType.PERMANENT_RETENTION_FILTERS)
                     .attributes(
-                        new RumPermanentRetentionFilterUpdateAttributes()
+                        new RUMPermanentRetentionFilterUpdateAttributes()
                             .crossProductSampling(
-                                new RumCrossProductSamplingUpdate()
+                                new RUMCrossProductSamplingUpdate()
                                     .traceEnabled(true)
                                     .traceSampleRate(25.0))));
 
     try {
-      RumPermanentRetentionFilterResponse result =
+      RUMPermanentRetentionFilterResponse result =
           apiInstance.updatePermanentRetentionFilter(
-              RUM_APPLICATION_DATA_ID, RumPermanentRetentionFilterID.SYNTHETICS_SESSIONS, body);
+              RUM_APPLICATION_DATA_ID, RUMPermanentRetentionFilterID.SYNTHETICS_SESSIONS, body);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println(

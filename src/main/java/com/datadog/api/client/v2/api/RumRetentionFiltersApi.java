@@ -4,20 +4,20 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.Pair;
-import com.datadog.api.client.v2.model.RumExclusionFilterCreateRequest;
-import com.datadog.api.client.v2.model.RumExclusionFilterResponse;
-import com.datadog.api.client.v2.model.RumExclusionFilterUpdateRequest;
-import com.datadog.api.client.v2.model.RumExclusionFiltersResponse;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterID;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterResponse;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFilterUpdateRequest;
-import com.datadog.api.client.v2.model.RumPermanentRetentionFiltersResponse;
-import com.datadog.api.client.v2.model.RumRetentionFilterCreateRequest;
-import com.datadog.api.client.v2.model.RumRetentionFilterResponse;
-import com.datadog.api.client.v2.model.RumRetentionFilterUpdateRequest;
-import com.datadog.api.client.v2.model.RumRetentionFiltersOrderRequest;
-import com.datadog.api.client.v2.model.RumRetentionFiltersOrderResponse;
-import com.datadog.api.client.v2.model.RumRetentionFiltersResponse;
+import com.datadog.api.client.v2.model.RUMExclusionFilterCreateRequest;
+import com.datadog.api.client.v2.model.RUMExclusionFilterResponse;
+import com.datadog.api.client.v2.model.RUMExclusionFilterUpdateRequest;
+import com.datadog.api.client.v2.model.RUMExclusionFiltersResponse;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterID;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterResponse;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterUpdateRequest;
+import com.datadog.api.client.v2.model.RUMPermanentRetentionFiltersResponse;
+import com.datadog.api.client.v2.model.RUMRetentionFilterCreateRequest;
+import com.datadog.api.client.v2.model.RUMRetentionFilterResponse;
+import com.datadog.api.client.v2.model.RUMRetentionFilterUpdateRequest;
+import com.datadog.api.client.v2.model.RUMRetentionFiltersOrderRequest;
+import com.datadog.api.client.v2.model.RUMRetentionFiltersOrderResponse;
+import com.datadog.api.client.v2.model.RUMRetentionFiltersResponse;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.util.ArrayList;
@@ -64,11 +64,11 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM exclusion filter. (required)
-   * @return RumExclusionFilterResponse
+   * @return RUMExclusionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumExclusionFilterResponse createExclusionFilter(
-      UUID appId, RumExclusionFilterCreateRequest body) throws ApiException {
+  public RUMExclusionFilterResponse createExclusionFilter(
+      UUID appId, RUMExclusionFilterCreateRequest body) throws ApiException {
     return createExclusionFilterWithHttpInfo(appId, body).getData();
   }
 
@@ -79,10 +79,10 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM exclusion filter. (required)
-   * @return CompletableFuture&lt;RumExclusionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMExclusionFilterResponse&gt;
    */
-  public CompletableFuture<RumExclusionFilterResponse> createExclusionFilterAsync(
-      UUID appId, RumExclusionFilterCreateRequest body) {
+  public CompletableFuture<RUMExclusionFilterResponse> createExclusionFilterAsync(
+      UUID appId, RUMExclusionFilterCreateRequest body) {
     return createExclusionFilterWithHttpInfoAsync(appId, body)
         .thenApply(
             response -> {
@@ -96,7 +96,7 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM exclusion filter. (required)
-   * @return ApiResponse&lt;RumExclusionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMExclusionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -108,8 +108,8 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumExclusionFilterResponse> createExclusionFilterWithHttpInfo(
-      UUID appId, RumExclusionFilterCreateRequest body) throws ApiException {
+  public ApiResponse<RUMExclusionFilterResponse> createExclusionFilterWithHttpInfo(
+      UUID appId, RUMExclusionFilterCreateRequest body) throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
@@ -147,7 +147,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFilterResponse>() {});
+        new GenericType<RUMExclusionFilterResponse>() {});
   }
 
   /**
@@ -157,15 +157,15 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM exclusion filter. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumExclusionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMExclusionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumExclusionFilterResponse>>
-      createExclusionFilterWithHttpInfoAsync(UUID appId, RumExclusionFilterCreateRequest body) {
+  public CompletableFuture<ApiResponse<RUMExclusionFilterResponse>>
+      createExclusionFilterWithHttpInfoAsync(UUID appId, RUMExclusionFilterCreateRequest body) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'appId' when calling createExclusionFilter"));
@@ -174,7 +174,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'body' is set
     if (body == null) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'body' when calling createExclusionFilter"));
@@ -199,7 +199,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
     }
@@ -211,7 +211,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFilterResponse>() {});
+        new GenericType<RUMExclusionFilterResponse>() {});
   }
 
   /**
@@ -221,11 +221,11 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM retention filter. (required)
-   * @return RumRetentionFilterResponse
+   * @return RUMRetentionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumRetentionFilterResponse createRetentionFilter(
-      UUID appId, RumRetentionFilterCreateRequest body) throws ApiException {
+  public RUMRetentionFilterResponse createRetentionFilter(
+      UUID appId, RUMRetentionFilterCreateRequest body) throws ApiException {
     return createRetentionFilterWithHttpInfo(appId, body).getData();
   }
 
@@ -236,10 +236,10 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM retention filter. (required)
-   * @return CompletableFuture&lt;RumRetentionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMRetentionFilterResponse&gt;
    */
-  public CompletableFuture<RumRetentionFilterResponse> createRetentionFilterAsync(
-      UUID appId, RumRetentionFilterCreateRequest body) {
+  public CompletableFuture<RUMRetentionFilterResponse> createRetentionFilterAsync(
+      UUID appId, RUMRetentionFilterCreateRequest body) {
     return createRetentionFilterWithHttpInfoAsync(appId, body)
         .thenApply(
             response -> {
@@ -253,7 +253,7 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM retention filter. (required)
-   * @return ApiResponse&lt;RumRetentionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMRetentionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -265,8 +265,8 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumRetentionFilterResponse> createRetentionFilterWithHttpInfo(
-      UUID appId, RumRetentionFilterCreateRequest body) throws ApiException {
+  public ApiResponse<RUMRetentionFilterResponse> createRetentionFilterWithHttpInfo(
+      UUID appId, RUMRetentionFilterCreateRequest body) throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
@@ -304,7 +304,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFilterResponse>() {});
+        new GenericType<RUMRetentionFilterResponse>() {});
   }
 
   /**
@@ -314,15 +314,15 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param body The definition of the new RUM retention filter. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumRetentionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMRetentionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumRetentionFilterResponse>>
-      createRetentionFilterWithHttpInfoAsync(UUID appId, RumRetentionFilterCreateRequest body) {
+  public CompletableFuture<ApiResponse<RUMRetentionFilterResponse>>
+      createRetentionFilterWithHttpInfoAsync(UUID appId, RUMRetentionFilterCreateRequest body) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'appId' when calling createRetentionFilter"));
@@ -331,7 +331,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'body' is set
     if (body == null) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'body' when calling createRetentionFilter"));
@@ -356,7 +356,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
     }
@@ -368,7 +368,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFilterResponse>() {});
+        new GenericType<RUMRetentionFilterResponse>() {});
   }
 
   /**
@@ -691,10 +691,10 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
-   * @return RumExclusionFilterResponse
+   * @return RUMExclusionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumExclusionFilterResponse getExclusionFilter(UUID appId, String efId)
+  public RUMExclusionFilterResponse getExclusionFilter(UUID appId, String efId)
       throws ApiException {
     return getExclusionFilterWithHttpInfo(appId, efId).getData();
   }
@@ -706,9 +706,9 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
-   * @return CompletableFuture&lt;RumExclusionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMExclusionFilterResponse&gt;
    */
-  public CompletableFuture<RumExclusionFilterResponse> getExclusionFilterAsync(
+  public CompletableFuture<RUMExclusionFilterResponse> getExclusionFilterAsync(
       UUID appId, String efId) {
     return getExclusionFilterWithHttpInfoAsync(appId, efId)
         .thenApply(
@@ -722,7 +722,7 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
-   * @return ApiResponse&lt;RumExclusionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMExclusionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -734,7 +734,7 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumExclusionFilterResponse> getExclusionFilterWithHttpInfo(
+  public ApiResponse<RUMExclusionFilterResponse> getExclusionFilterWithHttpInfo(
       UUID appId, String efId) throws ApiException {
     Object localVarPostBody = null;
 
@@ -774,7 +774,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFilterResponse>() {});
+        new GenericType<RUMExclusionFilterResponse>() {});
   }
 
   /**
@@ -784,15 +784,15 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumExclusionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMExclusionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumExclusionFilterResponse>>
+  public CompletableFuture<ApiResponse<RUMExclusionFilterResponse>>
       getExclusionFilterWithHttpInfoAsync(UUID appId, String efId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'appId' when calling getExclusionFilter"));
@@ -801,7 +801,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'efId' is set
     if (efId == null) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'efId' when calling getExclusionFilter"));
@@ -827,7 +827,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
     }
@@ -839,7 +839,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFilterResponse>() {});
+        new GenericType<RUMExclusionFilterResponse>() {});
   }
 
   /**
@@ -849,11 +849,11 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
-   * @return RumPermanentRetentionFilterResponse
+   * @return RUMPermanentRetentionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumPermanentRetentionFilterResponse getPermanentRetentionFilter(
-      UUID appId, RumPermanentRetentionFilterID permanentRfId) throws ApiException {
+  public RUMPermanentRetentionFilterResponse getPermanentRetentionFilter(
+      UUID appId, RUMPermanentRetentionFilterID permanentRfId) throws ApiException {
     return getPermanentRetentionFilterWithHttpInfo(appId, permanentRfId).getData();
   }
 
@@ -864,10 +864,10 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
-   * @return CompletableFuture&lt;RumPermanentRetentionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMPermanentRetentionFilterResponse&gt;
    */
-  public CompletableFuture<RumPermanentRetentionFilterResponse> getPermanentRetentionFilterAsync(
-      UUID appId, RumPermanentRetentionFilterID permanentRfId) {
+  public CompletableFuture<RUMPermanentRetentionFilterResponse> getPermanentRetentionFilterAsync(
+      UUID appId, RUMPermanentRetentionFilterID permanentRfId) {
     return getPermanentRetentionFilterWithHttpInfoAsync(appId, permanentRfId)
         .thenApply(
             response -> {
@@ -880,7 +880,7 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
-   * @return ApiResponse&lt;RumPermanentRetentionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMPermanentRetentionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -892,8 +892,8 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumPermanentRetentionFilterResponse> getPermanentRetentionFilterWithHttpInfo(
-      UUID appId, RumPermanentRetentionFilterID permanentRfId) throws ApiException {
+  public ApiResponse<RUMPermanentRetentionFilterResponse> getPermanentRetentionFilterWithHttpInfo(
+      UUID appId, RUMPermanentRetentionFilterID permanentRfId) throws ApiException {
     Object localVarPostBody = null;
 
     // verify the required parameter 'appId' is set
@@ -936,7 +936,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumPermanentRetentionFilterResponse>() {});
+        new GenericType<RUMPermanentRetentionFilterResponse>() {});
   }
 
   /**
@@ -946,16 +946,16 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumPermanentRetentionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMPermanentRetentionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>>
+  public CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>>
       getPermanentRetentionFilterWithHttpInfoAsync(
-          UUID appId, RumPermanentRetentionFilterID permanentRfId) {
+          UUID appId, RUMPermanentRetentionFilterID permanentRfId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -966,7 +966,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'permanentRfId' is set
     if (permanentRfId == null) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -997,7 +997,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
@@ -1010,7 +1010,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumPermanentRetentionFilterResponse>() {});
+        new GenericType<RUMPermanentRetentionFilterResponse>() {});
   }
 
   /**
@@ -1020,10 +1020,10 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
-   * @return RumRetentionFilterResponse
+   * @return RUMRetentionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumRetentionFilterResponse getRetentionFilter(UUID appId, String rfId)
+  public RUMRetentionFilterResponse getRetentionFilter(UUID appId, String rfId)
       throws ApiException {
     return getRetentionFilterWithHttpInfo(appId, rfId).getData();
   }
@@ -1035,9 +1035,9 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
-   * @return CompletableFuture&lt;RumRetentionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMRetentionFilterResponse&gt;
    */
-  public CompletableFuture<RumRetentionFilterResponse> getRetentionFilterAsync(
+  public CompletableFuture<RUMRetentionFilterResponse> getRetentionFilterAsync(
       UUID appId, String rfId) {
     return getRetentionFilterWithHttpInfoAsync(appId, rfId)
         .thenApply(
@@ -1051,7 +1051,7 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
-   * @return ApiResponse&lt;RumRetentionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMRetentionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -1063,7 +1063,7 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumRetentionFilterResponse> getRetentionFilterWithHttpInfo(
+  public ApiResponse<RUMRetentionFilterResponse> getRetentionFilterWithHttpInfo(
       UUID appId, String rfId) throws ApiException {
     Object localVarPostBody = null;
 
@@ -1103,7 +1103,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFilterResponse>() {});
+        new GenericType<RUMRetentionFilterResponse>() {});
   }
 
   /**
@@ -1113,15 +1113,15 @@ public class RumRetentionFiltersApi {
    *
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumRetentionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMRetentionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumRetentionFilterResponse>>
+  public CompletableFuture<ApiResponse<RUMRetentionFilterResponse>>
       getRetentionFilterWithHttpInfoAsync(UUID appId, String rfId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'appId' when calling getRetentionFilter"));
@@ -1130,7 +1130,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'rfId' is set
     if (rfId == null) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'rfId' when calling getRetentionFilter"));
@@ -1156,7 +1156,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
     }
@@ -1168,7 +1168,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFilterResponse>() {});
+        new GenericType<RUMRetentionFilterResponse>() {});
   }
 
   /**
@@ -1177,10 +1177,10 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listExclusionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @return RumExclusionFiltersResponse
+   * @return RUMExclusionFiltersResponse
    * @throws ApiException if fails to make API call
    */
-  public RumExclusionFiltersResponse listExclusionFilters(UUID appId) throws ApiException {
+  public RUMExclusionFiltersResponse listExclusionFilters(UUID appId) throws ApiException {
     return listExclusionFiltersWithHttpInfo(appId).getData();
   }
 
@@ -1190,9 +1190,9 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listExclusionFiltersWithHttpInfoAsync}.
    *
    * @param appId RUM application ID. (required)
-   * @return CompletableFuture&lt;RumExclusionFiltersResponse&gt;
+   * @return CompletableFuture&lt;RUMExclusionFiltersResponse&gt;
    */
-  public CompletableFuture<RumExclusionFiltersResponse> listExclusionFiltersAsync(UUID appId) {
+  public CompletableFuture<RUMExclusionFiltersResponse> listExclusionFiltersAsync(UUID appId) {
     return listExclusionFiltersWithHttpInfoAsync(appId)
         .thenApply(
             response -> {
@@ -1205,7 +1205,7 @@ public class RumRetentionFiltersApi {
    * filter (<code>error_tracking_exclusion_filter</code>) is always returned first.
    *
    * @param appId RUM application ID. (required)
-   * @return ApiResponse&lt;RumExclusionFiltersResponse&gt;
+   * @return ApiResponse&lt;RUMExclusionFiltersResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -1216,7 +1216,7 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumExclusionFiltersResponse> listExclusionFiltersWithHttpInfo(UUID appId)
+  public ApiResponse<RUMExclusionFiltersResponse> listExclusionFiltersWithHttpInfo(UUID appId)
       throws ApiException {
     Object localVarPostBody = null;
 
@@ -1249,7 +1249,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFiltersResponse>() {});
+        new GenericType<RUMExclusionFiltersResponse>() {});
   }
 
   /**
@@ -1258,15 +1258,15 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listExclusionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumExclusionFiltersResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMExclusionFiltersResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumExclusionFiltersResponse>>
+  public CompletableFuture<ApiResponse<RUMExclusionFiltersResponse>>
       listExclusionFiltersWithHttpInfoAsync(UUID appId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumExclusionFiltersResponse>> result =
+      CompletableFuture<ApiResponse<RUMExclusionFiltersResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -1292,7 +1292,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumExclusionFiltersResponse>> result =
+      CompletableFuture<ApiResponse<RUMExclusionFiltersResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
@@ -1305,7 +1305,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFiltersResponse>() {});
+        new GenericType<RUMExclusionFiltersResponse>() {});
   }
 
   /**
@@ -1314,10 +1314,10 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listPermanentRetentionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @return RumPermanentRetentionFiltersResponse
+   * @return RUMPermanentRetentionFiltersResponse
    * @throws ApiException if fails to make API call
    */
-  public RumPermanentRetentionFiltersResponse listPermanentRetentionFilters(UUID appId)
+  public RUMPermanentRetentionFiltersResponse listPermanentRetentionFilters(UUID appId)
       throws ApiException {
     return listPermanentRetentionFiltersWithHttpInfo(appId).getData();
   }
@@ -1328,9 +1328,9 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listPermanentRetentionFiltersWithHttpInfoAsync}.
    *
    * @param appId RUM application ID. (required)
-   * @return CompletableFuture&lt;RumPermanentRetentionFiltersResponse&gt;
+   * @return CompletableFuture&lt;RUMPermanentRetentionFiltersResponse&gt;
    */
-  public CompletableFuture<RumPermanentRetentionFiltersResponse> listPermanentRetentionFiltersAsync(
+  public CompletableFuture<RUMPermanentRetentionFiltersResponse> listPermanentRetentionFiltersAsync(
       UUID appId) {
     return listPermanentRetentionFiltersWithHttpInfoAsync(appId)
         .thenApply(
@@ -1345,7 +1345,7 @@ public class RumRetentionFiltersApi {
    * editability</code> block indicates which cross-product fields can be updated.
    *
    * @param appId RUM application ID. (required)
-   * @return ApiResponse&lt;RumPermanentRetentionFiltersResponse&gt;
+   * @return ApiResponse&lt;RUMPermanentRetentionFiltersResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -1356,7 +1356,7 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumPermanentRetentionFiltersResponse>
+  public ApiResponse<RUMPermanentRetentionFiltersResponse>
       listPermanentRetentionFiltersWithHttpInfo(UUID appId) throws ApiException {
     Object localVarPostBody = null;
 
@@ -1389,7 +1389,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumPermanentRetentionFiltersResponse>() {});
+        new GenericType<RUMPermanentRetentionFiltersResponse>() {});
   }
 
   /**
@@ -1398,15 +1398,15 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listPermanentRetentionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumPermanentRetentionFiltersResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMPermanentRetentionFiltersResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumPermanentRetentionFiltersResponse>>
+  public CompletableFuture<ApiResponse<RUMPermanentRetentionFiltersResponse>>
       listPermanentRetentionFiltersWithHttpInfoAsync(UUID appId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFiltersResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFiltersResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -1433,7 +1433,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFiltersResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFiltersResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
@@ -1446,7 +1446,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumPermanentRetentionFiltersResponse>() {});
+        new GenericType<RUMPermanentRetentionFiltersResponse>() {});
   }
 
   /**
@@ -1455,10 +1455,10 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listRetentionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @return RumRetentionFiltersResponse
+   * @return RUMRetentionFiltersResponse
    * @throws ApiException if fails to make API call
    */
-  public RumRetentionFiltersResponse listRetentionFilters(UUID appId) throws ApiException {
+  public RUMRetentionFiltersResponse listRetentionFilters(UUID appId) throws ApiException {
     return listRetentionFiltersWithHttpInfo(appId).getData();
   }
 
@@ -1468,9 +1468,9 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listRetentionFiltersWithHttpInfoAsync}.
    *
    * @param appId RUM application ID. (required)
-   * @return CompletableFuture&lt;RumRetentionFiltersResponse&gt;
+   * @return CompletableFuture&lt;RUMRetentionFiltersResponse&gt;
    */
-  public CompletableFuture<RumRetentionFiltersResponse> listRetentionFiltersAsync(UUID appId) {
+  public CompletableFuture<RUMRetentionFiltersResponse> listRetentionFiltersAsync(UUID appId) {
     return listRetentionFiltersWithHttpInfoAsync(appId)
         .thenApply(
             response -> {
@@ -1482,7 +1482,7 @@ public class RumRetentionFiltersApi {
    * Get the list of RUM retention filters for a RUM application.
    *
    * @param appId RUM application ID. (required)
-   * @return ApiResponse&lt;RumRetentionFiltersResponse&gt;
+   * @return ApiResponse&lt;RUMRetentionFiltersResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -1493,7 +1493,7 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumRetentionFiltersResponse> listRetentionFiltersWithHttpInfo(UUID appId)
+  public ApiResponse<RUMRetentionFiltersResponse> listRetentionFiltersWithHttpInfo(UUID appId)
       throws ApiException {
     Object localVarPostBody = null;
 
@@ -1526,7 +1526,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFiltersResponse>() {});
+        new GenericType<RUMRetentionFiltersResponse>() {});
   }
 
   /**
@@ -1535,15 +1535,15 @@ public class RumRetentionFiltersApi {
    * <p>See {@link #listRetentionFiltersWithHttpInfo}.
    *
    * @param appId RUM application ID. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumRetentionFiltersResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMRetentionFiltersResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumRetentionFiltersResponse>>
+  public CompletableFuture<ApiResponse<RUMRetentionFiltersResponse>>
       listRetentionFiltersWithHttpInfoAsync(UUID appId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumRetentionFiltersResponse>> result =
+      CompletableFuture<ApiResponse<RUMRetentionFiltersResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -1569,7 +1569,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumRetentionFiltersResponse>> result =
+      CompletableFuture<ApiResponse<RUMRetentionFiltersResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
@@ -1582,7 +1582,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFiltersResponse>() {});
+        new GenericType<RUMRetentionFiltersResponse>() {});
   }
 
   /**
@@ -1593,11 +1593,11 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param body The list of RUM retention filter IDs along with their corresponding type to
    *     reorder. (required)
-   * @return RumRetentionFiltersOrderResponse
+   * @return RUMRetentionFiltersOrderResponse
    * @throws ApiException if fails to make API call
    */
-  public RumRetentionFiltersOrderResponse orderRetentionFilters(
-      UUID appId, RumRetentionFiltersOrderRequest body) throws ApiException {
+  public RUMRetentionFiltersOrderResponse orderRetentionFilters(
+      UUID appId, RUMRetentionFiltersOrderRequest body) throws ApiException {
     return orderRetentionFiltersWithHttpInfo(appId, body).getData();
   }
 
@@ -1609,10 +1609,10 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param body The list of RUM retention filter IDs along with their corresponding type to
    *     reorder. (required)
-   * @return CompletableFuture&lt;RumRetentionFiltersOrderResponse&gt;
+   * @return CompletableFuture&lt;RUMRetentionFiltersOrderResponse&gt;
    */
-  public CompletableFuture<RumRetentionFiltersOrderResponse> orderRetentionFiltersAsync(
-      UUID appId, RumRetentionFiltersOrderRequest body) {
+  public CompletableFuture<RUMRetentionFiltersOrderResponse> orderRetentionFiltersAsync(
+      UUID appId, RUMRetentionFiltersOrderRequest body) {
     return orderRetentionFiltersWithHttpInfoAsync(appId, body)
         .thenApply(
             response -> {
@@ -1627,7 +1627,7 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param body The list of RUM retention filter IDs along with their corresponding type to
    *     reorder. (required)
-   * @return ApiResponse&lt;RumRetentionFiltersOrderResponse&gt;
+   * @return ApiResponse&lt;RUMRetentionFiltersOrderResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -1639,8 +1639,8 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumRetentionFiltersOrderResponse> orderRetentionFiltersWithHttpInfo(
-      UUID appId, RumRetentionFiltersOrderRequest body) throws ApiException {
+  public ApiResponse<RUMRetentionFiltersOrderResponse> orderRetentionFiltersWithHttpInfo(
+      UUID appId, RUMRetentionFiltersOrderRequest body) throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
@@ -1678,7 +1678,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFiltersOrderResponse>() {});
+        new GenericType<RUMRetentionFiltersOrderResponse>() {});
   }
 
   /**
@@ -1689,15 +1689,15 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param body The list of RUM retention filter IDs along with their corresponding type to
    *     reorder. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumRetentionFiltersOrderResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMRetentionFiltersOrderResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumRetentionFiltersOrderResponse>>
-      orderRetentionFiltersWithHttpInfoAsync(UUID appId, RumRetentionFiltersOrderRequest body) {
+  public CompletableFuture<ApiResponse<RUMRetentionFiltersOrderResponse>>
+      orderRetentionFiltersWithHttpInfoAsync(UUID appId, RUMRetentionFiltersOrderRequest body) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumRetentionFiltersOrderResponse>> result =
+      CompletableFuture<ApiResponse<RUMRetentionFiltersOrderResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -1707,7 +1707,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'body' is set
     if (body == null) {
-      CompletableFuture<ApiResponse<RumRetentionFiltersOrderResponse>> result =
+      CompletableFuture<ApiResponse<RUMRetentionFiltersOrderResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -1733,7 +1733,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumRetentionFiltersOrderResponse>> result =
+      CompletableFuture<ApiResponse<RUMRetentionFiltersOrderResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
@@ -1746,7 +1746,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFiltersOrderResponse>() {});
+        new GenericType<RUMRetentionFiltersOrderResponse>() {});
   }
 
   /**
@@ -1757,11 +1757,11 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
    * @param body New definition of the RUM exclusion filter. (required)
-   * @return RumExclusionFilterResponse
+   * @return RUMExclusionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumExclusionFilterResponse updateExclusionFilter(
-      UUID appId, String efId, RumExclusionFilterUpdateRequest body) throws ApiException {
+  public RUMExclusionFilterResponse updateExclusionFilter(
+      UUID appId, String efId, RUMExclusionFilterUpdateRequest body) throws ApiException {
     return updateExclusionFilterWithHttpInfo(appId, efId, body).getData();
   }
 
@@ -1773,10 +1773,10 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
    * @param body New definition of the RUM exclusion filter. (required)
-   * @return CompletableFuture&lt;RumExclusionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMExclusionFilterResponse&gt;
    */
-  public CompletableFuture<RumExclusionFilterResponse> updateExclusionFilterAsync(
-      UUID appId, String efId, RumExclusionFilterUpdateRequest body) {
+  public CompletableFuture<RUMExclusionFilterResponse> updateExclusionFilterAsync(
+      UUID appId, String efId, RUMExclusionFilterUpdateRequest body) {
     return updateExclusionFilterWithHttpInfoAsync(appId, efId, body)
         .thenApply(
             response -> {
@@ -1793,7 +1793,7 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
    * @param body New definition of the RUM exclusion filter. (required)
-   * @return ApiResponse&lt;RumExclusionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMExclusionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -1807,8 +1807,8 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumExclusionFilterResponse> updateExclusionFilterWithHttpInfo(
-      UUID appId, String efId, RumExclusionFilterUpdateRequest body) throws ApiException {
+  public ApiResponse<RUMExclusionFilterResponse> updateExclusionFilterWithHttpInfo(
+      UUID appId, String efId, RUMExclusionFilterUpdateRequest body) throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
@@ -1853,7 +1853,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFilterResponse>() {});
+        new GenericType<RUMExclusionFilterResponse>() {});
   }
 
   /**
@@ -1864,16 +1864,16 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param efId Exclusion filter ID. (required)
    * @param body New definition of the RUM exclusion filter. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumExclusionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMExclusionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumExclusionFilterResponse>>
+  public CompletableFuture<ApiResponse<RUMExclusionFilterResponse>>
       updateExclusionFilterWithHttpInfoAsync(
-          UUID appId, String efId, RumExclusionFilterUpdateRequest body) {
+          UUID appId, String efId, RUMExclusionFilterUpdateRequest body) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'appId' when calling updateExclusionFilter"));
@@ -1882,7 +1882,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'efId' is set
     if (efId == null) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'efId' when calling updateExclusionFilter"));
@@ -1891,7 +1891,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'body' is set
     if (body == null) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'body' when calling updateExclusionFilter"));
@@ -1917,7 +1917,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumExclusionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMExclusionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
     }
@@ -1929,7 +1929,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumExclusionFilterResponse>() {});
+        new GenericType<RUMExclusionFilterResponse>() {});
   }
 
   /**
@@ -1940,13 +1940,13 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
    * @param body New configuration of the permanent RUM retention filter. (required)
-   * @return RumPermanentRetentionFilterResponse
+   * @return RUMPermanentRetentionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumPermanentRetentionFilterResponse updatePermanentRetentionFilter(
+  public RUMPermanentRetentionFilterResponse updatePermanentRetentionFilter(
       UUID appId,
-      RumPermanentRetentionFilterID permanentRfId,
-      RumPermanentRetentionFilterUpdateRequest body)
+      RUMPermanentRetentionFilterID permanentRfId,
+      RUMPermanentRetentionFilterUpdateRequest body)
       throws ApiException {
     return updatePermanentRetentionFilterWithHttpInfo(appId, permanentRfId, body).getData();
   }
@@ -1959,12 +1959,12 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
    * @param body New configuration of the permanent RUM retention filter. (required)
-   * @return CompletableFuture&lt;RumPermanentRetentionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMPermanentRetentionFilterResponse&gt;
    */
-  public CompletableFuture<RumPermanentRetentionFilterResponse> updatePermanentRetentionFilterAsync(
+  public CompletableFuture<RUMPermanentRetentionFilterResponse> updatePermanentRetentionFilterAsync(
       UUID appId,
-      RumPermanentRetentionFilterID permanentRfId,
-      RumPermanentRetentionFilterUpdateRequest body) {
+      RUMPermanentRetentionFilterID permanentRfId,
+      RUMPermanentRetentionFilterUpdateRequest body) {
     return updatePermanentRetentionFilterWithHttpInfoAsync(appId, permanentRfId, body)
         .thenApply(
             response -> {
@@ -1980,7 +1980,7 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
    * @param body New configuration of the permanent RUM retention filter. (required)
-   * @return ApiResponse&lt;RumPermanentRetentionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMPermanentRetentionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -1993,11 +1993,11 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumPermanentRetentionFilterResponse>
+  public ApiResponse<RUMPermanentRetentionFilterResponse>
       updatePermanentRetentionFilterWithHttpInfo(
           UUID appId,
-          RumPermanentRetentionFilterID permanentRfId,
-          RumPermanentRetentionFilterUpdateRequest body)
+          RUMPermanentRetentionFilterID permanentRfId,
+          RUMPermanentRetentionFilterUpdateRequest body)
           throws ApiException {
     Object localVarPostBody = body;
 
@@ -2048,7 +2048,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumPermanentRetentionFilterResponse>() {});
+        new GenericType<RUMPermanentRetentionFilterResponse>() {});
   }
 
   /**
@@ -2059,18 +2059,18 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param permanentRfId The identifier of the permanent RUM retention filter. (required)
    * @param body New configuration of the permanent RUM retention filter. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumPermanentRetentionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMPermanentRetentionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>>
+  public CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>>
       updatePermanentRetentionFilterWithHttpInfoAsync(
           UUID appId,
-          RumPermanentRetentionFilterID permanentRfId,
-          RumPermanentRetentionFilterUpdateRequest body) {
+          RUMPermanentRetentionFilterID permanentRfId,
+          RUMPermanentRetentionFilterUpdateRequest body) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -2082,7 +2082,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'permanentRfId' is set
     if (permanentRfId == null) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -2094,7 +2094,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'body' is set
     if (body == null) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
@@ -2124,7 +2124,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumPermanentRetentionFilterResponse>> result =
+      CompletableFuture<ApiResponse<RUMPermanentRetentionFilterResponse>> result =
           new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
@@ -2137,7 +2137,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumPermanentRetentionFilterResponse>() {});
+        new GenericType<RUMPermanentRetentionFilterResponse>() {});
   }
 
   /**
@@ -2148,11 +2148,11 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
    * @param body New definition of the RUM retention filter. (required)
-   * @return RumRetentionFilterResponse
+   * @return RUMRetentionFilterResponse
    * @throws ApiException if fails to make API call
    */
-  public RumRetentionFilterResponse updateRetentionFilter(
-      UUID appId, String rfId, RumRetentionFilterUpdateRequest body) throws ApiException {
+  public RUMRetentionFilterResponse updateRetentionFilter(
+      UUID appId, String rfId, RUMRetentionFilterUpdateRequest body) throws ApiException {
     return updateRetentionFilterWithHttpInfo(appId, rfId, body).getData();
   }
 
@@ -2164,10 +2164,10 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
    * @param body New definition of the RUM retention filter. (required)
-   * @return CompletableFuture&lt;RumRetentionFilterResponse&gt;
+   * @return CompletableFuture&lt;RUMRetentionFilterResponse&gt;
    */
-  public CompletableFuture<RumRetentionFilterResponse> updateRetentionFilterAsync(
-      UUID appId, String rfId, RumRetentionFilterUpdateRequest body) {
+  public CompletableFuture<RUMRetentionFilterResponse> updateRetentionFilterAsync(
+      UUID appId, String rfId, RUMRetentionFilterUpdateRequest body) {
     return updateRetentionFilterWithHttpInfoAsync(appId, rfId, body)
         .thenApply(
             response -> {
@@ -2182,7 +2182,7 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
    * @param body New definition of the RUM retention filter. (required)
-   * @return ApiResponse&lt;RumRetentionFilterResponse&gt;
+   * @return ApiResponse&lt;RUMRetentionFilterResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
    *     <table border="1">
@@ -2195,8 +2195,8 @@ public class RumRetentionFiltersApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<RumRetentionFilterResponse> updateRetentionFilterWithHttpInfo(
-      UUID appId, String rfId, RumRetentionFilterUpdateRequest body) throws ApiException {
+  public ApiResponse<RUMRetentionFilterResponse> updateRetentionFilterWithHttpInfo(
+      UUID appId, String rfId, RUMRetentionFilterUpdateRequest body) throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
@@ -2241,7 +2241,7 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFilterResponse>() {});
+        new GenericType<RUMRetentionFilterResponse>() {});
   }
 
   /**
@@ -2252,16 +2252,16 @@ public class RumRetentionFiltersApi {
    * @param appId RUM application ID. (required)
    * @param rfId Retention filter ID. (required)
    * @param body New definition of the RUM retention filter. (required)
-   * @return CompletableFuture&lt;ApiResponse&lt;RumRetentionFilterResponse&gt;&gt;
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMRetentionFilterResponse&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<RumRetentionFilterResponse>>
+  public CompletableFuture<ApiResponse<RUMRetentionFilterResponse>>
       updateRetentionFilterWithHttpInfoAsync(
-          UUID appId, String rfId, RumRetentionFilterUpdateRequest body) {
+          UUID appId, String rfId, RUMRetentionFilterUpdateRequest body) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'appId' is set
     if (appId == null) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'appId' when calling updateRetentionFilter"));
@@ -2270,7 +2270,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'rfId' is set
     if (rfId == null) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'rfId' when calling updateRetentionFilter"));
@@ -2279,7 +2279,7 @@ public class RumRetentionFiltersApi {
 
     // verify the required parameter 'body' is set
     if (body == null) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(
           new ApiException(
               400, "Missing the required parameter 'body' when calling updateRetentionFilter"));
@@ -2305,7 +2305,7 @@ public class RumRetentionFiltersApi {
               new String[] {"application/json"},
               new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
     } catch (ApiException ex) {
-      CompletableFuture<ApiResponse<RumRetentionFilterResponse>> result = new CompletableFuture<>();
+      CompletableFuture<ApiResponse<RUMRetentionFilterResponse>> result = new CompletableFuture<>();
       result.completeExceptionally(ex);
       return result;
     }
@@ -2317,6 +2317,6 @@ public class RumRetentionFiltersApi {
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
-        new GenericType<RumRetentionFilterResponse>() {});
+        new GenericType<RUMRetentionFilterResponse>() {});
   }
 }

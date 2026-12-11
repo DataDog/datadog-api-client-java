@@ -3,12 +3,12 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.RumRetentionFiltersApi;
-import com.datadog.api.client.v2.model.RumExclusionFilterCreateAttributes;
-import com.datadog.api.client.v2.model.RumExclusionFilterCreateData;
-import com.datadog.api.client.v2.model.RumExclusionFilterCreateRequest;
-import com.datadog.api.client.v2.model.RumExclusionFilterEventType;
-import com.datadog.api.client.v2.model.RumExclusionFilterResponse;
-import com.datadog.api.client.v2.model.RumExclusionFilterType;
+import com.datadog.api.client.v2.model.RUMExclusionFilterCreateAttributes;
+import com.datadog.api.client.v2.model.RUMExclusionFilterCreateData;
+import com.datadog.api.client.v2.model.RUMExclusionFilterCreateRequest;
+import com.datadog.api.client.v2.model.RUMExclusionFilterEventType;
+import com.datadog.api.client.v2.model.RUMExclusionFilterResponse;
+import com.datadog.api.client.v2.model.RUMExclusionFilterType;
 import java.util.UUID;
 
 public class Example {
@@ -17,20 +17,20 @@ public class Example {
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
     RumRetentionFiltersApi apiInstance = new RumRetentionFiltersApi(defaultClient);
 
-    RumExclusionFilterCreateRequest body =
-        new RumExclusionFilterCreateRequest()
+    RUMExclusionFilterCreateRequest body =
+        new RUMExclusionFilterCreateRequest()
             .data(
-                new RumExclusionFilterCreateData()
-                    .type(RumExclusionFilterType.EXCLUSION_FILTERS)
+                new RUMExclusionFilterCreateData()
+                    .type(RUMExclusionFilterType.EXCLUSION_FILTERS)
                     .attributes(
-                        new RumExclusionFilterCreateAttributes()
-                            .name("Example-Rum-Retention-Filter")
+                        new RUMExclusionFilterCreateAttributes()
+                            .name("Example-RUM-Retention-Filter")
                             .enabled(true)
-                            .eventType(RumExclusionFilterEventType.ERROR)
+                            .eventType(RUMExclusionFilterEventType.ERROR)
                             .query("@error.message:*extension*")));
 
     try {
-      RumExclusionFilterResponse result =
+      RUMExclusionFilterResponse result =
           apiInstance.createExclusionFilter(
               UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body);
       System.out.println(result);
