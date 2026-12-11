@@ -781,6 +781,13 @@ public class EventsApi {
    *
    * <p>Use this endpoint to build complex events filtering and search.
    *
+   * <p>To find a monitor’s events, set <code>filter.query</code> to <code>
+   * @monitor.id:&lt;monitor_id&gt;</code> and specify the time range with <code>filter.from</code>
+   * and <code>filter.to</code>. A value of <code>renotify</code> in <code>
+   * data[].attributes.attributes.monitor.transition.transition_type</code> identifies a
+   * re-notification event. When present, <code>data[].attributes.attributes.monitor_notifications
+   * </code> lists the destinations recorded for the event. Confirm delivery separately.
+   *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;EventsListResponse&gt;
    * @throws ApiException if fails to make API call
