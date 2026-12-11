@@ -48,7 +48,8 @@ public class ApplicationSecurityPolicyScope {
   }
 
   /**
-   * The environment scope for the WAF policy.
+   * The environment scope for the WAF policy. Responses return <code>none</code> for a scope entry
+   * without an environment.
    *
    * @return env
    */

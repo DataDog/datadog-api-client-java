@@ -92,7 +92,9 @@ public class ApplicationSecurityWafCustomRulePolicy {
   }
 
   /**
-   * The identifier of an existing WAF policy.
+   * The identifier of an existing WAF policy. Creating a WAF custom rule with an unknown identifier
+   * returns a <code>404</code> error. Updating an existing WAF custom rule does not check the
+   * identifier.
    *
    * @return policyId
    */

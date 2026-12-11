@@ -104,6 +104,7 @@ public class ApplicationSecurityApi {
    *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -1984,8 +1985,9 @@ public class ApplicationSecurityApi {
 
   /**
    * Update a specific WAF custom Rule. Returns the Custom Rule object when the request is
-   * successful. If no custom rule has the given ID, the rule is created with that ID. Making a
-   * <code>business_logic</code> rule blocking returns a 403.
+   * successful. If no custom rule has the given ID, the rule is created with that ID. Creating it
+   * this way with an unknown policy identifier returns a 404. Making a <code>business_logic</code>
+   * rule blocking returns a 403.
    *
    * @param customRuleId The ID of the custom rule. (required)
    * @param body New definition of the WAF Custom Rule. (required)
@@ -1998,6 +2000,7 @@ public class ApplicationSecurityApi {
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -2161,7 +2164,9 @@ public class ApplicationSecurityApi {
   }
 
   /**
-   * Update a specific WAF exclusion filter using its identifier. Returns the exclusion filter
+   * Update a specific WAF exclusion filter using its identifier. The request body replaces the
+   * whole exclusion filter: attributes left out are cleared, and the identifier in the path is used
+   * instead of <code>data.id</code>. The creation metadata is kept. Returns the exclusion filter
    * object when the request is successful.
    *
    * @param exclusionFilterId The identifier of the WAF exclusion filter. (required)
