@@ -1018,7 +1018,9 @@ public class MonitorsApi {
   }
 
   /**
-   * Get details about the specified monitor from your organization.
+   * Get a monitor’s configuration and current status. To see when it alerted, recovered, or
+   * recorded a re-notification, use the Search events endpoint and filter by <code>@monitor.id
+   * </code>.
    *
    * @param monitorId The ID of the monitor (required)
    * @param parameters Optional parameters for the request.
