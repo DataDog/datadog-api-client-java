@@ -19,9 +19,12 @@ public class Example {
         new ProjectCreateRequest()
             .data(
                 new ProjectCreate()
+                    .type(ProjectResourceType.PROJECT)
                     .attributes(
-                        new ProjectCreateAttributes().key("SEC").name("Security Investigation"))
-                    .type(ProjectResourceType.PROJECT));
+                        new ProjectCreateAttributes()
+                            .name("Security Investigation")
+                            .key("SEC")
+                            .defaultWorkTypeId("00000000-0000-0000-0000-000000000001")));
 
     try {
       ProjectResponse result = apiInstance.createProject(body);

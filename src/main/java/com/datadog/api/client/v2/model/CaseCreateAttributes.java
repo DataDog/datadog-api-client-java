@@ -227,7 +227,8 @@ public class CaseCreateAttributes {
   }
 
   /**
-   * Work item type UUID
+   * Work item type UUID. Use the project's <code>default_work_type_id</code> (from the project
+   * endpoints) when there is no preference.
    *
    * @return typeId
    */
