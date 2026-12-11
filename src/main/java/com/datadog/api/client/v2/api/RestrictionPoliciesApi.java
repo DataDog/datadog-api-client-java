@@ -62,7 +62,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @throws ApiException if fails to make API call
    */
   public void deleteRestrictionPolicy(String resourceId) throws ApiException {
@@ -86,7 +87,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @return CompletableFuture
    */
   public CompletableFuture<Void> deleteRestrictionPolicyAsync(String resourceId) {
@@ -115,7 +117,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -182,7 +185,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
   public CompletableFuture<ApiResponse<Void>> deleteRestrictionPolicyWithHttpInfoAsync(
@@ -250,7 +254,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @return RestrictionPolicyResponse
    * @throws ApiException if fails to make API call
    */
@@ -275,7 +280,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @return CompletableFuture&lt;RestrictionPolicyResponse&gt;
    */
   public CompletableFuture<RestrictionPolicyResponse> getRestrictionPolicyAsync(String resourceId) {
@@ -302,7 +308,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @return ApiResponse&lt;RestrictionPolicyResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -369,7 +376,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;RestrictionPolicyResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<RestrictionPolicyResponse>>
@@ -456,7 +464,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @param body Restriction policy payload (required)
    * @return RestrictionPolicyResponse
    * @throws ApiException if fails to make API call
@@ -485,7 +494,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @param body Restriction policy payload (required)
    * @return CompletableFuture&lt;RestrictionPolicyResponse&gt;
    */
@@ -516,7 +526,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return RestrictionPolicyResponse
@@ -547,7 +558,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;RestrictionPolicyResponse&gt;
@@ -586,7 +598,8 @@ public class RestrictionPoliciesApi {
    * </code> - Logs Pipelines: <code>logs-pipeline</code> - Case Management Projects: <code>
    * case-management-project</code> - Monitor Notification Rules: <code>monitor-notification-rule
    * </code> - Status Pages: <code>status-page</code> - Feature Flags: <code>feature-flag</code> -
-   * Network Path Configs: <code>network-path-config</code>
+   * Feature Flag Environments: <code>feature-flag-environment</code> - Network Path Configs: <code>
+   * network-path-config</code>
    *
    * <p>AI Gateway provider policies control configuration and inherited model/catalog/pricing
    * visibility. Route policies control route configuration and identifying nested references.
@@ -623,7 +636,8 @@ public class RestrictionPoliciesApi {
    * </code>, <code>editor</code> Case Management Projects | <code>viewer</code>, <code>contributor
    * </code>, <code>manager</code> Monitor Notification Rules | <code>viewer</code>, <code>editor
    * </code> Status Pages | <code>viewer</code>, <code>responder</code>, <code>manager</code>
-   * Feature Flags | <code>viewer</code>, <code>contributor</code>, <code>editor</code> Network Path
+   * Feature Flags | <code>viewer</code>, <code>contributor</code>, <code>editor</code> Feature Flag
+   * Environments | <code>viewer</code>, <code>contributor</code>, <code>editor</code> Network Path
    * Configs | <code>viewer</code>, <code>editor</code>
    *
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
@@ -638,7 +652,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;RestrictionPolicyResponse&gt;
@@ -721,7 +736,8 @@ public class RestrictionPoliciesApi {
    *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>network-path-config</code>. (required)
+   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
+   *     network-path-config</code>. (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;RestrictionPolicyResponse&gt;&gt;
