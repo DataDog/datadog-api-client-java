@@ -1083,6 +1083,8 @@ public class ApiClient {
           put("v2.getOpenAPI", false);
           put("v2.listAPIs", false);
           put("v2.updateOpenAPI", false);
+          put("v2.resumeInvestigation", false);
+          put("v2.steerInvestigation", false);
           put("v2.bulkCreateAiGatewayModels", false);
           put("v2.createAiGatewayBudget", false);
           put("v2.createAiGatewayDataCaptureOverride", false);
