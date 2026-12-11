@@ -2788,13 +2788,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> deleteLLMObsCustomEvalConfigWithHttpInfo(String evalName)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsCustomEvalConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'evalName' is set
@@ -2805,7 +2798,7 @@ public class AgentObservabilityApi {
     }
     // create path and map variables
     String localVarPath =
-        "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+        "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
             .replaceAll("\\{" + "eval_name" + "\\}", apiClient.escapeString(evalName.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
@@ -2840,16 +2833,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteLLMObsCustomEvalConfigWithHttpInfoAsync(
       String evalName) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteLLMObsCustomEvalConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'evalName' is set
@@ -2864,7 +2847,7 @@ public class AgentObservabilityApi {
     }
     // create path and map variables
     String localVarPath =
-        "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+        "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
             .replaceAll("\\{" + "eval_name" + "\\}", apiClient.escapeString(evalName.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
@@ -4932,13 +4915,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsCustomEvalConfigResponse> getLLMObsCustomEvalConfigWithHttpInfo(
       String evalName) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsCustomEvalConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'evalName' is set
@@ -4948,7 +4924,7 @@ public class AgentObservabilityApi {
     }
     // create path and map variables
     String localVarPath =
-        "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+        "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
             .replaceAll("\\{" + "eval_name" + "\\}", apiClient.escapeString(evalName.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
@@ -4983,17 +4959,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsCustomEvalConfigResponse>>
       getLLMObsCustomEvalConfigWithHttpInfoAsync(String evalName) {
-    // Check if unstable operation is enabled
-    String operationId = "getLLMObsCustomEvalConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsCustomEvalConfigResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'evalName' is set
@@ -5008,7 +4973,7 @@ public class AgentObservabilityApi {
     }
     // create path and map variables
     String localVarPath =
-        "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+        "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
             .replaceAll("\\{" + "eval_name" + "\\}", apiClient.escapeString(evalName.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
@@ -6076,16 +6041,9 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<LLMObsCustomEvalConfigListResponse> listLLMObsCustomEvalConfigsWithHttpInfo()
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsCustomEvalConfigs";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     // create path and map variables
-    String localVarPath = "/api/unstable/llm-obs/config/evaluators/custom";
+    String localVarPath = "/api/v2/llm-obs/v1/evaluators/custom";
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
@@ -6118,20 +6076,9 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<LLMObsCustomEvalConfigListResponse>>
       listLLMObsCustomEvalConfigsWithHttpInfoAsync() {
-    // Check if unstable operation is enabled
-    String operationId = "listLLMObsCustomEvalConfigs";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<LLMObsCustomEvalConfigListResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     // create path and map variables
-    String localVarPath = "/api/unstable/llm-obs/config/evaluators/custom";
+    String localVarPath = "/api/v2/llm-obs/v1/evaluators/custom";
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
@@ -11494,13 +11441,6 @@ public class AgentObservabilityApi {
    */
   public ApiResponse<Void> updateLLMObsCustomEvalConfigWithHttpInfo(
       String evalName, LLMObsCustomEvalConfigUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsCustomEvalConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'evalName' is set
@@ -11517,7 +11457,7 @@ public class AgentObservabilityApi {
     }
     // create path and map variables
     String localVarPath =
-        "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+        "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
             .replaceAll("\\{" + "eval_name" + "\\}", apiClient.escapeString(evalName.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
@@ -11553,16 +11493,6 @@ public class AgentObservabilityApi {
    */
   public CompletableFuture<ApiResponse<Void>> updateLLMObsCustomEvalConfigWithHttpInfoAsync(
       String evalName, LLMObsCustomEvalConfigUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateLLMObsCustomEvalConfig";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'evalName' is set
@@ -11587,7 +11517,7 @@ public class AgentObservabilityApi {
     }
     // create path and map variables
     String localVarPath =
-        "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+        "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
             .replaceAll("\\{" + "eval_name" + "\\}", apiClient.escapeString(evalName.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
