@@ -314,7 +314,9 @@ public class AiGatewayApi {
 
   /**
    * Create a spend budget. Scope tags may include provider, model, and custom dimensions. Reserved
-   * metadata keys are rejected.
+   * metadata keys are rejected. Creation uses the existing coarse configuration-write permission
+   * and standard unrestricted resource defaults. Save sharing separately against the acknowledged
+   * budget UUID; create and share are not atomic.
    *
    * @param body (required)
    * @return ApiResponse&lt;AiGatewayBudgetResponse&gt;
@@ -327,6 +329,7 @@ public class AiGatewayApi {
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetResponse> createAiGatewayBudgetWithHttpInfo(
@@ -1441,7 +1444,11 @@ public class AiGatewayApi {
   }
 
   /**
-   * Archive a spend budget by ID while retaining its accounting history.
+   * Archive a spend budget by ID while retaining its accounting history. Requires parent-budget
+   * View and Edit in addition to the existing coarse permission. Child counters and historical
+   * windows inherit access from the immutable parent budget UUID. Hidden and absent budgets return
+   * 404; unavailable authorization returns 503. Visible budgets without Edit return 403. Archiving
+   * retains the restriction policy and accounting history.
    *
    * @param id Budget UUID. (required)
    * @return ApiResponse&lt;Void&gt;
@@ -1451,8 +1458,10 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<Void> deleteAiGatewayBudgetWithHttpInfo(UUID id) throws ApiException {
@@ -3504,7 +3513,9 @@ public class AiGatewayApi {
 
   /**
    * Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and
-   * enforcement mode.
+   * enforcement mode. Requires parent-budget View in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503.
    *
    * @param id Budget UUID. (required)
    * @return ApiResponse&lt;AiGatewayBudgetResponse&gt;
@@ -3514,8 +3525,10 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetResponse> getAiGatewayBudgetWithHttpInfo(UUID id)
@@ -3657,7 +3670,10 @@ public class AiGatewayApi {
   }
 
   /**
-   * Get the active accounting window, enforced capacity, and current spend.
+   * Get the active accounting window, enforced capacity, and current spend. Requires parent-budget
+   * View in addition to the existing coarse permission. Child counters and historical windows
+   * inherit access from the immutable parent budget UUID. Hidden and absent budgets return 404;
+   * unavailable authorization returns 503.
    *
    * @param id Budget UUID. (required)
    * @return ApiResponse&lt;AiGatewayBudgetPeriodResponse&gt;
@@ -3667,8 +3683,10 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetPeriodResponse> getAiGatewayBudgetCurrentPeriodWithHttpInfo(
@@ -3889,7 +3907,10 @@ public class AiGatewayApi {
   /**
    * Aggregate counters for an accounting window, including total spend and the numbers of instances
    * at or above the warning threshold and capacity. Use split_dim to aggregate only counters that
-   * match every given dimension value.
+   * match every given dimension value. Requires parent-budget View in addition to the existing
+   * coarse permission. Child counters and historical windows inherit access from the immutable
+   * parent budget UUID. Hidden and absent budgets return 404; unavailable authorization returns
+   * 503.
    *
    * @param id Budget UUID. (required)
    * @param parameters Optional parameters for the request.
@@ -3901,8 +3922,10 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetInstancesSummaryResponse>
@@ -6062,7 +6085,9 @@ public class AiGatewayApi {
    * Use query or value to narrow results and limit to cap them. The truncated field reports whether
    * more values matched. Each dimension's values are counted under the other dimensions' split_dim
    * filters, so a dimension's own filter does not hide its alternatives. Legacy fixed-scope budgets
-   * return an empty list.
+   * return an empty list. Requires parent-budget View in addition to the existing coarse
+   * permission. Child counters and historical windows inherit access from the immutable parent
+   * budget UUID. Hidden and absent budgets return 404; unavailable authorization returns 503.
    *
    * @param id Budget UUID. (required)
    * @param parameters Optional parameters for the request.
@@ -6074,8 +6099,10 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetInstanceDimensionListResponse>
@@ -6365,7 +6392,10 @@ public class AiGatewayApi {
   /**
    * List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled
    * row with an empty instance_key. Omit window to use the current window. Use split_dim to keep
-   * only counters that match every given dimension value.
+   * only counters that match every given dimension value. Requires parent-budget View in addition
+   * to the existing coarse permission. Child counters and historical windows inherit access from
+   * the immutable parent budget UUID. Hidden and absent budgets return 404; unavailable
+   * authorization returns 503.
    *
    * @param id Budget UUID. (required)
    * @param parameters Optional parameters for the request.
@@ -6377,8 +6407,10 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetInstanceListResponse> listAiGatewayBudgetInstancesWithHttpInfo(
@@ -6547,6 +6579,9 @@ public class AiGatewayApi {
 
   /**
    * List spend budgets for the organization, including active-window spend and effective capacity.
+   * Requires <code>ai_gateway_config_read</code> and budget View. Hidden budgets are omitted before
+   * loading their detailed usage. This visible collection must not be used to reconstruct complete
+   * organization spend totals.
    *
    * @return ApiResponse&lt;AiGatewayBudgetListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -6555,7 +6590,9 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetListResponse> listAiGatewayBudgetsWithHttpInfo()
@@ -8435,7 +8472,10 @@ public class AiGatewayApi {
    * Override active-period capacity for one instance of a template budget, identified by its
    * instance_key. Other instances and the budget's default capacity are unchanged. The override is
    * retained in the budget adjustment audit history. Returns 404 when the instance has no counter
-   * in the active period. Not supported for legacy fixed-scope budgets.
+   * in the active period. Not supported for legacy fixed-scope budgets. Requires parent-budget View
+   * and Edit in addition to the existing coarse permission. Child counters and historical windows
+   * inherit access from the immutable parent budget UUID. Hidden and absent budgets return 404;
+   * unavailable authorization returns 503. Visible budgets without Edit return 403.
    *
    * @param id Budget UUID. (required)
    * @param body (required)
@@ -8447,8 +8487,10 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetInstanceResponse>
@@ -8625,6 +8667,10 @@ public class AiGatewayApi {
    * Reset active-period spend for one instance of a template budget, identified by its
    * instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when
    * the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+   * Requires parent-budget View and Edit in addition to the existing coarse permission. Child
+   * counters and historical windows inherit access from the immutable parent budget UUID. Hidden
+   * and absent budgets return 404; unavailable authorization returns 503. Visible budgets without
+   * Edit return 403.
    *
    * @param id Budget UUID. (required)
    * @param body (required)
@@ -8636,8 +8682,10 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetInstanceResponse> resetAiGatewayBudgetInstanceSpendWithHttpInfo(
@@ -8809,7 +8857,10 @@ public class AiGatewayApi {
 
   /**
    * Update a budget's mutable definition. Capacity changes apply to future accounting periods
-   * unless <code>apply_to_current_period</code> is true.
+   * unless <code>apply_to_current_period</code> is true. Requires parent-budget View and Edit in
+   * addition to the existing coarse permission. Child counters and historical windows inherit
+   * access from the immutable parent budget UUID. Hidden and absent budgets return 404; unavailable
+   * authorization returns 503. Visible budgets without Edit return 403.
    *
    * @param id Budget UUID. (required)
    * @param body (required)
@@ -8821,8 +8872,10 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *       <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AiGatewayBudgetResponse> updateAiGatewayBudgetWithHttpInfo(
