@@ -16,9 +16,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Target WAF rules based either on an identifier or tags. */
+/**
+ * Target WAF rules based either on an identifier or tags. When <code>rule_id</code> is set, <code>
+ * tags</code> is ignored.
+ */
 @JsonPropertyOrder({
   ApplicationSecurityWafExclusionFilterRulesTarget.JSON_PROPERTY_RULE_ID,
+  ApplicationSecurityWafExclusionFilterRulesTarget.JSON_PROPERTY_RULE_NAME,
   ApplicationSecurityWafExclusionFilterRulesTarget.JSON_PROPERTY_TAGS
 })
 @jakarta.annotation.Generated(
@@ -27,6 +31,9 @@ public class ApplicationSecurityWafExclusionFilterRulesTarget {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_RULE_ID = "rule_id";
   private String ruleId;
+
+  public static final String JSON_PROPERTY_RULE_NAME = "rule_name";
+  private String ruleName;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private ApplicationSecurityWafExclusionFilterRulesTargetTags tags;
@@ -50,6 +57,27 @@ public class ApplicationSecurityWafExclusionFilterRulesTarget {
 
   public void setRuleId(String ruleId) {
     this.ruleId = ruleId;
+  }
+
+  public ApplicationSecurityWafExclusionFilterRulesTarget ruleName(String ruleName) {
+    this.ruleName = ruleName;
+    return this;
+  }
+
+  /**
+   * The name of the WAF rule targeted by <code>rule_id</code>.
+   *
+   * @return ruleName
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RULE_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRuleName() {
+    return ruleName;
+  }
+
+  public void setRuleName(String ruleName) {
+    this.ruleName = ruleName;
   }
 
   public ApplicationSecurityWafExclusionFilterRulesTarget tags(
@@ -138,6 +166,7 @@ public class ApplicationSecurityWafExclusionFilterRulesTarget {
         applicationSecurityWafExclusionFilterRulesTarget =
             (ApplicationSecurityWafExclusionFilterRulesTarget) o;
     return Objects.equals(this.ruleId, applicationSecurityWafExclusionFilterRulesTarget.ruleId)
+        && Objects.equals(this.ruleName, applicationSecurityWafExclusionFilterRulesTarget.ruleName)
         && Objects.equals(this.tags, applicationSecurityWafExclusionFilterRulesTarget.tags)
         && Objects.equals(
             this.additionalProperties,
@@ -146,7 +175,7 @@ public class ApplicationSecurityWafExclusionFilterRulesTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ruleId, tags, additionalProperties);
+    return Objects.hash(ruleId, ruleName, tags, additionalProperties);
   }
 
   @Override
@@ -154,6 +183,7 @@ public class ApplicationSecurityWafExclusionFilterRulesTarget {
     StringBuilder sb = new StringBuilder();
     sb.append("class ApplicationSecurityWafExclusionFilterRulesTarget {\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
+    sb.append("    ruleName: ").append(toIndentedString(ruleName)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

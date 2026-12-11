@@ -48,7 +48,7 @@ public class ApplicationSecurityPolicyCreateAttributes {
   private String name;
 
   public static final String JSON_PROPERTY_PROTECTION_PRESETS = "protectionPresets";
-  private List<String> protectionPresets = null;
+  private List<ApplicationSecurityPolicyProtectionPreset> protectionPresets = null;
 
   public static final String JSON_PROPERTY_RULES = "rules";
   private List<ApplicationSecurityPolicyRuleOverride> rules = null;
@@ -80,7 +80,11 @@ public class ApplicationSecurityPolicyCreateAttributes {
   }
 
   /**
-   * When creating a new policy, clone the policy indicated by this identifier.
+   * When creating a new policy, clone the policy indicated by this identifier. The new policy
+   * copies the base policy's protection presets. For a custom base policy, it also copies the
+   * description, version, and rule overrides. Fields sent in the request override the copied
+   * values. The base policy's scope is not copied. An unknown identifier returns a <code>404</code>
+   * error.
    *
    * @return basedOn
    */
@@ -157,33 +161,35 @@ public class ApplicationSecurityPolicyCreateAttributes {
   }
 
   public ApplicationSecurityPolicyCreateAttributes protectionPresets(
-      List<String> protectionPresets) {
+      List<ApplicationSecurityPolicyProtectionPreset> protectionPresets) {
     this.protectionPresets = protectionPresets;
     return this;
   }
 
   public ApplicationSecurityPolicyCreateAttributes addProtectionPresetsItem(
-      String protectionPresetsItem) {
+      ApplicationSecurityPolicyProtectionPreset protectionPresetsItem) {
     if (this.protectionPresets == null) {
       this.protectionPresets = new ArrayList<>();
     }
     this.protectionPresets.add(protectionPresetsItem);
+    this.unparsed |= !protectionPresetsItem.isValid();
     return this;
   }
 
   /**
-   * Presets enabled on this policy.
+   * Presets enabled on this policy. Unknown presets are ignored.
    *
    * @return protectionPresets
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_PROTECTION_PRESETS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<String> getProtectionPresets() {
+  public List<ApplicationSecurityPolicyProtectionPreset> getProtectionPresets() {
     return protectionPresets;
   }
 
-  public void setProtectionPresets(List<String> protectionPresets) {
+  public void setProtectionPresets(
+      List<ApplicationSecurityPolicyProtectionPreset> protectionPresets) {
     this.protectionPresets = protectionPresets;
   }
 

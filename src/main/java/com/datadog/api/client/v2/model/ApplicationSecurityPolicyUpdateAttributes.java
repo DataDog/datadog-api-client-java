@@ -44,7 +44,7 @@ public class ApplicationSecurityPolicyUpdateAttributes {
   private String name;
 
   public static final String JSON_PROPERTY_PROTECTION_PRESETS = "protectionPresets";
-  private List<String> protectionPresets = new ArrayList<>();
+  private List<ApplicationSecurityPolicyProtectionPreset> protectionPresets = new ArrayList<>();
 
   public static final String JSON_PROPERTY_RULES = "rules";
   private List<ApplicationSecurityPolicyRuleOverride> rules = new ArrayList<>();
@@ -66,7 +66,7 @@ public class ApplicationSecurityPolicyUpdateAttributes {
       @JsonProperty(required = true, value = JSON_PROPERTY_IS_DEFAULT) Boolean isDefault,
       @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name,
       @JsonProperty(required = true, value = JSON_PROPERTY_PROTECTION_PRESETS)
-          List<String> protectionPresets,
+          List<ApplicationSecurityPolicyProtectionPreset> protectionPresets,
       @JsonProperty(required = true, value = JSON_PROPERTY_RULES)
           List<ApplicationSecurityPolicyRuleOverride> rules,
       @JsonProperty(required = true, value = JSON_PROPERTY_SCOPE)
@@ -149,29 +149,31 @@ public class ApplicationSecurityPolicyUpdateAttributes {
   }
 
   public ApplicationSecurityPolicyUpdateAttributes protectionPresets(
-      List<String> protectionPresets) {
+      List<ApplicationSecurityPolicyProtectionPreset> protectionPresets) {
     this.protectionPresets = protectionPresets;
     return this;
   }
 
   public ApplicationSecurityPolicyUpdateAttributes addProtectionPresetsItem(
-      String protectionPresetsItem) {
+      ApplicationSecurityPolicyProtectionPreset protectionPresetsItem) {
     this.protectionPresets.add(protectionPresetsItem);
+    this.unparsed |= !protectionPresetsItem.isValid();
     return this;
   }
 
   /**
-   * Presets enabled on this policy.
+   * Presets enabled on this policy. Unknown presets are ignored.
    *
    * @return protectionPresets
    */
   @JsonProperty(JSON_PROPERTY_PROTECTION_PRESETS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public List<String> getProtectionPresets() {
+  public List<ApplicationSecurityPolicyProtectionPreset> getProtectionPresets() {
     return protectionPresets;
   }
 
-  public void setProtectionPresets(List<String> protectionPresets) {
+  public void setProtectionPresets(
+      List<ApplicationSecurityPolicyProtectionPreset> protectionPresets) {
     this.protectionPresets = protectionPresets;
   }
 

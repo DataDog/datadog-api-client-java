@@ -209,7 +209,10 @@ public class ApplicationSecurityWafCustomRuleConditionParameters {
   }
 
   /**
-   * The type of the value to compare against. Only used with the equals and !equals operator.
+   * The type of the value to compare against. Used only with the <code>equals</code>, <code>!equals
+   * </code>, <code>greater_than</code>, and <code>lower_than</code> operators. The <code>
+   * greater_than</code> and <code>lower_than</code> operators accept only <code>signed</code>,
+   * <code>unsigned</code>, and <code>float</code>.
    *
    * @return type
    */
@@ -234,6 +237,8 @@ public class ApplicationSecurityWafCustomRuleConditionParameters {
 
   /**
    * Store the captured value in the specified tag name. Only used with the capture_data operator.
+   * With the <code>equals</code>, <code>!equals</code>, <code>greater_than</code>, and <code>
+   * lower_than</code> operators, the value to compare against.
    *
    * @return value
    */

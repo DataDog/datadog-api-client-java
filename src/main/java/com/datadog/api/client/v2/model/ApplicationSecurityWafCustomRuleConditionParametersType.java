@@ -18,7 +18,12 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** The type of the value to compare against. Only used with the equals and !equals operator. */
+/**
+ * The type of the value to compare against. Used only with the <code>equals</code>, <code>!equals
+ * </code>, <code>greater_than</code>, and <code>lower_than</code> operators. The <code>greater_than
+ * </code> and <code>lower_than</code> operators accept only <code>signed</code>, <code>unsigned
+ * </code>, and <code>float</code>.
+ */
 @JsonSerialize(
     using =
         ApplicationSecurityWafCustomRuleConditionParametersType

@@ -18,7 +18,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Override the default action to take when the WAF custom rule would block. */
+/** The type of action to take when the WAF custom rule blocks a request. */
 @JsonSerialize(
     using =
         ApplicationSecurityWafCustomRuleActionAction
@@ -26,12 +26,14 @@ import java.util.Set;
 public class ApplicationSecurityWafCustomRuleActionAction extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("redirect_request", "block_request"));
+      new HashSet<String>(Arrays.asList("redirect_request", "block_request", "block_by_auth"));
 
   public static final ApplicationSecurityWafCustomRuleActionAction REDIRECT_REQUEST =
       new ApplicationSecurityWafCustomRuleActionAction("redirect_request");
   public static final ApplicationSecurityWafCustomRuleActionAction BLOCK_REQUEST =
       new ApplicationSecurityWafCustomRuleActionAction("block_request");
+  public static final ApplicationSecurityWafCustomRuleActionAction BLOCK_BY_AUTH =
+      new ApplicationSecurityWafCustomRuleActionAction("block_by_auth");
 
   ApplicationSecurityWafCustomRuleActionAction(String value) {
     super(value, allowedValues);

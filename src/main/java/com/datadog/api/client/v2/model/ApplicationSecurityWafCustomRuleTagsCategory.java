@@ -19,8 +19,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The category of the WAF Rule, can be either <code>business_logic</code>, <code>attack_attempt
- * </code> or <code>security_response</code>.
+ * The category of the WAF rule: <code>business_logic</code>, <code>attack_attempt</code>, <code>
+ * security_response</code>, or <code>api_security</code>. A <code>business_logic</code> rule cannot
+ * be blocking.
  */
 @JsonSerialize(
     using =
@@ -29,7 +30,8 @@ import java.util.Set;
 public class ApplicationSecurityWafCustomRuleTagsCategory extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("attack_attempt", "business_logic", "security_response"));
+      new HashSet<String>(
+          Arrays.asList("attack_attempt", "business_logic", "security_response", "api_security"));
 
   public static final ApplicationSecurityWafCustomRuleTagsCategory ATTACK_ATTEMPT =
       new ApplicationSecurityWafCustomRuleTagsCategory("attack_attempt");
@@ -37,6 +39,8 @@ public class ApplicationSecurityWafCustomRuleTagsCategory extends ModelEnum<Stri
       new ApplicationSecurityWafCustomRuleTagsCategory("business_logic");
   public static final ApplicationSecurityWafCustomRuleTagsCategory SECURITY_RESPONSE =
       new ApplicationSecurityWafCustomRuleTagsCategory("security_response");
+  public static final ApplicationSecurityWafCustomRuleTagsCategory API_SECURITY =
+      new ApplicationSecurityWafCustomRuleTagsCategory("api_security");
 
   ApplicationSecurityWafCustomRuleTagsCategory(String value) {
     super(value, allowedValues);
