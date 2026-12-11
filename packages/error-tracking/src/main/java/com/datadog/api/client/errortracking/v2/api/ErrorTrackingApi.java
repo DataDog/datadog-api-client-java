@@ -1,0 +1,1890 @@
+package com.datadog.api.client.errortracking.v2.api;
+
+import com.datadog.api.client.core.ApiClient;
+import com.datadog.api.client.core.ApiException;
+import com.datadog.api.client.core.ApiResponse;
+import com.datadog.api.client.core.Pair;
+import com.datadog.api.client.errortracking.v2.model.ErrorTrackingIngestionSource;
+import com.datadog.api.client.errortracking.v2.model.ErrorTrackingIngestionSummaryResponse;
+import com.datadog.api.client.errortracking.v2.model.ErrorTrackingSkipReasonsResponse;
+import com.datadog.api.client.errortracking.v2.model.GetIssueIncludeQueryParameterItem;
+import com.datadog.api.client.errortracking.v2.model.IssueImpactResponse;
+import com.datadog.api.client.errortracking.v2.model.IssueResponse;
+import com.datadog.api.client.errortracking.v2.model.IssueSampleBias;
+import com.datadog.api.client.errortracking.v2.model.IssueSnoozeRequest;
+import com.datadog.api.client.errortracking.v2.model.IssueUpdateAssigneeRequest;
+import com.datadog.api.client.errortracking.v2.model.IssueUpdateStateRequest;
+import com.datadog.api.client.errortracking.v2.model.IssuesSearchRequest;
+import com.datadog.api.client.errortracking.v2.model.IssuesSearchResponse;
+import com.datadog.api.client.errortracking.v2.model.SearchIssuesIncludeQueryParameterItem;
+import jakarta.ws.rs.client.Invocation;
+import jakarta.ws.rs.core.GenericType;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
+@jakarta.annotation.Generated(
+    value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
+public class ErrorTrackingApi {
+  private ApiClient apiClient;
+
+  public ErrorTrackingApi() {
+    this(ApiClient.getDefaultApiClient());
+  }
+
+  public ErrorTrackingApi(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
+
+  /**
+   * Get the API client.
+   *
+   * @return API client
+   */
+  public ApiClient getApiClient() {
+    return apiClient;
+  }
+
+  /**
+   * Set the API client.
+   *
+   * @param apiClient an instance of API client
+   */
+  public void setApiClient(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
+
+  /**
+   * Remove the assignee of an issue.
+   *
+   * <p>See {@link #deleteIssueAssigneeWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteIssueAssignee(String issueId) throws ApiException {
+    deleteIssueAssigneeWithHttpInfo(issueId);
+  }
+
+  /**
+   * Remove the assignee of an issue.
+   *
+   * <p>See {@link #deleteIssueAssigneeWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteIssueAssigneeAsync(String issueId) {
+    return deleteIssueAssigneeWithHttpInfoAsync(issueId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Remove the assignee of an issue by <code>issue_id</code>.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteIssueAssigneeWithHttpInfo(String issueId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'issueId' when calling deleteIssueAssignee");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/assignee"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.deleteIssueAssignee",
+            null,
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Remove the assignee of an issue.
+   *
+   * <p>See {@link #deleteIssueAssigneeWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteIssueAssigneeWithHttpInfoAsync(String issueId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'issueId' when calling deleteIssueAssignee"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/assignee"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.deleteIssueAssignee",
+              null,
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /** Manage optional parameters to getErrorTrackingIngestionSummary. */
+  public static class GetErrorTrackingIngestionSummaryOptionalParameters {
+    private String filterQuery;
+    private List<ErrorTrackingIngestionSource> filterSource;
+
+    /**
+     * Set filterQuery.
+     *
+     * @param filterQuery Event search query to scope the ingestion summary. (optional)
+     * @return GetErrorTrackingIngestionSummaryOptionalParameters
+     */
+    public GetErrorTrackingIngestionSummaryOptionalParameters filterQuery(String filterQuery) {
+      this.filterQuery = filterQuery;
+      return this;
+    }
+
+    /**
+     * Set filterSource.
+     *
+     * @param filterSource Comma-separated list of sources to include. Allowed values are <code>apm
+     *     </code>, <code>logs</code>, <code>rum</code>, and <code>llmobs</code>. (optional)
+     * @return GetErrorTrackingIngestionSummaryOptionalParameters
+     */
+    public GetErrorTrackingIngestionSummaryOptionalParameters filterSource(
+        List<ErrorTrackingIngestionSource> filterSource) {
+      this.filterSource = filterSource;
+      return this;
+    }
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfo}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @return ErrorTrackingIngestionSummaryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingIngestionSummaryResponse getErrorTrackingIngestionSummary(
+      Long filterFrom, Long filterTo) throws ApiException {
+    return getErrorTrackingIngestionSummaryWithHttpInfo(
+            filterFrom, filterTo, new GetErrorTrackingIngestionSummaryOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfoAsync}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @return CompletableFuture&lt;ErrorTrackingIngestionSummaryResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingIngestionSummaryResponse>
+      getErrorTrackingIngestionSummaryAsync(Long filterFrom, Long filterTo) {
+    return getErrorTrackingIngestionSummaryWithHttpInfoAsync(
+            filterFrom, filterTo, new GetErrorTrackingIngestionSummaryOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfo}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ErrorTrackingIngestionSummaryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingIngestionSummaryResponse getErrorTrackingIngestionSummary(
+      Long filterFrom, Long filterTo, GetErrorTrackingIngestionSummaryOptionalParameters parameters)
+      throws ApiException {
+    return getErrorTrackingIngestionSummaryWithHttpInfo(filterFrom, filterTo, parameters).getData();
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfoAsync}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ErrorTrackingIngestionSummaryResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingIngestionSummaryResponse>
+      getErrorTrackingIngestionSummaryAsync(
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIngestionSummaryOptionalParameters parameters) {
+    return getErrorTrackingIngestionSummaryWithHttpInfoAsync(filterFrom, filterTo, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get counts of tracked and skipped errors per source over a time window, along with top
+   * breakdowns and event search queries for each entry. The response omits sources that you don't
+   * have read access to.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ErrorTrackingIngestionSummaryResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ErrorTrackingIngestionSummaryResponse>
+      getErrorTrackingIngestionSummaryWithHttpInfo(
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIngestionSummaryOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIngestionSummary";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterFrom' when calling"
+              + " getErrorTrackingIngestionSummary");
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterTo' when calling"
+              + " getErrorTrackingIngestionSummary");
+    }
+    String filterQuery = parameters.filterQuery;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/summary";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.getErrorTrackingIngestionSummary",
+            null,
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingIngestionSummaryResponse>() {});
+  }
+
+  /**
+   * Get the Error Tracking ingestion summary.
+   *
+   * <p>See {@link #getErrorTrackingIngestionSummaryWithHttpInfo}.
+   *
+   * @param filterFrom Start of the time window, in milliseconds since the Unix epoch. Must be
+   *     before <code>filter[to]</code>. (required)
+   * @param filterTo End of the time window, in milliseconds since the Unix epoch. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ErrorTrackingIngestionSummaryResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>>
+      getErrorTrackingIngestionSummaryWithHttpInfoAsync(
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIngestionSummaryOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIngestionSummary";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterFrom' when calling"
+                  + " getErrorTrackingIngestionSummary"));
+      return result;
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterTo' when calling"
+                  + " getErrorTrackingIngestionSummary"));
+      return result;
+    }
+    String filterQuery = parameters.filterQuery;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/summary";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.getErrorTrackingIngestionSummary",
+              null,
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ErrorTrackingIngestionSummaryResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingIngestionSummaryResponse>() {});
+  }
+
+  /** Manage optional parameters to getIssue. */
+  public static class GetIssueOptionalParameters {
+    private List<GetIssueIncludeQueryParameterItem> include;
+    private List<IssueSampleBias> filterSamplesBiases;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of relationship objects that should be included in the
+     *     response. Possible values are <code>assignee</code>, <code>bits_investigation</code>,
+     *     <code>case</code>, <code>lifecycle</code>, <code>pull_requests</code>, <code>samples
+     *     </code>, <code>team_owners</code>, and <code>watches</code>. Values must not contain
+     *     spaces. <code>case</code> and <code>assignee</code> return nothing, without an error, if
+     *     the caller lacks the <code>cases_read</code> permission. (optional)
+     * @return GetIssueOptionalParameters
+     */
+    public GetIssueOptionalParameters include(List<GetIssueIncludeQueryParameterItem> include) {
+      this.include = include;
+      return this;
+    }
+
+    /**
+     * Set filterSamplesBiases.
+     *
+     * @param filterSamplesBiases Comma-separated list of biases used to pick the samples returned
+     *     with <code>include=samples</code>. Requires <code>include=samples</code>. Defaults to all
+     *     biases. (optional)
+     * @return GetIssueOptionalParameters
+     */
+    public GetIssueOptionalParameters filterSamplesBiases(
+        List<IssueSampleBias> filterSamplesBiases) {
+      this.filterSamplesBiases = filterSamplesBiases;
+      return this;
+    }
+  }
+
+  /**
+   * Get the details of an error tracking issue.
+   *
+   * <p>See {@link #getIssueWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @return IssueResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueResponse getIssue(String issueId) throws ApiException {
+    return getIssueWithHttpInfo(issueId, new GetIssueOptionalParameters()).getData();
+  }
+
+  /**
+   * Get the details of an error tracking issue.
+   *
+   * <p>See {@link #getIssueWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @return CompletableFuture&lt;IssueResponse&gt;
+   */
+  public CompletableFuture<IssueResponse> getIssueAsync(String issueId) {
+    return getIssueWithHttpInfoAsync(issueId, new GetIssueOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the details of an error tracking issue.
+   *
+   * <p>See {@link #getIssueWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IssueResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueResponse getIssue(String issueId, GetIssueOptionalParameters parameters)
+      throws ApiException {
+    return getIssueWithHttpInfo(issueId, parameters).getData();
+  }
+
+  /**
+   * Get the details of an error tracking issue.
+   *
+   * <p>See {@link #getIssueWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IssueResponse&gt;
+   */
+  public CompletableFuture<IssueResponse> getIssueAsync(
+      String issueId, GetIssueOptionalParameters parameters) {
+    return getIssueWithHttpInfoAsync(issueId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Retrieve the full details for a specific error tracking issue, including attributes and
+   * relationships. Returns 403 if the caller lacks the <code>error_tracking_read</code> permission
+   * or does not have access to the issue's data.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IssueResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueResponse> getIssueWithHttpInfo(
+      String issueId, GetIssueOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(400, "Missing the required parameter 'issueId' when calling getIssue");
+    }
+    List<GetIssueIncludeQueryParameterItem> include = parameters.include;
+    List<IssueSampleBias> filterSamplesBiases = parameters.filterSamplesBiases;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[samples.biases]", filterSamplesBiases));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.getIssue",
+            null,
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Get the details of an error tracking issue.
+   *
+   * <p>See {@link #getIssueWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueResponse>> getIssueWithHttpInfoAsync(
+      String issueId, GetIssueOptionalParameters parameters) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(400, "Missing the required parameter 'issueId' when calling getIssue"));
+      return result;
+    }
+    List<GetIssueIncludeQueryParameterItem> include = parameters.include;
+    List<IssueSampleBias> filterSamplesBiases = parameters.filterSamplesBiases;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[samples.biases]", filterSamplesBiases));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.getIssue",
+              null,
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Get the impact of an error tracking issue.
+   *
+   * <p>See {@link #getIssueImpactWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return IssueImpactResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueImpactResponse getIssueImpact(String issueId, Long filterFrom, Long filterTo)
+      throws ApiException {
+    return getIssueImpactWithHttpInfo(issueId, filterFrom, filterTo).getData();
+  }
+
+  /**
+   * Get the impact of an error tracking issue.
+   *
+   * <p>See {@link #getIssueImpactWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return CompletableFuture&lt;IssueImpactResponse&gt;
+   */
+  public CompletableFuture<IssueImpactResponse> getIssueImpactAsync(
+      String issueId, Long filterFrom, Long filterTo) {
+    return getIssueImpactWithHttpInfoAsync(issueId, filterFrom, filterTo)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get an issue's impact over a time window: its error counts by source, and the users, sessions,
+   * accounts, RUM views, and endpoints it affects most. Returns 403 if the caller lacks the <code>
+   * error_tracking_read</code> permission or does not have access to the issue's data.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return ApiResponse&lt;IssueImpactResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueImpactResponse> getIssueImpactWithHttpInfo(
+      String issueId, Long filterFrom, Long filterTo) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getIssueImpact";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'issueId' when calling getIssueImpact");
+    }
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'filterFrom' when calling getIssueImpact");
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'filterTo' when calling getIssueImpact");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/impact"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.getIssueImpact",
+            null,
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueImpactResponse>() {});
+  }
+
+  /**
+   * Get the impact of an error tracking issue.
+   *
+   * <p>See {@link #getIssueImpactWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueImpactResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueImpactResponse>> getIssueImpactWithHttpInfoAsync(
+      String issueId, Long filterFrom, Long filterTo) {
+    // Check if unstable operation is enabled
+    String operationId = "getIssueImpact";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IssueImpactResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueImpactResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'issueId' when calling getIssueImpact"));
+      return result;
+    }
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      CompletableFuture<ApiResponse<IssueImpactResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'filterFrom' when calling getIssueImpact"));
+      return result;
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      CompletableFuture<ApiResponse<IssueImpactResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'filterTo' when calling getIssueImpact"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/impact"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.getIssueImpact",
+              null,
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueImpactResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueImpactResponse>() {});
+  }
+
+  /** Manage optional parameters to listErrorTrackingSkipReasons. */
+  public static class ListErrorTrackingSkipReasonsOptionalParameters {
+    private List<String> filterId;
+    private List<ErrorTrackingIngestionSource> filterSource;
+
+    /**
+     * Set filterId.
+     *
+     * @param filterId Comma-separated list of skip reason IDs to return. (optional)
+     * @return ListErrorTrackingSkipReasonsOptionalParameters
+     */
+    public ListErrorTrackingSkipReasonsOptionalParameters filterId(List<String> filterId) {
+      this.filterId = filterId;
+      return this;
+    }
+
+    /**
+     * Set filterSource.
+     *
+     * @param filterSource Comma-separated list of sources to include. Allowed values are <code>apm
+     *     </code>, <code>logs</code>, <code>rum</code>, and <code>llmobs</code>. (optional)
+     * @return ListErrorTrackingSkipReasonsOptionalParameters
+     */
+    public ListErrorTrackingSkipReasonsOptionalParameters filterSource(
+        List<ErrorTrackingIngestionSource> filterSource) {
+      this.filterSource = filterSource;
+      return this;
+    }
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfo}.
+   *
+   * @return ErrorTrackingSkipReasonsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingSkipReasonsResponse listErrorTrackingSkipReasons() throws ApiException {
+    return listErrorTrackingSkipReasonsWithHttpInfo(
+            new ListErrorTrackingSkipReasonsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;ErrorTrackingSkipReasonsResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingSkipReasonsResponse> listErrorTrackingSkipReasonsAsync() {
+    return listErrorTrackingSkipReasonsWithHttpInfoAsync(
+            new ListErrorTrackingSkipReasonsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ErrorTrackingSkipReasonsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ErrorTrackingSkipReasonsResponse listErrorTrackingSkipReasons(
+      ListErrorTrackingSkipReasonsOptionalParameters parameters) throws ApiException {
+    return listErrorTrackingSkipReasonsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ErrorTrackingSkipReasonsResponse&gt;
+   */
+  public CompletableFuture<ErrorTrackingSkipReasonsResponse> listErrorTrackingSkipReasonsAsync(
+      ListErrorTrackingSkipReasonsOptionalParameters parameters) {
+    return listErrorTrackingSkipReasonsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the reasons Error Tracking can skip errors. Each skip reason includes its category,
+   * severity, the settings page where it's managed, and per-source explanations, resolutions, and
+   * links.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ErrorTrackingSkipReasonsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ErrorTrackingSkipReasonsResponse> listErrorTrackingSkipReasonsWithHttpInfo(
+      ListErrorTrackingSkipReasonsOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listErrorTrackingSkipReasons";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    List<String> filterId = parameters.filterId;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/skip_reasons";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[id]", filterId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.listErrorTrackingSkipReasons",
+            null,
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingSkipReasonsResponse>() {});
+  }
+
+  /**
+   * List Error Tracking skip reasons.
+   *
+   * <p>See {@link #listErrorTrackingSkipReasonsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ErrorTrackingSkipReasonsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ErrorTrackingSkipReasonsResponse>>
+      listErrorTrackingSkipReasonsWithHttpInfoAsync(
+          ListErrorTrackingSkipReasonsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listErrorTrackingSkipReasons";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ErrorTrackingSkipReasonsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    List<String> filterId = parameters.filterId;
+    List<ErrorTrackingIngestionSource> filterSource = parameters.filterSource;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/ingestion/skip_reasons";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[id]", filterId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "filter[source]", filterSource));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.listErrorTrackingSkipReasons",
+              null,
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ErrorTrackingSkipReasonsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ErrorTrackingSkipReasonsResponse>() {});
+  }
+
+  /** Manage optional parameters to searchIssues. */
+  public static class SearchIssuesOptionalParameters {
+    private List<SearchIssuesIncludeQueryParameterItem> include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of relationship objects that should be included in the
+     *     response. Possible values are <code>issue</code>, <code>issue.assignee</code>, <code>
+     *     issue.bits_investigation</code>, <code>issue.case</code>, <code>issue.impacted_sessions
+     *     </code>, <code>issue.impacted_users</code>, <code>issue.pull_requests</code>, <code>
+     *     issue.team_owners</code>, and <code>issue.watches</code>. Search results don't include
+     *     curated samples. (optional)
+     * @return SearchIssuesOptionalParameters
+     */
+    public SearchIssuesOptionalParameters include(
+        List<SearchIssuesIncludeQueryParameterItem> include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Search error tracking issues.
+   *
+   * <p>See {@link #searchIssuesWithHttpInfo}.
+   *
+   * @param body Search issues request payload. (required)
+   * @return IssuesSearchResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssuesSearchResponse searchIssues(IssuesSearchRequest body) throws ApiException {
+    return searchIssuesWithHttpInfo(body, new SearchIssuesOptionalParameters()).getData();
+  }
+
+  /**
+   * Search error tracking issues.
+   *
+   * <p>See {@link #searchIssuesWithHttpInfoAsync}.
+   *
+   * @param body Search issues request payload. (required)
+   * @return CompletableFuture&lt;IssuesSearchResponse&gt;
+   */
+  public CompletableFuture<IssuesSearchResponse> searchIssuesAsync(IssuesSearchRequest body) {
+    return searchIssuesWithHttpInfoAsync(body, new SearchIssuesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Search error tracking issues.
+   *
+   * <p>See {@link #searchIssuesWithHttpInfo}.
+   *
+   * @param body Search issues request payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IssuesSearchResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssuesSearchResponse searchIssues(
+      IssuesSearchRequest body, SearchIssuesOptionalParameters parameters) throws ApiException {
+    return searchIssuesWithHttpInfo(body, parameters).getData();
+  }
+
+  /**
+   * Search error tracking issues.
+   *
+   * <p>See {@link #searchIssuesWithHttpInfoAsync}.
+   *
+   * @param body Search issues request payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IssuesSearchResponse&gt;
+   */
+  public CompletableFuture<IssuesSearchResponse> searchIssuesAsync(
+      IssuesSearchRequest body, SearchIssuesOptionalParameters parameters) {
+    return searchIssuesWithHttpInfoAsync(body, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Search issues endpoint allows you to programmatically search for issues within your
+   * organization. This endpoint returns a list of issues that match a given search query, following
+   * the event search syntax. The search results are limited to a maximum of 100 issues per issue
+   * state. Returns 400 if neither <code>track</code> nor <code>persona</code> is specified, or if a
+   * <code>team_ids</code> value does not match an existing team.
+   *
+   * @param body Search issues request payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IssuesSearchResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssuesSearchResponse> searchIssuesWithHttpInfo(
+      IssuesSearchRequest body, SearchIssuesOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling searchIssues");
+    }
+    List<SearchIssuesIncludeQueryParameterItem> include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/issues/search";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.searchIssues",
+            null,
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssuesSearchResponse>() {});
+  }
+
+  /**
+   * Search error tracking issues.
+   *
+   * <p>See {@link #searchIssuesWithHttpInfo}.
+   *
+   * @param body Search issues request payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IssuesSearchResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssuesSearchResponse>> searchIssuesWithHttpInfoAsync(
+      IssuesSearchRequest body, SearchIssuesOptionalParameters parameters) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IssuesSearchResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(400, "Missing the required parameter 'body' when calling searchIssues"));
+      return result;
+    }
+    List<SearchIssuesIncludeQueryParameterItem> include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/error-tracking/issues/search";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.searchIssues",
+              null,
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssuesSearchResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssuesSearchResponse>() {});
+  }
+
+  /**
+   * Snooze an issue.
+   *
+   * <p>See {@link #snoozeIssueWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Snooze issue request payload. (required)
+   * @return IssueResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueResponse snoozeIssue(String issueId, IssueSnoozeRequest body) throws ApiException {
+    return snoozeIssueWithHttpInfo(issueId, body).getData();
+  }
+
+  /**
+   * Snooze an issue.
+   *
+   * <p>See {@link #snoozeIssueWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Snooze issue request payload. (required)
+   * @return CompletableFuture&lt;IssueResponse&gt;
+   */
+  public CompletableFuture<IssueResponse> snoozeIssueAsync(
+      String issueId, IssueSnoozeRequest body) {
+    return snoozeIssueWithHttpInfoAsync(issueId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Snooze an issue by <code>issue_id</code>: move it to <code>IGNORED</code> until a condition is
+   * met, then back to <code>OPEN</code>. The condition can be a number of occurrences, a number of
+   * distinct values of an attribute such as <code>@usr.id</code>, an elapsed time, or any or all of
+   * several conditions. Snoozing an issue that is already snoozed replaces its snooze. Updating the
+   * state of the issue with <code>UpdateIssueState</code> cancels the snooze. The response includes
+   * the watch that reopens the issue.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Snooze issue request payload. (required)
+   * @return ApiResponse&lt;IssueResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueResponse> snoozeIssueWithHttpInfo(String issueId, IssueSnoozeRequest body)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "snoozeIssue";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'issueId' when calling snoozeIssue");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(400, "Missing the required parameter 'body' when calling snoozeIssue");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/snooze"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.snoozeIssue",
+            null,
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Snooze an issue.
+   *
+   * <p>See {@link #snoozeIssueWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Snooze issue request payload. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueResponse>> snoozeIssueWithHttpInfoAsync(
+      String issueId, IssueSnoozeRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "snoozeIssue";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'issueId' when calling snoozeIssue"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(400, "Missing the required parameter 'body' when calling snoozeIssue"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/snooze"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.snoozeIssue",
+              null,
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Update the assignee of an issue.
+   *
+   * <p>See {@link #updateIssueAssigneeWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue assignee request payload. (required)
+   * @return IssueResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueResponse updateIssueAssignee(String issueId, IssueUpdateAssigneeRequest body)
+      throws ApiException {
+    return updateIssueAssigneeWithHttpInfo(issueId, body).getData();
+  }
+
+  /**
+   * Update the assignee of an issue.
+   *
+   * <p>See {@link #updateIssueAssigneeWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue assignee request payload. (required)
+   * @return CompletableFuture&lt;IssueResponse&gt;
+   */
+  public CompletableFuture<IssueResponse> updateIssueAssigneeAsync(
+      String issueId, IssueUpdateAssigneeRequest body) {
+    return updateIssueAssigneeWithHttpInfoAsync(issueId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update the assignee of an issue by <code>issue_id</code>.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue assignee request payload. (required)
+   * @return ApiResponse&lt;IssueResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueResponse> updateIssueAssigneeWithHttpInfo(
+      String issueId, IssueUpdateAssigneeRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'issueId' when calling updateIssueAssignee");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateIssueAssignee");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/assignee"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.updateIssueAssignee",
+            null,
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Update the assignee of an issue.
+   *
+   * <p>See {@link #updateIssueAssigneeWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue assignee request payload. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueResponse>> updateIssueAssigneeWithHttpInfoAsync(
+      String issueId, IssueUpdateAssigneeRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'issueId' when calling updateIssueAssignee"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateIssueAssignee"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/assignee"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.updateIssueAssignee",
+              null,
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Update the state of an issue.
+   *
+   * <p>See {@link #updateIssueStateWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue state request payload. (required)
+   * @return IssueResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueResponse updateIssueState(String issueId, IssueUpdateStateRequest body)
+      throws ApiException {
+    return updateIssueStateWithHttpInfo(issueId, body).getData();
+  }
+
+  /**
+   * Update the state of an issue.
+   *
+   * <p>See {@link #updateIssueStateWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue state request payload. (required)
+   * @return CompletableFuture&lt;IssueResponse&gt;
+   */
+  public CompletableFuture<IssueResponse> updateIssueStateAsync(
+      String issueId, IssueUpdateStateRequest body) {
+    return updateIssueStateWithHttpInfoAsync(issueId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update the state of an issue by <code>issue_id</code>. Use this endpoint to move an issue
+   * between states such as <code>OPEN</code>, <code>RESOLVED</code>, or <code>IGNORED</code>.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue state request payload. (required)
+   * @return ApiResponse&lt;IssueResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueResponse> updateIssueStateWithHttpInfo(
+      String issueId, IssueUpdateStateRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'issueId' when calling updateIssueState");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateIssueState");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/state"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "error-tracking",
+            com.datadog.api.client.errortracking.Version.VERSION,
+            "v2.ErrorTrackingApi.updateIssueState",
+            null,
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Update the state of an issue.
+   *
+   * <p>See {@link #updateIssueStateWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Update issue state request payload. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueResponse>> updateIssueStateWithHttpInfoAsync(
+      String issueId, IssueUpdateStateRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'issueId' when calling updateIssueState"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateIssueState"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/state"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "error-tracking",
+              com.datadog.api.client.errortracking.Version.VERSION,
+              "v2.ErrorTrackingApi.updateIssueState",
+              null,
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+}
