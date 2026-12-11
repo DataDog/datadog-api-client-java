@@ -95,7 +95,9 @@ public class SyntheticsTestOptionsMonitorOptions {
   }
 
   /**
-   * Time interval before renotifying if the test is still failing (in minutes). minimum: 0
+   * Minimum wait in minutes from the last notification. The monitor can re-notify only if its
+   * current status allows it. If the stored value is <code>0</code> or the field is absent from the
+   * stored configuration, the monitor does not re-notify. minimum: 0
    *
    * @return renotifyInterval
    */
@@ -116,7 +118,9 @@ public class SyntheticsTestOptionsMonitorOptions {
   }
 
   /**
-   * The number of times to renotify if the test is still failing.
+   * Maximum number of re-notifications for the monitor’s current status, at the configured <code>
+   * renotify_interval</code>. If this field is <code>0</code> or absent in the saved configuration,
+   * there is no cap. Re-notification requires a positive <code>renotify_interval</code>.
    *
    * @return renotifyOccurrences
    */
