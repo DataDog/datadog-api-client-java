@@ -233,7 +233,7 @@ public class ApmTraceApi {
    * as a tree of spans rooted at the trace root and reduced in size to keep rendering large traces
    * in the UI practical. A <code>400 Bad Request</code> response means the trace ID is malformed. A
    * <code>404 Not Found</code> response means no trace with this ID is available, such as when the
-   * trace is outside the retention period. This endpoint is rate limited to <code>60</code>
+   * trace is outside the retention period. This endpoint is rate limited to <code>200</code>
    * requests per minute per organization.
    *
    * @param traceId The trace ID. Accepts either a hexadecimal string of up to 32 characters
@@ -520,7 +520,7 @@ public class ApmTraceApi {
    * returned from live storage when available and fall back to longer-term storage. A <code>
    * 400 Bad Request</code> response means the trace ID is malformed. A <code>404 Not Found</code>
    * response means no trace with this ID is available, such as when the trace is outside the
-   * retention period. This endpoint is rate limited to <code>60</code> requests per minute per
+   * retention period. This endpoint is rate limited to <code>200</code> requests per minute per
    * organization. For very large traces, use Get a pruned trace by ID, or set <code>include_fields
    * </code> to keep only the tags you need.
    *
