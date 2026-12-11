@@ -20,8 +20,14 @@ import java.util.Objects;
 
 /** An evaluation metric associated with an Agent Observability span. */
 @JsonPropertyOrder({
+  LLMObsSpanEvaluationMetric.JSON_PROPERTY_ACTION,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_ASSESSMENT,
+  LLMObsSpanEvaluationMetric.JSON_PROPERTY_ERROR,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_EVAL_METRIC_TYPE,
+  LLMObsSpanEvaluationMetric.JSON_PROPERTY_EVAL_SCOPE,
+  LLMObsSpanEvaluationMetric.JSON_PROPERTY_EVAL_VERSION,
+  LLMObsSpanEvaluationMetric.JSON_PROPERTY_LLM_OUTPUT,
+  LLMObsSpanEvaluationMetric.JSON_PROPERTY_METADATA,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_REASONING,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_STATUS,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_TAGS,
@@ -31,11 +37,29 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class LLMObsSpanEvaluationMetric {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ACTION = "action";
+  private String action;
+
   public static final String JSON_PROPERTY_ASSESSMENT = "assessment";
   private String assessment;
 
+  public static final String JSON_PROPERTY_ERROR = "error";
+  private LLMObsSpanEvaluationMetricError error;
+
   public static final String JSON_PROPERTY_EVAL_METRIC_TYPE = "eval_metric_type";
   private String evalMetricType;
+
+  public static final String JSON_PROPERTY_EVAL_SCOPE = "eval_scope";
+  private String evalScope;
+
+  public static final String JSON_PROPERTY_EVAL_VERSION = "eval_version";
+  private String evalVersion;
+
+  public static final String JSON_PROPERTY_LLM_OUTPUT = "llm_output";
+  private String llmOutput;
+
+  public static final String JSON_PROPERTY_METADATA = "metadata";
+  private Map<String, Object> metadata = null;
 
   public static final String JSON_PROPERTY_REASONING = "reasoning";
   private String reasoning;
@@ -48,6 +72,27 @@ public class LLMObsSpanEvaluationMetric {
 
   public static final String JSON_PROPERTY_VALUE = "value";
   private Object value = null;
+
+  public LLMObsSpanEvaluationMetric action(String action) {
+    this.action = action;
+    return this;
+  }
+
+  /**
+   * Action taken based on the evaluation result.
+   *
+   * @return action
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ACTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getAction() {
+    return action;
+  }
+
+  public void setAction(String action) {
+    this.action = action;
+  }
 
   public LLMObsSpanEvaluationMetric assessment(String assessment) {
     this.assessment = assessment;
@@ -70,6 +115,31 @@ public class LLMObsSpanEvaluationMetric {
     this.assessment = assessment;
   }
 
+  public LLMObsSpanEvaluationMetric error(LLMObsSpanEvaluationMetricError error) {
+    this.error = error;
+    this.unparsed |= error.unparsed;
+    return this;
+  }
+
+  /**
+   * Error information for an evaluation that failed or was skipped.
+   *
+   * @return error
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ERROR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public LLMObsSpanEvaluationMetricError getError() {
+    return error;
+  }
+
+  public void setError(LLMObsSpanEvaluationMetricError error) {
+    this.error = error;
+    if (error != null) {
+      this.unparsed |= error.unparsed;
+    }
+  }
+
   public LLMObsSpanEvaluationMetric evalMetricType(String evalMetricType) {
     this.evalMetricType = evalMetricType;
     return this;
@@ -89,6 +159,98 @@ public class LLMObsSpanEvaluationMetric {
 
   public void setEvalMetricType(String evalMetricType) {
     this.evalMetricType = evalMetricType;
+  }
+
+  public LLMObsSpanEvaluationMetric evalScope(String evalScope) {
+    this.evalScope = evalScope;
+    return this;
+  }
+
+  /**
+   * Granularity of the evaluation (e.g., span, trace, session).
+   *
+   * @return evalScope
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EVAL_SCOPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getEvalScope() {
+    return evalScope;
+  }
+
+  public void setEvalScope(String evalScope) {
+    this.evalScope = evalScope;
+  }
+
+  public LLMObsSpanEvaluationMetric evalVersion(String evalVersion) {
+    this.evalVersion = evalVersion;
+    return this;
+  }
+
+  /**
+   * Version of the custom evaluator configuration that produced this result.
+   *
+   * @return evalVersion
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EVAL_VERSION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getEvalVersion() {
+    return evalVersion;
+  }
+
+  public void setEvalVersion(String evalVersion) {
+    this.evalVersion = evalVersion;
+  }
+
+  public LLMObsSpanEvaluationMetric llmOutput(String llmOutput) {
+    this.llmOutput = llmOutput;
+    return this;
+  }
+
+  /**
+   * Raw output from the LLM call used to determine the evaluation result.
+   *
+   * @return llmOutput
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_LLM_OUTPUT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getLlmOutput() {
+    return llmOutput;
+  }
+
+  public void setLlmOutput(String llmOutput) {
+    this.llmOutput = llmOutput;
+  }
+
+  public LLMObsSpanEvaluationMetric metadata(Map<String, Object> metadata) {
+    this.metadata = metadata;
+    return this;
+  }
+
+  public LLMObsSpanEvaluationMetric putMetadataItem(String key, Object metadataItem) {
+    if (this.metadata == null) {
+      this.metadata = new HashMap<>();
+    }
+    this.metadata.put(key, metadataItem);
+    return this;
+  }
+
+  /**
+   * Arbitrary JSON data associated with the evaluation.
+   *
+   * @return metadata
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, Object> getMetadata() {
+    return metadata;
+  }
+
+  public void setMetadata(Map<String, Object> metadata) {
+    this.metadata = metadata;
   }
 
   public LLMObsSpanEvaluationMetric reasoning(String reasoning) {
@@ -239,8 +401,14 @@ public class LLMObsSpanEvaluationMetric {
       return false;
     }
     LLMObsSpanEvaluationMetric llmObsSpanEvaluationMetric = (LLMObsSpanEvaluationMetric) o;
-    return Objects.equals(this.assessment, llmObsSpanEvaluationMetric.assessment)
+    return Objects.equals(this.action, llmObsSpanEvaluationMetric.action)
+        && Objects.equals(this.assessment, llmObsSpanEvaluationMetric.assessment)
+        && Objects.equals(this.error, llmObsSpanEvaluationMetric.error)
         && Objects.equals(this.evalMetricType, llmObsSpanEvaluationMetric.evalMetricType)
+        && Objects.equals(this.evalScope, llmObsSpanEvaluationMetric.evalScope)
+        && Objects.equals(this.evalVersion, llmObsSpanEvaluationMetric.evalVersion)
+        && Objects.equals(this.llmOutput, llmObsSpanEvaluationMetric.llmOutput)
+        && Objects.equals(this.metadata, llmObsSpanEvaluationMetric.metadata)
         && Objects.equals(this.reasoning, llmObsSpanEvaluationMetric.reasoning)
         && Objects.equals(this.status, llmObsSpanEvaluationMetric.status)
         && Objects.equals(this.tags, llmObsSpanEvaluationMetric.tags)
@@ -252,15 +420,33 @@ public class LLMObsSpanEvaluationMetric {
   @Override
   public int hashCode() {
     return Objects.hash(
-        assessment, evalMetricType, reasoning, status, tags, value, additionalProperties);
+        action,
+        assessment,
+        error,
+        evalMetricType,
+        evalScope,
+        evalVersion,
+        llmOutput,
+        metadata,
+        reasoning,
+        status,
+        tags,
+        value,
+        additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LLMObsSpanEvaluationMetric {\n");
+    sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    assessment: ").append(toIndentedString(assessment)).append("\n");
+    sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    evalMetricType: ").append(toIndentedString(evalMetricType)).append("\n");
+    sb.append("    evalScope: ").append(toIndentedString(evalScope)).append("\n");
+    sb.append("    evalVersion: ").append(toIndentedString(evalVersion)).append("\n");
+    sb.append("    llmOutput: ").append(toIndentedString(llmOutput)).append("\n");
+    sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    reasoning: ").append(toIndentedString(reasoning)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
