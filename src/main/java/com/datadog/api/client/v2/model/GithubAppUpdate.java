@@ -60,7 +60,7 @@ public class GithubAppUpdate {
   }
 
   /**
-   * The numeric ID of the GitHub App.
+   * The numeric ID of your GitHub App, found on the app settings page.
    *
    * @return githubAppId
    */
@@ -86,7 +86,8 @@ public class GithubAppUpdate {
   }
 
   /**
-   * The installation ID of the GitHub App.
+   * The installation ID from the URL after installing the app on your org:
+   * github.com/organizations/{org}/settings/installations/{id}
    *
    * @return githubInstallationId
    */
@@ -111,7 +112,7 @@ public class GithubAppUpdate {
   }
 
   /**
-   * Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+   * Override for GitHub Enterprise Server (leave blank for github.com).
    *
    * @return hostname
    */
@@ -136,7 +137,7 @@ public class GithubAppUpdate {
   }
 
   /**
-   * PEM-encoded RSA private key for the GitHub App.
+   * PEM-encoded RSA private key generated from the GitHub App settings page.
    *
    * @return privateKey
    */
