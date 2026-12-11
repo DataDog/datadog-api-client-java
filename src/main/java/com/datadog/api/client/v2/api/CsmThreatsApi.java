@@ -3,7 +3,12 @@ package com.datadog.api.client.v2.api;
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
+import com.datadog.api.client.PaginationIterable;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.CSMThreatsAgentEvent;
+import com.datadog.api.client.v2.model.CSMThreatsAgentEventsQueryPageOptions;
+import com.datadog.api.client.v2.model.CSMThreatsAgentEventsResponse;
+import com.datadog.api.client.v2.model.CSMThreatsAgentEventsSearchRequest;
 import com.datadog.api.client.v2.model.CloudWorkloadSecurityAgentPoliciesListResponse;
 import com.datadog.api.client.v2.model.CloudWorkloadSecurityAgentPolicyCreateRequest;
 import com.datadog.api.client.v2.model.CloudWorkloadSecurityAgentPolicyResponse;
@@ -17,6 +22,7 @@ import jakarta.ws.rs.core.GenericType;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -1716,6 +1722,244 @@ public class CsmThreatsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<CloudWorkloadSecurityAgentRulesListResponse>() {});
+  }
+
+  /** Manage optional parameters to searchCSMThreatsAgentEvents. */
+  public static class SearchCSMThreatsAgentEventsOptionalParameters {
+    private CSMThreatsAgentEventsSearchRequest body;
+
+    /**
+     * Set body.
+     *
+     * @param body (optional)
+     * @return SearchCSMThreatsAgentEventsOptionalParameters
+     */
+    public SearchCSMThreatsAgentEventsOptionalParameters body(
+        CSMThreatsAgentEventsSearchRequest body) {
+      this.body = body;
+      return this;
+    }
+  }
+
+  /**
+   * Search Workload Protection agent events.
+   *
+   * <p>See {@link #searchCSMThreatsAgentEventsWithHttpInfo}.
+   *
+   * @return CSMThreatsAgentEventsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public CSMThreatsAgentEventsResponse searchCSMThreatsAgentEvents() throws ApiException {
+    return searchCSMThreatsAgentEventsWithHttpInfo(
+            new SearchCSMThreatsAgentEventsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Search Workload Protection agent events.
+   *
+   * <p>See {@link #searchCSMThreatsAgentEventsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;CSMThreatsAgentEventsResponse&gt;
+   */
+  public CompletableFuture<CSMThreatsAgentEventsResponse> searchCSMThreatsAgentEventsAsync() {
+    return searchCSMThreatsAgentEventsWithHttpInfoAsync(
+            new SearchCSMThreatsAgentEventsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Search Workload Protection agent events.
+   *
+   * <p>See {@link #searchCSMThreatsAgentEventsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CSMThreatsAgentEventsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public CSMThreatsAgentEventsResponse searchCSMThreatsAgentEvents(
+      SearchCSMThreatsAgentEventsOptionalParameters parameters) throws ApiException {
+    return searchCSMThreatsAgentEventsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * Search Workload Protection agent events.
+   *
+   * <p>See {@link #searchCSMThreatsAgentEventsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;CSMThreatsAgentEventsResponse&gt;
+   */
+  public CompletableFuture<CSMThreatsAgentEventsResponse> searchCSMThreatsAgentEventsAsync(
+      SearchCSMThreatsAgentEventsOptionalParameters parameters) {
+    return searchCSMThreatsAgentEventsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Search Workload Protection agent events.
+   *
+   * <p>See {@link #searchCSMThreatsAgentEventsWithHttpInfo}.
+   *
+   * @return PaginationIterable&lt;CSMThreatsAgentEvent&gt;
+   */
+  public PaginationIterable<CSMThreatsAgentEvent> searchCSMThreatsAgentEventsWithPagination() {
+    SearchCSMThreatsAgentEventsOptionalParameters parameters =
+        new SearchCSMThreatsAgentEventsOptionalParameters();
+    return searchCSMThreatsAgentEventsWithPagination(parameters);
+  }
+
+  /**
+   * Search Workload Protection agent events.
+   *
+   * <p>See {@link #searchCSMThreatsAgentEventsWithHttpInfo}.
+   *
+   * @return CSMThreatsAgentEventsResponse
+   */
+  public PaginationIterable<CSMThreatsAgentEvent> searchCSMThreatsAgentEventsWithPagination(
+      SearchCSMThreatsAgentEventsOptionalParameters parameters) {
+    String resultsPath = "getData";
+    String valueGetterPath = "getMeta.getPage.getAfter";
+    String valueSetterPath = "body.getPage.setCursor";
+    Boolean valueSetterParamOptional = true;
+    Integer limit;
+
+    if (parameters.body == null) {
+      parameters.body(new CSMThreatsAgentEventsSearchRequest());
+    }
+
+    if (parameters.body.getPage() == null) {
+      parameters.body.setPage(new CSMThreatsAgentEventsQueryPageOptions());
+    }
+
+    if (parameters.body.getPage().getLimit() == null) {
+      limit = 10;
+      parameters.body.getPage().setLimit(limit);
+    } else {
+      limit = parameters.body.getPage().getLimit();
+    }
+
+    LinkedHashMap<String, Object> args = new LinkedHashMap<String, Object>();
+    args.put("optionalParams", parameters);
+
+    PaginationIterable iterator =
+        new PaginationIterable(
+            this,
+            "searchCSMThreatsAgentEvents",
+            resultsPath,
+            valueGetterPath,
+            valueSetterPath,
+            valueSetterParamOptional,
+            true,
+            true,
+            limit,
+            args,
+            0);
+
+    return iterator;
+  }
+
+  /**
+   * Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.
+   * Results are paginated <a
+   * href="https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination">similarly to
+   * logs</a>: pass <code>meta.page.after</code> from a response as <code>page.cursor</code> to get
+   * the next page.
+   *
+   * <p>The query is always scoped to Workload Protection agent events. Internal agent events are
+   * excluded unless <code>filter.include_internal_events</code> is <code>true</code>. Results
+   * respect the caller's data access restrictions.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;CSMThreatsAgentEventsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<CSMThreatsAgentEventsResponse> searchCSMThreatsAgentEventsWithHttpInfo(
+      SearchCSMThreatsAgentEventsOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = parameters.body;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/cloud_workload_security/agent_events/search";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.CsmThreatsApi.searchCSMThreatsAgentEvents",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<CSMThreatsAgentEventsResponse>() {});
+  }
+
+  /**
+   * Search Workload Protection agent events.
+   *
+   * <p>See {@link #searchCSMThreatsAgentEventsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;CSMThreatsAgentEventsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<CSMThreatsAgentEventsResponse>>
+      searchCSMThreatsAgentEventsWithHttpInfoAsync(
+          SearchCSMThreatsAgentEventsOptionalParameters parameters) {
+    Object localVarPostBody = parameters.body;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/cloud_workload_security/agent_events/search";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.CsmThreatsApi.searchCSMThreatsAgentEvents",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<CSMThreatsAgentEventsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<CSMThreatsAgentEventsResponse>() {});
   }
 
   /**
