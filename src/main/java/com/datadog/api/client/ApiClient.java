@@ -1338,6 +1338,13 @@ public class ApiClient {
           put("v2.snoozeIssue", false);
           put("v2.getEUDMDevice", false);
           put("v2.getEUDMDevices", false);
+          put("v2.createEventPipeline", false);
+          put("v2.deleteEventPipeline", false);
+          put("v2.getEventPipeline", false);
+          put("v2.getEventPipelineOrder", false);
+          put("v2.listEventPipelines", false);
+          put("v2.updateEventPipeline", false);
+          put("v2.updateEventPipelineOrder", false);
           put("v2.createBandit", false);
           put("v2.deleteBandit", false);
           put("v2.getBandit", false);
