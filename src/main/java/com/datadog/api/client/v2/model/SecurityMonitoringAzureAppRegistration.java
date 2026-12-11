@@ -20,6 +20,7 @@ import java.util.Objects;
 /** An Azure App Registration discovered for the organization. */
 @JsonPropertyOrder({
   SecurityMonitoringAzureAppRegistration.JSON_PROPERTY_CLIENT_ID,
+  SecurityMonitoringAzureAppRegistration.JSON_PROPERTY_DISPLAY_NAME,
   SecurityMonitoringAzureAppRegistration.JSON_PROPERTY_ERROR_COUNT,
   SecurityMonitoringAzureAppRegistration.JSON_PROPERTY_RESOURCE_COLLECTION_ENABLED,
   SecurityMonitoringAzureAppRegistration.JSON_PROPERTY_SUBSCRIPTION_COUNT,
@@ -31,6 +32,9 @@ public class SecurityMonitoringAzureAppRegistration {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_CLIENT_ID = "client_id";
   private String clientId;
+
+  public static final String JSON_PROPERTY_DISPLAY_NAME = "display_name";
+  private String displayName;
 
   public static final String JSON_PROPERTY_ERROR_COUNT = "error_count";
   private Long errorCount;
@@ -81,6 +85,27 @@ public class SecurityMonitoringAzureAppRegistration {
 
   public void setClientId(String clientId) {
     this.clientId = clientId;
+  }
+
+  public SecurityMonitoringAzureAppRegistration displayName(String displayName) {
+    this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * The display name of the App Registration, if known.
+   *
+   * @return displayName
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDisplayName() {
+    return displayName;
+  }
+
+  public void setDisplayName(String displayName) {
+    this.displayName = displayName;
   }
 
   public SecurityMonitoringAzureAppRegistration errorCount(Long errorCount) {
@@ -222,6 +247,7 @@ public class SecurityMonitoringAzureAppRegistration {
     SecurityMonitoringAzureAppRegistration securityMonitoringAzureAppRegistration =
         (SecurityMonitoringAzureAppRegistration) o;
     return Objects.equals(this.clientId, securityMonitoringAzureAppRegistration.clientId)
+        && Objects.equals(this.displayName, securityMonitoringAzureAppRegistration.displayName)
         && Objects.equals(this.errorCount, securityMonitoringAzureAppRegistration.errorCount)
         && Objects.equals(
             this.resourceCollectionEnabled,
@@ -237,6 +263,7 @@ public class SecurityMonitoringAzureAppRegistration {
   public int hashCode() {
     return Objects.hash(
         clientId,
+        displayName,
         errorCount,
         resourceCollectionEnabled,
         subscriptionCount,
@@ -249,6 +276,7 @@ public class SecurityMonitoringAzureAppRegistration {
     StringBuilder sb = new StringBuilder();
     sb.append("class SecurityMonitoringAzureAppRegistration {\n");
     sb.append("    clientId: ").append(toIndentedString(clientId)).append("\n");
+    sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    errorCount: ").append(toIndentedString(errorCount)).append("\n");
     sb.append("    resourceCollectionEnabled: ")
         .append(toIndentedString(resourceCollectionEnabled))
