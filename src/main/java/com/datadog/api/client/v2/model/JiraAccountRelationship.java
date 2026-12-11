@@ -24,35 +24,35 @@ import java.util.Objects;
 public class JiraAccountRelationship {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_DATA = "data";
-  private JiraAccountData data;
+  private JiraAccountReference data;
 
   public JiraAccountRelationship() {}
 
   @JsonCreator
   public JiraAccountRelationship(
-      @JsonProperty(required = true, value = JSON_PROPERTY_DATA) JiraAccountData data) {
+      @JsonProperty(required = true, value = JSON_PROPERTY_DATA) JiraAccountReference data) {
     this.data = data;
     this.unparsed |= data.unparsed;
   }
 
-  public JiraAccountRelationship data(JiraAccountData data) {
+  public JiraAccountRelationship data(JiraAccountReference data) {
     this.data = data;
     this.unparsed |= data.unparsed;
     return this;
   }
 
   /**
-   * Data object for a Jira account
+   * Reference to a Jira account resource
    *
    * @return data
    */
   @JsonProperty(JSON_PROPERTY_DATA)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public JiraAccountData getData() {
+  public JiraAccountReference getData() {
     return data;
   }
 
-  public void setData(JiraAccountData data) {
+  public void setData(JiraAccountReference data) {
     this.data = data;
     if (data != null) {
       this.unparsed |= data.unparsed;
