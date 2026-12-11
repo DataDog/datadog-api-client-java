@@ -3,6 +3,7 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.RumRecoveryApi;
+import com.datadog.api.client.v2.api.RumRecoveryApi.ListRUMRecoveryBatchRequestsOptionalParameters;
 import com.datadog.api.client.v2.model.RumRecoveryBatchListResponse;
 import com.datadog.api.client.v2.model.RumRecoveryBatchRequestType;
 
@@ -13,7 +14,12 @@ public class Example {
 
     try {
       RumRecoveryBatchListResponse result =
-          apiInstance.listRUMRecoveryBatchRequests(RumRecoveryBatchRequestType.BATCH);
+          apiInstance.listRUMRecoveryBatchRequests(
+              RumRecoveryBatchRequestType.BATCH,
+              new ListRUMRecoveryBatchRequestsOptionalParameters()
+                  .from(1L)
+                  .to(2L)
+                  .query("service:rum18600-fixture AND @usr.id:(123 OR 456)"));
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRecoveryApi#listRUMRecoveryBatchRequests");
