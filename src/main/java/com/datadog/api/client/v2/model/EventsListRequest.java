@@ -122,7 +122,9 @@ public class EventsListRequest {
   }
 
   /**
-   * The sort parameters when querying events.
+   * The sort parameters when querying events. The default is <code>-timestamp</code> (newest
+   * first). With <code>timestamp</code>, results start at <code>filter.from</code>, so one page may
+   * not reach the end of the time range.
    *
    * @return sort
    */
