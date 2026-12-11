@@ -1143,12 +1143,6 @@ public class ApiClient {
           put("v2.updateAiGatewayRateLimit", false);
           put("v2.updateAiGatewayRoutingRule", false);
           put("v2.upsertAiGatewayPolicy", false);
-          put("v2.createChangeRequest", false);
-          put("v2.createChangeRequestBranch", false);
-          put("v2.deleteChangeRequestDecision", false);
-          put("v2.getChangeRequest", false);
-          put("v2.updateChangeRequest", false);
-          put("v2.updateChangeRequestDecision", false);
           put("v2.activateContentPack", false);
           put("v2.activateIntegration", false);
           put("v2.batchGetSecurityMonitoringDatasetDependencies", false);
