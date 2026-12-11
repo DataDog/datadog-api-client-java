@@ -1066,10 +1066,6 @@ public class ApiClient {
           put("v2.listFleetTracers", false);
           put("v2.triggerFleetSchedule", false);
           put("v2.updateFleetSchedule", false);
-          put("v2.deleteLLMObsCustomEvalConfig", false);
-          put("v2.getLLMObsCustomEvalConfig", false);
-          put("v2.listLLMObsCustomEvalConfigs", false);
-          put("v2.updateLLMObsCustomEvalConfig", false);
           put("v2.evaluateAIGuardRequest", false);
           put("v2.createAnnotation", false);
           put("v2.deleteAnnotation", false);
