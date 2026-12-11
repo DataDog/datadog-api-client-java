@@ -28,6 +28,7 @@ import java.util.Objects;
   ObservabilityPipelineConfig.JSON_PROPERTY_PROCESSOR_GROUPS,
   ObservabilityPipelineConfig.JSON_PROPERTY_PROCESSORS,
   ObservabilityPipelineConfig.JSON_PROPERTY_SOURCES,
+  ObservabilityPipelineConfig.JSON_PROPERTY_UI_METADATA,
   ObservabilityPipelineConfig.JSON_PROPERTY_USE_LEGACY_SEARCH_SYNTAX
 })
 @jakarta.annotation.Generated(
@@ -56,6 +57,9 @@ public class ObservabilityPipelineConfig {
 
   public static final String JSON_PROPERTY_SOURCES = "sources";
   private List<ObservabilityPipelineConfigSourceItem> sources = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_UI_METADATA = "ui_metadata";
+  private String uiMetadata;
 
   public static final String JSON_PROPERTY_USE_LEGACY_SEARCH_SYNTAX = "use_legacy_search_syntax";
   private Boolean useLegacySearchSyntax;
@@ -314,6 +318,30 @@ public class ObservabilityPipelineConfig {
     }
   }
 
+  public ObservabilityPipelineConfig uiMetadata(String uiMetadata) {
+    this.uiMetadata = uiMetadata;
+    return this;
+  }
+
+  /**
+   * Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not
+   * edit it manually. Preserve the exact value returned by the API when updating a pipeline. Omit
+   * it to remove the UI rendering hints. The decoded JSON object must not exceed 10,240 bytes.
+   * Invalid metadata is discarded without rejecting an otherwise valid pipeline.
+   *
+   * @return uiMetadata
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_UI_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getUiMetadata() {
+    return uiMetadata;
+  }
+
+  public void setUiMetadata(String uiMetadata) {
+    this.uiMetadata = uiMetadata;
+  }
+
   public ObservabilityPipelineConfig useLegacySearchSyntax(Boolean useLegacySearchSyntax) {
     this.useLegacySearchSyntax = useLegacySearchSyntax;
     return this;
@@ -405,6 +433,7 @@ public class ObservabilityPipelineConfig {
         && Objects.equals(this.processorGroups, observabilityPipelineConfig.processorGroups)
         && Objects.equals(this.processors, observabilityPipelineConfig.processors)
         && Objects.equals(this.sources, observabilityPipelineConfig.sources)
+        && Objects.equals(this.uiMetadata, observabilityPipelineConfig.uiMetadata)
         && Objects.equals(
             this.useLegacySearchSyntax, observabilityPipelineConfig.useLegacySearchSyntax)
         && Objects.equals(
@@ -421,6 +450,7 @@ public class ObservabilityPipelineConfig {
         processorGroups,
         processors,
         sources,
+        uiMetadata,
         useLegacySearchSyntax,
         additionalProperties);
   }
@@ -438,6 +468,7 @@ public class ObservabilityPipelineConfig {
     sb.append("    processorGroups: ").append(toIndentedString(processorGroups)).append("\n");
     sb.append("    processors: ").append(toIndentedString(processors)).append("\n");
     sb.append("    sources: ").append(toIndentedString(sources)).append("\n");
+    sb.append("    uiMetadata: ").append(toIndentedString(uiMetadata)).append("\n");
     sb.append("    useLegacySearchSyntax: ")
         .append(toIndentedString(useLegacySearchSyntax))
         .append("\n");
