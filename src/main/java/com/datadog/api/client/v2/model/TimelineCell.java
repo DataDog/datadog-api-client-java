@@ -83,7 +83,9 @@ public class TimelineCell {
   }
 
   /**
-   * The content payload of a timeline cell, varying by cell type.
+   * The content payload of a timeline cell, varying by cell type. Cell types without a typed
+   * payload do not match any of these schemas, so strictly typed clients receive their <code>
+   * cell_content</code> unparsed.
    *
    * @return cellContent
    */
@@ -144,8 +146,11 @@ public class TimelineCell {
   }
 
   /**
-   * The type of content in the timeline cell. Currently only <code>COMMENT</code> is supported in
-   * this endpoint.
+   * The type of the timeline event. <code>COMMENT</code> cells carry a comment message, <code>
+   * CASE_CREATED</code> the work item's initial fields, <code>CASE_LIFECYCLE</code> a status
+   * change, <code>ATTRIBUTE_UPDATE</code> and <code>CUSTOM_ATTRIBUTE_UPDATED</code> a field change.
+   * The other types have no typed content, so strictly typed clients receive their <code>
+   * cell_content</code> unparsed.
    *
    * @return type
    */
