@@ -18,7 +18,11 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Sort parameters when querying logs. */
+/**
+ * Sort parameters when querying logs. The default is <code>-timestamp</code> (newest first). With
+ * <code>timestamp</code>, results start at <code>filter.from</code>, so one page may not reach the
+ * end of the time range.
+ */
 @JsonSerialize(using = LogsSort.LogsSortSerializer.class)
 public class LogsSort extends ModelEnum<String> {
 
