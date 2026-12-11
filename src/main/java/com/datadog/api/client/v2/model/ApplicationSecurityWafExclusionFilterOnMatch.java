@@ -21,7 +21,9 @@ import java.util.Set;
 /**
  * The action taken when the exclusion filter matches. When set to <code>monitor</code>, security
  * traces are emitted but the requests are not blocked. By default, security traces are not emitted
- * and the requests are not blocked.
+ * and the requests are not blocked. A <code>monitor</code> exclusion filter can match only on
+ * <code>ip_list</code>: it cannot have <code>path_glob</code>, <code>parameters</code>, <code>
+ * rules_target</code>, <code>conditions</code>, or <code>inputs</code>.
  */
 @JsonSerialize(
     using =

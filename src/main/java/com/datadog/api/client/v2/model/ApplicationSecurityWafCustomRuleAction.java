@@ -8,6 +8,7 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -16,7 +17,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The definition of <code>ApplicationSecurityWafCustomRuleAction</code> object. */
+/**
+ * The action to take when the WAF custom rule blocks a request. Cannot be combined with <code>
+ * output</code>.
+ */
 @JsonPropertyOrder({
   ApplicationSecurityWafCustomRuleAction.JSON_PROPERTY_ACTION,
   ApplicationSecurityWafCustomRuleAction.JSON_PROPERTY_PARAMETERS
@@ -26,11 +30,20 @@ import java.util.Objects;
 public class ApplicationSecurityWafCustomRuleAction {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_ACTION = "action";
-  private ApplicationSecurityWafCustomRuleActionAction action =
-      ApplicationSecurityWafCustomRuleActionAction.BLOCK_REQUEST;
+  private ApplicationSecurityWafCustomRuleActionAction action;
 
   public static final String JSON_PROPERTY_PARAMETERS = "parameters";
   private ApplicationSecurityWafCustomRuleActionParameters parameters;
+
+  public ApplicationSecurityWafCustomRuleAction() {}
+
+  @JsonCreator
+  public ApplicationSecurityWafCustomRuleAction(
+      @JsonProperty(required = true, value = JSON_PROPERTY_ACTION)
+          ApplicationSecurityWafCustomRuleActionAction action) {
+    this.action = action;
+    this.unparsed |= !action.isValid();
+  }
 
   public ApplicationSecurityWafCustomRuleAction action(
       ApplicationSecurityWafCustomRuleActionAction action) {
@@ -40,13 +53,12 @@ public class ApplicationSecurityWafCustomRuleAction {
   }
 
   /**
-   * Override the default action to take when the WAF custom rule would block.
+   * The type of action to take when the WAF custom rule blocks a request.
    *
    * @return action
    */
-  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ACTION)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public ApplicationSecurityWafCustomRuleActionAction getAction() {
     return action;
   }
@@ -66,7 +78,8 @@ public class ApplicationSecurityWafCustomRuleAction {
   }
 
   /**
-   * The definition of <code>ApplicationSecurityWafCustomRuleActionParameters</code> object.
+   * The parameters of the action. Required when the action is <code>block_request</code> or <code>
+   * redirect_request</code>.
    *
    * @return parameters
    */

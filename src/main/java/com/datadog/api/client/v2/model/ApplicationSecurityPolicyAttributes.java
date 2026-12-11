@@ -44,7 +44,7 @@ public class ApplicationSecurityPolicyAttributes {
   private String name;
 
   public static final String JSON_PROPERTY_PROTECTION_PRESETS = "protectionPresets";
-  private List<String> protectionPresets = null;
+  private List<ApplicationSecurityPolicyProtectionPreset> protectionPresets = null;
 
   public static final String JSON_PROPERTY_RULES = "rules";
   private List<ApplicationSecurityPolicyRuleOverride> rules = null;
@@ -130,33 +130,36 @@ public class ApplicationSecurityPolicyAttributes {
     this.name = name;
   }
 
-  public ApplicationSecurityPolicyAttributes protectionPresets(List<String> protectionPresets) {
+  public ApplicationSecurityPolicyAttributes protectionPresets(
+      List<ApplicationSecurityPolicyProtectionPreset> protectionPresets) {
     this.protectionPresets = protectionPresets;
     return this;
   }
 
   public ApplicationSecurityPolicyAttributes addProtectionPresetsItem(
-      String protectionPresetsItem) {
+      ApplicationSecurityPolicyProtectionPreset protectionPresetsItem) {
     if (this.protectionPresets == null) {
       this.protectionPresets = new ArrayList<>();
     }
     this.protectionPresets.add(protectionPresetsItem);
+    this.unparsed |= !protectionPresetsItem.isValid();
     return this;
   }
 
   /**
-   * Presets enabled on this policy.
+   * Presets enabled on this policy. Unknown presets are ignored.
    *
    * @return protectionPresets
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_PROTECTION_PRESETS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<String> getProtectionPresets() {
+  public List<ApplicationSecurityPolicyProtectionPreset> getProtectionPresets() {
     return protectionPresets;
   }
 
-  public void setProtectionPresets(List<String> protectionPresets) {
+  public void setProtectionPresets(
+      List<ApplicationSecurityPolicyProtectionPreset> protectionPresets) {
     this.protectionPresets = protectionPresets;
   }
 
