@@ -113,9 +113,9 @@ public class MetricsApi {
   }
 
   /**
-   * Create a derived metric for the org. The metric name is supplied as the resource <code>id
-   * </code>, and the <code>definition</code> sets the formula and the queries the formula is
-   * computed from. Requires the <code>Manage Tags for Metrics</code> permission.
+   * Create a derived metric for the organization. The metric name is supplied as the resource
+   * <code>id</code>, and the <code>definition</code> sets the formula and the queries the formula
+   * is computed from. Requires the <code>Manage Tags for Metrics</code> permission.
    *
    * @param body (required)
    * @return ApiResponse&lt;DerivedMetricResponse&gt;
