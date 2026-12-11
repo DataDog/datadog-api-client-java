@@ -342,7 +342,9 @@ public class PowerpackApi {
   }
 
   /**
-   * Get a powerpack.
+   * Get a powerpack definition by ID. Dashboard powerpack widgets already include their <code>
+   * powerpack_id</code>, so you can fetch a referenced powerpack directly without listing all
+   * powerpacks.
    *
    * @param powerpackId ID of the powerpack. (required)
    * @return ApiResponse&lt;PowerpackResponse&gt;
@@ -590,7 +592,9 @@ public class PowerpackApi {
   }
 
   /**
-   * Get a list of all powerpacks.
+   * Get a paginated list of powerpacks in the organization. If you already have a <code>
+   * powerpack_id</code> from a dashboard widget, fetch it directly with the Get a powerpack
+   * endpoint.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;ListPowerpacksResponse&gt;
