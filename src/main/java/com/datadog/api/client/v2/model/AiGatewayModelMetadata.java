@@ -35,6 +35,7 @@ import java.util.Objects;
   AiGatewayModelMetadata.JSON_PROPERTY_REASONING,
   AiGatewayModelMetadata.JSON_PROPERTY_REFERENCE_PRICING,
   AiGatewayModelMetadata.JSON_PROPERTY_RELEASE_DATE,
+  AiGatewayModelMetadata.JSON_PROPERTY_RETIREMENT_DATE,
   AiGatewayModelMetadata.JSON_PROPERTY_SOURCE,
   AiGatewayModelMetadata.JSON_PROPERTY_STATUS
 })
@@ -83,6 +84,9 @@ public class AiGatewayModelMetadata {
 
   public static final String JSON_PROPERTY_RELEASE_DATE = "release_date";
   private String releaseDate;
+
+  public static final String JSON_PROPERTY_RETIREMENT_DATE = "retirement_date";
+  private String retirementDate;
 
   public static final String JSON_PROPERTY_SOURCE = "source";
   private AiGatewayModelMetadataSource source;
@@ -452,6 +456,28 @@ public class AiGatewayModelMetadata {
     this.releaseDate = releaseDate;
   }
 
+  public AiGatewayModelMetadata retirementDate(String retirementDate) {
+    this.retirementDate = retirementDate;
+    return this;
+  }
+
+  /**
+   * Day, in UTC, the serving provider says it stops serving the model. Present only when the
+   * provider's own API publishes one.
+   *
+   * @return retirementDate
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RETIREMENT_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRetirementDate() {
+    return retirementDate;
+  }
+
+  public void setRetirementDate(String retirementDate) {
+    this.retirementDate = retirementDate;
+  }
+
   public AiGatewayModelMetadata source(AiGatewayModelMetadataSource source) {
     this.source = source;
     this.unparsed |= source.unparsed;
@@ -571,6 +597,7 @@ public class AiGatewayModelMetadata {
         && Objects.equals(this.reasoning, aiGatewayModelMetadata.reasoning)
         && Objects.equals(this.referencePricing, aiGatewayModelMetadata.referencePricing)
         && Objects.equals(this.releaseDate, aiGatewayModelMetadata.releaseDate)
+        && Objects.equals(this.retirementDate, aiGatewayModelMetadata.retirementDate)
         && Objects.equals(this.source, aiGatewayModelMetadata.source)
         && Objects.equals(this.status, aiGatewayModelMetadata.status)
         && Objects.equals(this.additionalProperties, aiGatewayModelMetadata.additionalProperties);
@@ -593,6 +620,7 @@ public class AiGatewayModelMetadata {
         reasoning,
         referencePricing,
         releaseDate,
+        retirementDate,
         source,
         status,
         additionalProperties);
@@ -616,6 +644,7 @@ public class AiGatewayModelMetadata {
     sb.append("    reasoning: ").append(toIndentedString(reasoning)).append("\n");
     sb.append("    referencePricing: ").append(toIndentedString(referencePricing)).append("\n");
     sb.append("    releaseDate: ").append(toIndentedString(releaseDate)).append("\n");
+    sb.append("    retirementDate: ").append(toIndentedString(retirementDate)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ")
