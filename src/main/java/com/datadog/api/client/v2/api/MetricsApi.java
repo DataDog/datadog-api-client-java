@@ -3014,9 +3014,10 @@ public class MetricsApi {
    * Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval,
    * percentile and historical metrics settings, how the metric is ingested, and the product that
    * reports it. Results are returned in the order the metrics were requested. Metrics that don't
-   * exist are left out of <code>data</code>. The request doesn't fail, and no not-found entry is
-   * returned. To find missing metrics, compare the returned <code>id</code> values with the names
-   * you requested.
+   * exist are left out of <code>data</code>, and no not-found entry is returned. To find missing
+   * metrics, compare the returned <code>id</code> values with the names you requested. If the
+   * service can't check which of the requested metrics belong to your organization, the whole
+   * request fails with a server error instead of leaving metrics out; retry the request.
    *
    * @param filterMetricName Comma-separated list of metric names, at most 50 distinct names of up
    *     to 350 characters each, and at most 17,549 characters in total. Duplicate names are removed
@@ -3033,8 +3034,6 @@ public class MetricsApi {
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
-   *       <tr><td> 500 </td><td> Internal Server Error. A backend read failed; the response never omits fields instead. </td><td>  -  </td></tr>
-   *       <tr><td> 503 </td><td> Service Unavailable. The check of which requested metrics belong to your organization couldn&#39;t run. Retry the request. </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<MetricMetadataListResponse> listMetricMetadataWithHttpInfo(
