@@ -12,19 +12,26 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** Mutable attributes of an AI Gateway budget. */
+/** Mutable attributes of an AI Gateway budget. Only the attributes sent are changed. */
 @JsonPropertyOrder({
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_APPLY_TO_CURRENT_PERIOD,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_CAPACITY_MICROCENTS,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_ENABLED,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_ENFORCEMENT,
+  AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_EXPECTED_SCOPE_UPDATED_AT,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_NAME,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_REASON,
+  AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_SELECTOR,
+  AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_TAGS,
+  AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_TEAM_ID,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_TRACK_EXISTING,
+  AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_USER_ID,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_WARNING_THRESHOLD
 })
 @jakarta.annotation.Generated(
@@ -43,14 +50,29 @@ public class AiGatewayBudgetUpdateAttributes {
   public static final String JSON_PROPERTY_ENFORCEMENT = "enforcement";
   private AiGatewayBudgetEnforcement enforcement;
 
+  public static final String JSON_PROPERTY_EXPECTED_SCOPE_UPDATED_AT = "expected_scope_updated_at";
+  private String expectedScopeUpdatedAt;
+
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
 
   public static final String JSON_PROPERTY_REASON = "reason";
   private String reason;
 
+  public static final String JSON_PROPERTY_SELECTOR = "selector";
+  private List<AiGatewayBudgetSelectorEntry> selector = null;
+
+  public static final String JSON_PROPERTY_TAGS = "tags";
+  private Map<String, String> tags = null;
+
+  public static final String JSON_PROPERTY_TEAM_ID = "team_id";
+  private String teamId;
+
   public static final String JSON_PROPERTY_TRACK_EXISTING = "track_existing";
   private Boolean trackExisting = false;
+
+  public static final String JSON_PROPERTY_USER_ID = "user_id";
+  private String userId;
 
   public static final String JSON_PROPERTY_WARNING_THRESHOLD = "warning_threshold";
   private Double warningThreshold;
@@ -144,6 +166,32 @@ public class AiGatewayBudgetUpdateAttributes {
     this.enforcement = enforcement;
   }
 
+  public AiGatewayBudgetUpdateAttributes expectedScopeUpdatedAt(String expectedScopeUpdatedAt) {
+    this.expectedScopeUpdatedAt = expectedScopeUpdatedAt;
+    return this;
+  }
+
+  /**
+   * The <code>scope_updated_at</code> value the client last read, in RFC 3339 format, or an empty
+   * string if the scope has never changed. Omit to skip the check. The comparison uses millisecond
+   * precision, so a value that round-trips through a date type with millisecond precision still
+   * matches. When the update sends a scope attribute or sets <code>track_existing</code> to <code>
+   * true</code>, and the saved scope has changed since, the update returns 409. The check detects
+   * only scope changes whose timestamps differ at millisecond precision.
+   *
+   * @return expectedScopeUpdatedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EXPECTED_SCOPE_UPDATED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getExpectedScopeUpdatedAt() {
+    return expectedScopeUpdatedAt;
+  }
+
+  public void setExpectedScopeUpdatedAt(String expectedScopeUpdatedAt) {
+    this.expectedScopeUpdatedAt = expectedScopeUpdatedAt;
+  }
+
   public AiGatewayBudgetUpdateAttributes name(String name) {
     this.name = name;
     return this;
@@ -186,14 +234,123 @@ public class AiGatewayBudgetUpdateAttributes {
     this.reason = reason;
   }
 
+  public AiGatewayBudgetUpdateAttributes selector(List<AiGatewayBudgetSelectorEntry> selector) {
+    this.selector = selector;
+    if (selector != null) {
+      for (AiGatewayBudgetSelectorEntry item : selector) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public AiGatewayBudgetUpdateAttributes addSelectorItem(
+      AiGatewayBudgetSelectorEntry selectorItem) {
+    if (this.selector == null) {
+      this.selector = new ArrayList<>();
+    }
+    this.selector.add(selectorItem);
+    this.unparsed |= selectorItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Replaces the selector of a template budget. Applies only to budgets with a selector. Send the
+   * same dimensions with the same <code>per_value</code> flags as the saved selector; only the
+   * <code>values</code> of each entry can change. An entry with <code>per_value</code> set to
+   * <code>true</code> can switch between a list and any value (<code>values</code> omitted), and
+   * its list must keep at least two values. An entry with <code>per_value</code> set to <code>false
+   * </code> that lists values must keep a list. Omit to keep the current selector.
+   *
+   * @return selector
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SELECTOR)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<AiGatewayBudgetSelectorEntry> getSelector() {
+    return selector;
+  }
+
+  public void setSelector(List<AiGatewayBudgetSelectorEntry> selector) {
+    this.selector = selector;
+    if (selector != null) {
+      for (AiGatewayBudgetSelectorEntry item : selector) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
+  public AiGatewayBudgetUpdateAttributes tags(Map<String, String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AiGatewayBudgetUpdateAttributes putTagsItem(String key, String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new HashMap<>();
+    }
+    this.tags.put(key, tagsItem);
+    return this;
+  }
+
+  /**
+   * Replaces all scope tags of a budget without a selector. An empty object clears them. Omit to
+   * keep the current tags. Keys must be nonempty and at most 256 characters, and reserved metadata
+   * keys are rejected.
+   *
+   * @return tags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, String> getTags() {
+    return tags;
+  }
+
+  public void setTags(Map<String, String> tags) {
+    this.tags = tags;
+  }
+
+  public AiGatewayBudgetUpdateAttributes teamId(String teamId) {
+    this.teamId = teamId;
+    return this;
+  }
+
+  /**
+   * Replaces the Datadog Team scope with a Team UUID. An empty string clears it. Omit to keep the
+   * current Team scope. Applies only to budgets without a selector.
+   *
+   * @return teamId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TEAM_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTeamId() {
+    return teamId;
+  }
+
+  public void setTeamId(String teamId) {
+    this.teamId = teamId;
+  }
+
   public AiGatewayBudgetUpdateAttributes trackExisting(Boolean trackExisting) {
     this.trackExisting = trackExisting;
     return this;
   }
 
   /**
-   * Initialize current-period spend from historical priced LLM Observability spans. Defaults to
-   * false. Unsupported for template budgets; failures can be retried with an update.
+   * Recount current-period spend from historical priced LLM Observability spans. Each counter is
+   * adjusted by the difference between the spend that matches the budget's current scope this
+   * period and the spend already charged to the budget, and never goes below zero. Charges recorded
+   * after the recount starts are kept. After a scope change, the recount adds earlier spend that
+   * now matches and removes spend that no longer matches, down to zero when the new scope has none.
+   * For a template budget, each counter is recounted. Defaults to false. When false, spend already
+   * counted in the current period is kept. The response's <code>track_existing_status</code>
+   * reports whether the recount succeeded. To retry a failed recount, including one that followed a
+   * scope change, send an update with <code>track_existing</code> set to <code>true</code> and the
+   * <code>scope_updated_at</code> from the failed recount's response as <code>
+   * expected_scope_updated_at</code>, so the retry recounts the same scope. A 409 means the scope
+   * changed since; read the budget again before retrying.
    *
    * @return trackExisting
    */
@@ -206,6 +363,28 @@ public class AiGatewayBudgetUpdateAttributes {
 
   public void setTrackExisting(Boolean trackExisting) {
     this.trackExisting = trackExisting;
+  }
+
+  public AiGatewayBudgetUpdateAttributes userId(String userId) {
+    this.userId = userId;
+    return this;
+  }
+
+  /**
+   * Replaces the user scope with a user UUID. An empty string clears it. Omit to keep the current
+   * user scope. Applies only to budgets without a selector.
+   *
+   * @return userId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_USER_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getUserId() {
+    return userId;
+  }
+
+  public void setUserId(String userId) {
+    this.userId = userId;
   }
 
   public AiGatewayBudgetUpdateAttributes warningThreshold(Double warningThreshold) {
@@ -292,9 +471,15 @@ public class AiGatewayBudgetUpdateAttributes {
             this.capacityMicrocents, aiGatewayBudgetUpdateAttributes.capacityMicrocents)
         && Objects.equals(this.enabled, aiGatewayBudgetUpdateAttributes.enabled)
         && Objects.equals(this.enforcement, aiGatewayBudgetUpdateAttributes.enforcement)
+        && Objects.equals(
+            this.expectedScopeUpdatedAt, aiGatewayBudgetUpdateAttributes.expectedScopeUpdatedAt)
         && Objects.equals(this.name, aiGatewayBudgetUpdateAttributes.name)
         && Objects.equals(this.reason, aiGatewayBudgetUpdateAttributes.reason)
+        && Objects.equals(this.selector, aiGatewayBudgetUpdateAttributes.selector)
+        && Objects.equals(this.tags, aiGatewayBudgetUpdateAttributes.tags)
+        && Objects.equals(this.teamId, aiGatewayBudgetUpdateAttributes.teamId)
         && Objects.equals(this.trackExisting, aiGatewayBudgetUpdateAttributes.trackExisting)
+        && Objects.equals(this.userId, aiGatewayBudgetUpdateAttributes.userId)
         && Objects.equals(this.warningThreshold, aiGatewayBudgetUpdateAttributes.warningThreshold)
         && Objects.equals(
             this.additionalProperties, aiGatewayBudgetUpdateAttributes.additionalProperties);
@@ -307,9 +492,14 @@ public class AiGatewayBudgetUpdateAttributes {
         capacityMicrocents,
         enabled,
         enforcement,
+        expectedScopeUpdatedAt,
         name,
         reason,
+        selector,
+        tags,
+        teamId,
         trackExisting,
+        userId,
         warningThreshold,
         additionalProperties);
   }
@@ -324,9 +514,16 @@ public class AiGatewayBudgetUpdateAttributes {
     sb.append("    capacityMicrocents: ").append(toIndentedString(capacityMicrocents)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    enforcement: ").append(toIndentedString(enforcement)).append("\n");
+    sb.append("    expectedScopeUpdatedAt: ")
+        .append(toIndentedString(expectedScopeUpdatedAt))
+        .append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    selector: ").append(toIndentedString(selector)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    teamId: ").append(toIndentedString(teamId)).append("\n");
     sb.append("    trackExisting: ").append(toIndentedString(trackExisting)).append("\n");
+    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    warningThreshold: ").append(toIndentedString(warningThreshold)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

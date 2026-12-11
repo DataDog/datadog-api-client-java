@@ -59,7 +59,7 @@ public class AiGatewayBudgetUpdateData {
   }
 
   /**
-   * Mutable attributes of an AI Gateway budget.
+   * Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
    *
    * @return attributes
    */

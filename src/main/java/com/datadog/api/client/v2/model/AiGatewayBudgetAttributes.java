@@ -32,9 +32,11 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_ID,
   AiGatewayBudgetAttributes.JSON_PROPERTY_NAME,
   AiGatewayBudgetAttributes.JSON_PROPERTY_SCOPE_RESTRICTED,
+  AiGatewayBudgetAttributes.JSON_PROPERTY_SCOPE_UPDATED_AT,
   AiGatewayBudgetAttributes.JSON_PROPERTY_SELECTOR,
   AiGatewayBudgetAttributes.JSON_PROPERTY_TAGS,
   AiGatewayBudgetAttributes.JSON_PROPERTY_TEAM_ID,
+  AiGatewayBudgetAttributes.JSON_PROPERTY_TRACK_EXISTING_STATUS,
   AiGatewayBudgetAttributes.JSON_PROPERTY_UPDATED_AT,
   AiGatewayBudgetAttributes.JSON_PROPERTY_USER_ID,
   AiGatewayBudgetAttributes.JSON_PROPERTY_WARNING_THRESHOLD,
@@ -68,6 +70,9 @@ public class AiGatewayBudgetAttributes {
   public static final String JSON_PROPERTY_SCOPE_RESTRICTED = "scope_restricted";
   private Boolean scopeRestricted;
 
+  public static final String JSON_PROPERTY_SCOPE_UPDATED_AT = "scope_updated_at";
+  private JsonNullable<OffsetDateTime> scopeUpdatedAt = JsonNullable.<OffsetDateTime>undefined();
+
   public static final String JSON_PROPERTY_SELECTOR = "selector";
   private JsonNullable<List<AiGatewayBudgetSelectorEntry>> selector =
       JsonNullable.<List<AiGatewayBudgetSelectorEntry>>undefined();
@@ -77,6 +82,9 @@ public class AiGatewayBudgetAttributes {
 
   public static final String JSON_PROPERTY_TEAM_ID = "team_id";
   private UUID teamId;
+
+  public static final String JSON_PROPERTY_TRACK_EXISTING_STATUS = "track_existing_status";
+  private AiGatewayBudgetTrackExistingStatus trackExistingStatus;
 
   public static final String JSON_PROPERTY_UPDATED_AT = "updated_at";
   private OffsetDateTime updatedAt;
@@ -296,6 +304,41 @@ public class AiGatewayBudgetAttributes {
     this.scopeRestricted = scopeRestricted;
   }
 
+  public AiGatewayBudgetAttributes scopeUpdatedAt(OffsetDateTime scopeUpdatedAt) {
+    this.scopeUpdatedAt = JsonNullable.<OffsetDateTime>of(scopeUpdatedAt);
+    return this;
+  }
+
+  /**
+   * Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if
+   * the scope has not changed since the budget was created. Send it back as <code>
+   * expected_scope_updated_at</code>, or send an empty string when it is null; the comparison uses
+   * millisecond precision, so a value that round-trips through a date type with millisecond
+   * precision still matches.
+   *
+   * @return scopeUpdatedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public OffsetDateTime getScopeUpdatedAt() {
+    return scopeUpdatedAt.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_SCOPE_UPDATED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<OffsetDateTime> getScopeUpdatedAt_JsonNullable() {
+    return scopeUpdatedAt;
+  }
+
+  @JsonProperty(JSON_PROPERTY_SCOPE_UPDATED_AT)
+  public void setScopeUpdatedAt_JsonNullable(JsonNullable<OffsetDateTime> scopeUpdatedAt) {
+    this.scopeUpdatedAt = scopeUpdatedAt;
+  }
+
+  public void setScopeUpdatedAt(OffsetDateTime scopeUpdatedAt) {
+    this.scopeUpdatedAt = JsonNullable.<OffsetDateTime>of(scopeUpdatedAt);
+  }
+
   public AiGatewayBudgetAttributes selector(List<AiGatewayBudgetSelectorEntry> selector) {
     this.selector = JsonNullable.<List<AiGatewayBudgetSelectorEntry>>of(selector);
     return this;
@@ -384,6 +427,34 @@ public class AiGatewayBudgetAttributes {
 
   public void setTeamId(UUID teamId) {
     this.teamId = teamId;
+  }
+
+  public AiGatewayBudgetAttributes trackExistingStatus(
+      AiGatewayBudgetTrackExistingStatus trackExistingStatus) {
+    this.trackExistingStatus = trackExistingStatus;
+    this.unparsed |= !trackExistingStatus.isValid();
+    return this;
+  }
+
+  /**
+   * Result of the <code>track_existing</code> recount. Present on update responses only when the
+   * request sets <code>track_existing</code> to <code>true</code>. A failed recount leaves the
+   * other changes, including a scope change, saved. Retry it with another update.
+   *
+   * @return trackExistingStatus
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TRACK_EXISTING_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AiGatewayBudgetTrackExistingStatus getTrackExistingStatus() {
+    return trackExistingStatus;
+  }
+
+  public void setTrackExistingStatus(AiGatewayBudgetTrackExistingStatus trackExistingStatus) {
+    if (!trackExistingStatus.isValid()) {
+      this.unparsed = true;
+    }
+    this.trackExistingStatus = trackExistingStatus;
   }
 
   public AiGatewayBudgetAttributes updatedAt(OffsetDateTime updatedAt) {
@@ -535,9 +606,11 @@ public class AiGatewayBudgetAttributes {
         && Objects.equals(this.monitorId, aiGatewayBudgetAttributes.monitorId)
         && Objects.equals(this.name, aiGatewayBudgetAttributes.name)
         && Objects.equals(this.scopeRestricted, aiGatewayBudgetAttributes.scopeRestricted)
+        && Objects.equals(this.scopeUpdatedAt, aiGatewayBudgetAttributes.scopeUpdatedAt)
         && Objects.equals(this.selector, aiGatewayBudgetAttributes.selector)
         && Objects.equals(this.tags, aiGatewayBudgetAttributes.tags)
         && Objects.equals(this.teamId, aiGatewayBudgetAttributes.teamId)
+        && Objects.equals(this.trackExistingStatus, aiGatewayBudgetAttributes.trackExistingStatus)
         && Objects.equals(this.updatedAt, aiGatewayBudgetAttributes.updatedAt)
         && Objects.equals(this.userId, aiGatewayBudgetAttributes.userId)
         && Objects.equals(this.warningThreshold, aiGatewayBudgetAttributes.warningThreshold)
@@ -557,9 +630,11 @@ public class AiGatewayBudgetAttributes {
         monitorId,
         name,
         scopeRestricted,
+        scopeUpdatedAt,
         selector,
         tags,
         teamId,
+        trackExistingStatus,
         updatedAt,
         userId,
         warningThreshold,
@@ -579,9 +654,13 @@ public class AiGatewayBudgetAttributes {
     sb.append("    monitorId: ").append(toIndentedString(monitorId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    scopeRestricted: ").append(toIndentedString(scopeRestricted)).append("\n");
+    sb.append("    scopeUpdatedAt: ").append(toIndentedString(scopeUpdatedAt)).append("\n");
     sb.append("    selector: ").append(toIndentedString(selector)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    teamId: ").append(toIndentedString(teamId)).append("\n");
+    sb.append("    trackExistingStatus: ")
+        .append(toIndentedString(trackExistingStatus))
+        .append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    warningThreshold: ").append(toIndentedString(warningThreshold)).append("\n");
