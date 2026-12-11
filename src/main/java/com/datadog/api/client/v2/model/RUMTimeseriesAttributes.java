@@ -99,7 +99,7 @@ public class RUMTimeseriesAttributes {
   }
 
   /**
-   * Stored timeseries schema (<code>object-v2</code>).
+   * Timeseries schema.
    *
    * @return schema
    */

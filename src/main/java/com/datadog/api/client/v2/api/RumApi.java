@@ -224,7 +224,7 @@ public class RumApi {
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
@@ -253,7 +253,7 @@ public class RumApi {
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
@@ -277,16 +277,17 @@ public class RumApi {
   }
 
   /**
-   * Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM
-   * application, session, and timeseries name. The count is the number of included timestamps.
-   * Empty columns have null aggregation values. Invalid stored events and batches with incompatible
-   * value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps
-   * are retained. Permission checks may return legacy string errors in the <code>errors</code>
-   * array.
+   * Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal
+   * from one RUM application and session within an inclusive time window.
+   *
+   * <p>The count is the number of included timestamps. Empty columns have null aggregation values.
+   * Invalid stored events and batches with incompatible value columns are skipped. If no valid
+   * events match, the result is empty. Duplicate timestamps are retained. Permission checks may
+   * return legacy string errors in the <code>errors</code> array.
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
@@ -392,7 +393,7 @@ public class RumApi {
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
@@ -3207,7 +3208,7 @@ public class RumApi {
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
@@ -3228,7 +3229,7 @@ public class RumApi {
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
@@ -3244,16 +3245,18 @@ public class RumApi {
   }
 
   /**
-   * Return <code>object-v2</code> samples in an inclusive time window for one RUM application,
-   * session, and timeseries name. The value columns are aligned with timestamps returned as decimal
-   * strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches
-   * with incompatible value columns are skipped. If no valid events match, the result is empty.
-   * Duplicate timestamps are retained. Permission checks may return legacy string errors in the
-   * <code>errors</code> array.
+   * Return samples for the requested RUM Performance Timeseries signal from one RUM application and
+   * session within an inclusive time window.
+   *
+   * <p>The value columns are aligned with timestamps returned as decimal strings in Unix
+   * nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible
+   * value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps
+   * are retained. Permission checks may return legacy string errors in the <code>errors</code>
+   * array.
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
@@ -3343,7 +3346,7 @@ public class RumApi {
    *
    * @param sessionId Identifier of the RUM session. (required)
    * @param applicationId Identifier of the RUM application. (required)
-   * @param timeseriesName Name of the <code>object-v2</code> timeseries to query. (required)
+   * @param timeseriesName Performance signal to query. (required)
    * @param from Inclusive window start in Unix milliseconds. (required)
    * @param to Inclusive window end in Unix milliseconds. Must be greater than or equal to <code>
    *     from</code>. (required)
