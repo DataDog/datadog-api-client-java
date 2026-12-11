@@ -55,7 +55,7 @@ public class AWSAssumeRoleUpdate {
   }
 
   /**
-   * AWS account the connection is created for
+   * AWS account the connection is created for.
    *
    * @return accountId
    */
@@ -76,7 +76,7 @@ public class AWSAssumeRoleUpdate {
   }
 
   /**
-   * The <code>AWSAssumeRoleUpdate</code> <code>generate_new_external_id</code>.
+   * Pass true if the <code>external_id</code> should be regenerated.
    *
    * @return generateNewExternalId
    */
@@ -97,7 +97,7 @@ public class AWSAssumeRoleUpdate {
   }
 
   /**
-   * Role to assume
+   * Role to assume.
    *
    * @return role
    */
