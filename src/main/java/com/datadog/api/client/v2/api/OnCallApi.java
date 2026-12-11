@@ -22,6 +22,8 @@ import com.datadog.api.client.v2.model.OnCallPageData;
 import com.datadog.api.client.v2.model.OnCallPageResponse;
 import com.datadog.api.client.v2.model.OnCallPagesResponse;
 import com.datadog.api.client.v2.model.OnCallPagesSort;
+import com.datadog.api.client.v2.model.OnCallTeamResponse;
+import com.datadog.api.client.v2.model.OnCallTeamsResponse;
 import com.datadog.api.client.v2.model.OverrideCreateResponse;
 import com.datadog.api.client.v2.model.OverrideData;
 import com.datadog.api.client.v2.model.Overrides;
@@ -2497,6 +2499,144 @@ public class OnCallApi {
         new GenericType<Schedule>() {});
   }
 
+  /**
+   * Get On-Call team.
+   *
+   * <p>See {@link #getOnCallTeamWithHttpInfo}.
+   *
+   * @param teamId The team ID (required)
+   * @return OnCallTeamResponse
+   * @throws ApiException if fails to make API call
+   */
+  public OnCallTeamResponse getOnCallTeam(String teamId) throws ApiException {
+    return getOnCallTeamWithHttpInfo(teamId).getData();
+  }
+
+  /**
+   * Get On-Call team.
+   *
+   * <p>See {@link #getOnCallTeamWithHttpInfoAsync}.
+   *
+   * @param teamId The team ID (required)
+   * @return CompletableFuture&lt;OnCallTeamResponse&gt;
+   */
+  public CompletableFuture<OnCallTeamResponse> getOnCallTeamAsync(String teamId) {
+    return getOnCallTeamWithHttpInfoAsync(teamId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a team that has On-Call configured. Returns <code>404</code> if the team doesn't exist or
+   * doesn't have On-Call configured.
+   *
+   * @param teamId The team ID (required)
+   * @return ApiResponse&lt;OnCallTeamResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<OnCallTeamResponse> getOnCallTeamWithHttpInfo(String teamId)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'teamId' is set
+    if (teamId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'teamId' when calling getOnCallTeam");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/teams/{team_id}"
+            .replaceAll("\\{" + "team_id" + "\\}", apiClient.escapeString(teamId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.getOnCallTeam",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OnCallTeamResponse>() {});
+  }
+
+  /**
+   * Get On-Call team.
+   *
+   * <p>See {@link #getOnCallTeamWithHttpInfo}.
+   *
+   * @param teamId The team ID (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;OnCallTeamResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<OnCallTeamResponse>> getOnCallTeamWithHttpInfoAsync(
+      String teamId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'teamId' is set
+    if (teamId == null) {
+      CompletableFuture<ApiResponse<OnCallTeamResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'teamId' when calling getOnCallTeam"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/teams/{team_id}"
+            .replaceAll("\\{" + "team_id" + "\\}", apiClient.escapeString(teamId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.getOnCallTeam",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<OnCallTeamResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OnCallTeamResponse>() {});
+  }
+
   /** Manage optional parameters to getOnCallTeamRoutingRules. */
   public static class GetOnCallTeamRoutingRulesOptionalParameters {
     private String include;
@@ -4707,6 +4847,116 @@ public class OnCallApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<Schedules>() {});
+  }
+
+  /**
+   * List On-Call teams.
+   *
+   * <p>See {@link #listOnCallTeamsWithHttpInfo}.
+   *
+   * @return OnCallTeamsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public OnCallTeamsResponse listOnCallTeams() throws ApiException {
+    return listOnCallTeamsWithHttpInfo().getData();
+  }
+
+  /**
+   * List On-Call teams.
+   *
+   * <p>See {@link #listOnCallTeamsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;OnCallTeamsResponse&gt;
+   */
+  public CompletableFuture<OnCallTeamsResponse> listOnCallTeamsAsync() {
+    return listOnCallTeamsWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List all teams in the organization that have On-Call configured.
+   *
+   * @return ApiResponse&lt;OnCallTeamsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<OnCallTeamsResponse> listOnCallTeamsWithHttpInfo() throws ApiException {
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/teams";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.listOnCallTeams",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OnCallTeamsResponse>() {});
+  }
+
+  /**
+   * List On-Call teams.
+   *
+   * <p>See {@link #listOnCallTeamsWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;OnCallTeamsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<OnCallTeamsResponse>> listOnCallTeamsWithHttpInfoAsync() {
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/teams";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.listOnCallTeams",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<OnCallTeamsResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<OnCallTeamsResponse>() {});
   }
 
   /** Manage optional parameters to listScheduleOverrides. */
