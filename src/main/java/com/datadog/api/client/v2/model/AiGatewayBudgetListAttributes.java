@@ -35,6 +35,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayBudgetListAttributes.JSON_PROPERTY_NAME,
   AiGatewayBudgetListAttributes.JSON_PROPERTY_REPORTING_SUMMARY,
   AiGatewayBudgetListAttributes.JSON_PROPERTY_SCOPE_RESTRICTED,
+  AiGatewayBudgetListAttributes.JSON_PROPERTY_SCOPE_UPDATED_AT,
   AiGatewayBudgetListAttributes.JSON_PROPERTY_SELECTOR,
   AiGatewayBudgetListAttributes.JSON_PROPERTY_TAGS,
   AiGatewayBudgetListAttributes.JSON_PROPERTY_TEAM_ID,
@@ -82,6 +83,9 @@ public class AiGatewayBudgetListAttributes {
 
   public static final String JSON_PROPERTY_SCOPE_RESTRICTED = "scope_restricted";
   private Boolean scopeRestricted;
+
+  public static final String JSON_PROPERTY_SCOPE_UPDATED_AT = "scope_updated_at";
+  private JsonNullable<OffsetDateTime> scopeUpdatedAt = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_SELECTOR = "selector";
   private JsonNullable<List<AiGatewayBudgetSelectorEntry>> selector =
@@ -396,6 +400,41 @@ public class AiGatewayBudgetListAttributes {
     this.scopeRestricted = scopeRestricted;
   }
 
+  public AiGatewayBudgetListAttributes scopeUpdatedAt(OffsetDateTime scopeUpdatedAt) {
+    this.scopeUpdatedAt = JsonNullable.<OffsetDateTime>of(scopeUpdatedAt);
+    return this;
+  }
+
+  /**
+   * Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if
+   * the scope has not changed since the budget was created. Send it back as <code>
+   * expected_scope_updated_at</code>, or send an empty string when it is null; the comparison uses
+   * millisecond precision, so a value that round-trips through a date type with millisecond
+   * precision still matches.
+   *
+   * @return scopeUpdatedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public OffsetDateTime getScopeUpdatedAt() {
+    return scopeUpdatedAt.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_SCOPE_UPDATED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<OffsetDateTime> getScopeUpdatedAt_JsonNullable() {
+    return scopeUpdatedAt;
+  }
+
+  @JsonProperty(JSON_PROPERTY_SCOPE_UPDATED_AT)
+  public void setScopeUpdatedAt_JsonNullable(JsonNullable<OffsetDateTime> scopeUpdatedAt) {
+    this.scopeUpdatedAt = scopeUpdatedAt;
+  }
+
+  public void setScopeUpdatedAt(OffsetDateTime scopeUpdatedAt) {
+    this.scopeUpdatedAt = JsonNullable.<OffsetDateTime>of(scopeUpdatedAt);
+  }
+
   public AiGatewayBudgetListAttributes selector(List<AiGatewayBudgetSelectorEntry> selector) {
     this.selector = JsonNullable.<List<AiGatewayBudgetSelectorEntry>>of(selector);
     return this;
@@ -681,6 +720,7 @@ public class AiGatewayBudgetListAttributes {
         && Objects.equals(this.name, aiGatewayBudgetListAttributes.name)
         && Objects.equals(this.reportingSummary, aiGatewayBudgetListAttributes.reportingSummary)
         && Objects.equals(this.scopeRestricted, aiGatewayBudgetListAttributes.scopeRestricted)
+        && Objects.equals(this.scopeUpdatedAt, aiGatewayBudgetListAttributes.scopeUpdatedAt)
         && Objects.equals(this.selector, aiGatewayBudgetListAttributes.selector)
         && Objects.equals(this.tags, aiGatewayBudgetListAttributes.tags)
         && Objects.equals(this.teamId, aiGatewayBudgetListAttributes.teamId)
@@ -708,6 +748,7 @@ public class AiGatewayBudgetListAttributes {
         name,
         reportingSummary,
         scopeRestricted,
+        scopeUpdatedAt,
         selector,
         tags,
         teamId,
@@ -739,6 +780,7 @@ public class AiGatewayBudgetListAttributes {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    reportingSummary: ").append(toIndentedString(reportingSummary)).append("\n");
     sb.append("    scopeRestricted: ").append(toIndentedString(scopeRestricted)).append("\n");
+    sb.append("    scopeUpdatedAt: ").append(toIndentedString(scopeUpdatedAt)).append("\n");
     sb.append("    selector: ").append(toIndentedString(selector)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    teamId: ").append(toIndentedString(teamId)).append("\n");

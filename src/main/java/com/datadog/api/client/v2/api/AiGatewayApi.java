@@ -8808,8 +8808,28 @@ public class AiGatewayApi {
   }
 
   /**
-   * Update a budget's mutable definition. Capacity changes apply to future accounting periods
-   * unless <code>apply_to_current_period</code> is true.
+   * Update a budget's mutable definition. Only the attributes sent are changed. Capacity changes
+   * apply to future accounting periods unless <code>apply_to_current_period</code> is true.
+   *
+   * <p>You can change the budget's scope (the requests it covers): <code>user_id</code>, <code>
+   * team_id</code>, and <code>tags</code> on a budget without a selector, or the <code>values
+   * </code> of each <code>selector</code> entry on a template budget. New requests match the new
+   * scope shortly after the update. Spend already counted in the current period is kept unless
+   * <code>track_existing</code> is true, which recounts the period with the new scope. If the scope
+   * change is saved but its recount fails (<code>track_existing_status</code> is <code>failed
+   * </code>), finish it with an update that sets <code>track_existing</code> to <code>true</code>
+   * and passes the <code>scope_updated_at</code> from that response as <code>
+   * expected_scope_updated_at</code>, so the retry recounts the same scope. The window policy and a
+   * template budget's dimensions and <code>per_value</code> splits cannot change. To change them,
+   * create a new budget.
+   *
+   * <p>Returns 400 when a scope attribute does not apply to the budget or a selector change alters
+   * its dimensions or <code>per_value</code> flags or breaks the list rules described on <code>
+   * selector</code>. If the request sends a scope attribute, returns 403 when the current or new
+   * scope names a provider or model you cannot view. Returns 409 when the new scope duplicates
+   * another budget or the scope changed concurrently, including when <code>
+   * expected_scope_updated_at</code> no longer matches. That check detects only scope changes whose
+   * timestamps differ at millisecond precision.
    *
    * @param id Budget UUID. (required)
    * @param body (required)
@@ -8821,7 +8841,9 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */

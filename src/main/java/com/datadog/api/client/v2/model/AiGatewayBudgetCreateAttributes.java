@@ -253,8 +253,9 @@ public class AiGatewayBudgetCreateAttributes {
   }
 
   /**
-   * Initialize current-period spend from historical priced LLM Observability spans. Defaults to
-   * false. Unsupported for template budgets; failures can be retried with an update.
+   * Initialize current-period spend from historical priced LLM Observability spans. For a template
+   * budget, each per-value counter is initialized from its own historical spend. Defaults to false.
+   * Failures can be retried with an update.
    *
    * @return trackExisting
    */
