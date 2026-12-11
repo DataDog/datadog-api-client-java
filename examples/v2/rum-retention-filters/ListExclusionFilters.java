@@ -3,7 +3,7 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.RumRetentionFiltersApi;
-import com.datadog.api.client.v2.model.RumExclusionFiltersResponse;
+import com.datadog.api.client.v2.model.RUMExclusionFiltersResponse;
 import java.util.UUID;
 
 public class Example {
@@ -21,7 +21,7 @@ public class Example {
     }
 
     try {
-      RumExclusionFiltersResponse result =
+      RUMExclusionFiltersResponse result =
           apiInstance.listExclusionFilters(RUM_APPLICATION_DATA_ID);
       System.out.println(result);
     } catch (ApiException e) {

@@ -3,11 +3,11 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.RumRetentionFiltersApi;
-import com.datadog.api.client.v2.model.RumExclusionFilterResponse;
-import com.datadog.api.client.v2.model.RumExclusionFilterType;
-import com.datadog.api.client.v2.model.RumExclusionFilterUpdateAttributes;
-import com.datadog.api.client.v2.model.RumExclusionFilterUpdateData;
-import com.datadog.api.client.v2.model.RumExclusionFilterUpdateRequest;
+import com.datadog.api.client.v2.model.RUMExclusionFilterResponse;
+import com.datadog.api.client.v2.model.RUMExclusionFilterType;
+import com.datadog.api.client.v2.model.RUMExclusionFilterUpdateAttributes;
+import com.datadog.api.client.v2.model.RUMExclusionFilterUpdateData;
+import com.datadog.api.client.v2.model.RUMExclusionFilterUpdateRequest;
 import java.util.UUID;
 
 public class Example {
@@ -19,19 +19,19 @@ public class Example {
     // there is a valid "rum_exclusion_filter" in the system
     String RUM_EXCLUSION_FILTER_DATA_ID = System.getenv("RUM_EXCLUSION_FILTER_DATA_ID");
 
-    RumExclusionFilterUpdateRequest body =
-        new RumExclusionFilterUpdateRequest()
+    RUMExclusionFilterUpdateRequest body =
+        new RUMExclusionFilterUpdateRequest()
             .data(
-                new RumExclusionFilterUpdateData()
+                new RUMExclusionFilterUpdateData()
                     .id(RUM_EXCLUSION_FILTER_DATA_ID)
-                    .type(RumExclusionFilterType.EXCLUSION_FILTERS)
+                    .type(RUMExclusionFilterType.EXCLUSION_FILTERS)
                     .attributes(
-                        new RumExclusionFilterUpdateAttributes()
+                        new RUMExclusionFilterUpdateAttributes()
                             .enabled(false)
-                            .name("Example-Rum-Retention-Filter-updated")));
+                            .name("Example-RUM-Retention-Filter-updated")));
 
     try {
-      RumExclusionFilterResponse result =
+      RUMExclusionFilterResponse result =
           apiInstance.updateExclusionFilter(
               UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"),
               RUM_EXCLUSION_FILTER_DATA_ID,
