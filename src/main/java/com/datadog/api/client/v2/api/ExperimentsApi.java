@@ -518,7 +518,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The experiment was canceled and unlinked from its feature flag allocations. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed experiment ID, malformed request body, or a missing/blank reason. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, or lacks contribute permission on the feature flag owning its allocation. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, lacks contribute permission on the feature flag owning its allocation, or lacks Contributor or Editor access to an environment of the experiment&#39;s allocations. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No experiment with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The experiment cannot be canceled in its current state. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -683,7 +683,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The experiment was concluded and the winning variant was rolled out to its linked feature flag allocation. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed experiment ID, malformed request body, or a missing decision_variant_key. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, or lacks contribute permission on the feature flag owning its allocation. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, lacks contribute permission on the feature flag owning its allocation, or lacks Contributor or Editor access to an environment of the experiment&#39;s allocations. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No experiment with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The experiment is not running or ready for a decision, its linked feature flag environment requires an approval for the rollout this would perform, or that flag has a pending suggestion for its allocations. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -852,7 +852,7 @@ public class ExperimentsApi {
    *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Invalid request body: a missing name, a malformed or unknown attribute, a read-only attribute, invalid variants or prior, or a referenced flag, variant, environment, metric, subject type, exposure SQL model, or schedule that doesn&#39;t exist for the organization. May return several errors. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the request sets &#x60;datadog_flag_configuration&#x60; or &#x60;variants&#x60; without feature flag and environment read permissions or edit access to the flag and environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the request sets &#x60;datadog_flag_configuration&#x60; or &#x60;variants&#x60; without feature flag and environment read permissions or Contributor or Editor access to the flag and environment. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The request conflicts with the flag&#39;s current state; for example, a pending change request touches its targeting rules. </td><td>  -  </td></tr>
    *       <tr><td> 415 </td><td> Request body sent with a media type other than application/json or application/vnd.api+json. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -1024,7 +1024,7 @@ public class ExperimentsApi {
    *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Invalid request body: missing required field, malformed variants or decision_metrics, or an unresolvable analysis configuration. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, or lacks Contributor or Editor access to the requested environment. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> The supplied protocol_id does not identify a protocol in this organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The requested configuration is incompatible with the experiment (code: unsupported_configuration). </td><td>  -  </td></tr>
    *       <tr><td> 415 </td><td> Request body sent with a media type other than application/json or application/vnd.api+json. </td><td>  -  </td></tr>
@@ -2360,7 +2360,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The bandit was deleted. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed bandit ID (not a valid UUID). </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks edit access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks Contributor or Editor access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No bandit with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The bandit&#39;s rule is live on a flag environment that requires approvals, a pending change request touches the flag&#39;s targeting rules, the flag is archived, or the bandit moved to another flag during the delete. Nothing was deleted. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -2514,7 +2514,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The experiment was deleted. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed experiment ID (not a valid UUID). </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, or lacks contribute permission on a feature flag owning one of its allocations. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, lacks contribute permission on a feature flag owning one of its allocations, or lacks Contributor or Editor access to an environment of the experiment&#39;s allocations. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No experiment with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The experiment has a published allocation on an archived flag, must be retained for selective holdout analysis, or its linked allocations changed during authorization. Nothing was deleted. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -8741,7 +8741,7 @@ public class ExperimentsApi {
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed bandit ID, or an invalid request body: a malformed, unknown, read-only, or wrongly &#x60;null&#x60; attribute, invalid variants or prior, &#x60;data.id&#x60; not matching the path, or a referenced record that doesn&#39;t exist for the organization. May return several errors. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the request changes &#x60;datadog_flag_configuration&#x60; or &#x60;variants&#x60; without feature flag and environment read permissions or edit access to the flag and environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, the request includes &#x60;datadog_flag_configuration&#x60; or &#x60;variants&#x60; without feature flag and environment read permissions, or the caller lacks Contributor or Editor access to an environment of the bandit&#39;s allocation or to the environment the request moves it to. A request that writes any attribute, including only &#x60;name&#x60; or &#x60;tags&#x60;, also needs Contributor or Editor access to the bandit&#39;s flag, if it has one, and to a flag the request attaches or moves it to. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No bandit with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The bandit&#39;s status doesn&#39;t let a requested attribute change (one error per attribute), the bandit moved to another flag during the edit, or a pending change request touches the flag&#39;s targeting rules. </td><td>  -  </td></tr>
    *       <tr><td> 415 </td><td> Request body sent with a media type other than application/json or application/vnd.api+json. </td><td>  -  </td></tr>
@@ -8988,7 +8988,7 @@ public class ExperimentsApi {
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Invalid request: malformed field, a read-only attribute was sent, a referenced ID doesn&#39;t exist, an allocation change is not supported after start, or the resulting analysis configuration is invalid. May return multiple errors. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, or lacks feature-flag and environment read permissions for a Datadog-backed configuration. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, lacks feature-flag and environment read permissions for a Datadog-backed configuration, or lacks Contributor or Editor access to the requested environment or to an environment of the experiment&#39;s allocations. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No experiment with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The requested configuration is incompatible with the experiment, or a feature flag change requires explicit reset consent and a complete target configuration (codes: unsupported_configuration, feature_flag_change_requires_reset, or feature_flag_change_requires_complete_configuration). </td><td>  -  </td></tr>
    *       <tr><td> 415 </td><td> Request body sent with a media type other than application/json or application/vnd.api+json. </td><td>  -  </td></tr>
@@ -9495,7 +9495,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The bandit is paused. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed bandit ID (not a valid UUID). </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks edit access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks Contributor or Editor access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No bandit with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The bandit isn&#39;t running, or another change to it happened at the same time. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -9859,7 +9859,7 @@ public class ExperimentsApi {
    *       <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed bandit ID (not a valid UUID), or &#x60;full_refresh&#x60; is not a valid boolean. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks edit access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks Contributor or Editor access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No bandit with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The bandit isn&#39;t running, or a refresh of it is already running. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -10683,7 +10683,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The bandit is running. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed bandit ID (not a valid UUID). </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks edit access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks Contributor or Editor access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No bandit with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The bandit isn&#39;t paused, or another change to it happened at the same time. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -10987,7 +10987,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The bandit is running. Get the bandit to read its status and active policy. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed bandit ID (not a valid UUID). </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits or bandit starts are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks edit access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits or bandit starts are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks Contributor or Editor access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No bandit with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The bandit is paused or has ended, its setup is incomplete, or an approval or a pending change request blocks the start. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -11200,7 +11200,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The experiment was started. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed experiment ID, a request body carrying attributes this endpoint does not accept, or an experiment managed by a specialized workflow that cannot use this start endpoint. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, or lacks contribute permission on the feature flag owning its allocation. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_experiments_write permission, lacks permission to edit this experiment, lacks contribute permission on the feature flag owning its allocation, or lacks Contributor or Editor access to an environment of the experiment&#39;s allocations. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No experiment with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The experiment cannot be started from its current state, its stored setup is incomplete (missing subject type, primary metric, variants, assignment source, or run window), its linked feature flag environment requires an approval, or that flag has a pending suggestion for a property this would change (environment status, override variant, rollout, or allocations). </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -11348,7 +11348,7 @@ public class ExperimentsApi {
    *       <tr><td> 204 </td><td> The bandit is stopped and serves the chosen variant. </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Malformed bandit ID, a malformed request body, a missing &#x60;served_variant_key&#x60;, or a &#x60;served_variant_key&#x60; that isn&#39;t a variant of the bandit&#39;s flag. </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Missing or invalid authentication (dd-api-key + dd-application-key headers, or a valid user session). </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks edit access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Bandits are not enabled for the organization, the caller lacks the product_analytics_experiments_write permission, or the caller lacks Contributor or Editor access to the bandit&#39;s flag or environment. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> No bandit with this ID exists for the organization. </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> The bandit isn&#39;t running or paused, its flag environment requires an approval, or a pending change request touches the flag&#39;s targeting rules. Retrying alone does not resolve an approval requirement. </td><td>  -  </td></tr>
    *       <tr><td> 415 </td><td> Request body sent with a media type other than application/json or application/vnd.api+json. </td><td>  -  </td></tr>
