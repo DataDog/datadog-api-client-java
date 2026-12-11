@@ -7941,7 +7941,9 @@ public class CaseManagementApi {
   }
 
   /**
-   * Update work item attributes
+   * Replace the attributes of a work item. Keys that are not in the request are removed. To change
+   * one key, get the current <code>attributes</code> with the "Get the details of a work item"
+   * endpoint and send the full map.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item attributes update payload (required)
@@ -8650,7 +8652,9 @@ public class CaseManagementApi {
   }
 
   /**
-   * Update work item description
+   * Replace the description of a work item. To add text, get the current description with the "Get
+   * the details of a work item" endpoint and send the old and new text together. To post running
+   * updates, use the "Add a comment to a work item" endpoint.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item description update payload (required)
