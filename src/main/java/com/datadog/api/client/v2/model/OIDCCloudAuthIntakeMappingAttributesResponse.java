@@ -22,6 +22,7 @@ import java.util.UUID;
 
 /** Stored Custom OIDC intake mapping attributes. */
 @JsonPropertyOrder({
+  OIDCCloudAuthIntakeMappingAttributesResponse.JSON_PROPERTY_CAPABILITIES,
   OIDCCloudAuthIntakeMappingAttributesResponse.JSON_PROPERTY_CLAIM_MATCHERS,
   OIDCCloudAuthIntakeMappingAttributesResponse.JSON_PROPERTY_CREATED_AT,
   OIDCCloudAuthIntakeMappingAttributesResponse.JSON_PROPERTY_CREATED_BY,
@@ -34,6 +35,9 @@ import java.util.UUID;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class OIDCCloudAuthIntakeMappingAttributesResponse {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CAPABILITIES = "capabilities";
+  private List<String> capabilities = null;
+
   public static final String JSON_PROPERTY_CLAIM_MATCHERS = "claim_matchers";
   private List<OIDCCloudAuthClaimMatcher> claimMatchers = null;
 
@@ -54,6 +58,39 @@ public class OIDCCloudAuthIntakeMappingAttributesResponse {
 
   public static final String JSON_PROPERTY_UPDATED_BY = "updated_by";
   private UUID updatedBy;
+
+  public OIDCCloudAuthIntakeMappingAttributesResponse capabilities(List<String> capabilities) {
+    this.capabilities = capabilities;
+    return this;
+  }
+
+  public OIDCCloudAuthIntakeMappingAttributesResponse addCapabilitiesItem(String capabilitiesItem) {
+    if (this.capabilities == null) {
+      this.capabilities = new ArrayList<>();
+    }
+    this.capabilities.add(capabilitiesItem);
+    return this;
+  }
+
+  /**
+   * Workload capabilities enabled on the intake mapping. The only supported value is <code>
+   * par_enrollment</code>, which allows Private Action Runner enrollment through this mapping.
+   * Adding or removing it requires the <code>on_prem_runner_write</code> permission in addition to
+   * the permission to edit the mapping. If you omit this field when you create a mapping, no
+   * capabilities are enabled. The API rejects unknown and duplicate values.
+   *
+   * @return capabilities
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CAPABILITIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getCapabilities() {
+    return capabilities;
+  }
+
+  public void setCapabilities(List<String> capabilities) {
+    this.capabilities = capabilities;
+  }
 
   public OIDCCloudAuthIntakeMappingAttributesResponse claimMatchers(
       List<OIDCCloudAuthClaimMatcher> claimMatchers) {
@@ -248,6 +285,8 @@ public class OIDCCloudAuthIntakeMappingAttributesResponse {
     OIDCCloudAuthIntakeMappingAttributesResponse oidcCloudAuthIntakeMappingAttributesResponse =
         (OIDCCloudAuthIntakeMappingAttributesResponse) o;
     return Objects.equals(
+            this.capabilities, oidcCloudAuthIntakeMappingAttributesResponse.capabilities)
+        && Objects.equals(
             this.claimMatchers, oidcCloudAuthIntakeMappingAttributesResponse.claimMatchers)
         && Objects.equals(this.createdAt, oidcCloudAuthIntakeMappingAttributesResponse.createdAt)
         && Objects.equals(this.createdBy, oidcCloudAuthIntakeMappingAttributesResponse.createdBy)
@@ -264,6 +303,7 @@ public class OIDCCloudAuthIntakeMappingAttributesResponse {
   @Override
   public int hashCode() {
     return Objects.hash(
+        capabilities,
         claimMatchers,
         createdAt,
         createdBy,
@@ -278,6 +318,7 @@ public class OIDCCloudAuthIntakeMappingAttributesResponse {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OIDCCloudAuthIntakeMappingAttributesResponse {\n");
+    sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
     sb.append("    claimMatchers: ").append(toIndentedString(claimMatchers)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    createdBy: ").append(toIndentedString(createdBy)).append("\n");
