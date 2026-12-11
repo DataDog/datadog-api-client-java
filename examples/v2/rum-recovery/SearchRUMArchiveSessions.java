@@ -17,16 +17,13 @@ public class Example {
         new RumArchiveSessionsSearchRequest()
             .data(
                 new RumArchiveSessionsSearchData()
+                    .type("rum_archive_sessions_request")
                     .attributes(
                         new RumArchiveSessionsSearchAttributes()
-                            .cursor("example")
-                            .from(1789905600000L)
-                            .hideRetained(false)
-                            .limit(0)
-                            .query("service:web")
-                            .to(1789992000000L))
-                    .id("11111111-1111-4111-8111-111111111111")
-                    .type("rum_archive_sessions_request"));
+                            .query("service:rum18600-fixture")
+                            .from(1636024271000L)
+                            .to(1636629071000L)
+                            .limit(1)));
 
     try {
       RumArchiveSessionsResponse result = apiInstance.searchRUMArchiveSessions(body);

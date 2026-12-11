@@ -17,13 +17,12 @@ public class Example {
         new RumRecoveryCountRequest()
             .data(
                 new RumRecoveryCountRequestData()
+                    .type("rum_recovery_count")
                     .attributes(
                         new RumRecoveryCountAttributes()
-                            .from(1789905600000L)
-                            .query("service:web")
-                            .to(1789992000000L))
-                    .id("11111111-1111-4111-8111-111111111111")
-                    .type("rum_recovery_count"));
+                            .query("service:rum18600-fixture")
+                            .from(1621077071000L)
+                            .to(1636629071000L)));
 
     try {
       RumRecoveryCountResponse result = apiInstance.getRUMRecoverySessionCount(body);
