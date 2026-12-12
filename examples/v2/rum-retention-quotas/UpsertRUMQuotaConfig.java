@@ -13,12 +13,21 @@ import com.datadog.api.client.v2.model.RUMRetentionQuotaMode;
 import com.datadog.api.client.v2.model.RUMRetentionQuotaReachedAction;
 import com.datadog.api.client.v2.model.RUMRetentionQuotaScopeType;
 import com.datadog.api.client.v2.model.RUMRetentionQuotaWindowType;
+import java.util.UUID;
 
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
     RumRetentionQuotasApi apiInstance = new RumRetentionQuotasApi(defaultClient);
+
+    // there is a valid "rum_application" in the system
+    UUID RUM_APPLICATION_DATA_ID = null;
+    try {
+      RUM_APPLICATION_DATA_ID = UUID.fromString(System.getenv("RUM_APPLICATION_DATA_ID"));
+    } catch (IllegalArgumentException e) {
+      System.err.println("Error parsing UUID: " + e.getMessage());
+    }
 
     RUMRetentionQuotaConfigUpdateRequest body =
         new RUMRetentionQuotaConfigUpdateRequest()
@@ -34,13 +43,13 @@ public class Example {
                                     .sessionLimit(1000000L)
                                     .windowType(RUMRetentionQuotaWindowType.DAILY))
                             .mode(RUMRetentionQuotaMode.CUSTOM))
-                    .id("cd73a516-a481-4af5-8352-9b577465c77b")
+                    .id(RUM_APPLICATION_DATA_ID)
                     .type(RUMRetentionQuotaConfigType.RUM_QUOTA_CONFIG));
 
     try {
       RUMRetentionQuotaConfigResponse result =
           apiInstance.upsertRUMQuotaConfig(
-              RUMRetentionQuotaScopeType.APPLICATION, "cd73a516-a481-4af5-8352-9b577465c77b", body);
+              RUMRetentionQuotaScopeType.APPLICATION, RUM_APPLICATION_DATA_ID, body);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRetentionQuotasApi#upsertRUMQuotaConfig");

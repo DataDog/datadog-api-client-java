@@ -12,6 +12,7 @@ import jakarta.ws.rs.core.GenericType;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -56,7 +57,7 @@ public class RumRetentionQuotasApi {
    *     the <code>application</code> scope, this is the RUM application ID. (required)
    * @throws ApiException if fails to make API call
    */
-  public void deleteRUMQuotaConfig(RUMRetentionQuotaScopeType scopeType, String scopeId)
+  public void deleteRUMQuotaConfig(RUMRetentionQuotaScopeType scopeType, UUID scopeId)
       throws ApiException {
     deleteRUMQuotaConfigWithHttpInfo(scopeType, scopeId);
   }
@@ -73,7 +74,7 @@ public class RumRetentionQuotasApi {
    * @return CompletableFuture
    */
   public CompletableFuture<Void> deleteRUMQuotaConfigAsync(
-      RUMRetentionQuotaScopeType scopeType, String scopeId) {
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId) {
     return deleteRUMQuotaConfigWithHttpInfoAsync(scopeType, scopeId)
         .thenApply(
             response -> {
@@ -103,7 +104,7 @@ public class RumRetentionQuotasApi {
    *     </table>
    */
   public ApiResponse<Void> deleteRUMQuotaConfigWithHttpInfo(
-      RUMRetentionQuotaScopeType scopeType, String scopeId) throws ApiException {
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId) throws ApiException {
     Object localVarPostBody = null;
 
     // verify the required parameter 'scopeType' is set
@@ -157,7 +158,7 @@ public class RumRetentionQuotasApi {
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
   public CompletableFuture<ApiResponse<Void>> deleteRUMQuotaConfigWithHttpInfoAsync(
-      RUMRetentionQuotaScopeType scopeType, String scopeId) {
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'scopeType' is set
@@ -225,7 +226,7 @@ public class RumRetentionQuotasApi {
    * @throws ApiException if fails to make API call
    */
   public RUMRetentionQuotaConfigResponse getRUMQuotaConfig(
-      RUMRetentionQuotaScopeType scopeType, String scopeId) throws ApiException {
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId) throws ApiException {
     return getRUMQuotaConfigWithHttpInfo(scopeType, scopeId).getData();
   }
 
@@ -241,7 +242,7 @@ public class RumRetentionQuotasApi {
    * @return CompletableFuture&lt;RUMRetentionQuotaConfigResponse&gt;
    */
   public CompletableFuture<RUMRetentionQuotaConfigResponse> getRUMQuotaConfigAsync(
-      RUMRetentionQuotaScopeType scopeType, String scopeId) {
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId) {
     return getRUMQuotaConfigWithHttpInfoAsync(scopeType, scopeId)
         .thenApply(
             response -> {
@@ -271,7 +272,7 @@ public class RumRetentionQuotasApi {
    *     </table>
    */
   public ApiResponse<RUMRetentionQuotaConfigResponse> getRUMQuotaConfigWithHttpInfo(
-      RUMRetentionQuotaScopeType scopeType, String scopeId) throws ApiException {
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId) throws ApiException {
     Object localVarPostBody = null;
 
     // verify the required parameter 'scopeType' is set
@@ -325,7 +326,7 @@ public class RumRetentionQuotasApi {
    * @return CompletableFuture&lt;ApiResponse&lt;RUMRetentionQuotaConfigResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<RUMRetentionQuotaConfigResponse>>
-      getRUMQuotaConfigWithHttpInfoAsync(RUMRetentionQuotaScopeType scopeType, String scopeId) {
+      getRUMQuotaConfigWithHttpInfoAsync(RUMRetentionQuotaScopeType scopeType, UUID scopeId) {
     Object localVarPostBody = null;
 
     // verify the required parameter 'scopeType' is set
@@ -398,9 +399,7 @@ public class RumRetentionQuotasApi {
    * @throws ApiException if fails to make API call
    */
   public RUMRetentionQuotaConfigResponse upsertRUMQuotaConfig(
-      RUMRetentionQuotaScopeType scopeType,
-      String scopeId,
-      RUMRetentionQuotaConfigUpdateRequest body)
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId, RUMRetentionQuotaConfigUpdateRequest body)
       throws ApiException {
     return upsertRUMQuotaConfigWithHttpInfo(scopeType, scopeId, body).getData();
   }
@@ -420,7 +419,7 @@ public class RumRetentionQuotasApi {
    */
   public CompletableFuture<RUMRetentionQuotaConfigResponse> upsertRUMQuotaConfigAsync(
       RUMRetentionQuotaScopeType scopeType,
-      String scopeId,
+      UUID scopeId,
       RUMRetentionQuotaConfigUpdateRequest body) {
     return upsertRUMQuotaConfigWithHttpInfoAsync(scopeType, scopeId, body)
         .thenApply(
@@ -454,9 +453,7 @@ public class RumRetentionQuotasApi {
    *     </table>
    */
   public ApiResponse<RUMRetentionQuotaConfigResponse> upsertRUMQuotaConfigWithHttpInfo(
-      RUMRetentionQuotaScopeType scopeType,
-      String scopeId,
-      RUMRetentionQuotaConfigUpdateRequest body)
+      RUMRetentionQuotaScopeType scopeType, UUID scopeId, RUMRetentionQuotaConfigUpdateRequest body)
       throws ApiException {
     Object localVarPostBody = body;
 
@@ -521,7 +518,7 @@ public class RumRetentionQuotasApi {
   public CompletableFuture<ApiResponse<RUMRetentionQuotaConfigResponse>>
       upsertRUMQuotaConfigWithHttpInfoAsync(
           RUMRetentionQuotaScopeType scopeType,
-          String scopeId,
+          UUID scopeId,
           RUMRetentionQuotaConfigUpdateRequest body) {
     Object localVarPostBody = body;
 
