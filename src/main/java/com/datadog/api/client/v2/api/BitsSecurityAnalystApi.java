@@ -15,8 +15,15 @@ import com.datadog.api.client.v2.model.SecurityAgentOutreachModeResponse;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachModeUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachPolicyResponse;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachRulesUpdateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeCreateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeListResponse;
+import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeResponse;
+import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeSort;
+import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeStatus;
+import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeUpdateRequest;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -798,6 +805,328 @@ public class BitsSecurityAnalystApi {
         new GenericType<SecurityAgentInvestigationResponse>() {});
   }
 
+  /**
+   * Create a situational knowledge entry.
+   *
+   * <p>See {@link #createSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param body The entry to create. (required)
+   * @return SecurityAgentSituationalKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSituationalKnowledgeResponse createSecurityAgentSituationalKnowledge(
+      SecurityAgentSituationalKnowledgeCreateRequest body) throws ApiException {
+    return createSecurityAgentSituationalKnowledgeWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a situational knowledge entry.
+   *
+   * <p>See {@link #createSecurityAgentSituationalKnowledgeWithHttpInfoAsync}.
+   *
+   * @param body The entry to create. (required)
+   * @return CompletableFuture&lt;SecurityAgentSituationalKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSituationalKnowledgeResponse>
+      createSecurityAgentSituationalKnowledgeAsync(
+          SecurityAgentSituationalKnowledgeCreateRequest body) {
+    return createSecurityAgentSituationalKnowledgeWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a situational knowledge entry (a context entry, shown as Situational Context in
+   * Datadog). Returns <code>409</code> when another entry in the organization already has this
+   * content, including entries awaiting review in Datadog.
+   *
+   * @param body The entry to create. (required)
+   * @return ApiResponse&lt;SecurityAgentSituationalKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSituationalKnowledgeResponse>
+      createSecurityAgentSituationalKnowledgeWithHttpInfo(
+          SecurityAgentSituationalKnowledgeCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " createSecurityAgentSituationalKnowledge");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/situational_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.createSecurityAgentSituationalKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Create a situational knowledge entry.
+   *
+   * <p>See {@link #createSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param body The entry to create. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSituationalKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>>
+      createSecurityAgentSituationalKnowledgeWithHttpInfoAsync(
+          SecurityAgentSituationalKnowledgeCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " createSecurityAgentSituationalKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/situational_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.createSecurityAgentSituationalKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Delete a situational knowledge entry.
+   *
+   * <p>See {@link #deleteSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSecurityAgentSituationalKnowledge(String knowledgeId) throws ApiException {
+    deleteSecurityAgentSituationalKnowledgeWithHttpInfo(knowledgeId);
+  }
+
+  /**
+   * Delete a situational knowledge entry.
+   *
+   * <p>See {@link #deleteSecurityAgentSituationalKnowledgeWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteSecurityAgentSituationalKnowledgeAsync(String knowledgeId) {
+    return deleteSecurityAgentSituationalKnowledgeWithHttpInfoAsync(knowledgeId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a situational knowledge entry (a context entry, shown as Situational Context in
+   * Datadog). Returns <code>404</code> for an entry that is already deleted.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteSecurityAgentSituationalKnowledgeWithHttpInfo(String knowledgeId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling"
+              + " deleteSecurityAgentSituationalKnowledge");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.deleteSecurityAgentSituationalKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a situational knowledge entry.
+   *
+   * <p>See {@link #deleteSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>>
+      deleteSecurityAgentSituationalKnowledgeWithHttpInfoAsync(String knowledgeId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " deleteSecurityAgentSituationalKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.deleteSecurityAgentSituationalKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
   /** Manage optional parameters to getSecurityAgentInvestigation. */
   public static class GetSecurityAgentInvestigationOptionalParameters {
     private List<SecurityAgentInvestigationField> fieldsInvestigations;
@@ -1172,6 +1501,171 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Get a situational knowledge entry.
+   *
+   * <p>See {@link #getSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @return SecurityAgentSituationalKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSituationalKnowledgeResponse getSecurityAgentSituationalKnowledge(
+      String knowledgeId) throws ApiException {
+    return getSecurityAgentSituationalKnowledgeWithHttpInfo(knowledgeId).getData();
+  }
+
+  /**
+   * Get a situational knowledge entry.
+   *
+   * <p>See {@link #getSecurityAgentSituationalKnowledgeWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @return CompletableFuture&lt;SecurityAgentSituationalKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSituationalKnowledgeResponse>
+      getSecurityAgentSituationalKnowledgeAsync(String knowledgeId) {
+    return getSecurityAgentSituationalKnowledgeWithHttpInfoAsync(knowledgeId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a situational knowledge entry (a context entry, shown as Situational Context in Datadog) by
+   * its ID. Returns <code>404</code> for a deleted entry.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @return ApiResponse&lt;SecurityAgentSituationalKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSituationalKnowledgeResponse>
+      getSecurityAgentSituationalKnowledgeWithHttpInfo(String knowledgeId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling"
+              + " getSecurityAgentSituationalKnowledge");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.getSecurityAgentSituationalKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Get a situational knowledge entry.
+   *
+   * <p>See {@link #getSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSituationalKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>>
+      getSecurityAgentSituationalKnowledgeWithHttpInfoAsync(String knowledgeId) {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " getSecurityAgentSituationalKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.getSecurityAgentSituationalKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
   }
 
   /** Manage optional parameters to listSecurityAgentInvestigations. */
@@ -1631,6 +2125,351 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentInvestigationsListResponse>() {});
+  }
+
+  /** Manage optional parameters to listSecurityAgentSituationalKnowledge. */
+  public static class ListSecurityAgentSituationalKnowledgeOptionalParameters {
+    private String filterQuery;
+    private SecurityAgentSituationalKnowledgeStatus filterStatus;
+    private List<String> filterId;
+    private List<String> filterAuthorUuid;
+    private OffsetDateTime filterExpiresBefore;
+    private OffsetDateTime filterExpiresAfter;
+    private SecurityAgentSituationalKnowledgeSort sort;
+    private Long pageNumber;
+    private Long pageSize;
+
+    /**
+     * Set filterQuery.
+     *
+     * @param filterQuery Keyword filter on title and content, at most 256 characters. (optional)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters filterQuery(String filterQuery) {
+      this.filterQuery = filterQuery;
+      return this;
+    }
+
+    /**
+     * Set filterStatus.
+     *
+     * @param filterStatus Only return entries with this status. (optional)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters filterStatus(
+        SecurityAgentSituationalKnowledgeStatus filterStatus) {
+      this.filterStatus = filterStatus;
+      return this;
+    }
+
+    /**
+     * Set filterId.
+     *
+     * @param filterId Only return the entries with these IDs. Repeat the parameter for several
+     *     entries, at most 100. (optional)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters filterId(List<String> filterId) {
+      this.filterId = filterId;
+      return this;
+    }
+
+    /**
+     * Set filterAuthorUuid.
+     *
+     * @param filterAuthorUuid Only return entries whose current version was saved by one of these
+     *     users. Repeat the parameter for several users, at most 100. (optional)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters filterAuthorUuid(
+        List<String> filterAuthorUuid) {
+      this.filterAuthorUuid = filterAuthorUuid;
+      return this;
+    }
+
+    /**
+     * Set filterExpiresBefore.
+     *
+     * @param filterExpiresBefore Only return entries that expire before this time. Entries that
+     *     never expire are left out. (optional)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters filterExpiresBefore(
+        OffsetDateTime filterExpiresBefore) {
+      this.filterExpiresBefore = filterExpiresBefore;
+      return this;
+    }
+
+    /**
+     * Set filterExpiresAfter.
+     *
+     * @param filterExpiresAfter Only return entries that expire at or after this time, and entries
+     *     that never expire. (optional)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters filterExpiresAfter(
+        OffsetDateTime filterExpiresAfter) {
+      this.filterExpiresAfter = filterExpiresAfter;
+      return this;
+    }
+
+    /**
+     * Set sort.
+     *
+     * @param sort Sort field, prefixed with <code>-</code> for descending. <code>title</code> sorts
+     *     by title, or by content for entries without a title. (optional, default to
+     *     "-modified_at")
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters sort(
+        SecurityAgentSituationalKnowledgeSort sort) {
+      this.sort = sort;
+      return this;
+    }
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber Page number, starting at 1. (optional, default to 1)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Number of entries per page, at most 50. Larger values return <code>400</code>
+     *     . (optional, default to 10)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+  }
+
+  /**
+   * List situational knowledge.
+   *
+   * <p>See {@link #listSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @return SecurityAgentSituationalKnowledgeListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSituationalKnowledgeListResponse listSecurityAgentSituationalKnowledge()
+      throws ApiException {
+    return listSecurityAgentSituationalKnowledgeWithHttpInfo(
+            new ListSecurityAgentSituationalKnowledgeOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List situational knowledge.
+   *
+   * <p>See {@link #listSecurityAgentSituationalKnowledgeWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityAgentSituationalKnowledgeListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSituationalKnowledgeListResponse>
+      listSecurityAgentSituationalKnowledgeAsync() {
+    return listSecurityAgentSituationalKnowledgeWithHttpInfoAsync(
+            new ListSecurityAgentSituationalKnowledgeOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List situational knowledge.
+   *
+   * <p>See {@link #listSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return SecurityAgentSituationalKnowledgeListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSituationalKnowledgeListResponse listSecurityAgentSituationalKnowledge(
+      ListSecurityAgentSituationalKnowledgeOptionalParameters parameters) throws ApiException {
+    return listSecurityAgentSituationalKnowledgeWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List situational knowledge.
+   *
+   * <p>See {@link #listSecurityAgentSituationalKnowledgeWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SecurityAgentSituationalKnowledgeListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSituationalKnowledgeListResponse>
+      listSecurityAgentSituationalKnowledgeAsync(
+          ListSecurityAgentSituationalKnowledgeOptionalParameters parameters) {
+    return listSecurityAgentSituationalKnowledgeWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the organization's situational knowledge (context entries, shown as Situational Context in
+   * Datadog): short notes Bits Security Analyst reads when they apply to an investigation. Entries
+   * are filtered, sorted, and paginated. Deleted entries are not returned.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SecurityAgentSituationalKnowledgeListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSituationalKnowledgeListResponse>
+      listSecurityAgentSituationalKnowledgeWithHttpInfo(
+          ListSecurityAgentSituationalKnowledgeOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    String filterQuery = parameters.filterQuery;
+    SecurityAgentSituationalKnowledgeStatus filterStatus = parameters.filterStatus;
+    List<String> filterId = parameters.filterId;
+    List<String> filterAuthorUuid = parameters.filterAuthorUuid;
+    OffsetDateTime filterExpiresBefore = parameters.filterExpiresBefore;
+    OffsetDateTime filterExpiresAfter = parameters.filterExpiresAfter;
+    SecurityAgentSituationalKnowledgeSort sort = parameters.sort;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/situational_knowledge";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "filter[id]", filterId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "filter[author_uuid]", filterAuthorUuid));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[expires_before]", filterExpiresBefore));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[expires_after]", filterExpiresAfter));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.listSecurityAgentSituationalKnowledge",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeListResponse>() {});
+  }
+
+  /**
+   * List situational knowledge.
+   *
+   * <p>See {@link #listSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;SecurityAgentSituationalKnowledgeListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeListResponse>>
+      listSecurityAgentSituationalKnowledgeWithHttpInfoAsync(
+          ListSecurityAgentSituationalKnowledgeOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    String filterQuery = parameters.filterQuery;
+    SecurityAgentSituationalKnowledgeStatus filterStatus = parameters.filterStatus;
+    List<String> filterId = parameters.filterId;
+    List<String> filterAuthorUuid = parameters.filterAuthorUuid;
+    OffsetDateTime filterExpiresBefore = parameters.filterExpiresBefore;
+    OffsetDateTime filterExpiresAfter = parameters.filterExpiresAfter;
+    SecurityAgentSituationalKnowledgeSort sort = parameters.sort;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/situational_knowledge";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "filter[id]", filterId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "filter[author_uuid]", filterAuthorUuid));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[expires_before]", filterExpiresBefore));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[expires_after]", filterExpiresAfter));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.listSecurityAgentSituationalKnowledge",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeListResponse>() {});
   }
 
   /**
@@ -2121,5 +2960,205 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Update a situational knowledge entry.
+   *
+   * <p>See {@link #updateSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @param body The new entry. (required)
+   * @return SecurityAgentSituationalKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSituationalKnowledgeResponse updateSecurityAgentSituationalKnowledge(
+      String knowledgeId, SecurityAgentSituationalKnowledgeUpdateRequest body) throws ApiException {
+    return updateSecurityAgentSituationalKnowledgeWithHttpInfo(knowledgeId, body).getData();
+  }
+
+  /**
+   * Update a situational knowledge entry.
+   *
+   * <p>See {@link #updateSecurityAgentSituationalKnowledgeWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @param body The new entry. (required)
+   * @return CompletableFuture&lt;SecurityAgentSituationalKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSituationalKnowledgeResponse>
+      updateSecurityAgentSituationalKnowledgeAsync(
+          String knowledgeId, SecurityAgentSituationalKnowledgeUpdateRequest body) {
+    return updateSecurityAgentSituationalKnowledgeWithHttpInfoAsync(knowledgeId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace a situational knowledge entry (a context entry, shown as Situational Context in
+   * Datadog). The request replaces the whole entry: send <code>content</code>, <code>status</code>,
+   * and the optional attributes to keep, and omit the ones that are unset or that you want to
+   * clear. The entry keeps its ID and gets a new version. Returns <code>400</code> when the request
+   * body has no <code>id</code>, <code>422</code> when it does not match the ID in the path, and
+   * <code>409</code> when another entry in the organization already has this content, including
+   * entries awaiting review in Datadog.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @param body The new entry. (required)
+   * @return ApiResponse&lt;SecurityAgentSituationalKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSituationalKnowledgeResponse>
+      updateSecurityAgentSituationalKnowledgeWithHttpInfo(
+          String knowledgeId, SecurityAgentSituationalKnowledgeUpdateRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling"
+              + " updateSecurityAgentSituationalKnowledge");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " updateSecurityAgentSituationalKnowledge");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.updateSecurityAgentSituationalKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Update a situational knowledge entry.
+   *
+   * <p>See {@link #updateSecurityAgentSituationalKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the situational knowledge entry. (required)
+   * @param body The new entry. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSituationalKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>>
+      updateSecurityAgentSituationalKnowledgeWithHttpInfoAsync(
+          String knowledgeId, SecurityAgentSituationalKnowledgeUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentSituationalKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " updateSecurityAgentSituationalKnowledge"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateSecurityAgentSituationalKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.updateSecurityAgentSituationalKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
   }
 }
