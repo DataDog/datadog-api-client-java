@@ -10,8 +10,16 @@ public class Example {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     RumManagedArchivesApi apiInstance = new RumManagedArchivesApi(defaultClient);
 
+    // there is a valid "rum_application" in the system
+    UUID RUM_APPLICATION_DATA_ID = null;
     try {
-      apiInstance.deleteRUMArchiveConfig(UUID.fromString("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"));
+      RUM_APPLICATION_DATA_ID = UUID.fromString(System.getenv("RUM_APPLICATION_DATA_ID"));
+    } catch (IllegalArgumentException e) {
+      System.err.println("Error parsing UUID: " + e.getMessage());
+    }
+
+    try {
+      apiInstance.deleteRUMArchiveConfig(RUM_APPLICATION_DATA_ID);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumManagedArchivesApi#deleteRUMArchiveConfig");
       System.err.println("Status code: " + e.getCode());

@@ -16,6 +16,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /** The RUM retention quota configuration object. */
 @JsonPropertyOrder({
@@ -31,7 +32,7 @@ public class RUMRetentionQuotaConfigData {
   private RUMRetentionQuotaConfigAttributes attributes;
 
   public static final String JSON_PROPERTY_ID = "id";
-  private String id;
+  private UUID id;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private RUMRetentionQuotaConfigType type = RUMRetentionQuotaConfigType.RUM_QUOTA_CONFIG;
@@ -42,7 +43,7 @@ public class RUMRetentionQuotaConfigData {
   public RUMRetentionQuotaConfigData(
       @JsonProperty(required = true, value = JSON_PROPERTY_ATTRIBUTES)
           RUMRetentionQuotaConfigAttributes attributes,
-      @JsonProperty(required = true, value = JSON_PROPERTY_ID) String id,
+      @JsonProperty(required = true, value = JSON_PROPERTY_ID) UUID id,
       @JsonProperty(required = true, value = JSON_PROPERTY_TYPE) RUMRetentionQuotaConfigType type) {
     this.attributes = attributes;
     this.unparsed |= attributes.unparsed;
@@ -75,7 +76,7 @@ public class RUMRetentionQuotaConfigData {
     }
   }
 
-  public RUMRetentionQuotaConfigData id(String id) {
+  public RUMRetentionQuotaConfigData id(UUID id) {
     this.id = id;
     return this;
   }
@@ -87,11 +88,11 @@ public class RUMRetentionQuotaConfigData {
    */
   @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public String getId() {
+  public UUID getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(UUID id) {
     this.id = id;
   }
 
