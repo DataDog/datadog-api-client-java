@@ -235,8 +235,9 @@ public class CsmThreatsApi {
    * policy, set <code>policy_id</code> to the ID of that policy, as returned by <code>
    * ListCSMThreatsAgentPolicies</code>.
    *
-   * <p>This endpoint does not accept <code>kill</code> or <code>network_filter</code> actions, or
-   * <code>blocking</code> policies. A request that contains them returns a <code>400</code> error.
+   * <p>To add <code>kill</code> or <code>network_filter</code> actions, you need the <code>
+   * security_monitoring_cws_agent_rules_actions</code> permission. Without it, a request that
+   * contains these actions returns a <code>403</code> error, even if the actions are disabled.
    *
    * @param body The definition of the new agent rule (required)
    * @return ApiResponse&lt;CloudWorkloadSecurityAgentRuleResponse&gt;
@@ -1988,8 +1989,9 @@ public class CsmThreatsApi {
    * href="https://docs.datadoghq.com/security/workload_protection/agent_expressions/">Agent
    * expressions</a> for the syntax.
    *
-   * <p>This endpoint does not accept <code>kill</code> or <code>network_filter</code> actions, or
-   * <code>blocking</code> policies. A request that contains them returns a <code>400</code> error.
+   * <p>To add <code>kill</code> or <code>network_filter</code> actions, you need the <code>
+   * security_monitoring_cws_agent_rules_actions</code> permission. Without it, a request that
+   * contains these actions returns a <code>403</code> error, even if the actions are disabled.
    *
    * @param agentRuleId The ID of the Agent rule (required)
    * @param body New definition of the agent rule (required)

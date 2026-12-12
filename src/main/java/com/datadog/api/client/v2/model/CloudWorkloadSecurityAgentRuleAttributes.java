@@ -24,7 +24,6 @@ import org.openapitools.jackson.nullable.JsonNullable;
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_ACTIONS,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_AGENT_CONSTRAINT,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_AGENT_VERSION,
-  CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_BLOCKING,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_CATEGORY,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_CREATION_AUTHOR_UU_ID,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_CREATION_DATE,
@@ -60,9 +59,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
 
   public static final String JSON_PROPERTY_AGENT_VERSION = "agent_version";
   private String agentVersion;
-
-  public static final String JSON_PROPERTY_BLOCKING = "blocking";
-  private List<String> blocking = null;
 
   public static final String JSON_PROPERTY_CATEGORY = "category";
   private String category;
@@ -213,35 +209,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
 
   public void setAgentVersion(String agentVersion) {
     this.agentVersion = agentVersion;
-  }
-
-  public CloudWorkloadSecurityAgentRuleAttributes blocking(List<String> blocking) {
-    this.blocking = blocking;
-    return this;
-  }
-
-  public CloudWorkloadSecurityAgentRuleAttributes addBlockingItem(String blockingItem) {
-    if (this.blocking == null) {
-      this.blocking = new ArrayList<>();
-    }
-    this.blocking.add(blockingItem);
-    return this;
-  }
-
-  /**
-   * The blocking policies that the rule belongs to
-   *
-   * @return blocking
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BLOCKING)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<String> getBlocking() {
-    return blocking;
-  }
-
-  public void setBlocking(List<String> blocking) {
-    this.blocking = blocking;
   }
 
   public CloudWorkloadSecurityAgentRuleAttributes category(String category) {
@@ -788,7 +755,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
         && Objects.equals(
             this.agentConstraint, cloudWorkloadSecurityAgentRuleAttributes.agentConstraint)
         && Objects.equals(this.agentVersion, cloudWorkloadSecurityAgentRuleAttributes.agentVersion)
-        && Objects.equals(this.blocking, cloudWorkloadSecurityAgentRuleAttributes.blocking)
         && Objects.equals(this.category, cloudWorkloadSecurityAgentRuleAttributes.category)
         && Objects.equals(
             this.creationAuthorUuId, cloudWorkloadSecurityAgentRuleAttributes.creationAuthorUuId)
@@ -823,7 +789,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
         actions,
         agentConstraint,
         agentVersion,
-        blocking,
         category,
         creationAuthorUuId,
         creationDate,
@@ -855,7 +820,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
     sb.append("    actions: ").append(toIndentedString(actions)).append("\n");
     sb.append("    agentConstraint: ").append(toIndentedString(agentConstraint)).append("\n");
     sb.append("    agentVersion: ").append(toIndentedString(agentVersion)).append("\n");
-    sb.append("    blocking: ").append(toIndentedString(blocking)).append("\n");
     sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    creationAuthorUuId: ").append(toIndentedString(creationAuthorUuId)).append("\n");
     sb.append("    creationDate: ").append(toIndentedString(creationDate)).append("\n");
