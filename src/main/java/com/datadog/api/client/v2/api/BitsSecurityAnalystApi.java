@@ -15,6 +15,11 @@ import com.datadog.api.client.v2.model.SecurityAgentOutreachModeResponse;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachModeUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachPolicyResponse;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachRulesUpdateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentProceduralKnowledgeCreateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentProceduralKnowledgeListResponse;
+import com.datadog.api.client.v2.model.SecurityAgentProceduralKnowledgeResponse;
+import com.datadog.api.client.v2.model.SecurityAgentProceduralKnowledgeStatus;
+import com.datadog.api.client.v2.model.SecurityAgentProceduralKnowledgeUpdateRequest;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.util.ArrayList;
@@ -798,6 +803,329 @@ public class BitsSecurityAnalystApi {
         new GenericType<SecurityAgentInvestigationResponse>() {});
   }
 
+  /**
+   * Create a procedural knowledge entry.
+   *
+   * <p>See {@link #createSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param body The procedure to create. (required)
+   * @return SecurityAgentProceduralKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentProceduralKnowledgeResponse createSecurityAgentProceduralKnowledge(
+      SecurityAgentProceduralKnowledgeCreateRequest body) throws ApiException {
+    return createSecurityAgentProceduralKnowledgeWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a procedural knowledge entry.
+   *
+   * <p>See {@link #createSecurityAgentProceduralKnowledgeWithHttpInfoAsync}.
+   *
+   * @param body The procedure to create. (required)
+   * @return CompletableFuture&lt;SecurityAgentProceduralKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentProceduralKnowledgeResponse>
+      createSecurityAgentProceduralKnowledgeAsync(
+          SecurityAgentProceduralKnowledgeCreateRequest body) {
+    return createSecurityAgentProceduralKnowledgeWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a procedure (also called a playbook). Returns <code>409</code> when another procedure
+   * has the same name, when another entry in the organization already has this content ("An entry
+   * with this content already exists.", including entries awaiting review in Datadog), or when the
+   * organization would have more than 5 enabled procedures without tags.
+   *
+   * @param body The procedure to create. (required)
+   * @return ApiResponse&lt;SecurityAgentProceduralKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentProceduralKnowledgeResponse>
+      createSecurityAgentProceduralKnowledgeWithHttpInfo(
+          SecurityAgentProceduralKnowledgeCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " createSecurityAgentProceduralKnowledge");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/procedural_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.createSecurityAgentProceduralKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeResponse>() {});
+  }
+
+  /**
+   * Create a procedural knowledge entry.
+   *
+   * <p>See {@link #createSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param body The procedure to create. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentProceduralKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>>
+      createSecurityAgentProceduralKnowledgeWithHttpInfoAsync(
+          SecurityAgentProceduralKnowledgeCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " createSecurityAgentProceduralKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/procedural_knowledge";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.createSecurityAgentProceduralKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeResponse>() {});
+  }
+
+  /**
+   * Delete a procedural knowledge entry.
+   *
+   * <p>See {@link #deleteSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSecurityAgentProceduralKnowledge(String knowledgeId) throws ApiException {
+    deleteSecurityAgentProceduralKnowledgeWithHttpInfo(knowledgeId);
+  }
+
+  /**
+   * Delete a procedural knowledge entry.
+   *
+   * <p>See {@link #deleteSecurityAgentProceduralKnowledgeWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteSecurityAgentProceduralKnowledgeAsync(String knowledgeId) {
+    return deleteSecurityAgentProceduralKnowledgeWithHttpInfoAsync(knowledgeId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a procedure (also called a playbook). Returns <code>404</code> for a procedure that is
+   * already deleted.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteSecurityAgentProceduralKnowledgeWithHttpInfo(String knowledgeId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling"
+              + " deleteSecurityAgentProceduralKnowledge");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.deleteSecurityAgentProceduralKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a procedural knowledge entry.
+   *
+   * <p>See {@link #deleteSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>>
+      deleteSecurityAgentProceduralKnowledgeWithHttpInfoAsync(String knowledgeId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " deleteSecurityAgentProceduralKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.deleteSecurityAgentProceduralKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
   /** Manage optional parameters to getSecurityAgentInvestigation. */
   public static class GetSecurityAgentInvestigationOptionalParameters {
     private List<SecurityAgentInvestigationField> fieldsInvestigations;
@@ -1172,6 +1500,171 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Get a procedural knowledge entry.
+   *
+   * <p>See {@link #getSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @return SecurityAgentProceduralKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentProceduralKnowledgeResponse getSecurityAgentProceduralKnowledge(
+      String knowledgeId) throws ApiException {
+    return getSecurityAgentProceduralKnowledgeWithHttpInfo(knowledgeId).getData();
+  }
+
+  /**
+   * Get a procedural knowledge entry.
+   *
+   * <p>See {@link #getSecurityAgentProceduralKnowledgeWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @return CompletableFuture&lt;SecurityAgentProceduralKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentProceduralKnowledgeResponse>
+      getSecurityAgentProceduralKnowledgeAsync(String knowledgeId) {
+    return getSecurityAgentProceduralKnowledgeWithHttpInfoAsync(knowledgeId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a procedure (also called a playbook) by its ID. Returns <code>404</code> for a deleted
+   * procedure.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @return ApiResponse&lt;SecurityAgentProceduralKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentProceduralKnowledgeResponse>
+      getSecurityAgentProceduralKnowledgeWithHttpInfo(String knowledgeId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling"
+              + " getSecurityAgentProceduralKnowledge");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.getSecurityAgentProceduralKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeResponse>() {});
+  }
+
+  /**
+   * Get a procedural knowledge entry.
+   *
+   * <p>See {@link #getSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentProceduralKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>>
+      getSecurityAgentProceduralKnowledgeWithHttpInfoAsync(String knowledgeId) {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " getSecurityAgentProceduralKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.getSecurityAgentProceduralKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeResponse>() {});
   }
 
   /** Manage optional parameters to listSecurityAgentInvestigations. */
@@ -1631,6 +2124,239 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentInvestigationsListResponse>() {});
+  }
+
+  /** Manage optional parameters to listSecurityAgentProceduralKnowledge. */
+  public static class ListSecurityAgentProceduralKnowledgeOptionalParameters {
+    private SecurityAgentProceduralKnowledgeStatus filterStatus;
+    private Long pageNumber;
+    private Long pageSize;
+
+    /**
+     * Set filterStatus.
+     *
+     * @param filterStatus Only return procedures with this status. (optional)
+     * @return ListSecurityAgentProceduralKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentProceduralKnowledgeOptionalParameters filterStatus(
+        SecurityAgentProceduralKnowledgeStatus filterStatus) {
+      this.filterStatus = filterStatus;
+      return this;
+    }
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber Page number, starting at 1. (optional, default to 1)
+     * @return ListSecurityAgentProceduralKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentProceduralKnowledgeOptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Number of procedures per page, at most 50. Larger values return <code>400
+     *     </code>. (optional, default to 10)
+     * @return ListSecurityAgentProceduralKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentProceduralKnowledgeOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+  }
+
+  /**
+   * List procedural knowledge.
+   *
+   * <p>See {@link #listSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @return SecurityAgentProceduralKnowledgeListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentProceduralKnowledgeListResponse listSecurityAgentProceduralKnowledge()
+      throws ApiException {
+    return listSecurityAgentProceduralKnowledgeWithHttpInfo(
+            new ListSecurityAgentProceduralKnowledgeOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List procedural knowledge.
+   *
+   * <p>See {@link #listSecurityAgentProceduralKnowledgeWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityAgentProceduralKnowledgeListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentProceduralKnowledgeListResponse>
+      listSecurityAgentProceduralKnowledgeAsync() {
+    return listSecurityAgentProceduralKnowledgeWithHttpInfoAsync(
+            new ListSecurityAgentProceduralKnowledgeOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List procedural knowledge.
+   *
+   * <p>See {@link #listSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return SecurityAgentProceduralKnowledgeListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentProceduralKnowledgeListResponse listSecurityAgentProceduralKnowledge(
+      ListSecurityAgentProceduralKnowledgeOptionalParameters parameters) throws ApiException {
+    return listSecurityAgentProceduralKnowledgeWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List procedural knowledge.
+   *
+   * <p>See {@link #listSecurityAgentProceduralKnowledgeWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SecurityAgentProceduralKnowledgeListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentProceduralKnowledgeListResponse>
+      listSecurityAgentProceduralKnowledgeAsync(
+          ListSecurityAgentProceduralKnowledgeOptionalParameters parameters) {
+    return listSecurityAgentProceduralKnowledgeWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the organization's procedural knowledge: step-by-step procedures, also called playbooks,
+   * that Bits Security Analyst follows in the investigations their tags match. Procedures are
+   * paginated, newest first. Deleted procedures are not returned.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SecurityAgentProceduralKnowledgeListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentProceduralKnowledgeListResponse>
+      listSecurityAgentProceduralKnowledgeWithHttpInfo(
+          ListSecurityAgentProceduralKnowledgeOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    SecurityAgentProceduralKnowledgeStatus filterStatus = parameters.filterStatus;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/procedural_knowledge";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.listSecurityAgentProceduralKnowledge",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeListResponse>() {});
+  }
+
+  /**
+   * List procedural knowledge.
+   *
+   * <p>See {@link #listSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;SecurityAgentProceduralKnowledgeListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeListResponse>>
+      listSecurityAgentProceduralKnowledgeWithHttpInfoAsync(
+          ListSecurityAgentProceduralKnowledgeOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    SecurityAgentProceduralKnowledgeStatus filterStatus = parameters.filterStatus;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/procedural_knowledge";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.listSecurityAgentProceduralKnowledge",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeListResponse>() {});
   }
 
   /**
@@ -2121,5 +2847,206 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Update a procedural knowledge entry.
+   *
+   * <p>See {@link #updateSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @param body The new procedure. (required)
+   * @return SecurityAgentProceduralKnowledgeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentProceduralKnowledgeResponse updateSecurityAgentProceduralKnowledge(
+      String knowledgeId, SecurityAgentProceduralKnowledgeUpdateRequest body) throws ApiException {
+    return updateSecurityAgentProceduralKnowledgeWithHttpInfo(knowledgeId, body).getData();
+  }
+
+  /**
+   * Update a procedural knowledge entry.
+   *
+   * <p>See {@link #updateSecurityAgentProceduralKnowledgeWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @param body The new procedure. (required)
+   * @return CompletableFuture&lt;SecurityAgentProceduralKnowledgeResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentProceduralKnowledgeResponse>
+      updateSecurityAgentProceduralKnowledgeAsync(
+          String knowledgeId, SecurityAgentProceduralKnowledgeUpdateRequest body) {
+    return updateSecurityAgentProceduralKnowledgeWithHttpInfoAsync(knowledgeId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace a procedure (also called a playbook). The request replaces the whole procedure: send
+   * <code>name</code>, <code>content</code>, <code>status</code>, and the tags to keep, and omit
+   * <code>tags</code> to clear them. The procedure keeps its ID and gets a new version. Returns
+   * <code>400</code> when the request body has no <code>id</code>, <code>422</code> when it does
+   * not match the ID in the path, and <code>409</code> when another procedure has the new name,
+   * when another entry in the organization already has this content ("An entry with this content
+   * already exists.", including entries awaiting review in Datadog), or when the organization would
+   * have more than 5 enabled procedures without tags.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @param body The new procedure. (required)
+   * @return ApiResponse&lt;SecurityAgentProceduralKnowledgeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentProceduralKnowledgeResponse>
+      updateSecurityAgentProceduralKnowledgeWithHttpInfo(
+          String knowledgeId, SecurityAgentProceduralKnowledgeUpdateRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling"
+              + " updateSecurityAgentProceduralKnowledge");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " updateSecurityAgentProceduralKnowledge");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.updateSecurityAgentProceduralKnowledge",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeResponse>() {});
+  }
+
+  /**
+   * Update a procedural knowledge entry.
+   *
+   * <p>See {@link #updateSecurityAgentProceduralKnowledgeWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the procedure. (required)
+   * @param body The new procedure. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentProceduralKnowledgeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>>
+      updateSecurityAgentProceduralKnowledgeWithHttpInfoAsync(
+          String knowledgeId, SecurityAgentProceduralKnowledgeUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentProceduralKnowledge";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " updateSecurityAgentProceduralKnowledge"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateSecurityAgentProceduralKnowledge"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/procedural_knowledge/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.updateSecurityAgentProceduralKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentProceduralKnowledgeResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentProceduralKnowledgeResponse>() {});
   }
 }
