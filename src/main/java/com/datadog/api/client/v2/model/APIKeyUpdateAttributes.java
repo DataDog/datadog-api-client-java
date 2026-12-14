@@ -21,6 +21,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   APIKeyUpdateAttributes.JSON_PROPERTY_CATEGORY,
   APIKeyUpdateAttributes.JSON_PROPERTY_NAME,
+  APIKeyUpdateAttributes.JSON_PROPERTY_PRIVATE_ACTION_RUNNER_ENROLL_ENABLED,
   APIKeyUpdateAttributes.JSON_PROPERTY_REMOTE_CONFIG_READ_ENABLED
 })
 @jakarta.annotation.Generated(
@@ -32,6 +33,10 @@ public class APIKeyUpdateAttributes {
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
+
+  public static final String JSON_PROPERTY_PRIVATE_ACTION_RUNNER_ENROLL_ENABLED =
+      "private_action_runner_enroll_enabled";
+  private Boolean privateActionRunnerEnrollEnabled;
 
   public static final String JSON_PROPERTY_REMOTE_CONFIG_READ_ENABLED =
       "remote_config_read_enabled";
@@ -84,6 +89,28 @@ public class APIKeyUpdateAttributes {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public APIKeyUpdateAttributes privateActionRunnerEnrollEnabled(
+      Boolean privateActionRunnerEnrollEnabled) {
+    this.privateActionRunnerEnrollEnabled = privateActionRunnerEnrollEnabled;
+    return this;
+  }
+
+  /**
+   * Whether the API key can enroll a Private Action Runner.
+   *
+   * @return privateActionRunnerEnrollEnabled
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PRIVATE_ACTION_RUNNER_ENROLL_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getPrivateActionRunnerEnrollEnabled() {
+    return privateActionRunnerEnrollEnabled;
+  }
+
+  public void setPrivateActionRunnerEnrollEnabled(Boolean privateActionRunnerEnrollEnabled) {
+    this.privateActionRunnerEnrollEnabled = privateActionRunnerEnrollEnabled;
   }
 
   public APIKeyUpdateAttributes remoteConfigReadEnabled(Boolean remoteConfigReadEnabled) {
@@ -166,13 +193,21 @@ public class APIKeyUpdateAttributes {
     return Objects.equals(this.category, apiKeyUpdateAttributes.category)
         && Objects.equals(this.name, apiKeyUpdateAttributes.name)
         && Objects.equals(
+            this.privateActionRunnerEnrollEnabled,
+            apiKeyUpdateAttributes.privateActionRunnerEnrollEnabled)
+        && Objects.equals(
             this.remoteConfigReadEnabled, apiKeyUpdateAttributes.remoteConfigReadEnabled)
         && Objects.equals(this.additionalProperties, apiKeyUpdateAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(category, name, remoteConfigReadEnabled, additionalProperties);
+    return Objects.hash(
+        category,
+        name,
+        privateActionRunnerEnrollEnabled,
+        remoteConfigReadEnabled,
+        additionalProperties);
   }
 
   @Override
@@ -181,6 +216,9 @@ public class APIKeyUpdateAttributes {
     sb.append("class APIKeyUpdateAttributes {\n");
     sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    privateActionRunnerEnrollEnabled: ")
+        .append(toIndentedString(privateActionRunnerEnrollEnabled))
+        .append("\n");
     sb.append("    remoteConfigReadEnabled: ")
         .append(toIndentedString(remoteConfigReadEnabled))
         .append("\n");

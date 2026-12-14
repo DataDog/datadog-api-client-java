@@ -19,6 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Attributes used to create a service account access token. */
 @JsonPropertyOrder({
@@ -31,7 +32,7 @@ import java.util.Objects;
 public class ServiceAccountAccessTokenCreateAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_EXPIRES_AT = "expires_at";
-  private OffsetDateTime expiresAt;
+  private JsonNullable<OffsetDateTime> expiresAt = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -50,7 +51,7 @@ public class ServiceAccountAccessTokenCreateAttributes {
   }
 
   public ServiceAccountAccessTokenCreateAttributes expiresAt(OffsetDateTime expiresAt) {
-    this.expiresAt = expiresAt;
+    this.expiresAt = JsonNullable.<OffsetDateTime>of(expiresAt);
     return this;
   }
 
@@ -60,14 +61,24 @@ public class ServiceAccountAccessTokenCreateAttributes {
    * @return expiresAt
    */
   @jakarta.annotation.Nullable
+  @JsonIgnore
+  public OffsetDateTime getExpiresAt() {
+    return expiresAt.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public OffsetDateTime getExpiresAt() {
+  public JsonNullable<OffsetDateTime> getExpiresAt_JsonNullable() {
     return expiresAt;
   }
 
-  public void setExpiresAt(OffsetDateTime expiresAt) {
+  @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+  public void setExpiresAt_JsonNullable(JsonNullable<OffsetDateTime> expiresAt) {
     this.expiresAt = expiresAt;
+  }
+
+  public void setExpiresAt(OffsetDateTime expiresAt) {
+    this.expiresAt = JsonNullable.<OffsetDateTime>of(expiresAt);
   }
 
   public ServiceAccountAccessTokenCreateAttributes name(String name) {
