@@ -35,6 +35,7 @@ public class SyntheticsStepType extends ModelEnum<String> {
               "assertPageContains",
               "assertPageLacks",
               "assertRequests",
+              "assertVideoPlaying",
               "click",
               "drag",
               "drop",
@@ -73,6 +74,8 @@ public class SyntheticsStepType extends ModelEnum<String> {
   public static final SyntheticsStepType ASSERT_PAGE_LACKS =
       new SyntheticsStepType("assertPageLacks");
   public static final SyntheticsStepType ASSERT_REQUESTS = new SyntheticsStepType("assertRequests");
+  public static final SyntheticsStepType ASSERT_VIDEO_PLAYING =
+      new SyntheticsStepType("assertVideoPlaying");
   public static final SyntheticsStepType CLICK = new SyntheticsStepType("click");
   public static final SyntheticsStepType DRAG = new SyntheticsStepType("drag");
   public static final SyntheticsStepType DROP = new SyntheticsStepType("drop");
