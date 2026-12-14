@@ -23,7 +23,6 @@ import org.openapitools.jackson.nullable.JsonNullable;
 @JsonPropertyOrder({
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_ACTIONS,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_AGENT_VERSION,
-  CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_BLOCKING,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_DESCRIPTION,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_DISABLED,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_ENABLED,
@@ -43,9 +42,6 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
 
   public static final String JSON_PROPERTY_AGENT_VERSION = "agent_version";
   private String agentVersion;
-
-  public static final String JSON_PROPERTY_BLOCKING = "blocking";
-  private List<String> blocking = null;
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
@@ -136,35 +132,6 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
 
   public void setAgentVersion(String agentVersion) {
     this.agentVersion = agentVersion;
-  }
-
-  public CloudWorkloadSecurityAgentRuleUpdateAttributes blocking(List<String> blocking) {
-    this.blocking = blocking;
-    return this;
-  }
-
-  public CloudWorkloadSecurityAgentRuleUpdateAttributes addBlockingItem(String blockingItem) {
-    if (this.blocking == null) {
-      this.blocking = new ArrayList<>();
-    }
-    this.blocking.add(blockingItem);
-    return this;
-  }
-
-  /**
-   * The blocking policies that the rule belongs to
-   *
-   * @return blocking
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_BLOCKING)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<String> getBlocking() {
-    return blocking;
-  }
-
-  public void setBlocking(List<String> blocking) {
-    this.blocking = blocking;
   }
 
   public CloudWorkloadSecurityAgentRuleUpdateAttributes description(String description) {
@@ -420,7 +387,6 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
     return Objects.equals(this.actions, cloudWorkloadSecurityAgentRuleUpdateAttributes.actions)
         && Objects.equals(
             this.agentVersion, cloudWorkloadSecurityAgentRuleUpdateAttributes.agentVersion)
-        && Objects.equals(this.blocking, cloudWorkloadSecurityAgentRuleUpdateAttributes.blocking)
         && Objects.equals(
             this.description, cloudWorkloadSecurityAgentRuleUpdateAttributes.description)
         && Objects.equals(this.disabled, cloudWorkloadSecurityAgentRuleUpdateAttributes.disabled)
@@ -443,7 +409,6 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
     return Objects.hash(
         actions,
         agentVersion,
-        blocking,
         description,
         disabled,
         enabled,
@@ -461,7 +426,6 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
     sb.append("class CloudWorkloadSecurityAgentRuleUpdateAttributes {\n");
     sb.append("    actions: ").append(toIndentedString(actions)).append("\n");
     sb.append("    agentVersion: ").append(toIndentedString(agentVersion)).append("\n");
-    sb.append("    blocking: ").append(toIndentedString(blocking)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    disabled: ").append(toIndentedString(disabled)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
