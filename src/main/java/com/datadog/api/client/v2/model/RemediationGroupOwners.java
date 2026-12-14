@@ -56,9 +56,10 @@ public class RemediationGroupOwners {
   }
 
   /**
-   * Owners of the group's open findings. <code>items</code> lists at most 5 owners, the owners of
-   * the most findings first, then by name. <code>total</code> counts every distinct owner, so the
-   * list is cut when <code>total</code> is larger than the number of items.
+   * Owners of the group's open findings. <code>items</code> lists at most 5 owners in a search and
+   * at most 100 when you get one group, the owners of the most findings first, then by name. <code>
+   * total</code> counts every distinct owner, so the list is cut when <code>total</code> is larger
+   * than the number of items.
    *
    * @return codeowners
    */
@@ -82,9 +83,10 @@ public class RemediationGroupOwners {
   }
 
   /**
-   * Owners of the group's open findings. <code>items</code> lists at most 5 owners, the owners of
-   * the most findings first, then by name. <code>total</code> counts every distinct owner, so the
-   * list is cut when <code>total</code> is larger than the number of items.
+   * Owners of the group's open findings. <code>items</code> lists at most 5 owners in a search and
+   * at most 100 when you get one group, the owners of the most findings first, then by name. <code>
+   * total</code> counts every distinct owner, so the list is cut when <code>total</code> is larger
+   * than the number of items.
    *
    * @return teams
    */

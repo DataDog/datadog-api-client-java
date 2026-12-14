@@ -1194,6 +1194,7 @@ public class ApiClient {
           put("v2.getHistoricalJob", false);
           put("v2.getIndicatorOfCompromise", false);
           put("v2.getMatchingSignals", false);
+          put("v2.getRemediationGroup", false);
           put("v2.getSecretsRules", false);
           put("v2.getSecurityFindingsAutomationDefaultInboxRule", false);
           put("v2.getSecurityFindingsAutomationDueDateRule", false);
