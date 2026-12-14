@@ -33,8 +33,8 @@ public class CustomAttributeConfigResponse {
 
   /**
    * A custom attribute configuration that defines an organization-specific metadata field on work
-   * items. Custom attributes are scoped to a work item type and can hold text, URLs, numbers, or
-   * predefined select options.
+   * items. Custom attributes are scoped to a work item type and can hold text, URLs, numbers,
+   * predefined select options, or a user UUID.
    *
    * @return data
    */

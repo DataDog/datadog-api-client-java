@@ -21,6 +21,7 @@ import java.util.Objects;
 
 /** Work item creation attributes */
 @JsonPropertyOrder({
+  CaseCreateAttributes.JSON_PROPERTY_ATTRIBUTES,
   CaseCreateAttributes.JSON_PROPERTY_CUSTOM_ATTRIBUTES,
   CaseCreateAttributes.JSON_PROPERTY_DESCRIPTION,
   CaseCreateAttributes.JSON_PROPERTY_INSIGHTS,
@@ -33,6 +34,9 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CaseCreateAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
+  private Map<String, List<String>> attributes = null;
+
   public static final String JSON_PROPERTY_CUSTOM_ATTRIBUTES = "custom_attributes";
   private Map<String, CustomAttributeValue> customAttributes = null;
 
@@ -62,6 +66,36 @@ public class CaseCreateAttributes {
       @JsonProperty(required = true, value = JSON_PROPERTY_TYPE_ID) String typeId) {
     this.title = title;
     this.typeId = typeId;
+  }
+
+  public CaseCreateAttributes attributes(Map<String, List<String>> attributes) {
+    this.attributes = attributes;
+    return this;
+  }
+
+  public CaseCreateAttributes putAttributesItem(String key, List<String> attributesItem) {
+    if (this.attributes == null) {
+      this.attributes = new HashMap<>();
+    }
+    this.attributes.put(key, attributesItem);
+    return this;
+  }
+
+  /**
+   * Key-value pairs of work item attributes. Each key maps to an array of string values, used for
+   * flexible metadata such as labels or tags.
+   *
+   * @return attributes
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, List<String>> getAttributes() {
+    return attributes;
+  }
+
+  public void setAttributes(Map<String, List<String>> attributes) {
+    this.attributes = attributes;
   }
 
   public CaseCreateAttributes customAttributes(Map<String, CustomAttributeValue> customAttributes) {
@@ -227,7 +261,8 @@ public class CaseCreateAttributes {
   }
 
   /**
-   * Work item type UUID
+   * Work item type UUID. Use the project's <code>default_work_type_id</code> (from the project
+   * endpoints) when there is no preference.
    *
    * @return typeId
    */
@@ -297,7 +332,8 @@ public class CaseCreateAttributes {
       return false;
     }
     CaseCreateAttributes caseCreateAttributes = (CaseCreateAttributes) o;
-    return Objects.equals(this.customAttributes, caseCreateAttributes.customAttributes)
+    return Objects.equals(this.attributes, caseCreateAttributes.attributes)
+        && Objects.equals(this.customAttributes, caseCreateAttributes.customAttributes)
         && Objects.equals(this.description, caseCreateAttributes.description)
         && Objects.equals(this.insights, caseCreateAttributes.insights)
         && Objects.equals(this.priority, caseCreateAttributes.priority)
@@ -310,6 +346,7 @@ public class CaseCreateAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
+        attributes,
         customAttributes,
         description,
         insights,
@@ -324,6 +361,7 @@ public class CaseCreateAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CaseCreateAttributes {\n");
+    sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    customAttributes: ").append(toIndentedString(customAttributes)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    insights: ").append(toIndentedString(insights)).append("\n");
