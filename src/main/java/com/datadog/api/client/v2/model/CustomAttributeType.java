@@ -20,17 +20,19 @@ import java.util.Set;
 
 /**
  * The data type of the custom attribute, which determines the allowed values and UI input control.
+ * <code>USER</code> attributes accept a single user UUID (<code>is_multi: false</code>).
  */
 @JsonSerialize(using = CustomAttributeType.CustomAttributeTypeSerializer.class)
 public class CustomAttributeType extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("URL", "TEXT", "NUMBER", "SELECT"));
+      new HashSet<String>(Arrays.asList("URL", "TEXT", "NUMBER", "SELECT", "USER"));
 
   public static final CustomAttributeType URL = new CustomAttributeType("URL");
   public static final CustomAttributeType TEXT = new CustomAttributeType("TEXT");
   public static final CustomAttributeType NUMBER = new CustomAttributeType("NUMBER");
   public static final CustomAttributeType SELECT = new CustomAttributeType("SELECT");
+  public static final CustomAttributeType USER = new CustomAttributeType("USER");
 
   CustomAttributeType(String value) {
     super(value, allowedValues);

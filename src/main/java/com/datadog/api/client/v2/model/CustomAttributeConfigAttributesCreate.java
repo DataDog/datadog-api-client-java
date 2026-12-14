@@ -149,7 +149,7 @@ public class CustomAttributeConfigAttributesCreate {
 
   /**
    * The data type of the custom attribute, which determines the allowed values and UI input
-   * control.
+   * control. <code>USER</code> attributes accept a single user UUID (<code>is_multi: false</code>).
    *
    * @return type
    */
