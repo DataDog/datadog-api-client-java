@@ -140,7 +140,8 @@ public class ProjectSettings {
   }
 
   /**
-   * Jira integration settings.
+   * Jira integration settings. Use <code>template_id</code> and <code>inbound_creation</code>;
+   * legacy sync fields are deprecated.
    *
    * @return integrationJira
    */
@@ -215,7 +216,8 @@ public class ProjectSettings {
   }
 
   /**
-   * ServiceNow integration settings.
+   * ServiceNow integration settings. Use <code>template_id</code>; legacy sync fields are
+   * deprecated.
    *
    * @return integrationServiceNow
    */

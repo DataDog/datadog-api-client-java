@@ -16,13 +16,16 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** ServiceNow integration settings. */
+/**
+ * ServiceNow integration settings. Use <code>template_id</code>; legacy sync fields are deprecated.
+ */
 @JsonPropertyOrder({
   IntegrationServiceNow.JSON_PROPERTY_ASSIGNMENT_GROUP,
   IntegrationServiceNow.JSON_PROPERTY_AUTO_CREATION,
   IntegrationServiceNow.JSON_PROPERTY_ENABLED,
   IntegrationServiceNow.JSON_PROPERTY_INSTANCE_NAME,
-  IntegrationServiceNow.JSON_PROPERTY_SYNC_CONFIG
+  IntegrationServiceNow.JSON_PROPERTY_SYNC_CONFIG,
+  IntegrationServiceNow.JSON_PROPERTY_TEMPLATE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -43,16 +46,21 @@ public class IntegrationServiceNow {
   public static final String JSON_PROPERTY_SYNC_CONFIG = "sync_config";
   private IntegrationServiceNowSyncConfig syncConfig;
 
+  public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
+  private String templateId;
+
   public IntegrationServiceNow assignmentGroup(String assignmentGroup) {
     this.assignmentGroup = assignmentGroup;
     return this;
   }
 
   /**
-   * Assignment group.
+   * Deprecated: Assignment group. Use <code>template_id</code> and integration templates instead.
    *
    * @return assignmentGroup
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ASSIGNMENT_GROUP)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -60,6 +68,7 @@ public class IntegrationServiceNow {
     return assignmentGroup;
   }
 
+  @Deprecated
   public void setAssignmentGroup(String assignmentGroup) {
     this.assignmentGroup = assignmentGroup;
   }
@@ -71,10 +80,13 @@ public class IntegrationServiceNow {
   }
 
   /**
-   * Auto-creation settings for ServiceNow incidents from work items.
+   * Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation
+   * rules with <code>ROUTE_TO_INTEGRATION</code> instead.
    *
    * @return autoCreation
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_AUTO_CREATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -82,6 +94,7 @@ public class IntegrationServiceNow {
     return autoCreation;
   }
 
+  @Deprecated
   public void setAutoCreation(IntegrationServiceNowAutoCreation autoCreation) {
     this.autoCreation = autoCreation;
     if (autoCreation != null) {
@@ -95,10 +108,13 @@ public class IntegrationServiceNow {
   }
 
   /**
-   * Whether ServiceNow integration is enabled.
+   * Deprecated: Whether ServiceNow integration is enabled. Use <code>template_id</code> and
+   * integration templates instead.
    *
    * @return enabled
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -106,6 +122,7 @@ public class IntegrationServiceNow {
     return enabled;
   }
 
+  @Deprecated
   public void setEnabled(Boolean enabled) {
     this.enabled = enabled;
   }
@@ -116,10 +133,13 @@ public class IntegrationServiceNow {
   }
 
   /**
-   * ServiceNow instance name.
+   * Deprecated: ServiceNow instance name. Use <code>template_id</code> and integration templates
+   * instead.
    *
    * @return instanceName
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_INSTANCE_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -127,6 +147,7 @@ public class IntegrationServiceNow {
     return instanceName;
   }
 
+  @Deprecated
   public void setInstanceName(String instanceName) {
     this.instanceName = instanceName;
   }
@@ -138,10 +159,13 @@ public class IntegrationServiceNow {
   }
 
   /**
-   * Synchronization configuration for ServiceNow integration.
+   * Deprecated: Synchronization configuration for ServiceNow integration. Use <code>template_id
+   * </code> and integration templates instead.
    *
    * @return syncConfig
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_SYNC_CONFIG)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -149,11 +173,34 @@ public class IntegrationServiceNow {
     return syncConfig;
   }
 
+  @Deprecated
   public void setSyncConfig(IntegrationServiceNowSyncConfig syncConfig) {
     this.syncConfig = syncConfig;
     if (syncConfig != null) {
       this.unparsed |= syncConfig.unparsed;
     }
+  }
+
+  public IntegrationServiceNow templateId(String templateId) {
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * Identifier of the ServiceNow integration template pinned to this project as its default
+   * destination. Set to an empty string on update to clear the pin.
+   *
+   * @return templateId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTemplateId() {
+    return templateId;
+  }
+
+  public void setTemplateId(String templateId) {
+    this.templateId = templateId;
   }
 
   /**
@@ -217,13 +264,20 @@ public class IntegrationServiceNow {
         && Objects.equals(this.enabled, integrationServiceNow.enabled)
         && Objects.equals(this.instanceName, integrationServiceNow.instanceName)
         && Objects.equals(this.syncConfig, integrationServiceNow.syncConfig)
+        && Objects.equals(this.templateId, integrationServiceNow.templateId)
         && Objects.equals(this.additionalProperties, integrationServiceNow.additionalProperties);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        assignmentGroup, autoCreation, enabled, instanceName, syncConfig, additionalProperties);
+        assignmentGroup,
+        autoCreation,
+        enabled,
+        instanceName,
+        syncConfig,
+        templateId,
+        additionalProperties);
   }
 
   @Override
@@ -235,6 +289,7 @@ public class IntegrationServiceNow {
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    instanceName: ").append(toIndentedString(instanceName)).append("\n");
     sb.append("    syncConfig: ").append(toIndentedString(syncConfig)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

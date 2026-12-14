@@ -16,12 +16,17 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Jira integration settings. */
+/**
+ * Jira integration settings. Use <code>template_id</code> and <code>inbound_creation</code>; legacy
+ * sync fields are deprecated.
+ */
 @JsonPropertyOrder({
   IntegrationJira.JSON_PROPERTY_AUTO_CREATION,
   IntegrationJira.JSON_PROPERTY_ENABLED,
+  IntegrationJira.JSON_PROPERTY_INBOUND_CREATION,
   IntegrationJira.JSON_PROPERTY_METADATA,
-  IntegrationJira.JSON_PROPERTY_SYNC
+  IntegrationJira.JSON_PROPERTY_SYNC,
+  IntegrationJira.JSON_PROPERTY_TEMPLATE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -33,11 +38,17 @@ public class IntegrationJira {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   private Boolean enabled;
 
+  public static final String JSON_PROPERTY_INBOUND_CREATION = "inbound_creation";
+  private IntegrationJiraInboundCreation inboundCreation;
+
   public static final String JSON_PROPERTY_METADATA = "metadata";
   private IntegrationJiraMetadata metadata;
 
   public static final String JSON_PROPERTY_SYNC = "sync";
   private IntegrationJiraSync sync;
+
+  public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
+  private String templateId;
 
   public IntegrationJira autoCreation(IntegrationJiraAutoCreation autoCreation) {
     this.autoCreation = autoCreation;
@@ -46,10 +57,13 @@ public class IntegrationJira {
   }
 
   /**
-   * Auto-creation settings for Jira issues from work items.
+   * Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with
+   * <code>ROUTE_TO_INTEGRATION</code> instead.
    *
    * @return autoCreation
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_AUTO_CREATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -57,6 +71,7 @@ public class IntegrationJira {
     return autoCreation;
   }
 
+  @Deprecated
   public void setAutoCreation(IntegrationJiraAutoCreation autoCreation) {
     this.autoCreation = autoCreation;
     if (autoCreation != null) {
@@ -70,10 +85,13 @@ public class IntegrationJira {
   }
 
   /**
-   * Whether Jira integration is enabled.
+   * Deprecated: Whether Jira integration is enabled. Use <code>template_id</code> and integration
+   * templates instead.
    *
    * @return enabled
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -81,8 +99,35 @@ public class IntegrationJira {
     return enabled;
   }
 
+  @Deprecated
   public void setEnabled(Boolean enabled) {
     this.enabled = enabled;
+  }
+
+  public IntegrationJira inboundCreation(IntegrationJiraInboundCreation inboundCreation) {
+    this.inboundCreation = inboundCreation;
+    this.unparsed |= inboundCreation.unparsed;
+    return this;
+  }
+
+  /**
+   * Configuration for creating Datadog work items from incoming Jira issues using the project's
+   * pinned Jira integration template.
+   *
+   * @return inboundCreation
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INBOUND_CREATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public IntegrationJiraInboundCreation getInboundCreation() {
+    return inboundCreation;
+  }
+
+  public void setInboundCreation(IntegrationJiraInboundCreation inboundCreation) {
+    this.inboundCreation = inboundCreation;
+    if (inboundCreation != null) {
+      this.unparsed |= inboundCreation.unparsed;
+    }
   }
 
   public IntegrationJira metadata(IntegrationJiraMetadata metadata) {
@@ -92,10 +137,13 @@ public class IntegrationJira {
   }
 
   /**
-   * Metadata for connecting a Work Management project to a Jira project.
+   * Deprecated: Metadata for connecting a Work Management project to a Jira project. Use <code>
+   * template_id</code> and integration templates instead.
    *
    * @return metadata
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_METADATA)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -103,6 +151,7 @@ public class IntegrationJira {
     return metadata;
   }
 
+  @Deprecated
   public void setMetadata(IntegrationJiraMetadata metadata) {
     this.metadata = metadata;
     if (metadata != null) {
@@ -117,10 +166,13 @@ public class IntegrationJira {
   }
 
   /**
-   * Synchronization configuration for Jira integration.
+   * Deprecated: Synchronization configuration for Jira integration. Use <code>template_id</code>
+   * and integration templates instead.
    *
    * @return sync
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_SYNC)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -128,11 +180,34 @@ public class IntegrationJira {
     return sync;
   }
 
+  @Deprecated
   public void setSync(IntegrationJiraSync sync) {
     this.sync = sync;
     if (sync != null) {
       this.unparsed |= sync.unparsed;
     }
+  }
+
+  public IntegrationJira templateId(String templateId) {
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * Identifier of the Jira integration template pinned to this project as its default destination.
+   * Set to an empty string on update to clear the pin.
+   *
+   * @return templateId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTemplateId() {
+    return templateId;
+  }
+
+  public void setTemplateId(String templateId) {
+    this.templateId = templateId;
   }
 
   /**
@@ -193,14 +268,17 @@ public class IntegrationJira {
     IntegrationJira integrationJira = (IntegrationJira) o;
     return Objects.equals(this.autoCreation, integrationJira.autoCreation)
         && Objects.equals(this.enabled, integrationJira.enabled)
+        && Objects.equals(this.inboundCreation, integrationJira.inboundCreation)
         && Objects.equals(this.metadata, integrationJira.metadata)
         && Objects.equals(this.sync, integrationJira.sync)
+        && Objects.equals(this.templateId, integrationJira.templateId)
         && Objects.equals(this.additionalProperties, integrationJira.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoCreation, enabled, metadata, sync, additionalProperties);
+    return Objects.hash(
+        autoCreation, enabled, inboundCreation, metadata, sync, templateId, additionalProperties);
   }
 
   @Override
@@ -209,8 +287,10 @@ public class IntegrationJira {
     sb.append("class IntegrationJira {\n");
     sb.append("    autoCreation: ").append(toIndentedString(autoCreation)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    inboundCreation: ").append(toIndentedString(inboundCreation)).append("\n");
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    sync: ").append(toIndentedString(sync)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

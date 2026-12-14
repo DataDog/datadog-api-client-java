@@ -79,7 +79,8 @@ public class AutomationRuleTrigger {
   }
 
   /**
-   * The work item event that activates the automation rule.
+   * The work item event that activates the automation rule. <code>CASE_UPDATED</code> is supported
+   * with <code>ROUTE_TO_INTEGRATION</code> rules.
    *
    * @return type
    */

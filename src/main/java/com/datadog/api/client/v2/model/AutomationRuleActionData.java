@@ -15,12 +15,15 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /** Configuration for the action to execute, dependent on the action type. */
 @JsonPropertyOrder({
   AutomationRuleActionData.JSON_PROPERTY_AGENT_TYPE,
   AutomationRuleActionData.JSON_PROPERTY_ASSIGNED_AGENT_ID,
-  AutomationRuleActionData.JSON_PROPERTY_HANDLE
+  AutomationRuleActionData.JSON_PROPERTY_HANDLE,
+  AutomationRuleActionData.JSON_PROPERTY_INTEGRATION_TYPE,
+  AutomationRuleActionData.JSON_PROPERTY_TEMPLATE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -34,6 +37,12 @@ public class AutomationRuleActionData {
 
   public static final String JSON_PROPERTY_HANDLE = "handle";
   private String handle;
+
+  public static final String JSON_PROPERTY_INTEGRATION_TYPE = "integration_type";
+  private AutomationRuleActionIntegrationType integrationType;
+
+  public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
+  private UUID templateId;
 
   public AutomationRuleActionData agentType(String agentType) {
     this.agentType = agentType;
@@ -101,6 +110,41 @@ public class AutomationRuleActionData {
   }
 
   /**
+   * Target third-party integration type for a <code>ROUTE_TO_INTEGRATION</code> action. Derived
+   * server-side from the referenced integration template.
+   *
+   * @return integrationType
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INTEGRATION_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AutomationRuleActionIntegrationType getIntegrationType() {
+    return integrationType;
+  }
+
+  public AutomationRuleActionData templateId(UUID templateId) {
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * Identifier of the integration template to route matching work items to. Required when the
+   * action type is <code>ROUTE_TO_INTEGRATION</code>.
+   *
+   * @return templateId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getTemplateId() {
+    return templateId;
+  }
+
+  public void setTemplateId(UUID templateId) {
+    this.templateId = templateId;
+  }
+
+  /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
    */
@@ -159,12 +203,15 @@ public class AutomationRuleActionData {
     return Objects.equals(this.agentType, automationRuleActionData.agentType)
         && Objects.equals(this.assignedAgentId, automationRuleActionData.assignedAgentId)
         && Objects.equals(this.handle, automationRuleActionData.handle)
+        && Objects.equals(this.integrationType, automationRuleActionData.integrationType)
+        && Objects.equals(this.templateId, automationRuleActionData.templateId)
         && Objects.equals(this.additionalProperties, automationRuleActionData.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(agentType, assignedAgentId, handle, additionalProperties);
+    return Objects.hash(
+        agentType, assignedAgentId, handle, integrationType, templateId, additionalProperties);
   }
 
   @Override
@@ -174,6 +221,8 @@ public class AutomationRuleActionData {
     sb.append("    agentType: ").append(toIndentedString(agentType)).append("\n");
     sb.append("    assignedAgentId: ").append(toIndentedString(assignedAgentId)).append("\n");
     sb.append("    handle: ").append(toIndentedString(handle)).append("\n");
+    sb.append("    integrationType: ").append(toIndentedString(integrationType)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

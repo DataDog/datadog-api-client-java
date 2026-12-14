@@ -21,6 +21,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   AutomationRuleCreateAttributes.JSON_PROPERTY_ACTION,
   AutomationRuleCreateAttributes.JSON_PROPERTY_NAME,
+  AutomationRuleCreateAttributes.JSON_PROPERTY_QUERY,
   AutomationRuleCreateAttributes.JSON_PROPERTY_STATE,
   AutomationRuleCreateAttributes.JSON_PROPERTY_TRIGGER
 })
@@ -33,6 +34,9 @@ public class AutomationRuleCreateAttributes {
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
+
+  public static final String JSON_PROPERTY_QUERY = "query";
+  private String query;
 
   public static final String JSON_PROPERTY_STATE = "state";
   private CaseAutomationRuleState state;
@@ -97,6 +101,27 @@ public class AutomationRuleCreateAttributes {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public AutomationRuleCreateAttributes query(String query) {
+    this.query = query;
+    return this;
+  }
+
+  /**
+   * Optional Datadog search query that filters which work items trigger the rule.
+   *
+   * @return query
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_QUERY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getQuery() {
+    return query;
+  }
+
+  public void setQuery(String query) {
+    this.query = query;
   }
 
   public AutomationRuleCreateAttributes state(CaseAutomationRuleState state) {
@@ -209,6 +234,7 @@ public class AutomationRuleCreateAttributes {
         (AutomationRuleCreateAttributes) o;
     return Objects.equals(this.action, automationRuleCreateAttributes.action)
         && Objects.equals(this.name, automationRuleCreateAttributes.name)
+        && Objects.equals(this.query, automationRuleCreateAttributes.query)
         && Objects.equals(this.state, automationRuleCreateAttributes.state)
         && Objects.equals(this.trigger, automationRuleCreateAttributes.trigger)
         && Objects.equals(
@@ -217,7 +243,7 @@ public class AutomationRuleCreateAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, name, state, trigger, additionalProperties);
+    return Objects.hash(action, name, query, state, trigger, additionalProperties);
   }
 
   @Override
@@ -226,6 +252,7 @@ public class AutomationRuleCreateAttributes {
     sb.append("class AutomationRuleCreateAttributes {\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    query: ").append(toIndentedString(query)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    trigger: ").append(toIndentedString(trigger)).append("\n");
     sb.append("    additionalProperties: ")

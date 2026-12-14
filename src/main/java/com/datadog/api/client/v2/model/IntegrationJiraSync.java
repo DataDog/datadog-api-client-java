@@ -16,7 +16,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Synchronization configuration for Jira integration. */
+/**
+ * Deprecated: Synchronization configuration for Jira integration. Use <code>template_id</code> and
+ * integration templates instead.
+ *
+ * @deprecated
+ */
+@Deprecated
 @JsonPropertyOrder({
   IntegrationJiraSync.JSON_PROPERTY_ENABLED,
   IntegrationJiraSync.JSON_PROPERTY_PROPERTIES

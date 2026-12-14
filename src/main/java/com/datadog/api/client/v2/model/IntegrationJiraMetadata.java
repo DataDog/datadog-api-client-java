@@ -16,7 +16,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Metadata for connecting a Work Management project to a Jira project. */
+/**
+ * Deprecated: Metadata for connecting a Work Management project to a Jira project. Use <code>
+ * template_id</code> and integration templates instead.
+ *
+ * @deprecated
+ */
+@Deprecated
 @JsonPropertyOrder({
   IntegrationJiraMetadata.JSON_PROPERTY_ACCOUNT_ID,
   IntegrationJiraMetadata.JSON_PROPERTY_ISSUE_TYPE_ID,

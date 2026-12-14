@@ -16,7 +16,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Synchronization configuration for ServiceNow integration. */
+/**
+ * Deprecated: Synchronization configuration for ServiceNow integration. Use <code>template_id
+ * </code> and integration templates instead.
+ *
+ * @deprecated
+ */
+@Deprecated
 @JsonPropertyOrder({
   IntegrationServiceNowSyncConfig.JSON_PROPERTY_ENABLED,
   IntegrationServiceNowSyncConfig.JSON_PROPERTY_PROPERTIES

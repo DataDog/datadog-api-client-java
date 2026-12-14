@@ -16,7 +16,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Auto-creation settings for ServiceNow incidents from work items. */
+/**
+ * Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules
+ * with <code>ROUTE_TO_INTEGRATION</code> instead.
+ *
+ * @deprecated
+ */
+@Deprecated
 @JsonPropertyOrder({IntegrationServiceNowAutoCreation.JSON_PROPERTY_ENABLED})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
