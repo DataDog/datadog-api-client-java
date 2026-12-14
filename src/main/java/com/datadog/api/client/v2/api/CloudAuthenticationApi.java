@@ -5059,12 +5059,17 @@ public class CloudAuthenticationApi {
   /**
    * Update an existing AWS cloud authentication intake mapping. Supports updating <code>arn_pattern
    * </code> and replacing the <code>capabilities</code> array; an empty list disables all workload
-   * capabilities. Adding or removing <code>par_enrollment</code>, or changing <code>arn_pattern
-   * </code> while <code>par_enrollment</code> is enabled, additionally requires the <code>
-   * on_prem_runner_write</code> permission. If <code>data.id</code> is provided, it must match the
-   * <code>intake_mapping_id</code> path parameter (a mismatch returns <code>400 Bad Request</code>
-   * ). Issued credentials may remain valid until expiry, and this operation does not revoke
-   * previously enrolled runners.
+   * capabilities. Supported capabilities are <code>par_enrollment</code> (Private Action Runner
+   * enrollment; adding or removing it, or changing <code>arn_pattern</code> while <code>
+   * par_enrollment</code> is enabled, additionally requires the <code>on_prem_runner_write</code>
+   * permission) and <code>remote_config</code> (ordinary Agent Remote Configuration, distinct from
+   * Remote Configuration Secrets; requires mapping write permission only). Private Action Runner
+   * requires Remote Configuration, so include <code>remote_config</code> when enabling <code>
+   * par_enrollment</code>. If <code>data.id</code> is provided, it must match the <code>
+   * intake_mapping_id</code> path parameter (a mismatch returns <code>400 Bad Request</code>).
+   * Removing a capability stops new workload token issuance for that capability once observed;
+   * already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes),
+   * and this operation does not revoke previously enrolled runners.
    *
    * @param intakeMappingId The ID of the intake mapping (required)
    * @param body (required)

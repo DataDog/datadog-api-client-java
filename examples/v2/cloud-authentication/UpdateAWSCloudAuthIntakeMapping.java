@@ -8,7 +8,7 @@ import com.datadog.api.client.v2.model.AWSCloudAuthIntakeMappingType;
 import com.datadog.api.client.v2.model.AWSCloudAuthIntakeMappingUpdateAttributes;
 import com.datadog.api.client.v2.model.AWSCloudAuthIntakeMappingUpdateData;
 import com.datadog.api.client.v2.model.AWSCloudAuthIntakeMappingUpdateRequest;
-import java.util.Collections;
+import java.util.Arrays;
 
 public class Example {
   public static void main(String[] args) {
@@ -21,12 +21,12 @@ public class Example {
         new AWSCloudAuthIntakeMappingUpdateRequest()
             .data(
                 new AWSCloudAuthIntakeMappingUpdateData()
+                    .id("c5c758c6-18c2-4484-ae3f-46b84128404a")
+                    .type(AWSCloudAuthIntakeMappingType.AWS_CLOUD_AUTH_INTAKE_MAPPING)
                     .attributes(
                         new AWSCloudAuthIntakeMappingUpdateAttributes()
                             .arnPattern("arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*")
-                            .capabilities(Collections.singletonList("par_enrollment")))
-                    .id("c5c758c6-18c2-4484-ae3f-46b84128404a")
-                    .type(AWSCloudAuthIntakeMappingType.AWS_CLOUD_AUTH_INTAKE_MAPPING));
+                            .capabilities(Arrays.asList("par_enrollment", "remote_config"))));
 
     try {
       AWSCloudAuthIntakeMappingResponse result =
