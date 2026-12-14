@@ -1535,6 +1535,11 @@ public class ApiClient {
           put("v2.getNebiusCloudIntegrationAccount", false);
           put("v2.listNebiusCloudIntegrationAccounts", false);
           put("v2.updateNebiusCloudIntegrationAccount", false);
+          put("v2.createOpenAIAuditLogsIntegrationAccount", false);
+          put("v2.deleteOpenAIAuditLogsIntegrationAccount", false);
+          put("v2.getOpenAIAuditLogsIntegrationAccount", false);
+          put("v2.listOpenAIAuditLogsIntegrationAccounts", false);
+          put("v2.updateOpenAIAuditLogsIntegrationAccount", false);
           put("v2.createOpenAICodexIntegrationAccount", false);
           put("v2.deleteOpenAICodexIntegrationAccount", false);
           put("v2.getOpenAICodexIntegrationAccount", false);
