@@ -297,7 +297,8 @@ public class ApplicationSecurityPolicyAttributes {
   }
 
   /**
-   * Version of the WAF ruleset maintained by Datadog used by this policy. 0 is the default value.
+   * Version of the WAF ruleset maintained by Datadog used by this policy. <code>0</code> means the
+   * latest release. Responses never return a negative version.
    *
    * @return version
    */
