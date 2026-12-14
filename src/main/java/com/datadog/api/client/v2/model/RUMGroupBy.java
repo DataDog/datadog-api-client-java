@@ -108,7 +108,10 @@ public class RUMGroupBy {
   }
 
   /**
-   * The maximum buckets to return for this group-by.
+   * The maximum buckets to return for this group-by. The product of all group-by limits (the bucket
+   * count for a histogram; a <code>limit</code> of 0 or less counts as 10,000) must not exceed
+   * 10,000 by default. With a <code>timeseries</code> compute, that product times the number of
+   * time buckets must also not exceed 400,000 by default.
    *
    * @return limit
    */
