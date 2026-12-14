@@ -8,6 +8,7 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -25,6 +26,14 @@ public class TimelineCellContentComment {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   private String message;
 
+  public TimelineCellContentComment() {}
+
+  @JsonCreator
+  public TimelineCellContentComment(
+      @JsonProperty(required = true, value = JSON_PROPERTY_MESSAGE) String message) {
+    this.message = message;
+  }
+
   public TimelineCellContentComment message(String message) {
     this.message = message;
     return this;
@@ -35,9 +44,8 @@ public class TimelineCellContentComment {
    *
    * @return message
    */
-  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_MESSAGE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public String getMessage() {
     return message;
   }

@@ -23,17 +23,26 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /** Work item resource attributes */
 @JsonPropertyOrder({
   CaseAttributes.JSON_PROPERTY_ARCHIVED_AT,
+  CaseAttributes.JSON_PROPERTY_ASSIGNED_AGENT_ID,
   CaseAttributes.JSON_PROPERTY_ATTRIBUTES,
   CaseAttributes.JSON_PROPERTY_CLOSED_AT,
   CaseAttributes.JSON_PROPERTY_CREATED_AT,
+  CaseAttributes.JSON_PROPERTY_CREATION_SOURCE,
   CaseAttributes.JSON_PROPERTY_CUSTOM_ATTRIBUTES,
   CaseAttributes.JSON_PROPERTY_DESCRIPTION,
+  CaseAttributes.JSON_PROPERTY_DUE_DATE,
+  CaseAttributes.JSON_PROPERTY_INCIDENT_ID,
   CaseAttributes.JSON_PROPERTY_INSIGHTS,
   CaseAttributes.JSON_PROPERTY_JIRA_ISSUE,
   CaseAttributes.JSON_PROPERTY_KEY,
+  CaseAttributes.JSON_PROPERTY_LINEAR_ISSUE,
+  CaseAttributes.JSON_PROPERTY_MERGE_STATUS,
   CaseAttributes.JSON_PROPERTY_MODIFIED_AT,
   CaseAttributes.JSON_PROPERTY_PRIORITY,
+  CaseAttributes.JSON_PROPERTY_PUBLIC_ID,
+  CaseAttributes.JSON_PROPERTY_SECURITY_RESOLVED_REASON,
   CaseAttributes.JSON_PROPERTY_SERVICE_NOW_TICKET,
+  CaseAttributes.JSON_PROPERTY_SERVICENOW_TICKET,
   CaseAttributes.JSON_PROPERTY_STATUS,
   CaseAttributes.JSON_PROPERTY_STATUS_GROUP,
   CaseAttributes.JSON_PROPERTY_STATUS_NAME,
@@ -48,6 +57,9 @@ public class CaseAttributes {
   public static final String JSON_PROPERTY_ARCHIVED_AT = "archived_at";
   private JsonNullable<OffsetDateTime> archivedAt = JsonNullable.<OffsetDateTime>undefined();
 
+  public static final String JSON_PROPERTY_ASSIGNED_AGENT_ID = "assigned_agent_id";
+  private String assignedAgentId;
+
   public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
   private Map<String, List<String>> attributes = null;
 
@@ -57,11 +69,20 @@ public class CaseAttributes {
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   private OffsetDateTime createdAt;
 
+  public static final String JSON_PROPERTY_CREATION_SOURCE = "creation_source";
+  private String creationSource;
+
   public static final String JSON_PROPERTY_CUSTOM_ATTRIBUTES = "custom_attributes";
   private Map<String, CustomAttributeValue> customAttributes = null;
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
+
+  public static final String JSON_PROPERTY_DUE_DATE = "due_date";
+  private String dueDate;
+
+  public static final String JSON_PROPERTY_INCIDENT_ID = "incident_id";
+  private String incidentId;
 
   public static final String JSON_PROPERTY_INSIGHTS = "insights";
   private List<CaseInsight> insights = null;
@@ -72,14 +93,30 @@ public class CaseAttributes {
   public static final String JSON_PROPERTY_KEY = "key";
   private String key;
 
+  public static final String JSON_PROPERTY_LINEAR_ISSUE = "linear_issue";
+  private JsonNullable<LinearIssue> linearIssue = JsonNullable.<LinearIssue>undefined();
+
+  public static final String JSON_PROPERTY_MERGE_STATUS = "merge_status";
+  private String mergeStatus;
+
   public static final String JSON_PROPERTY_MODIFIED_AT = "modified_at";
   private JsonNullable<OffsetDateTime> modifiedAt = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_PRIORITY = "priority";
   private CasePriority priority = CasePriority.NOT_DEFINED;
 
+  public static final String JSON_PROPERTY_PUBLIC_ID = "public_id";
+  private String publicId;
+
+  public static final String JSON_PROPERTY_SECURITY_RESOLVED_REASON = "security_resolved_reason";
+  private String securityResolvedReason;
+
   public static final String JSON_PROPERTY_SERVICE_NOW_TICKET = "service_now_ticket";
   private JsonNullable<ServiceNowTicket> serviceNowTicket =
+      JsonNullable.<ServiceNowTicket>undefined();
+
+  public static final String JSON_PROPERTY_SERVICENOW_TICKET = "servicenow_ticket";
+  private JsonNullable<ServiceNowTicket> servicenowTicket =
       JsonNullable.<ServiceNowTicket>undefined();
 
   public static final String JSON_PROPERTY_STATUS = "status";
@@ -124,6 +161,27 @@ public class CaseAttributes {
   @JsonProperty(JSON_PROPERTY_ARCHIVED_AT)
   private void setArchivedAt_JsonNullable(JsonNullable<OffsetDateTime> archivedAt) {
     this.archivedAt = archivedAt;
+  }
+
+  public CaseAttributes assignedAgentId(String assignedAgentId) {
+    this.assignedAgentId = assignedAgentId;
+    return this;
+  }
+
+  /**
+   * Identifier of the agent assigned to the work item. Omitted when no agent is assigned.
+   *
+   * @return assignedAgentId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ASSIGNED_AGENT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getAssignedAgentId() {
+    return assignedAgentId;
+  }
+
+  public void setAssignedAgentId(String assignedAgentId) {
+    this.assignedAgentId = assignedAgentId;
   }
 
   public CaseAttributes attributes(Map<String, List<String>> attributes) {
@@ -194,6 +252,27 @@ public class CaseAttributes {
     return createdAt;
   }
 
+  public CaseAttributes creationSource(String creationSource) {
+    this.creationSource = creationSource;
+    return this;
+  }
+
+  /**
+   * How the work item was created, for example <code>MANUAL</code> or <code>MCP_DATADOG</code>.
+   *
+   * @return creationSource
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CREATION_SOURCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getCreationSource() {
+    return creationSource;
+  }
+
+  public void setCreationSource(String creationSource) {
+    this.creationSource = creationSource;
+  }
+
   public CaseAttributes customAttributes(Map<String, CustomAttributeValue> customAttributes) {
     this.customAttributes = customAttributes;
     return this;
@@ -243,6 +322,48 @@ public class CaseAttributes {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public CaseAttributes dueDate(String dueDate) {
+    this.dueDate = dueDate;
+    return this;
+  }
+
+  /**
+   * Due date of the work item in <code>YYYY-MM-DD</code> format. Omitted when no due date is set.
+   *
+   * @return dueDate
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DUE_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDueDate() {
+    return dueDate;
+  }
+
+  public void setDueDate(String dueDate) {
+    this.dueDate = dueDate;
+  }
+
+  public CaseAttributes incidentId(String incidentId) {
+    this.incidentId = incidentId;
+    return this;
+  }
+
+  /**
+   * Identifier of the incident linked to the work item. Omitted when no incident is linked.
+   *
+   * @return incidentId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INCIDENT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getIncidentId() {
+    return incidentId;
+  }
+
+  public void setIncidentId(String incidentId) {
+    this.incidentId = incidentId;
   }
 
   public CaseAttributes insights(List<CaseInsight> insights) {
@@ -333,6 +454,53 @@ public class CaseAttributes {
   }
 
   /**
+   * Linear issue attached to work item.
+   *
+   * @return linearIssue
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public LinearIssue getLinearIssue() {
+
+    if (linearIssue == null) {
+      linearIssue = JsonNullable.<LinearIssue>undefined();
+    }
+    return linearIssue.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LINEAR_ISSUE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<LinearIssue> getLinearIssue_JsonNullable() {
+    return linearIssue;
+  }
+
+  @JsonProperty(JSON_PROPERTY_LINEAR_ISSUE)
+  private void setLinearIssue_JsonNullable(JsonNullable<LinearIssue> linearIssue) {
+    this.linearIssue = linearIssue;
+  }
+
+  public CaseAttributes mergeStatus(String mergeStatus) {
+    this.mergeStatus = mergeStatus;
+    return this;
+  }
+
+  /**
+   * Merge status of the work item, for example <code>NOT_MERGED</code>.
+   *
+   * @return mergeStatus
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MERGE_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getMergeStatus() {
+    return mergeStatus;
+  }
+
+  public void setMergeStatus(String mergeStatus) {
+    this.mergeStatus = mergeStatus;
+  }
+
+  /**
    * Timestamp of when the work item was last modified
    *
    * @return modifiedAt
@@ -383,6 +551,49 @@ public class CaseAttributes {
     this.priority = priority;
   }
 
+  public CaseAttributes publicId(String publicId) {
+    this.publicId = publicId;
+    return this;
+  }
+
+  /**
+   * Deprecated numeric identifier of the work item, as a string.
+   *
+   * @return publicId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PUBLIC_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPublicId() {
+    return publicId;
+  }
+
+  public void setPublicId(String publicId) {
+    this.publicId = publicId;
+  }
+
+  public CaseAttributes securityResolvedReason(String securityResolvedReason) {
+    this.securityResolvedReason = securityResolvedReason;
+    return this;
+  }
+
+  /**
+   * Reason a security work item was resolved. Only returned for security work items that have a
+   * resolution reason.
+   *
+   * @return securityResolvedReason
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SECURITY_RESOLVED_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSecurityResolvedReason() {
+    return securityResolvedReason;
+  }
+
+  public void setSecurityResolvedReason(String securityResolvedReason) {
+    this.securityResolvedReason = securityResolvedReason;
+  }
+
   /**
    * ServiceNow ticket attached to work item
    *
@@ -407,6 +618,32 @@ public class CaseAttributes {
   @JsonProperty(JSON_PROPERTY_SERVICE_NOW_TICKET)
   private void setServiceNowTicket_JsonNullable(JsonNullable<ServiceNowTicket> serviceNowTicket) {
     this.serviceNowTicket = serviceNowTicket;
+  }
+
+  /**
+   * ServiceNow ticket attached to work item
+   *
+   * @return servicenowTicket
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public ServiceNowTicket getServicenowTicket() {
+
+    if (servicenowTicket == null) {
+      servicenowTicket = JsonNullable.<ServiceNowTicket>undefined();
+    }
+    return servicenowTicket.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_SERVICENOW_TICKET)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<ServiceNowTicket> getServicenowTicket_JsonNullable() {
+    return servicenowTicket;
+  }
+
+  @JsonProperty(JSON_PROPERTY_SERVICENOW_TICKET)
+  private void setServicenowTicket_JsonNullable(JsonNullable<ServiceNowTicket> servicenowTicket) {
+    this.servicenowTicket = servicenowTicket;
   }
 
   public CaseAttributes status(CaseStatus status) {
@@ -611,17 +848,26 @@ public class CaseAttributes {
     }
     CaseAttributes caseAttributes = (CaseAttributes) o;
     return Objects.equals(this.archivedAt, caseAttributes.archivedAt)
+        && Objects.equals(this.assignedAgentId, caseAttributes.assignedAgentId)
         && Objects.equals(this.attributes, caseAttributes.attributes)
         && Objects.equals(this.closedAt, caseAttributes.closedAt)
         && Objects.equals(this.createdAt, caseAttributes.createdAt)
+        && Objects.equals(this.creationSource, caseAttributes.creationSource)
         && Objects.equals(this.customAttributes, caseAttributes.customAttributes)
         && Objects.equals(this.description, caseAttributes.description)
+        && Objects.equals(this.dueDate, caseAttributes.dueDate)
+        && Objects.equals(this.incidentId, caseAttributes.incidentId)
         && Objects.equals(this.insights, caseAttributes.insights)
         && Objects.equals(this.jiraIssue, caseAttributes.jiraIssue)
         && Objects.equals(this.key, caseAttributes.key)
+        && Objects.equals(this.linearIssue, caseAttributes.linearIssue)
+        && Objects.equals(this.mergeStatus, caseAttributes.mergeStatus)
         && Objects.equals(this.modifiedAt, caseAttributes.modifiedAt)
         && Objects.equals(this.priority, caseAttributes.priority)
+        && Objects.equals(this.publicId, caseAttributes.publicId)
+        && Objects.equals(this.securityResolvedReason, caseAttributes.securityResolvedReason)
         && Objects.equals(this.serviceNowTicket, caseAttributes.serviceNowTicket)
+        && Objects.equals(this.servicenowTicket, caseAttributes.servicenowTicket)
         && Objects.equals(this.status, caseAttributes.status)
         && Objects.equals(this.statusGroup, caseAttributes.statusGroup)
         && Objects.equals(this.statusName, caseAttributes.statusName)
@@ -635,17 +881,26 @@ public class CaseAttributes {
   public int hashCode() {
     return Objects.hash(
         archivedAt,
+        assignedAgentId,
         attributes,
         closedAt,
         createdAt,
+        creationSource,
         customAttributes,
         description,
+        dueDate,
+        incidentId,
         insights,
         jiraIssue,
         key,
+        linearIssue,
+        mergeStatus,
         modifiedAt,
         priority,
+        publicId,
+        securityResolvedReason,
         serviceNowTicket,
+        servicenowTicket,
         status,
         statusGroup,
         statusName,
@@ -660,17 +915,28 @@ public class CaseAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class CaseAttributes {\n");
     sb.append("    archivedAt: ").append(toIndentedString(archivedAt)).append("\n");
+    sb.append("    assignedAgentId: ").append(toIndentedString(assignedAgentId)).append("\n");
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    closedAt: ").append(toIndentedString(closedAt)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    creationSource: ").append(toIndentedString(creationSource)).append("\n");
     sb.append("    customAttributes: ").append(toIndentedString(customAttributes)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
+    sb.append("    incidentId: ").append(toIndentedString(incidentId)).append("\n");
     sb.append("    insights: ").append(toIndentedString(insights)).append("\n");
     sb.append("    jiraIssue: ").append(toIndentedString(jiraIssue)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
+    sb.append("    linearIssue: ").append(toIndentedString(linearIssue)).append("\n");
+    sb.append("    mergeStatus: ").append(toIndentedString(mergeStatus)).append("\n");
     sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
+    sb.append("    publicId: ").append(toIndentedString(publicId)).append("\n");
+    sb.append("    securityResolvedReason: ")
+        .append(toIndentedString(securityResolvedReason))
+        .append("\n");
     sb.append("    serviceNowTicket: ").append(toIndentedString(serviceNowTicket)).append("\n");
+    sb.append("    servicenowTicket: ").append(toIndentedString(servicenowTicket)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    statusGroup: ").append(toIndentedString(statusGroup)).append("\n");
     sb.append("    statusName: ").append(toIndentedString(statusName)).append("\n");

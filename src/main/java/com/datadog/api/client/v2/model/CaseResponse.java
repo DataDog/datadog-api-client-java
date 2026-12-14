@@ -12,18 +12,23 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** Work item response */
-@JsonPropertyOrder({CaseResponse.JSON_PROPERTY_DATA})
+@JsonPropertyOrder({CaseResponse.JSON_PROPERTY_DATA, CaseResponse.JSON_PROPERTY_INCLUDED})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CaseResponse {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_DATA = "data";
   private Case data;
+
+  public static final String JSON_PROPERTY_INCLUDED = "included";
+  private List<CaseIncludedUser> included = null;
 
   public CaseResponse data(Case data) {
     this.data = data;
@@ -47,6 +52,47 @@ public class CaseResponse {
     this.data = data;
     if (data != null) {
       this.unparsed |= data.unparsed;
+    }
+  }
+
+  public CaseResponse included(List<CaseIncludedUser> included) {
+    this.included = included;
+    if (included != null) {
+      for (CaseIncludedUser item : included) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public CaseResponse addIncludedItem(CaseIncludedUser includedItem) {
+    if (this.included == null) {
+      this.included = new ArrayList<>();
+    }
+    this.included.add(includedItem);
+    this.unparsed |= includedItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Users referenced by the <code>assignee</code>, <code>created_by</code> and <code>modified_by
+   * </code> relationships of the work item, with their name, email and handle.
+   *
+   * @return included
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INCLUDED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CaseIncludedUser> getIncluded() {
+    return included;
+  }
+
+  public void setIncluded(List<CaseIncludedUser> included) {
+    this.included = included;
+    if (included != null) {
+      for (CaseIncludedUser item : included) {
+        this.unparsed |= item.unparsed;
+      }
     }
   }
 
@@ -107,12 +153,13 @@ public class CaseResponse {
     }
     CaseResponse caseResponse = (CaseResponse) o;
     return Objects.equals(this.data, caseResponse.data)
+        && Objects.equals(this.included, caseResponse.included)
         && Objects.equals(this.additionalProperties, caseResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, additionalProperties);
+    return Objects.hash(data, included, additionalProperties);
   }
 
   @Override
@@ -120,6 +167,7 @@ public class CaseResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class CaseResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    included: ").append(toIndentedString(included)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
