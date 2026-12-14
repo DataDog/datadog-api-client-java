@@ -1685,6 +1685,7 @@ public class ApiClient {
           put("v2.queryAggregatedLongTasks", false);
           put("v2.queryAggregatedWaterfall", false);
           put("v2.createScorecardOutcomesBatch", false);
+          put("v2.getEntityRiskContributors", false);
           put("v2.getEntityRiskScore", false);
           put("v2.listEntityRiskScores", false);
           put("v2.createSecurityIaCCustomRule", false);
