@@ -21,7 +21,9 @@ import java.util.Set;
 /**
  * The type of Datadog resource linked to the work item as contextual evidence. Each type
  * corresponds to a different Datadog product signal (for example, a security finding, a monitor
- * alert, or an incident).
+ * alert, or an incident). Use <code>DD_DEFAULT</code> for general Datadog resource links. <code>
+ * SCM_URL</code> and <code>RUM_RECOMMENDATION</code> are deprecated and retained for compatibility
+ * with existing work items.
  */
 @JsonSerialize(using = CaseInsightType.CaseInsightTypeSerializer.class)
 public class CaseInsightType extends ModelEnum<String> {
@@ -45,7 +47,11 @@ public class CaseInsightType extends ModelEnum<String> {
               "APM_RECOMMENDATION",
               "SCM_URL",
               "PROFILING_DOWNSIZING_EXPERIMENT",
-              "EXTERNAL_URL"));
+              "EXTERNAL_URL",
+              "GOVERNANCE",
+              "DD_DEFAULT",
+              "REMEDIATION_GROUP",
+              "RUM_RECOMMENDATION"));
 
   public static final CaseInsightType SECURITY_SIGNAL = new CaseInsightType("SECURITY_SIGNAL");
   public static final CaseInsightType MONITOR = new CaseInsightType("MONITOR");
@@ -69,6 +75,11 @@ public class CaseInsightType extends ModelEnum<String> {
   public static final CaseInsightType PROFILING_DOWNSIZING_EXPERIMENT =
       new CaseInsightType("PROFILING_DOWNSIZING_EXPERIMENT");
   public static final CaseInsightType EXTERNAL_URL = new CaseInsightType("EXTERNAL_URL");
+  public static final CaseInsightType GOVERNANCE = new CaseInsightType("GOVERNANCE");
+  public static final CaseInsightType DD_DEFAULT = new CaseInsightType("DD_DEFAULT");
+  public static final CaseInsightType REMEDIATION_GROUP = new CaseInsightType("REMEDIATION_GROUP");
+  public static final CaseInsightType RUM_RECOMMENDATION =
+      new CaseInsightType("RUM_RECOMMENDATION");
 
   CaseInsightType(String value) {
     super(value, allowedValues);

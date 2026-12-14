@@ -83,8 +83,12 @@ public class CaseInsight {
 
   /**
    * The ID of the resource in its own product, for example a security signal ID, an Error Tracking
-   * issue ID, or a monitor ID. Products that link their resources back to the work item find it
-   * through this ID.
+   * issue UUID (required to be a UUID for <code>ERROR_TRACKING</code>), or a monitor ID. For <code>
+   * EXTERNAL_URL</code> or <code>DD_DEFAULT</code> insights without a separate product ID, pass the
+   * URL or path from <code>ref</code>. When removing an insight, use its stored <code>resource_id
+   * </code>. Products that link their resources back to the work item find it through this ID, and
+   * <code>type</code> + <code>resource_id</code> identify the insight for deduplication and
+   * removal.
    *
    * @return resourceId
    */
@@ -107,7 +111,9 @@ public class CaseInsight {
   /**
    * The type of Datadog resource linked to the work item as contextual evidence. Each type
    * corresponds to a different Datadog product signal (for example, a security finding, a monitor
-   * alert, or an incident).
+   * alert, or an incident). Use <code>DD_DEFAULT</code> for general Datadog resource links. <code>
+   * SCM_URL</code> and <code>RUM_RECOMMENDATION</code> are deprecated and retained for
+   * compatibility with existing work items.
    *
    * @return type
    */
