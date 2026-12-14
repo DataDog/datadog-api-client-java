@@ -300,6 +300,51 @@ public class EscalationPolicyIncluded extends AbstractOpenApiSchema {
         log.log(Level.FINER, "Input data does not match schema 'TeamReference'", e);
       }
 
+      // deserialize EscalationPolicyAgent
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (EscalationPolicyAgent.class.equals(Integer.class)
+            || EscalationPolicyAgent.class.equals(Long.class)
+            || EscalationPolicyAgent.class.equals(Float.class)
+            || EscalationPolicyAgent.class.equals(Double.class)
+            || EscalationPolicyAgent.class.equals(Boolean.class)
+            || EscalationPolicyAgent.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((EscalationPolicyAgent.class.equals(Integer.class)
+                        || EscalationPolicyAgent.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((EscalationPolicyAgent.class.equals(Float.class)
+                        || EscalationPolicyAgent.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (EscalationPolicyAgent.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (EscalationPolicyAgent.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp = tree.traverse(jp.getCodec()).readValueAs(EscalationPolicyAgent.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((EscalationPolicyAgent) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(Level.FINER, "Input data matches schema 'EscalationPolicyAgent'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(Level.FINER, "Input data does not match schema 'EscalationPolicyAgent'", e);
+      }
+
       EscalationPolicyIncluded ret = new EscalationPolicyIncluded();
       if (match == 1) {
         ret.setActualInstance(deserialized);
@@ -354,12 +399,18 @@ public class EscalationPolicyIncluded extends AbstractOpenApiSchema {
     setActualInstance(o);
   }
 
+  public EscalationPolicyIncluded(EscalationPolicyAgent o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put("EscalationPolicyStep", new GenericType<EscalationPolicyStep>() {});
     schemas.put("EscalationPolicyUser", new GenericType<EscalationPolicyUser>() {});
     schemas.put("ScheduleData", new GenericType<ScheduleData>() {});
     schemas.put("ConfiguredSchedule", new GenericType<ConfiguredSchedule>() {});
     schemas.put("TeamReference", new GenericType<TeamReference>() {});
+    schemas.put("EscalationPolicyAgent", new GenericType<EscalationPolicyAgent>() {});
     JSON.registerDescendants(EscalationPolicyIncluded.class, Collections.unmodifiableMap(schemas));
   }
 
@@ -371,7 +422,7 @@ public class EscalationPolicyIncluded extends AbstractOpenApiSchema {
   /**
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
    * against the oneOf child schemas: EscalationPolicyStep, EscalationPolicyUser, ScheduleData,
-   * ConfiguredSchedule, TeamReference
+   * ConfiguredSchedule, TeamReference, EscalationPolicyAgent
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -398,6 +449,10 @@ public class EscalationPolicyIncluded extends AbstractOpenApiSchema {
       super.setActualInstance(instance);
       return;
     }
+    if (JSON.isInstanceOf(EscalationPolicyAgent.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     if (JSON.isInstanceOf(UnparsedObject.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
@@ -405,15 +460,15 @@ public class EscalationPolicyIncluded extends AbstractOpenApiSchema {
     }
     throw new RuntimeException(
         "Invalid instance type. Must be EscalationPolicyStep, EscalationPolicyUser, ScheduleData,"
-            + " ConfiguredSchedule, TeamReference");
+            + " ConfiguredSchedule, TeamReference, EscalationPolicyAgent");
   }
 
   /**
    * Get the actual instance, which can be the following: EscalationPolicyStep,
-   * EscalationPolicyUser, ScheduleData, ConfiguredSchedule, TeamReference
+   * EscalationPolicyUser, ScheduleData, ConfiguredSchedule, TeamReference, EscalationPolicyAgent
    *
    * @return The actual instance (EscalationPolicyStep, EscalationPolicyUser, ScheduleData,
-   *     ConfiguredSchedule, TeamReference)
+   *     ConfiguredSchedule, TeamReference, EscalationPolicyAgent)
    */
   @Override
   public Object getActualInstance() {
@@ -473,5 +528,16 @@ public class EscalationPolicyIncluded extends AbstractOpenApiSchema {
    */
   public TeamReference getTeamReference() throws ClassCastException {
     return (TeamReference) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `EscalationPolicyAgent`. If the actual instance is not
+   * `EscalationPolicyAgent`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `EscalationPolicyAgent`
+   * @throws ClassCastException if the instance is not `EscalationPolicyAgent`
+   */
+  public EscalationPolicyAgent getEscalationPolicyAgent() throws ClassCastException {
+    return (EscalationPolicyAgent) super.getActualInstance();
   }
 }

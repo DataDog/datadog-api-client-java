@@ -19,15 +19,17 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Specifies the type of escalation target (example <code>users</code>, <code>schedules</code>, or
- * <code>teams</code>).
+ * Specifies the type of escalation target: <code>users</code>, <code>schedules</code>, <code>teams
+ * </code>, or <code>agent</code>. The <code>agent</code> target is in preview and is subject to
+ * change. Contact <a href="https://docs.datadoghq.com/help/">Datadog Support</a> for access. An
+ * agent must be the only target in the first step and must be followed by a human escalation step.
  */
 @JsonSerialize(
     using = EscalationPolicyStepTargetType.EscalationPolicyStepTargetTypeSerializer.class)
 public class EscalationPolicyStepTargetType extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("users", "schedules", "teams"));
+      new HashSet<String>(Arrays.asList("users", "schedules", "teams", "agent"));
 
   public static final EscalationPolicyStepTargetType USERS =
       new EscalationPolicyStepTargetType("users");
@@ -35,6 +37,8 @@ public class EscalationPolicyStepTargetType extends ModelEnum<String> {
       new EscalationPolicyStepTargetType("schedules");
   public static final EscalationPolicyStepTargetType TEAMS =
       new EscalationPolicyStepTargetType("teams");
+  public static final EscalationPolicyStepTargetType AGENT =
+      new EscalationPolicyStepTargetType("agent");
 
   EscalationPolicyStepTargetType(String value) {
     super(value, allowedValues);

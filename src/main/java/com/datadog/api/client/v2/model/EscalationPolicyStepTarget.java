@@ -17,8 +17,11 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Defines a single escalation target within a step for an escalation policy creation request.
- * Contains <code>id</code>, <code>type</code>, and optional <code>config</code>.
+ * Defines a single escalation target within a step for an escalation policy creation or update
+ * request. Contains <code>id</code>, <code>type</code>, and optional <code>config</code>. For
+ * preview agent targets, <code>id</code> can be omitted; the server generates an identifier. Agent
+ * targets are in preview and are subject to change. Contact <a
+ * href="https://docs.datadoghq.com/help/">Datadog Support</a> for access.
  */
 @JsonPropertyOrder({
   EscalationPolicyStepTarget.JSON_PROPERTY_CONFIG,
@@ -91,8 +94,11 @@ public class EscalationPolicyStepTarget {
   }
 
   /**
-   * Specifies the type of escalation target (example <code>users</code>, <code>schedules</code>, or
-   * <code>teams</code>).
+   * Specifies the type of escalation target: <code>users</code>, <code>schedules</code>, <code>
+   * teams</code>, or <code>agent</code>. The <code>agent</code> target is in preview and is subject
+   * to change. Contact <a href="https://docs.datadoghq.com/help/">Datadog Support</a> for access.
+   * An agent must be the only target in the first step and must be followed by a human escalation
+   * step.
    *
    * @return type
    */
