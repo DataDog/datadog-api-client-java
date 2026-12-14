@@ -21,6 +21,7 @@ import java.util.Objects;
 
 /** Project creation attributes. */
 @JsonPropertyOrder({
+  ProjectCreateAttributes.JSON_PROPERTY_DEFAULT_WORK_TYPE_ID,
   ProjectCreateAttributes.JSON_PROPERTY_ENABLED_CUSTOM_CASE_TYPES,
   ProjectCreateAttributes.JSON_PROPERTY_KEY,
   ProjectCreateAttributes.JSON_PROPERTY_NAME,
@@ -30,6 +31,9 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class ProjectCreateAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_DEFAULT_WORK_TYPE_ID = "default_work_type_id";
+  private String defaultWorkTypeId;
+
   public static final String JSON_PROPERTY_ENABLED_CUSTOM_CASE_TYPES = "enabled_custom_case_types";
   private List<String> enabledCustomCaseTypes = null;
 
@@ -50,6 +54,29 @@ public class ProjectCreateAttributes {
       @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name) {
     this.key = key;
     this.name = name;
+  }
+
+  public ProjectCreateAttributes defaultWorkTypeId(String defaultWorkTypeId) {
+    this.defaultWorkTypeId = defaultWorkTypeId;
+    return this;
+  }
+
+  /**
+   * The project's default work item type ID. Must be the Standard work item type ID (<code>
+   * 00000000-0000-0000-0000-000000000001</code>) or one of <code>enabled_custom_case_types</code>.
+   * Defaults to the Standard type ID when omitted.
+   *
+   * @return defaultWorkTypeId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DEFAULT_WORK_TYPE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDefaultWorkTypeId() {
+    return defaultWorkTypeId;
+  }
+
+  public void setDefaultWorkTypeId(String defaultWorkTypeId) {
+    this.defaultWorkTypeId = defaultWorkTypeId;
   }
 
   public ProjectCreateAttributes enabledCustomCaseTypes(List<String> enabledCustomCaseTypes) {
@@ -198,7 +225,8 @@ public class ProjectCreateAttributes {
       return false;
     }
     ProjectCreateAttributes projectCreateAttributes = (ProjectCreateAttributes) o;
-    return Objects.equals(
+    return Objects.equals(this.defaultWorkTypeId, projectCreateAttributes.defaultWorkTypeId)
+        && Objects.equals(
             this.enabledCustomCaseTypes, projectCreateAttributes.enabledCustomCaseTypes)
         && Objects.equals(this.key, projectCreateAttributes.key)
         && Objects.equals(this.name, projectCreateAttributes.name)
@@ -208,13 +236,15 @@ public class ProjectCreateAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabledCustomCaseTypes, key, name, teamUuid, additionalProperties);
+    return Objects.hash(
+        defaultWorkTypeId, enabledCustomCaseTypes, key, name, teamUuid, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProjectCreateAttributes {\n");
+    sb.append("    defaultWorkTypeId: ").append(toIndentedString(defaultWorkTypeId)).append("\n");
     sb.append("    enabledCustomCaseTypes: ")
         .append(toIndentedString(enabledCustomCaseTypes))
         .append("\n");

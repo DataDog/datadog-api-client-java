@@ -21,6 +21,7 @@ import java.util.Objects;
 /** Project update attributes. */
 @JsonPropertyOrder({
   ProjectUpdateAttributes.JSON_PROPERTY_COLUMNS_CONFIG,
+  ProjectUpdateAttributes.JSON_PROPERTY_DEFAULT_WORK_TYPE_ID,
   ProjectUpdateAttributes.JSON_PROPERTY_ENABLED_CUSTOM_CASE_TYPES,
   ProjectUpdateAttributes.JSON_PROPERTY_NAME,
   ProjectUpdateAttributes.JSON_PROPERTY_SETTINGS,
@@ -32,6 +33,9 @@ public class ProjectUpdateAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_COLUMNS_CONFIG = "columns_config";
   private ProjectColumnsConfig columnsConfig;
+
+  public static final String JSON_PROPERTY_DEFAULT_WORK_TYPE_ID = "default_work_type_id";
+  private String defaultWorkTypeId;
 
   public static final String JSON_PROPERTY_ENABLED_CUSTOM_CASE_TYPES = "enabled_custom_case_types";
   private List<String> enabledCustomCaseTypes = null;
@@ -68,6 +72,30 @@ public class ProjectUpdateAttributes {
     if (columnsConfig != null) {
       this.unparsed |= columnsConfig.unparsed;
     }
+  }
+
+  public ProjectUpdateAttributes defaultWorkTypeId(String defaultWorkTypeId) {
+    this.defaultWorkTypeId = defaultWorkTypeId;
+    return this;
+  }
+
+  /**
+   * The project's default work item type ID. Must be the Standard work item type ID (<code>
+   * 00000000-0000-0000-0000-000000000001</code>) or one of <code>enabled_custom_case_types</code>.
+   * Omitting it or sending an empty string leaves the value unchanged; send the Standard type ID to
+   * reset it.
+   *
+   * @return defaultWorkTypeId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DEFAULT_WORK_TYPE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDefaultWorkTypeId() {
+    return defaultWorkTypeId;
+  }
+
+  public void setDefaultWorkTypeId(String defaultWorkTypeId) {
+    this.defaultWorkTypeId = defaultWorkTypeId;
   }
 
   public ProjectUpdateAttributes enabledCustomCaseTypes(List<String> enabledCustomCaseTypes) {
@@ -223,6 +251,7 @@ public class ProjectUpdateAttributes {
     }
     ProjectUpdateAttributes projectUpdateAttributes = (ProjectUpdateAttributes) o;
     return Objects.equals(this.columnsConfig, projectUpdateAttributes.columnsConfig)
+        && Objects.equals(this.defaultWorkTypeId, projectUpdateAttributes.defaultWorkTypeId)
         && Objects.equals(
             this.enabledCustomCaseTypes, projectUpdateAttributes.enabledCustomCaseTypes)
         && Objects.equals(this.name, projectUpdateAttributes.name)
@@ -234,7 +263,13 @@ public class ProjectUpdateAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        columnsConfig, enabledCustomCaseTypes, name, settings, teamUuid, additionalProperties);
+        columnsConfig,
+        defaultWorkTypeId,
+        enabledCustomCaseTypes,
+        name,
+        settings,
+        teamUuid,
+        additionalProperties);
   }
 
   @Override
@@ -242,6 +277,7 @@ public class ProjectUpdateAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProjectUpdateAttributes {\n");
     sb.append("    columnsConfig: ").append(toIndentedString(columnsConfig)).append("\n");
+    sb.append("    defaultWorkTypeId: ").append(toIndentedString(defaultWorkTypeId)).append("\n");
     sb.append("    enabledCustomCaseTypes: ")
         .append(toIndentedString(enabledCustomCaseTypes))
         .append("\n");
