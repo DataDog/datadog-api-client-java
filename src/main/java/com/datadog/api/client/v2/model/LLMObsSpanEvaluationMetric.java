@@ -26,6 +26,7 @@ import java.util.Objects;
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_EVAL_METRIC_TYPE,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_EVAL_SCOPE,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_EVAL_VERSION,
+  LLMObsSpanEvaluationMetric.JSON_PROPERTY_HIGHER_IS_BETTER,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_LLM_OUTPUT,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_METADATA,
   LLMObsSpanEvaluationMetric.JSON_PROPERTY_REASONING,
@@ -54,6 +55,9 @@ public class LLMObsSpanEvaluationMetric {
 
   public static final String JSON_PROPERTY_EVAL_VERSION = "eval_version";
   private String evalVersion;
+
+  public static final String JSON_PROPERTY_HIGHER_IS_BETTER = "higher_is_better";
+  private Boolean higherIsBetter;
 
   public static final String JSON_PROPERTY_LLM_OUTPUT = "llm_output";
   private String llmOutput;
@@ -201,6 +205,27 @@ public class LLMObsSpanEvaluationMetric {
 
   public void setEvalVersion(String evalVersion) {
     this.evalVersion = evalVersion;
+  }
+
+  public LLMObsSpanEvaluationMetric higherIsBetter(Boolean higherIsBetter) {
+    this.higherIsBetter = higherIsBetter;
+    return this;
+  }
+
+  /**
+   * Whether a higher numeric score is better. Absent when the metric has no score direction.
+   *
+   * @return higherIsBetter
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_HIGHER_IS_BETTER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getHigherIsBetter() {
+    return higherIsBetter;
+  }
+
+  public void setHigherIsBetter(Boolean higherIsBetter) {
+    this.higherIsBetter = higherIsBetter;
   }
 
   public LLMObsSpanEvaluationMetric llmOutput(String llmOutput) {
@@ -407,6 +432,7 @@ public class LLMObsSpanEvaluationMetric {
         && Objects.equals(this.evalMetricType, llmObsSpanEvaluationMetric.evalMetricType)
         && Objects.equals(this.evalScope, llmObsSpanEvaluationMetric.evalScope)
         && Objects.equals(this.evalVersion, llmObsSpanEvaluationMetric.evalVersion)
+        && Objects.equals(this.higherIsBetter, llmObsSpanEvaluationMetric.higherIsBetter)
         && Objects.equals(this.llmOutput, llmObsSpanEvaluationMetric.llmOutput)
         && Objects.equals(this.metadata, llmObsSpanEvaluationMetric.metadata)
         && Objects.equals(this.reasoning, llmObsSpanEvaluationMetric.reasoning)
@@ -426,6 +452,7 @@ public class LLMObsSpanEvaluationMetric {
         evalMetricType,
         evalScope,
         evalVersion,
+        higherIsBetter,
         llmOutput,
         metadata,
         reasoning,
@@ -445,6 +472,7 @@ public class LLMObsSpanEvaluationMetric {
     sb.append("    evalMetricType: ").append(toIndentedString(evalMetricType)).append("\n");
     sb.append("    evalScope: ").append(toIndentedString(evalScope)).append("\n");
     sb.append("    evalVersion: ").append(toIndentedString(evalVersion)).append("\n");
+    sb.append("    higherIsBetter: ").append(toIndentedString(higherIsBetter)).append("\n");
     sb.append("    llmOutput: ").append(toIndentedString(llmOutput)).append("\n");
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    reasoning: ").append(toIndentedString(reasoning)).append("\n");
