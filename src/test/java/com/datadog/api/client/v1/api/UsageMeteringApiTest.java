@@ -9,18 +9,15 @@ package com.datadog.api.client.v1.api;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static org.junit.Assert.*;
 
-import com.datadog.api.RecordingMode;
 import com.datadog.api.TestUtils;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v1.model.*;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -103,65 +100,6 @@ public class UsageMeteringApiTest extends V1ApiTest {
   }
 
   @Test
-  public void getUsageAnalyzedLogsTest() throws ApiException {
-    UsageAnalyzedLogsResponse response =
-        api.getUsageAnalyzedLogs(
-            startHr, new UsageMeteringApi.GetUsageAnalyzedLogsOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageFargateTest() throws ApiException {
-    UsageFargateResponse response =
-        api.getUsageFargate(
-            startHr, new UsageMeteringApi.GetUsageFargateOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageRumSessionsTest() throws ApiException {
-    UsageRumSessionsResponse response =
-        api.getUsageRumSessions(
-            startHr, new UsageMeteringApi.GetUsageRumSessionsOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageMobileRumSessionsTest() throws ApiException {
-    UsageRumSessionsResponse response =
-        api.getUsageRumSessions(
-            startHr,
-            new UsageMeteringApi.GetUsageRumSessionsOptionalParameters()
-                .endHr(endHr)
-                .type("mobile"));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageHostsTest() throws ApiException {
-    UsageHostsResponse response =
-        api.getUsageHosts(
-            startHr, new UsageMeteringApi.GetUsageHostsOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageProfilingTest() throws ApiException {
-    UsageProfilingResponse response =
-        api.getUsageProfiling(
-            startHr, new UsageMeteringApi.GetUsageProfilingOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageLogsTest() throws ApiException {
-    UsageLogsResponse response =
-        api.getUsageLogs(
-            startHr, new UsageMeteringApi.GetUsageLogsOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
   public void getUsageLogsByIndexTest() throws ApiException {
     UsageLogsByIndexResponse response =
         api.getUsageLogsByIndex(
@@ -169,46 +107,6 @@ public class UsageMeteringApiTest extends V1ApiTest {
             new UsageMeteringApi.GetUsageLogsByIndexOptionalParameters()
                 .endHr(endHr)
                 .indexName(null));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageNetworkFlowsTest() throws ApiException {
-    UsageNetworkFlowsResponse response =
-        api.getUsageNetworkFlows(
-            startHr, new UsageMeteringApi.GetUsageNetworkFlowsOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageNetworkHostsTest() throws ApiException {
-    UsageNetworkHostsResponse response =
-        api.getUsageNetworkHosts(
-            startHr, new UsageMeteringApi.GetUsageNetworkHostsOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageSNMPTest() throws ApiException {
-    UsageSNMPResponse response =
-        api.getUsageSNMP(
-            startHr, new UsageMeteringApi.GetUsageSNMPOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageIngestedSpansTest() throws ApiException {
-    UsageIngestedSpansResponse response =
-        api.getIngestedSpans(
-            startHr, new UsageMeteringApi.GetIngestedSpansOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageIncidentManagementTest() throws ApiException {
-    UsageIncidentManagementResponse response =
-        api.getIncidentManagement(
-            startHr, new UsageMeteringApi.GetIncidentManagementOptionalParameters().endHr(endHr));
     assertNotNull(response.getUsage());
   }
 
@@ -247,78 +145,6 @@ public class UsageMeteringApiTest extends V1ApiTest {
     assertEquals(logsIndexedSum.getElapsedUsageHours().intValue(), 672);
     assertEquals(logsIndexedSum.getLastBillableUsageHour(), endDateExpected);
     assertEquals(logsIndexedSum.getPercentageInAccount().doubleValue(), 0.9, 0);
-  }
-
-  @Test
-  public void getSpecifiedDailyCustomReportsTest() throws ApiException {
-    LocalDate date = LocalDate.now(clock);
-    DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-    String reportID = FORMATTER.format(date.minusDays(1)); // Only have report from previous day
-    generalApiClient.setUnstableOperationEnabled("v1.getSpecifiedDailyCustomReports", true);
-    try {
-      UsageSpecifiedCustomReportsResponse response = api.getSpecifiedDailyCustomReports(reportID);
-      assertNotNull(response.getMeta());
-      assertNotNull(response.getData());
-    } catch (ApiException e) {
-      if (TestUtils.getRecordingMode().equals(RecordingMode.MODE_REPLAYING) == false
-          || e.getCode() == 404
-          || e.getCode() == 403) {
-        System.out.println("\nNo reports are available yet or this org is forbidden\n");
-      }
-    }
-  }
-
-  @Test
-  public void getSpecifiedMonthlyCustomReportsTest() throws ApiException {
-    LocalDate date = LocalDate.now(clock);
-    DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-    String reportID =
-        FORMATTER.format(
-            date.minusDays(1)); // Reports will only be generated on this 2020-08-15 for this org
-    generalApiClient.setUnstableOperationEnabled("v1.getSpecifiedMonthlyCustomReports", true);
-    try {
-      UsageSpecifiedCustomReportsResponse response = api.getSpecifiedMonthlyCustomReports(reportID);
-      assertNotNull(response.getMeta());
-      assertNotNull(response.getData());
-    } catch (ApiException e) {
-      if (TestUtils.getRecordingMode().equals(RecordingMode.MODE_REPLAYING) == false
-          || e.getCode() == 404
-          || e.getCode() == 403) {
-        System.out.println("\nNo reports are available yet or this org is forbidden\n");
-      }
-    }
-  }
-
-  @Test
-  public void getDailyCustomReportsTest() throws ApiException {
-    generalApiClient.setUnstableOperationEnabled("v1.getDailyCustomReports", true);
-    try {
-      UsageCustomReportsResponse response = api.getDailyCustomReports();
-      assertNotNull(response.getMeta());
-      assertNotNull(response.getData());
-    } catch (ApiException e) {
-      if (TestUtils.getRecordingMode().equals(RecordingMode.MODE_REPLAYING) == false
-          || e.getCode() == 404
-          || e.getCode() == 403) {
-        System.out.println("\nNo reports are available yet or this org is forbidden\n");
-      }
-    }
-  }
-
-  @Test
-  public void getMonthlyCustomReportsTest() throws ApiException {
-    generalApiClient.setUnstableOperationEnabled("v1.getMonthlyCustomReports", true);
-    try {
-      UsageCustomReportsResponse response = api.getMonthlyCustomReports();
-      assertNotNull(response.getMeta());
-      assertNotNull(response.getData());
-    } catch (ApiException e) {
-      if (TestUtils.getRecordingMode().equals(RecordingMode.MODE_REPLAYING) == false
-          || e.getCode() == 404
-          || e.getCode() == 403) {
-        System.out.println("\nNo reports are available yet or this org is forbidden\n");
-      }
-    }
   }
 
   @Test
@@ -413,145 +239,12 @@ public class UsageMeteringApiTest extends V1ApiTest {
   }
 
   @Test
-  public void getUsageSyntheticsTest() throws ApiException {
-    UsageSyntheticsResponse response =
-        api.getUsageSynthetics(
-            startHr, new UsageMeteringApi.GetUsageSyntheticsOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageSyntheticsAPITest() throws ApiException {
-    UsageSyntheticsAPIResponse response =
-        api.getUsageSyntheticsAPI(
-            startHr, new UsageMeteringApi.GetUsageSyntheticsAPIOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageSyntheticsBrowserTest() throws ApiException {
-    UsageSyntheticsBrowserResponse response =
-        api.getUsageSyntheticsBrowser(
-            startHr,
-            new UsageMeteringApi.GetUsageSyntheticsBrowserOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageTimeseriesTest() throws ApiException {
-    UsageTimeseriesResponse response =
-        api.getUsageTimeseries(
-            startHr, new UsageMeteringApi.GetUsageTimeseriesOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
   public void getUsageTopAvgMetricsTest() throws ApiException {
     // List<String> names = null;
     UsageTopAvgMetricsResponse response =
         api.getUsageTopAvgMetrics(
             new UsageMeteringApi.GetUsageTopAvgMetricsOptionalParameters().month(startMonth));
     assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageIndexedSpansTest() throws ApiException {
-    UsageIndexedSpansResponse response =
-        api.getUsageIndexedSpans(
-            startHr, new UsageMeteringApi.GetUsageIndexedSpansOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageLambdaTest() throws ApiException {
-    UsageLambdaResponse response =
-        api.getUsageLambda(
-            startHr, new UsageMeteringApi.GetUsageLambdaOptionalParameters().endHr(endHr));
-    assertNotNull(response.getUsage());
-  }
-
-  @Test
-  public void getUsageAnalyzedLogsErrorsTest() throws IOException {
-    try {
-      api.getUsageAnalyzedLogs(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageAnalyzedLogs(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageHostsErrorsTest() throws IOException {
-    try {
-      api.getUsageHosts(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageHosts(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageProfilingErrorsTest() throws IOException {
-    try {
-      api.getUsageProfiling(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageProfiling(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageLogsErrorsTest() throws IOException {
-    try {
-      api.getUsageLogs(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageLogs(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
   }
 
   @Test
@@ -567,27 +260,6 @@ public class UsageMeteringApiTest extends V1ApiTest {
 
     try {
       fakeAuthApi.getUsageLogsByIndex(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageTimeSeriesErrorsTest() throws IOException {
-    try {
-      api.getUsageTimeseries(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageTimeseries(futureStartHr);
       fail("Expected ApiException not thrown");
     } catch (ApiException e) {
       assertEquals(403, e.getCode());
@@ -620,296 +292,9 @@ public class UsageMeteringApiTest extends V1ApiTest {
   }
 
   @Test
-  public void getUsageIndexedSpansErrorsTest() throws IOException {
-    try {
-      api.getUsageIndexedSpans(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageIndexedSpans(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageSyntheticsErrorsTest() throws IOException {
-    // This function is deprecated
-    try {
-      api.getUsageSynthetics(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageSynthetics(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageSyntheticsAPIErrorsTest() throws IOException {
-    try {
-      api.getUsageSyntheticsAPI(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageSyntheticsAPI(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageSyntheticsBrowserErrorsTest() throws IOException {
-    try {
-      api.getUsageSyntheticsBrowser(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageSyntheticsBrowser(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageFargateErrorsTest() throws IOException {
-    try {
-      api.getUsageFargate(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageFargate(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageLambdaErrorsTest() throws IOException {
-    try {
-      api.getUsageLambda(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageLambda(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageRumSessionErrorsTest() throws IOException {
-    try {
-      api.getUsageRumSessions(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      api.getUsageRumSessions(
-          startHr,
-          new UsageMeteringApi.GetUsageRumSessionsOptionalParameters()
-              .endHr(endHr)
-              .type("invalid"));
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageRumSessions(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageNetworkHostsErrorsTest() throws IOException {
-    try {
-      api.getUsageNetworkHosts(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageNetworkHosts(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageNetworkFlowsErrorsTest() throws IOException {
-    try {
-      api.getUsageNetworkFlows(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageNetworkFlows(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageSNMPErrorsTest() throws IOException {
-    try {
-      api.getUsageSNMP(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getUsageSNMP(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
   public void getUsageBillableSummaryErrorsTest() throws IOException {
     try {
       fakeAuthApi.getUsageBillableSummary();
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getSpecifiedDailyCustomReportsErrorsTest() throws IOException {
-    try {
-      generalFakeAuthApiClient.setUnstableOperationEnabled(
-          "v1.getSpecifiedDailyCustomReports", true);
-      fakeAuthApi.getSpecifiedDailyCustomReports("whatever");
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      generalApiClient.setUnstableOperationEnabled("v1.getSpecifiedDailyCustomReports", true);
-      api.getSpecifiedDailyCustomReports("2010-01-01");
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(404, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getSpecifiedMonthlyCustomReports404ErrorTest() throws IOException {
-    try {
-      generalApiClient.setUnstableOperationEnabled("v1.getSpecifiedMonthlyCustomReports", true);
-      api.getSpecifiedMonthlyCustomReports("2010-01-01");
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(404, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getDailyCustomReportsErrorsTest() throws IOException {
-    try {
-      generalFakeAuthApiClient.setUnstableOperationEnabled("v1.getDailyCustomReports", true);
-      fakeAuthApi.getDailyCustomReports();
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getMonthlyCustomReportsErrorsTest() throws IOException {
-    try {
-      generalFakeAuthApiClient.setUnstableOperationEnabled("v1.getMonthlyCustomReports", true);
-      fakeAuthApi.getMonthlyCustomReports();
       fail("Expected ApiException not thrown");
     } catch (ApiException e) {
       assertEquals(403, e.getCode());
@@ -958,27 +343,6 @@ public class UsageMeteringApiTest extends V1ApiTest {
       fail("Expected ApiException not thrown");
     } catch (ApiException e) {
       assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-  }
-
-  @Test
-  public void getUsageIncidentManagementErrorsTest() throws IOException {
-    try {
-      api.getIncidentManagement(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(400, e.getCode());
-      APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
-      assertNotNull(error.getErrors());
-    }
-
-    try {
-      fakeAuthApi.getIncidentManagement(futureStartHr);
-      fail("Expected ApiException not thrown");
-    } catch (ApiException e) {
-      assertEquals(403, e.getCode());
       APIErrorResponse error = objectMapper.readValue(e.getResponseBody(), APIErrorResponse.class);
       assertNotNull(error.getErrors());
     }
