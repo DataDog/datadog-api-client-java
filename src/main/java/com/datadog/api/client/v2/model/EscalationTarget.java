@@ -250,6 +250,48 @@ public class EscalationTarget extends AbstractOpenApiSchema {
         log.log(Level.FINER, "Input data does not match schema 'ConfiguredScheduleTarget'", e);
       }
 
+      // deserialize AgentTarget
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (AgentTarget.class.equals(Integer.class)
+            || AgentTarget.class.equals(Long.class)
+            || AgentTarget.class.equals(Float.class)
+            || AgentTarget.class.equals(Double.class)
+            || AgentTarget.class.equals(Boolean.class)
+            || AgentTarget.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((AgentTarget.class.equals(Integer.class) || AgentTarget.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((AgentTarget.class.equals(Float.class) || AgentTarget.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (AgentTarget.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (AgentTarget.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp = tree.traverse(jp.getCodec()).readValueAs(AgentTarget.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((AgentTarget) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(Level.FINER, "Input data matches schema 'AgentTarget'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(Level.FINER, "Input data does not match schema 'AgentTarget'", e);
+      }
+
       EscalationTarget ret = new EscalationTarget();
       if (match == 1) {
         ret.setActualInstance(deserialized);
@@ -298,11 +340,17 @@ public class EscalationTarget extends AbstractOpenApiSchema {
     setActualInstance(o);
   }
 
+  public EscalationTarget(AgentTarget o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put("TeamTarget", new GenericType<TeamTarget>() {});
     schemas.put("UserTarget", new GenericType<UserTarget>() {});
     schemas.put("ScheduleTarget", new GenericType<ScheduleTarget>() {});
     schemas.put("ConfiguredScheduleTarget", new GenericType<ConfiguredScheduleTarget>() {});
+    schemas.put("AgentTarget", new GenericType<AgentTarget>() {});
     JSON.registerDescendants(EscalationTarget.class, Collections.unmodifiableMap(schemas));
   }
 
@@ -314,7 +362,7 @@ public class EscalationTarget extends AbstractOpenApiSchema {
   /**
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
    * against the oneOf child schemas: TeamTarget, UserTarget, ScheduleTarget,
-   * ConfiguredScheduleTarget
+   * ConfiguredScheduleTarget, AgentTarget
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -337,6 +385,10 @@ public class EscalationTarget extends AbstractOpenApiSchema {
       super.setActualInstance(instance);
       return;
     }
+    if (JSON.isInstanceOf(AgentTarget.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     if (JSON.isInstanceOf(UnparsedObject.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
@@ -344,14 +396,15 @@ public class EscalationTarget extends AbstractOpenApiSchema {
     }
     throw new RuntimeException(
         "Invalid instance type. Must be TeamTarget, UserTarget, ScheduleTarget,"
-            + " ConfiguredScheduleTarget");
+            + " ConfiguredScheduleTarget, AgentTarget");
   }
 
   /**
    * Get the actual instance, which can be the following: TeamTarget, UserTarget, ScheduleTarget,
-   * ConfiguredScheduleTarget
+   * ConfiguredScheduleTarget, AgentTarget
    *
-   * @return The actual instance (TeamTarget, UserTarget, ScheduleTarget, ConfiguredScheduleTarget)
+   * @return The actual instance (TeamTarget, UserTarget, ScheduleTarget, ConfiguredScheduleTarget,
+   *     AgentTarget)
    */
   @Override
   public Object getActualInstance() {
@@ -400,5 +453,16 @@ public class EscalationTarget extends AbstractOpenApiSchema {
    */
   public ConfiguredScheduleTarget getConfiguredScheduleTarget() throws ClassCastException {
     return (ConfiguredScheduleTarget) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `AgentTarget`. If the actual instance is not `AgentTarget`, the
+   * ClassCastException will be thrown.
+   *
+   * @return The actual instance of `AgentTarget`
+   * @throws ClassCastException if the instance is not `AgentTarget`
+   */
+  public AgentTarget getAgentTarget() throws ClassCastException {
+    return (AgentTarget) super.getActualInstance();
   }
 }
