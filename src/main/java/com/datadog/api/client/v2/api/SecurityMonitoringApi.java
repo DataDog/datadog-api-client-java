@@ -55,6 +55,7 @@ import com.datadog.api.client.v2.model.GetFindingResponse;
 import com.datadog.api.client.v2.model.GetIoCIndicatorResponse;
 import com.datadog.api.client.v2.model.GetMultipleRulesetsRequest;
 import com.datadog.api.client.v2.model.GetMultipleRulesetsResponse;
+import com.datadog.api.client.v2.model.GetRemediationGroupResponse;
 import com.datadog.api.client.v2.model.GetResourceEvaluationFiltersResponse;
 import com.datadog.api.client.v2.model.GetRuleVersionHistoryResponse;
 import com.datadog.api.client.v2.model.GetSBOMResponse;
@@ -14431,6 +14432,196 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<MatchingSignalsResponse>() {});
+  }
+
+  /**
+   * Get a remediation group.
+   *
+   * <p>See {@link #getRemediationGroupWithHttpInfo}.
+   *
+   * @param remediationGroupId ID of the remediation group, the <code>id</code> that the search
+   *     remediation groups endpoint returns in <code>data[].id</code>. Treat it as an opaque
+   *     string. (required)
+   * @return GetRemediationGroupResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GetRemediationGroupResponse getRemediationGroup(String remediationGroupId)
+      throws ApiException {
+    return getRemediationGroupWithHttpInfo(remediationGroupId).getData();
+  }
+
+  /**
+   * Get a remediation group.
+   *
+   * <p>See {@link #getRemediationGroupWithHttpInfoAsync}.
+   *
+   * @param remediationGroupId ID of the remediation group, the <code>id</code> that the search
+   *     remediation groups endpoint returns in <code>data[].id</code>. Treat it as an opaque
+   *     string. (required)
+   * @return CompletableFuture&lt;GetRemediationGroupResponse&gt;
+   */
+  public CompletableFuture<GetRemediationGroupResponse> getRemediationGroupAsync(
+      String remediationGroupId) {
+    return getRemediationGroupWithHttpInfoAsync(remediationGroupId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a remediation group of your organization. A remediation group gathers the security findings
+   * that one change fixes, such as updating a package in a repository or upgrading an image.
+   *
+   * <p>The group has the same attributes as in a search, with these differences:
+   *
+   * <ul>
+   *   <li>The group's case is always added to <code>included</code>.
+   *   <li>Its owner lists list up to 100 owners instead of 5.
+   *   <li>When the group has no open findings left, its counts and its kind object cover its
+   *       auto-closed findings.
+   *   <li>When the group has no findings left, open or auto-closed, but has a case, it is returned
+   *       with zero counts. Its kind object has zero counts and no <code>target_version</code>.
+   *   <li>When the group has neither findings nor a case, the request returns 404.
+   * </ul>
+   *
+   * <p>This endpoint requires the <code>cases_read</code> permission and one of the permissions
+   * listed below.
+   *
+   * @param remediationGroupId ID of the remediation group, the <code>id</code> that the search
+   *     remediation groups endpoint returns in <code>data[].id</code>. Treat it as an opaque
+   *     string. (required)
+   * @return ApiResponse&lt;GetRemediationGroupResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<GetRemediationGroupResponse> getRemediationGroupWithHttpInfo(
+      String remediationGroupId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getRemediationGroup";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'remediationGroupId' is set
+    if (remediationGroupId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'remediationGroupId' when calling getRemediationGroup");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/remediation_groups/{remediation_group_id}"
+            .replaceAll(
+                "\\{" + "remediation_group_id" + "\\}",
+                apiClient.escapeString(remediationGroupId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.getRemediationGroup",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<GetRemediationGroupResponse>() {});
+  }
+
+  /**
+   * Get a remediation group.
+   *
+   * <p>See {@link #getRemediationGroupWithHttpInfo}.
+   *
+   * @param remediationGroupId ID of the remediation group, the <code>id</code> that the search
+   *     remediation groups endpoint returns in <code>data[].id</code>. Treat it as an opaque
+   *     string. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;GetRemediationGroupResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<GetRemediationGroupResponse>>
+      getRemediationGroupWithHttpInfoAsync(String remediationGroupId) {
+    // Check if unstable operation is enabled
+    String operationId = "getRemediationGroup";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<GetRemediationGroupResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'remediationGroupId' is set
+    if (remediationGroupId == null) {
+      CompletableFuture<ApiResponse<GetRemediationGroupResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'remediationGroupId' when calling"
+                  + " getRemediationGroup"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/remediation_groups/{remediation_group_id}"
+            .replaceAll(
+                "\\{" + "remediation_group_id" + "\\}",
+                apiClient.escapeString(remediationGroupId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.getRemediationGroup",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<GetRemediationGroupResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<GetRemediationGroupResponse>() {});
   }
 
   /** Manage optional parameters to getResourceEvaluationFilters. */
