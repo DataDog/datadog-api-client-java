@@ -23,6 +23,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Attributes used to create an AI Gateway budget. */
 @JsonPropertyOrder({
+  AiGatewayBudgetCreateAttributes.JSON_PROPERTY_BINDINGS,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_CAPACITY_MICROCENTS,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_ENFORCEMENT,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_NAME,
@@ -38,6 +39,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class AiGatewayBudgetCreateAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_BINDINGS = "bindings";
+  private List<AiGatewayBudgetInitialBinding> bindings = null;
+
   public static final String JSON_PROPERTY_CAPACITY_MICROCENTS = "capacity_microcents";
   private Long capacityMicrocents;
 
@@ -86,6 +90,49 @@ public class AiGatewayBudgetCreateAttributes {
     this.name = name;
     this.windowPolicy = windowPolicy;
     this.unparsed |= !windowPolicy.isValid();
+  }
+
+  public AiGatewayBudgetCreateAttributes bindings(List<AiGatewayBudgetInitialBinding> bindings) {
+    this.bindings = bindings;
+    if (bindings != null) {
+      for (AiGatewayBudgetInitialBinding item : bindings) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public AiGatewayBudgetCreateAttributes addBindingsItem(
+      AiGatewayBudgetInitialBinding bindingsItem) {
+    if (this.bindings == null) {
+      this.bindings = new ArrayList<>();
+    }
+    this.bindings.add(bindingsItem);
+    this.unparsed |= bindingsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Optional initial View/Edit grants, saved before the budget is created. A failed policy write
+   * creates no budget. Omit or send an empty list to use default access. The caller must retain
+   * Edit access. Each relation may appear only once.
+   *
+   * @return bindings
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_BINDINGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<AiGatewayBudgetInitialBinding> getBindings() {
+    return bindings;
+  }
+
+  public void setBindings(List<AiGatewayBudgetInitialBinding> bindings) {
+    this.bindings = bindings;
+    if (bindings != null) {
+      for (AiGatewayBudgetInitialBinding item : bindings) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public AiGatewayBudgetCreateAttributes capacityMicrocents(Long capacityMicrocents) {
@@ -393,7 +440,8 @@ public class AiGatewayBudgetCreateAttributes {
     }
     AiGatewayBudgetCreateAttributes aiGatewayBudgetCreateAttributes =
         (AiGatewayBudgetCreateAttributes) o;
-    return Objects.equals(
+    return Objects.equals(this.bindings, aiGatewayBudgetCreateAttributes.bindings)
+        && Objects.equals(
             this.capacityMicrocents, aiGatewayBudgetCreateAttributes.capacityMicrocents)
         && Objects.equals(this.enforcement, aiGatewayBudgetCreateAttributes.enforcement)
         && Objects.equals(this.name, aiGatewayBudgetCreateAttributes.name)
@@ -411,6 +459,7 @@ public class AiGatewayBudgetCreateAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
+        bindings,
         capacityMicrocents,
         enforcement,
         name,
@@ -428,6 +477,7 @@ public class AiGatewayBudgetCreateAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AiGatewayBudgetCreateAttributes {\n");
+    sb.append("    bindings: ").append(toIndentedString(bindings)).append("\n");
     sb.append("    capacityMicrocents: ").append(toIndentedString(capacityMicrocents)).append("\n");
     sb.append("    enforcement: ").append(toIndentedString(enforcement)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
