@@ -3,6 +3,7 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.CaseManagementApi;
+import com.datadog.api.client.v2.api.CaseManagementApi.AggregateCasesOptionalParameters;
 import com.datadog.api.client.v2.model.CaseAggregateGroupBy;
 import com.datadog.api.client.v2.model.CaseAggregateRequest;
 import com.datadog.api.client.v2.model.CaseAggregateRequestAttributes;
@@ -27,11 +28,13 @@ public class Example {
                                 new CaseAggregateGroupBy()
                                     .groups(Collections.singletonList("status"))
                                     .limit(14))
-                            .queryFilter("service:case-api"))
+                            .queryFilter("status:OPEN"))
                     .type(CaseAggregateResourceType.AGGREGATE));
 
     try {
-      CaseAggregateResponse result = apiInstance.aggregateCases(body);
+      CaseAggregateResponse result =
+          apiInstance.aggregateCases(
+              body, new AggregateCasesOptionalParameters().from(1636625471000L).to(1636629071000L));
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CaseManagementApi#aggregateCases");
