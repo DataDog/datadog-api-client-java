@@ -1,0 +1,59 @@
+/*
+ * Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+ * This product includes software developed at Datadog (https://www.datadoghq.com/).
+ * Copyright 2019-Present Datadog, Inc.
+ */
+
+package com.datadog.api.client.rum.v2.model;
+
+import com.datadog.api.client.core.ModelEnum;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+/** Aggregation operation to compute. */
+@JsonSerialize(using = RUMTimeseriesAggregation.RUMTimeseriesAggregationSerializer.class)
+public class RUMTimeseriesAggregation extends ModelEnum<String> {
+
+  private static final Set<String> allowedValues =
+      new HashSet<String>(Arrays.asList("min", "max", "avg", "sum"));
+
+  public static final RUMTimeseriesAggregation MIN = new RUMTimeseriesAggregation("min");
+  public static final RUMTimeseriesAggregation MAX = new RUMTimeseriesAggregation("max");
+  public static final RUMTimeseriesAggregation AVG = new RUMTimeseriesAggregation("avg");
+  public static final RUMTimeseriesAggregation SUM = new RUMTimeseriesAggregation("sum");
+
+  RUMTimeseriesAggregation(String value) {
+    super(value, allowedValues);
+  }
+
+  public static class RUMTimeseriesAggregationSerializer
+      extends StdSerializer<RUMTimeseriesAggregation> {
+    public RUMTimeseriesAggregationSerializer(Class<RUMTimeseriesAggregation> t) {
+      super(t);
+    }
+
+    public RUMTimeseriesAggregationSerializer() {
+      this(null);
+    }
+
+    @Override
+    public void serialize(
+        RUMTimeseriesAggregation value, JsonGenerator jgen, SerializerProvider provider)
+        throws IOException, JsonProcessingException {
+      jgen.writeObject(value.value);
+    }
+  }
+
+  @JsonCreator
+  public static RUMTimeseriesAggregation fromValue(String value) {
+    return new RUMTimeseriesAggregation(value);
+  }
+}
