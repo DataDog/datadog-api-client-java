@@ -50,8 +50,8 @@ public class CaseTypeCreate {
 
   /**
    * Attributes of a work item type, which define a classification category for work items.
-   * Organizations use work item types to model different workflows (for example, Security Incident,
-   * Bug Report, Change Request).
+   * Organizations use work item types to model different workflows (for example, Security Incident
+   * or Bug Report).
    *
    * @return attributes
    */
