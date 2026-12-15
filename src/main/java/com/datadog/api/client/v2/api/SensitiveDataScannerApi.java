@@ -692,8 +692,8 @@ public class SensitiveDataScannerApi {
   }
 
   /**
-   * Get an Agent Observability or AI Guard scanning group, with its rules included. Scanning groups
-   * of logs, RUM, events, and APM are reported as not found.
+   * Get an Agent Observability, AI Guard, or Code Security scanning group, with its rules included.
+   * Scanning groups of logs, RUM, events, and APM are reported as not found.
    *
    * @param groupId The ID of a group of rules. (required)
    * @return ApiResponse&lt;SensitiveDataScannerTargetGroupResponse&gt;
@@ -1062,9 +1062,9 @@ public class SensitiveDataScannerApi {
   }
 
   /**
-   * List the scanning groups of a target, such as Agent Observability or AI Guard, with their rules
-   * included. The list always includes the default scanning group of the target. Scanning groups of
-   * logs, RUM, events, and APM are listed by the List Scanning Groups endpoint.
+   * List the scanning groups of a target, such as Agent Observability, AI Guard, or Code Security,
+   * with their rules included. The list always includes the default scanning groups of the target.
+   * Scanning groups of logs, RUM, events, and APM are listed by the List Scanning Groups endpoint.
    *
    * @param filterTarget Target whose scanning groups are listed. (required)
    * @return ApiResponse&lt;SensitiveDataScannerTargetGroupListResponse&gt;
