@@ -25,6 +25,7 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   ObservabilityPipelineOpentelemetrySource.JSON_PROPERTY_GRPC_ADDRESS_KEY,
+  ObservabilityPipelineOpentelemetrySource.JSON_PROPERTY_HTTP,
   ObservabilityPipelineOpentelemetrySource.JSON_PROPERTY_HTTP_ADDRESS_KEY,
   ObservabilityPipelineOpentelemetrySource.JSON_PROPERTY_ID,
   ObservabilityPipelineOpentelemetrySource.JSON_PROPERTY_TLS,
@@ -36,6 +37,9 @@ public class ObservabilityPipelineOpentelemetrySource {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_GRPC_ADDRESS_KEY = "grpc_address_key";
   private String grpcAddressKey;
+
+  public static final String JSON_PROPERTY_HTTP = "http";
+  private ObservabilityPipelineOpentelemetrySourceHttp http;
 
   public static final String JSON_PROPERTY_HTTP_ADDRESS_KEY = "http_address_key";
   private String httpAddressKey;
@@ -82,6 +86,34 @@ public class ObservabilityPipelineOpentelemetrySource {
 
   public void setGrpcAddressKey(String grpcAddressKey) {
     this.grpcAddressKey = grpcAddressKey;
+  }
+
+  public ObservabilityPipelineOpentelemetrySource http(
+      ObservabilityPipelineOpentelemetrySourceHttp http) {
+    this.http = http;
+    this.unparsed |= http.unparsed;
+    return this;
+  }
+
+  /**
+   * Settings for the HTTP listener of the <code>opentelemetry</code> source. Only supported in logs
+   * pipelines; does not apply to OTLP over gRPC. Requires Observability Pipelines Worker 2.27.0 or
+   * later.
+   *
+   * @return http
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_HTTP)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ObservabilityPipelineOpentelemetrySourceHttp getHttp() {
+    return http;
+  }
+
+  public void setHttp(ObservabilityPipelineOpentelemetrySourceHttp http) {
+    this.http = http;
+    if (http != null) {
+      this.unparsed |= http.unparsed;
+    }
   }
 
   public ObservabilityPipelineOpentelemetrySource httpAddressKey(String httpAddressKey) {
@@ -237,6 +269,7 @@ public class ObservabilityPipelineOpentelemetrySource {
         (ObservabilityPipelineOpentelemetrySource) o;
     return Objects.equals(
             this.grpcAddressKey, observabilityPipelineOpentelemetrySource.grpcAddressKey)
+        && Objects.equals(this.http, observabilityPipelineOpentelemetrySource.http)
         && Objects.equals(
             this.httpAddressKey, observabilityPipelineOpentelemetrySource.httpAddressKey)
         && Objects.equals(this.id, observabilityPipelineOpentelemetrySource.id)
@@ -249,7 +282,7 @@ public class ObservabilityPipelineOpentelemetrySource {
 
   @Override
   public int hashCode() {
-    return Objects.hash(grpcAddressKey, httpAddressKey, id, tls, type, additionalProperties);
+    return Objects.hash(grpcAddressKey, http, httpAddressKey, id, tls, type, additionalProperties);
   }
 
   @Override
@@ -257,6 +290,7 @@ public class ObservabilityPipelineOpentelemetrySource {
     StringBuilder sb = new StringBuilder();
     sb.append("class ObservabilityPipelineOpentelemetrySource {\n");
     sb.append("    grpcAddressKey: ").append(toIndentedString(grpcAddressKey)).append("\n");
+    sb.append("    http: ").append(toIndentedString(http)).append("\n");
     sb.append("    httpAddressKey: ").append(toIndentedString(httpAddressKey)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    tls: ").append(toIndentedString(tls)).append("\n");

@@ -29,6 +29,7 @@ import java.util.Objects;
   ObservabilityPipelineHttpServerSource.JSON_PROPERTY_AUTH_STRATEGY,
   ObservabilityPipelineHttpServerSource.JSON_PROPERTY_CUSTOM_KEY,
   ObservabilityPipelineHttpServerSource.JSON_PROPERTY_DECODING,
+  ObservabilityPipelineHttpServerSource.JSON_PROPERTY_HEADERS,
   ObservabilityPipelineHttpServerSource.JSON_PROPERTY_ID,
   ObservabilityPipelineHttpServerSource.JSON_PROPERTY_PASSWORD_KEY,
   ObservabilityPipelineHttpServerSource.JSON_PROPERTY_TLS,
@@ -51,6 +52,9 @@ public class ObservabilityPipelineHttpServerSource {
 
   public static final String JSON_PROPERTY_DECODING = "decoding";
   private ObservabilityPipelineDecoding decoding;
+
+  public static final String JSON_PROPERTY_HEADERS = "headers";
+  private List<String> headers = null;
 
   public static final String JSON_PROPERTY_ID = "id";
   private String id;
@@ -181,6 +185,42 @@ public class ObservabilityPipelineHttpServerSource {
       this.unparsed = true;
     }
     this.decoding = decoding;
+  }
+
+  public ObservabilityPipelineHttpServerSource headers(List<String> headers) {
+    this.headers = headers;
+    return this;
+  }
+
+  public ObservabilityPipelineHttpServerSource addHeadersItem(String headersItem) {
+    if (this.headers == null) {
+      this.headers = new ArrayList<>();
+    }
+    this.headers.add(headersItem);
+    return this;
+  }
+
+  /**
+   * Exact HTTP request header names whose values are copied onto each log event, as top-level
+   * fields named after the header. Names are matched case-insensitively. A field that already
+   * exists on the event is kept, and a header missing from the request sets its field to <code>null
+   * </code>.
+   *
+   * <p>Header values become event data: they are sent to downstream destinations and appear in Live
+   * Capture samples. Credential headers, such as <code>Authorization</code> and the source's own
+   * token headers, are rejected.
+   *
+   * @return headers
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_HEADERS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getHeaders() {
+    return headers;
+  }
+
+  public void setHeaders(List<String> headers) {
+    this.headers = headers;
   }
 
   public ObservabilityPipelineHttpServerSource id(String id) {
@@ -403,6 +443,7 @@ public class ObservabilityPipelineHttpServerSource {
         && Objects.equals(this.authStrategy, observabilityPipelineHttpServerSource.authStrategy)
         && Objects.equals(this.customKey, observabilityPipelineHttpServerSource.customKey)
         && Objects.equals(this.decoding, observabilityPipelineHttpServerSource.decoding)
+        && Objects.equals(this.headers, observabilityPipelineHttpServerSource.headers)
         && Objects.equals(this.id, observabilityPipelineHttpServerSource.id)
         && Objects.equals(this.passwordKey, observabilityPipelineHttpServerSource.passwordKey)
         && Objects.equals(this.tls, observabilityPipelineHttpServerSource.tls)
@@ -420,6 +461,7 @@ public class ObservabilityPipelineHttpServerSource {
         authStrategy,
         customKey,
         decoding,
+        headers,
         id,
         passwordKey,
         tls,
@@ -437,6 +479,7 @@ public class ObservabilityPipelineHttpServerSource {
     sb.append("    authStrategy: ").append(toIndentedString(authStrategy)).append("\n");
     sb.append("    customKey: ").append(toIndentedString(customKey)).append("\n");
     sb.append("    decoding: ").append(toIndentedString(decoding)).append("\n");
+    sb.append("    headers: ").append(toIndentedString(headers)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    passwordKey: ").append(toIndentedString(passwordKey)).append("\n");
     sb.append("    tls: ").append(toIndentedString(tls)).append("\n");
