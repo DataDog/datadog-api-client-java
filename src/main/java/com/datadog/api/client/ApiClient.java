@@ -1598,11 +1598,17 @@ public class ApiClient {
           put("v2.removeRoleFromRestrictionQuery", false);
           put("v2.replaceRestrictionQuery", false);
           put("v2.updateRestrictionQuery", false);
+          put("v2.createTagAggregationRule", false);
           put("v2.createTagIndexingRuleExemption", false);
+          put("v2.deleteTagAggregationRule", false);
           put("v2.deleteTagIndexingRuleExemption", false);
+          put("v2.getTagAggregationRule", false);
           put("v2.getTagIndexingRuleExemption", false);
           put("v2.listMetricMetadata", false);
+          put("v2.listMetricTagAggregationEstimates", false);
+          put("v2.listTagAggregationRules", false);
           put("v2.listTagIndexingRuleExemptions", false);
+          put("v2.updateTagAggregationRule", false);
           put("v2.updateTagIndexingRuleExemption", false);
           put("v2.addModelLabProjectOwner", false);
           put("v2.deleteModelLabRun", false);

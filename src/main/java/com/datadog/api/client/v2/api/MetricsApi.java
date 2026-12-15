@@ -17,6 +17,12 @@ import com.datadog.api.client.v2.model.MetricEstimateResponse;
 import com.datadog.api.client.v2.model.MetricMetadataListResponse;
 import com.datadog.api.client.v2.model.MetricPayload;
 import com.datadog.api.client.v2.model.MetricSuggestedTagsAndAggregationsResponse;
+import com.datadog.api.client.v2.model.MetricTagAggregationEstimateListResponse;
+import com.datadog.api.client.v2.model.MetricTagAggregationRuleCreateRequest;
+import com.datadog.api.client.v2.model.MetricTagAggregationRuleListResponse;
+import com.datadog.api.client.v2.model.MetricTagAggregationRuleMutationResponse;
+import com.datadog.api.client.v2.model.MetricTagAggregationRuleResponse;
+import com.datadog.api.client.v2.model.MetricTagAggregationRuleUpdateRequest;
 import com.datadog.api.client.v2.model.MetricTagCardinalitiesResponse;
 import com.datadog.api.client.v2.model.MetricTagConfigurationCreateRequest;
 import com.datadog.api.client.v2.model.MetricTagConfigurationMetricTypeCategory;
@@ -360,6 +366,162 @@ public class MetricsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<HistoricalMetricsConfigurationResponse>() {});
+  }
+
+  /**
+   * Create a tag aggregation rule.
+   *
+   * <p>See {@link #createTagAggregationRuleWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return MetricTagAggregationRuleMutationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricTagAggregationRuleMutationResponse createTagAggregationRule(
+      MetricTagAggregationRuleCreateRequest body) throws ApiException {
+    return createTagAggregationRuleWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a tag aggregation rule.
+   *
+   * <p>See {@link #createTagAggregationRuleWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;MetricTagAggregationRuleMutationResponse&gt;
+   */
+  public CompletableFuture<MetricTagAggregationRuleMutationResponse> createTagAggregationRuleAsync(
+      MetricTagAggregationRuleCreateRequest body) {
+    return createTagAggregationRuleWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.
+   * Metrics without a tag configuration, and metrics that are not distributions or rates submitted
+   * through the Datadog Agent, are skipped and counted in the response. The request fails when
+   * every metric is skipped.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;MetricTagAggregationRuleMutationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MetricTagAggregationRuleMutationResponse> createTagAggregationRuleWithHttpInfo(
+      MetricTagAggregationRuleCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createTagAggregationRule");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/metrics/tag-aggregation-rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.createTagAggregationRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleMutationResponse>() {});
+  }
+
+  /**
+   * Create a tag aggregation rule.
+   *
+   * <p>See {@link #createTagAggregationRuleWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;MetricTagAggregationRuleMutationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>>
+      createTagAggregationRuleWithHttpInfoAsync(MetricTagAggregationRuleCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createTagAggregationRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/metrics/tag-aggregation-rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.createTagAggregationRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleMutationResponse>() {});
   }
 
   /**
@@ -1116,6 +1278,156 @@ public class MetricsApi {
       builder =
           apiClient.createBuilder(
               "v2.MetricsApi.deleteHistoricalMetricsConfiguration",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a tag aggregation rule.
+   *
+   * <p>See {@link #deleteTagAggregationRuleWithHttpInfo}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteTagAggregationRule(String id) throws ApiException {
+    deleteTagAggregationRuleWithHttpInfo(id);
+  }
+
+  /**
+   * Delete a tag aggregation rule.
+   *
+   * <p>See {@link #deleteTagAggregationRuleWithHttpInfoAsync}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteTagAggregationRuleAsync(String id) {
+    return deleteTagAggregationRuleWithHttpInfoAsync(id)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete one tag aggregation rule.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteTagAggregationRuleWithHttpInfo(String id) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling deleteTagAggregationRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/tag-aggregation-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.deleteTagAggregationRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a tag aggregation rule.
+   *
+   * <p>See {@link #deleteTagAggregationRuleWithHttpInfo}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteTagAggregationRuleWithHttpInfoAsync(String id) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling deleteTagAggregationRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/tag-aggregation-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.deleteTagAggregationRule",
               localVarPath,
               new ArrayList<Pair>(),
               localVarHeaderParams,
@@ -2311,6 +2623,258 @@ public class MetricsApi {
         new GenericType<MetricTagCardinalitiesResponse>() {});
   }
 
+  /** Manage optional parameters to getTagAggregationRule. */
+  public static class GetTagAggregationRuleOptionalParameters {
+    private Long pageOffset;
+    private Long pageLimit;
+    private String filterSearch;
+
+    /**
+     * Set pageOffset.
+     *
+     * @param pageOffset Offset of the first metric to return. (optional, default to 0)
+     * @return GetTagAggregationRuleOptionalParameters
+     */
+    public GetTagAggregationRuleOptionalParameters pageOffset(Long pageOffset) {
+      this.pageOffset = pageOffset;
+      return this;
+    }
+
+    /**
+     * Set pageLimit.
+     *
+     * @param pageLimit Maximum number of metrics to return. (optional, default to 100)
+     * @return GetTagAggregationRuleOptionalParameters
+     */
+    public GetTagAggregationRuleOptionalParameters pageLimit(Long pageLimit) {
+      this.pageLimit = pageLimit;
+      return this;
+    }
+
+    /**
+     * Set filterSearch.
+     *
+     * @param filterSearch Search on the metric name. Use <code>*</code> as a wildcard: - <code>foo*
+     *     </code> matches names that start with <code>foo</code>. - <code>*foo</code> matches names
+     *     that end with <code>foo</code>. - <code>foo</code> or <code>*foo*</code> matches names
+     *     that contain <code>foo</code>. (optional)
+     * @return GetTagAggregationRuleOptionalParameters
+     */
+    public GetTagAggregationRuleOptionalParameters filterSearch(String filterSearch) {
+      this.filterSearch = filterSearch;
+      return this;
+    }
+  }
+
+  /**
+   * Get a tag aggregation rule.
+   *
+   * <p>See {@link #getTagAggregationRuleWithHttpInfo}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @return MetricTagAggregationRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricTagAggregationRuleResponse getTagAggregationRule(String id) throws ApiException {
+    return getTagAggregationRuleWithHttpInfo(id, new GetTagAggregationRuleOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get a tag aggregation rule.
+   *
+   * <p>See {@link #getTagAggregationRuleWithHttpInfoAsync}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @return CompletableFuture&lt;MetricTagAggregationRuleResponse&gt;
+   */
+  public CompletableFuture<MetricTagAggregationRuleResponse> getTagAggregationRuleAsync(String id) {
+    return getTagAggregationRuleWithHttpInfoAsync(id, new GetTagAggregationRuleOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a tag aggregation rule.
+   *
+   * <p>See {@link #getTagAggregationRuleWithHttpInfo}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return MetricTagAggregationRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricTagAggregationRuleResponse getTagAggregationRule(
+      String id, GetTagAggregationRuleOptionalParameters parameters) throws ApiException {
+    return getTagAggregationRuleWithHttpInfo(id, parameters).getData();
+  }
+
+  /**
+   * Get a tag aggregation rule.
+   *
+   * <p>See {@link #getTagAggregationRuleWithHttpInfoAsync}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;MetricTagAggregationRuleResponse&gt;
+   */
+  public CompletableFuture<MetricTagAggregationRuleResponse> getTagAggregationRuleAsync(
+      String id, GetTagAggregationRuleOptionalParameters parameters) {
+    return getTagAggregationRuleWithHttpInfoAsync(id, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get one tag aggregation rule: a page of its metrics, with the rule in meta.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;MetricTagAggregationRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MetricTagAggregationRuleResponse> getTagAggregationRuleWithHttpInfo(
+      String id, GetTagAggregationRuleOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling getTagAggregationRule");
+    }
+    Long pageOffset = parameters.pageOffset;
+    Long pageLimit = parameters.pageLimit;
+    String filterSearch = parameters.filterSearch;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/tag-aggregation-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[search]", filterSearch));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.getTagAggregationRule",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleResponse>() {});
+  }
+
+  /**
+   * Get a tag aggregation rule.
+   *
+   * <p>See {@link #getTagAggregationRuleWithHttpInfo}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;MetricTagAggregationRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MetricTagAggregationRuleResponse>>
+      getTagAggregationRuleWithHttpInfoAsync(
+          String id, GetTagAggregationRuleOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling getTagAggregationRule"));
+      return result;
+    }
+    Long pageOffset = parameters.pageOffset;
+    Long pageLimit = parameters.pageLimit;
+    String filterSearch = parameters.filterSearch;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/tag-aggregation-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[search]", filterSearch));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.getTagAggregationRule",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleResponse>() {});
+  }
+
   /**
    * Get a tag indexing rule.
    *
@@ -3150,6 +3714,309 @@ public class MetricsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<MetricMetadataListResponse>() {});
+  }
+
+  /**
+   * List metric tag aggregation estimates.
+   *
+   * <p>See {@link #listMetricTagAggregationEstimatesWithHttpInfo}.
+   *
+   * @param filterMetricName Comma-separated list of metric names to estimate, at most 10 distinct
+   *     names. (required)
+   * @return MetricTagAggregationEstimateListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricTagAggregationEstimateListResponse listMetricTagAggregationEstimates(
+      String filterMetricName) throws ApiException {
+    return listMetricTagAggregationEstimatesWithHttpInfo(filterMetricName).getData();
+  }
+
+  /**
+   * List metric tag aggregation estimates.
+   *
+   * <p>See {@link #listMetricTagAggregationEstimatesWithHttpInfoAsync}.
+   *
+   * @param filterMetricName Comma-separated list of metric names to estimate, at most 10 distinct
+   *     names. (required)
+   * @return CompletableFuture&lt;MetricTagAggregationEstimateListResponse&gt;
+   */
+  public CompletableFuture<MetricTagAggregationEstimateListResponse>
+      listMetricTagAggregationEstimatesAsync(String filterMetricName) {
+    return listMetricTagAggregationEstimatesWithHttpInfoAsync(filterMetricName)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied,
+   * compared with their current Ingested cardinality. The Agent aggregates a metric down to its
+   * configured tags but always keeps <code>host</code>, so the estimate groups the metric by its
+   * configured tags and <code>host</code>. A metric that can't be estimated gets a non-<code>ok
+   * </code> status instead of failing the request.
+   *
+   * @param filterMetricName Comma-separated list of metric names to estimate, at most 10 distinct
+   *     names. (required)
+   * @return ApiResponse&lt;MetricTagAggregationEstimateListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MetricTagAggregationEstimateListResponse>
+      listMetricTagAggregationEstimatesWithHttpInfo(String filterMetricName) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listMetricTagAggregationEstimates";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'filterMetricName' is set
+    if (filterMetricName == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterMetricName' when calling"
+              + " listMetricTagAggregationEstimates");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/metrics/tag-aggregation-estimates";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[metric_name]", filterMetricName));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.listMetricTagAggregationEstimates",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationEstimateListResponse>() {});
+  }
+
+  /**
+   * List metric tag aggregation estimates.
+   *
+   * <p>See {@link #listMetricTagAggregationEstimatesWithHttpInfo}.
+   *
+   * @param filterMetricName Comma-separated list of metric names to estimate, at most 10 distinct
+   *     names. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;MetricTagAggregationEstimateListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MetricTagAggregationEstimateListResponse>>
+      listMetricTagAggregationEstimatesWithHttpInfoAsync(String filterMetricName) {
+    // Check if unstable operation is enabled
+    String operationId = "listMetricTagAggregationEstimates";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<MetricTagAggregationEstimateListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'filterMetricName' is set
+    if (filterMetricName == null) {
+      CompletableFuture<ApiResponse<MetricTagAggregationEstimateListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterMetricName' when calling"
+                  + " listMetricTagAggregationEstimates"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/metrics/tag-aggregation-estimates";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[metric_name]", filterMetricName));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.listMetricTagAggregationEstimates",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MetricTagAggregationEstimateListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationEstimateListResponse>() {});
+  }
+
+  /**
+   * List tag aggregation rules.
+   *
+   * <p>See {@link #listTagAggregationRulesWithHttpInfo}.
+   *
+   * @return MetricTagAggregationRuleListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricTagAggregationRuleListResponse listTagAggregationRules() throws ApiException {
+    return listTagAggregationRulesWithHttpInfo().getData();
+  }
+
+  /**
+   * List tag aggregation rules.
+   *
+   * <p>See {@link #listTagAggregationRulesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;MetricTagAggregationRuleListResponse&gt;
+   */
+  public CompletableFuture<MetricTagAggregationRuleListResponse> listTagAggregationRulesAsync() {
+    return listTagAggregationRulesWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List tag aggregation rule summaries, newest updated first, then by rule name.
+   *
+   * @return ApiResponse&lt;MetricTagAggregationRuleListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MetricTagAggregationRuleListResponse> listTagAggregationRulesWithHttpInfo()
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listTagAggregationRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/metrics/tag-aggregation-rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.listTagAggregationRules",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleListResponse>() {});
+  }
+
+  /**
+   * List tag aggregation rules.
+   *
+   * <p>See {@link #listTagAggregationRulesWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;MetricTagAggregationRuleListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MetricTagAggregationRuleListResponse>>
+      listTagAggregationRulesWithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "listTagAggregationRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/metrics/tag-aggregation-rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.listTagAggregationRules",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleListResponse>() {});
   }
 
   /**
@@ -5904,6 +6771,188 @@ public class MetricsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<DerivedMetricResponse>() {});
+  }
+
+  /**
+   * Update a tag aggregation rule.
+   *
+   * <p>See {@link #updateTagAggregationRuleWithHttpInfo}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param body (required)
+   * @return MetricTagAggregationRuleMutationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricTagAggregationRuleMutationResponse updateTagAggregationRule(
+      String id, MetricTagAggregationRuleUpdateRequest body) throws ApiException {
+    return updateTagAggregationRuleWithHttpInfo(id, body).getData();
+  }
+
+  /**
+   * Update a tag aggregation rule.
+   *
+   * <p>See {@link #updateTagAggregationRuleWithHttpInfoAsync}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;MetricTagAggregationRuleMutationResponse&gt;
+   */
+  public CompletableFuture<MetricTagAggregationRuleMutationResponse> updateTagAggregationRuleAsync(
+      String id, MetricTagAggregationRuleUpdateRequest body) {
+    return updateTagAggregationRuleWithHttpInfoAsync(id, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Rename a tag aggregation rule, or add or remove its metrics. Each added metric's tags are
+   * copied from its tag configuration. Metrics that can't be added are skipped and counted in the
+   * response, as on create.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;MetricTagAggregationRuleMutationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict: the request body &#x60;data.id&#x60; does not match the &#x60;id&#x60; path parameter. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MetricTagAggregationRuleMutationResponse> updateTagAggregationRuleWithHttpInfo(
+      String id, MetricTagAggregationRuleUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling updateTagAggregationRule");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateTagAggregationRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/tag-aggregation-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.updateTagAggregationRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleMutationResponse>() {});
+  }
+
+  /**
+   * Update a tag aggregation rule.
+   *
+   * <p>See {@link #updateTagAggregationRuleWithHttpInfo}.
+   *
+   * @param id Tag aggregation rule ID. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;MetricTagAggregationRuleMutationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>>
+      updateTagAggregationRuleWithHttpInfoAsync(
+          String id, MetricTagAggregationRuleUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateTagAggregationRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling updateTagAggregationRule"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateTagAggregationRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/tag-aggregation-rules/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.updateTagAggregationRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MetricTagAggregationRuleMutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricTagAggregationRuleMutationResponse>() {});
   }
 
   /**
