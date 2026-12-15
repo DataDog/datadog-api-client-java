@@ -10,7 +10,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
-    defaultClient.setUnstableOperationEnabled("v2.listTeamHierarchyMembers", true);
     TeamsApi apiInstance = new TeamsApi(defaultClient);
 
     // there is a valid "dd_team" in the system
