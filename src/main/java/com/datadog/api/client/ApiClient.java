@@ -1503,6 +1503,11 @@ public class ApiClient {
           put("v2.getAnthropicUsageAndCostsIntegrationAccount", false);
           put("v2.listAnthropicUsageAndCostsIntegrationAccounts", false);
           put("v2.updateAnthropicUsageAndCostsIntegrationAccount", false);
+          put("v2.createAzureOpenAIIntegrationAccount", false);
+          put("v2.deleteAzureOpenAIIntegrationAccount", false);
+          put("v2.getAzureOpenAIIntegrationAccount", false);
+          put("v2.listAzureOpenAIIntegrationAccounts", false);
+          put("v2.updateAzureOpenAIIntegrationAccount", false);
           put("v2.createChatGPTEnterpriseIntegrationAccount", false);
           put("v2.deleteChatGPTEnterpriseIntegrationAccount", false);
           put("v2.getChatGPTEnterpriseIntegrationAccount", false);
