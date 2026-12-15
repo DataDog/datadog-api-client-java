@@ -44,7 +44,8 @@ public class SensitiveDataScannerGroupTarget {
 
   /**
    * Type of target whose scanning groups are served by the target-scoped group routes. <code>
-   * llm_observability</code> is Agent Observability, <code>ai_guard</code> is AI Guard.
+   * llm_observability</code> is Agent Observability, <code>ai_guard</code> is AI Guard, <code>code
+   * </code> is Code Security secret scanning.
    *
    * @return type
    */
