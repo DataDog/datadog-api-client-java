@@ -18,13 +18,20 @@ import java.util.Map;
 import java.util.Objects;
 
 /** A team that owns the issue. */
-@JsonPropertyOrder({IssueTeamReference.JSON_PROPERTY_ID, IssueTeamReference.JSON_PROPERTY_TYPE})
+@JsonPropertyOrder({
+  IssueTeamReference.JSON_PROPERTY_ID,
+  IssueTeamReference.JSON_PROPERTY_META,
+  IssueTeamReference.JSON_PROPERTY_TYPE
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class IssueTeamReference {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_ID = "id";
   private String id;
+
+  public static final String JSON_PROPERTY_META = "meta";
+  private IssueTeamReferenceMeta meta;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private IssueTeamType type;
@@ -58,6 +65,31 @@ public class IssueTeamReference {
 
   public void setId(String id) {
     this.id = id;
+  }
+
+  public IssueTeamReference meta(IssueTeamReferenceMeta meta) {
+    this.meta = meta;
+    this.unparsed |= meta.unparsed;
+    return this;
+  }
+
+  /**
+   * Details of the team's ownership of the issue.
+   *
+   * @return meta
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_META)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public IssueTeamReferenceMeta getMeta() {
+    return meta;
+  }
+
+  public void setMeta(IssueTeamReferenceMeta meta) {
+    this.meta = meta;
+    if (meta != null) {
+      this.unparsed |= meta.unparsed;
+    }
   }
 
   public IssueTeamReference type(IssueTeamType type) {
@@ -141,13 +173,14 @@ public class IssueTeamReference {
     }
     IssueTeamReference issueTeamReference = (IssueTeamReference) o;
     return Objects.equals(this.id, issueTeamReference.id)
+        && Objects.equals(this.meta, issueTeamReference.meta)
         && Objects.equals(this.type, issueTeamReference.type)
         && Objects.equals(this.additionalProperties, issueTeamReference.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, type, additionalProperties);
+    return Objects.hash(id, meta, type, additionalProperties);
   }
 
   @Override
@@ -155,6 +188,7 @@ public class IssueTeamReference {
     StringBuilder sb = new StringBuilder();
     sb.append("class IssueTeamReference {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
