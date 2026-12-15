@@ -8,6 +8,7 @@ import com.datadog.api.client.v2.model.ErrorTrackingIngestionSource;
 import com.datadog.api.client.v2.model.ErrorTrackingIngestionSummaryResponse;
 import com.datadog.api.client.v2.model.ErrorTrackingSkipReasonsResponse;
 import com.datadog.api.client.v2.model.GetIssueIncludeQueryParameterItem;
+import com.datadog.api.client.v2.model.IssueAddTeamOwnerRequest;
 import com.datadog.api.client.v2.model.IssueImpactResponse;
 import com.datadog.api.client.v2.model.IssueResponse;
 import com.datadog.api.client.v2.model.IssueSampleBias;
@@ -54,6 +55,188 @@ public class ErrorTrackingApi {
    */
   public void setApiClient(ApiClient apiClient) {
     this.apiClient = apiClient;
+  }
+
+  /**
+   * Add a team owner to an issue.
+   *
+   * <p>See {@link #addErrorTrackingIssueTeamOwnerWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Team to add as an owner of the issue. (required)
+   * @return IssueResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueResponse addErrorTrackingIssueTeamOwner(String issueId, IssueAddTeamOwnerRequest body)
+      throws ApiException {
+    return addErrorTrackingIssueTeamOwnerWithHttpInfo(issueId, body).getData();
+  }
+
+  /**
+   * Add a team owner to an issue.
+   *
+   * <p>See {@link #addErrorTrackingIssueTeamOwnerWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Team to add as an owner of the issue. (required)
+   * @return CompletableFuture&lt;IssueResponse&gt;
+   */
+  public CompletableFuture<IssueResponse> addErrorTrackingIssueTeamOwnerAsync(
+      String issueId, IssueAddTeamOwnerRequest body) {
+    return addErrorTrackingIssueTeamOwnerWithHttpInfoAsync(issueId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Add a team as an owner of an issue by <code>issue_id</code>, with the <code>manual</code>
+   * reason. Adding a team that already owns the issue keeps its current reason. The response
+   * includes the issue's team owners.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Team to add as an owner of the issue. (required)
+   * @return ApiResponse&lt;IssueResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueResponse> addErrorTrackingIssueTeamOwnerWithHttpInfo(
+      String issueId, IssueAddTeamOwnerRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "addErrorTrackingIssueTeamOwner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'issueId' when calling addErrorTrackingIssueTeamOwner");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling addErrorTrackingIssueTeamOwner");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/team_owners"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ErrorTrackingApi.addErrorTrackingIssueTeamOwner",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
+  }
+
+  /**
+   * Add a team owner to an issue.
+   *
+   * <p>See {@link #addErrorTrackingIssueTeamOwnerWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param body Team to add as an owner of the issue. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueResponse>>
+      addErrorTrackingIssueTeamOwnerWithHttpInfoAsync(
+          String issueId, IssueAddTeamOwnerRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "addErrorTrackingIssueTeamOwner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'issueId' when calling"
+                  + " addErrorTrackingIssueTeamOwner"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling addErrorTrackingIssueTeamOwner"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/team_owners"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ErrorTrackingApi.addErrorTrackingIssueTeamOwner",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueResponse>() {});
   }
 
   /**
@@ -1138,6 +1321,190 @@ public class ErrorTrackingApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ErrorTrackingSkipReasonsResponse>() {});
+  }
+
+  /**
+   * Remove a team owner from an issue.
+   *
+   * <p>See {@link #removeErrorTrackingIssueTeamOwnerWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param teamId ID of the team to remove from the issue's owners. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void removeErrorTrackingIssueTeamOwner(String issueId, String teamId) throws ApiException {
+    removeErrorTrackingIssueTeamOwnerWithHttpInfo(issueId, teamId);
+  }
+
+  /**
+   * Remove a team owner from an issue.
+   *
+   * <p>See {@link #removeErrorTrackingIssueTeamOwnerWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param teamId ID of the team to remove from the issue's owners. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> removeErrorTrackingIssueTeamOwnerAsync(
+      String issueId, String teamId) {
+    return removeErrorTrackingIssueTeamOwnerWithHttpInfoAsync(issueId, teamId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Remove a team from the owners of an issue by <code>issue_id</code> and <code>team_id</code>,
+   * whatever its ownership reason. Automatic ownership does not add the team back. Removing a team
+   * that does not own the issue succeeds.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param teamId ID of the team to remove from the issue's owners. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> removeErrorTrackingIssueTeamOwnerWithHttpInfo(
+      String issueId, String teamId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "removeErrorTrackingIssueTeamOwner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'issueId' when calling"
+              + " removeErrorTrackingIssueTeamOwner");
+    }
+
+    // verify the required parameter 'teamId' is set
+    if (teamId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'teamId' when calling removeErrorTrackingIssueTeamOwner");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/team_owners/{team_id}"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()))
+            .replaceAll("\\{" + "team_id" + "\\}", apiClient.escapeString(teamId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ErrorTrackingApi.removeErrorTrackingIssueTeamOwner",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Remove a team owner from an issue.
+   *
+   * <p>See {@link #removeErrorTrackingIssueTeamOwnerWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param teamId ID of the team to remove from the issue's owners. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> removeErrorTrackingIssueTeamOwnerWithHttpInfoAsync(
+      String issueId, String teamId) {
+    // Check if unstable operation is enabled
+    String operationId = "removeErrorTrackingIssueTeamOwner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'issueId' when calling"
+                  + " removeErrorTrackingIssueTeamOwner"));
+      return result;
+    }
+
+    // verify the required parameter 'teamId' is set
+    if (teamId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'teamId' when calling"
+                  + " removeErrorTrackingIssueTeamOwner"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/team_owners/{team_id}"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()))
+            .replaceAll("\\{" + "team_id" + "\\}", apiClient.escapeString(teamId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ErrorTrackingApi.removeErrorTrackingIssueTeamOwner",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
   }
 
   /** Manage optional parameters to searchIssues. */
