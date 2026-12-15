@@ -15,6 +15,8 @@ import com.datadog.api.client.v2.model.RUMApplicationsResponse;
 import com.datadog.api.client.v2.model.RUMEvent;
 import com.datadog.api.client.v2.model.RUMEventProcessingState;
 import com.datadog.api.client.v2.model.RUMEventsResponse;
+import com.datadog.api.client.v2.model.RUMGeoIPProcessingResponse;
+import com.datadog.api.client.v2.model.RUMGeoIPProcessingUpdateRequest;
 import com.datadog.api.client.v2.model.RUMProductAnalyticsRetentionState;
 import com.datadog.api.client.v2.model.RUMQueryPageOptions;
 import com.datadog.api.client.v2.model.RUMSearchEventsRequest;
@@ -1806,6 +1808,143 @@ public class RumApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<RUMApplicationsResponse>() {});
+  }
+
+  /**
+   * Get GeoIP processing configuration.
+   *
+   * <p>See {@link #getRUMGeoIPProcessingWithHttpInfo}.
+   *
+   * @param appId RUM application ID. (required)
+   * @return RUMGeoIPProcessingResponse
+   * @throws ApiException if fails to make API call
+   */
+  public RUMGeoIPProcessingResponse getRUMGeoIPProcessing(UUID appId) throws ApiException {
+    return getRUMGeoIPProcessingWithHttpInfo(appId).getData();
+  }
+
+  /**
+   * Get GeoIP processing configuration.
+   *
+   * <p>See {@link #getRUMGeoIPProcessingWithHttpInfoAsync}.
+   *
+   * @param appId RUM application ID. (required)
+   * @return CompletableFuture&lt;RUMGeoIPProcessingResponse&gt;
+   */
+  public CompletableFuture<RUMGeoIPProcessingResponse> getRUMGeoIPProcessingAsync(UUID appId) {
+    return getRUMGeoIPProcessingWithHttpInfoAsync(appId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the GeoIP processing configuration of a RUM application, which controls whether the client
+   * IP and the geolocation attributes derived from it are removed from collected events.
+   *
+   * @param appId RUM application ID. (required)
+   * @return ApiResponse&lt;RUMGeoIPProcessingResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<RUMGeoIPProcessingResponse> getRUMGeoIPProcessingWithHttpInfo(UUID appId)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'appId' is set
+    if (appId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'appId' when calling getRUMGeoIPProcessing");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/rum/applications/{app_id}/geoip_processing"
+            .replaceAll("\\{" + "app_id" + "\\}", apiClient.escapeString(appId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.RumApi.getRUMGeoIPProcessing",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMGeoIPProcessingResponse>() {});
+  }
+
+  /**
+   * Get GeoIP processing configuration.
+   *
+   * <p>See {@link #getRUMGeoIPProcessingWithHttpInfo}.
+   *
+   * @param appId RUM application ID. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMGeoIPProcessingResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<RUMGeoIPProcessingResponse>>
+      getRUMGeoIPProcessingWithHttpInfoAsync(UUID appId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'appId' is set
+    if (appId == null) {
+      CompletableFuture<ApiResponse<RUMGeoIPProcessingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'appId' when calling getRUMGeoIPProcessing"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/rum/applications/{app_id}/geoip_processing"
+            .replaceAll("\\{" + "app_id" + "\\}", apiClient.escapeString(appId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.RumApi.getRUMGeoIPProcessing",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<RUMGeoIPProcessingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMGeoIPProcessingResponse>() {});
   }
 
   /**
@@ -4381,5 +4520,168 @@ public class RumApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<RUMApplicationResponse>() {});
+  }
+
+  /**
+   * Update GeoIP processing configuration.
+   *
+   * <p>See {@link #updateRUMGeoIPProcessingWithHttpInfo}.
+   *
+   * @param appId RUM application ID. (required)
+   * @param body The new GeoIP processing configuration. (required)
+   * @return RUMGeoIPProcessingResponse
+   * @throws ApiException if fails to make API call
+   */
+  public RUMGeoIPProcessingResponse updateRUMGeoIPProcessing(
+      UUID appId, RUMGeoIPProcessingUpdateRequest body) throws ApiException {
+    return updateRUMGeoIPProcessingWithHttpInfo(appId, body).getData();
+  }
+
+  /**
+   * Update GeoIP processing configuration.
+   *
+   * <p>See {@link #updateRUMGeoIPProcessingWithHttpInfoAsync}.
+   *
+   * @param appId RUM application ID. (required)
+   * @param body The new GeoIP processing configuration. (required)
+   * @return CompletableFuture&lt;RUMGeoIPProcessingResponse&gt;
+   */
+  public CompletableFuture<RUMGeoIPProcessingResponse> updateRUMGeoIPProcessingAsync(
+      UUID appId, RUMGeoIPProcessingUpdateRequest body) {
+    return updateRUMGeoIPProcessingWithHttpInfoAsync(appId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update the GeoIP processing configuration of a RUM application. This is a partial update: only
+   * the attributes present in the request are changed. <code>data.type</code> must be <code>
+   * rum_geoip_processing</code> and <code>data.id</code> must match the <code>app_id</code> path
+   * parameter, otherwise <code>409</code> is returned. <code>409</code> is also returned when the
+   * RUM pipelines of the organization change during the update: retry the request. The error <code>
+   * detail</code> tells the two cases apart.
+   *
+   * @param appId RUM application ID. (required)
+   * @param body The new GeoIP processing configuration. (required)
+   * @return ApiResponse&lt;RUMGeoIPProcessingResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<RUMGeoIPProcessingResponse> updateRUMGeoIPProcessingWithHttpInfo(
+      UUID appId, RUMGeoIPProcessingUpdateRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'appId' is set
+    if (appId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'appId' when calling updateRUMGeoIPProcessing");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateRUMGeoIPProcessing");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/rum/applications/{app_id}/geoip_processing"
+            .replaceAll("\\{" + "app_id" + "\\}", apiClient.escapeString(appId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.RumApi.updateRUMGeoIPProcessing",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMGeoIPProcessingResponse>() {});
+  }
+
+  /**
+   * Update GeoIP processing configuration.
+   *
+   * <p>See {@link #updateRUMGeoIPProcessingWithHttpInfo}.
+   *
+   * @param appId RUM application ID. (required)
+   * @param body The new GeoIP processing configuration. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMGeoIPProcessingResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<RUMGeoIPProcessingResponse>>
+      updateRUMGeoIPProcessingWithHttpInfoAsync(UUID appId, RUMGeoIPProcessingUpdateRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'appId' is set
+    if (appId == null) {
+      CompletableFuture<ApiResponse<RUMGeoIPProcessingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'appId' when calling updateRUMGeoIPProcessing"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<RUMGeoIPProcessingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateRUMGeoIPProcessing"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/rum/applications/{app_id}/geoip_processing"
+            .replaceAll("\\{" + "app_id" + "\\}", apiClient.escapeString(appId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.RumApi.updateRUMGeoIPProcessing",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<RUMGeoIPProcessingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMGeoIPProcessingResponse>() {});
   }
 }
