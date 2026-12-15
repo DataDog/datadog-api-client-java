@@ -84,8 +84,7 @@ public class MonitorThresholds {
 
   /**
    * Query evaluated as a dynamic <code>CRITICAL</code> threshold. Only supported on metric monitors
-   * with a formula query and options['variables']. Cannot be combined with static thresholds. This
-   * field is in preview.
+   * with a formula query and options['variables']. Cannot be combined with static thresholds.
    *
    * @return criticalQuery
    */
@@ -139,7 +138,7 @@ public class MonitorThresholds {
   /**
    * Query evaluated as a dynamic <code>CRITICAL</code> recovery threshold. Only supported on metric
    * monitors with a formula query and options['variables']. Cannot be combined with static
-   * thresholds. This field is in preview.
+   * thresholds.
    *
    * @return criticalRecoveryQuery
    */

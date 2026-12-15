@@ -282,7 +282,7 @@ public class MonitorsApi {
    * <p>To use a dynamic threshold on a metric monitor with a formula query, replace <code>#</code>
    * with the <code>threshold</code> keyword (for example, <code>... &gt; threshold</code>) and
    * provide the threshold as a query via <code>critical_query</code> on <code>options.thresholds
-   * </code>. This feature is in preview.
+   * </code>.
    *
    * <p>If you are using the <code>_change_</code> or <code>_pct_change_</code> time aggregator,
    * instead use <code>change_aggr(time_aggr(time_window),
