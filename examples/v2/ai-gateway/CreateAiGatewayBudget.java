@@ -7,6 +7,8 @@ import com.datadog.api.client.v2.model.AiGatewayBudgetCreateAttributes;
 import com.datadog.api.client.v2.model.AiGatewayBudgetCreateData;
 import com.datadog.api.client.v2.model.AiGatewayBudgetCreateRequest;
 import com.datadog.api.client.v2.model.AiGatewayBudgetEnforcement;
+import com.datadog.api.client.v2.model.AiGatewayBudgetInitialBinding;
+import com.datadog.api.client.v2.model.AiGatewayBudgetInitialRelation;
 import com.datadog.api.client.v2.model.AiGatewayBudgetResponse;
 import com.datadog.api.client.v2.model.AiGatewayBudgetSelectorEntry;
 import com.datadog.api.client.v2.model.AiGatewayBudgetType;
@@ -21,15 +23,23 @@ public class Example {
     defaultClient.setUnstableOperationEnabled("v2.createAiGatewayBudget", true);
     AiGatewayApi apiInstance = new AiGatewayApi(defaultClient);
 
+    // there is a valid "current_user" in the system
+    String CURRENT_USER_DATA_ID = System.getenv("CURRENT_USER_DATA_ID");
+
     AiGatewayBudgetCreateRequest body =
         new AiGatewayBudgetCreateRequest()
             .data(
                 new AiGatewayBudgetCreateData()
                     .attributes(
                         new AiGatewayBudgetCreateAttributes()
+                            .bindings(
+                                Collections.singletonList(
+                                    new AiGatewayBudgetInitialBinding()
+                                        .principals(Collections.singletonList("user:string"))
+                                        .relation(AiGatewayBudgetInitialRelation.EDITOR)))
                             .capacityMicrocents(100000000L)
                             .enforcement(AiGatewayBudgetEnforcement.BLOCK)
-                            .name("Coding agents")
+                            .name("Example-AI-Gateway")
                             .selector(
                                 Collections.singletonList(
                                     new AiGatewayBudgetSelectorEntry()
