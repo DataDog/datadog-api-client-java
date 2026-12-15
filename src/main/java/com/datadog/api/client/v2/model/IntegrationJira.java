@@ -18,121 +18,65 @@ import java.util.Objects;
 
 /** Jira integration settings. */
 @JsonPropertyOrder({
-  IntegrationJira.JSON_PROPERTY_AUTO_CREATION,
-  IntegrationJira.JSON_PROPERTY_ENABLED,
-  IntegrationJira.JSON_PROPERTY_METADATA,
-  IntegrationJira.JSON_PROPERTY_SYNC
+  IntegrationJira.JSON_PROPERTY_INBOUND_CREATION,
+  IntegrationJira.JSON_PROPERTY_TEMPLATE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class IntegrationJira {
   @JsonIgnore public boolean unparsed = false;
-  public static final String JSON_PROPERTY_AUTO_CREATION = "auto_creation";
-  private IntegrationJiraAutoCreation autoCreation;
+  public static final String JSON_PROPERTY_INBOUND_CREATION = "inbound_creation";
+  private IntegrationJiraInboundCreation inboundCreation;
 
-  public static final String JSON_PROPERTY_ENABLED = "enabled";
-  private Boolean enabled;
+  public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
+  private String templateId;
 
-  public static final String JSON_PROPERTY_METADATA = "metadata";
-  private IntegrationJiraMetadata metadata;
-
-  public static final String JSON_PROPERTY_SYNC = "sync";
-  private IntegrationJiraSync sync;
-
-  public IntegrationJira autoCreation(IntegrationJiraAutoCreation autoCreation) {
-    this.autoCreation = autoCreation;
-    this.unparsed |= autoCreation.unparsed;
+  public IntegrationJira inboundCreation(IntegrationJiraInboundCreation inboundCreation) {
+    this.inboundCreation = inboundCreation;
+    this.unparsed |= inboundCreation.unparsed;
     return this;
   }
 
   /**
-   * Auto-creation settings for Jira issues from work items.
+   * Configuration for creating Datadog work items from incoming Jira issues using the project's
+   * pinned Jira integration template.
    *
-   * @return autoCreation
+   * @return inboundCreation
    */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_AUTO_CREATION)
+  @JsonProperty(JSON_PROPERTY_INBOUND_CREATION)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public IntegrationJiraAutoCreation getAutoCreation() {
-    return autoCreation;
+  public IntegrationJiraInboundCreation getInboundCreation() {
+    return inboundCreation;
   }
 
-  public void setAutoCreation(IntegrationJiraAutoCreation autoCreation) {
-    this.autoCreation = autoCreation;
-    if (autoCreation != null) {
-      this.unparsed |= autoCreation.unparsed;
+  public void setInboundCreation(IntegrationJiraInboundCreation inboundCreation) {
+    this.inboundCreation = inboundCreation;
+    if (inboundCreation != null) {
+      this.unparsed |= inboundCreation.unparsed;
     }
   }
 
-  public IntegrationJira enabled(Boolean enabled) {
-    this.enabled = enabled;
+  public IntegrationJira templateId(String templateId) {
+    this.templateId = templateId;
     return this;
   }
 
   /**
-   * Whether Jira integration is enabled.
+   * Identifier of the Jira integration template pinned to this project as its default destination.
+   * Set to an empty string on update to clear the pin.
    *
-   * @return enabled
+   * @return templateId
    */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_ENABLED)
+  @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getEnabled() {
-    return enabled;
+  public String getTemplateId() {
+    return templateId;
   }
 
-  public void setEnabled(Boolean enabled) {
-    this.enabled = enabled;
-  }
-
-  public IntegrationJira metadata(IntegrationJiraMetadata metadata) {
-    this.metadata = metadata;
-    this.unparsed |= metadata.unparsed;
-    return this;
-  }
-
-  /**
-   * Metadata for connecting a Work Management project to a Jira project.
-   *
-   * @return metadata
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_METADATA)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public IntegrationJiraMetadata getMetadata() {
-    return metadata;
-  }
-
-  public void setMetadata(IntegrationJiraMetadata metadata) {
-    this.metadata = metadata;
-    if (metadata != null) {
-      this.unparsed |= metadata.unparsed;
-    }
-  }
-
-  public IntegrationJira sync(IntegrationJiraSync sync) {
-    this.sync = sync;
-    this.unparsed |= sync.unparsed;
-    return this;
-  }
-
-  /**
-   * Synchronization configuration for Jira integration.
-   *
-   * @return sync
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SYNC)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public IntegrationJiraSync getSync() {
-    return sync;
-  }
-
-  public void setSync(IntegrationJiraSync sync) {
-    this.sync = sync;
-    if (sync != null) {
-      this.unparsed |= sync.unparsed;
-    }
+  public void setTemplateId(String templateId) {
+    this.templateId = templateId;
   }
 
   /**
@@ -191,26 +135,22 @@ public class IntegrationJira {
       return false;
     }
     IntegrationJira integrationJira = (IntegrationJira) o;
-    return Objects.equals(this.autoCreation, integrationJira.autoCreation)
-        && Objects.equals(this.enabled, integrationJira.enabled)
-        && Objects.equals(this.metadata, integrationJira.metadata)
-        && Objects.equals(this.sync, integrationJira.sync)
+    return Objects.equals(this.inboundCreation, integrationJira.inboundCreation)
+        && Objects.equals(this.templateId, integrationJira.templateId)
         && Objects.equals(this.additionalProperties, integrationJira.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoCreation, enabled, metadata, sync, additionalProperties);
+    return Objects.hash(inboundCreation, templateId, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class IntegrationJira {\n");
-    sb.append("    autoCreation: ").append(toIndentedString(autoCreation)).append("\n");
-    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
-    sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
-    sb.append("    sync: ").append(toIndentedString(sync)).append("\n");
+    sb.append("    inboundCreation: ").append(toIndentedString(inboundCreation)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

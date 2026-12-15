@@ -79,7 +79,9 @@ public class AutomationRuleAction {
 
   /**
    * The type of automated action to perform when the rule triggers. <code>EXECUTE_WORKFLOW</code>
-   * runs a Datadog workflow; <code>ASSIGN_AGENT</code> assigns an AI agent to the work item.
+   * runs a Datadog workflow; <code>ASSIGN_AGENT</code> assigns an AI agent to the work item; <code>
+   * ROUTE_TO_INTEGRATION</code> routes the work item to a third-party ticket using an integration
+   * template.
    *
    * @return type
    */
