@@ -53,7 +53,8 @@ public class ServiceNowTicketCreateData {
   }
 
   /**
-   * ServiceNow ticket creation attributes
+   * ServiceNow ticket creation attributes. Either set <code>template_id</code>, or set <code>
+   * instance_name</code>.
    *
    * @return attributes
    */

@@ -8,7 +8,6 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -16,13 +15,18 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
-/** Jira issue creation attributes */
+/**
+ * Jira issue creation attributes. Either set <code>template_id</code>, or set <code>jira_account_id
+ * </code>, <code>project_id</code>, and <code>issue_type_id</code>.
+ */
 @JsonPropertyOrder({
   JiraIssueCreateAttributes.JSON_PROPERTY_FIELDS,
   JiraIssueCreateAttributes.JSON_PROPERTY_ISSUE_TYPE_ID,
   JiraIssueCreateAttributes.JSON_PROPERTY_JIRA_ACCOUNT_ID,
-  JiraIssueCreateAttributes.JSON_PROPERTY_PROJECT_ID
+  JiraIssueCreateAttributes.JSON_PROPERTY_PROJECT_ID,
+  JiraIssueCreateAttributes.JSON_PROPERTY_TEMPLATE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -40,17 +44,8 @@ public class JiraIssueCreateAttributes {
   public static final String JSON_PROPERTY_PROJECT_ID = "project_id";
   private String projectId;
 
-  public JiraIssueCreateAttributes() {}
-
-  @JsonCreator
-  public JiraIssueCreateAttributes(
-      @JsonProperty(required = true, value = JSON_PROPERTY_ISSUE_TYPE_ID) String issueTypeId,
-      @JsonProperty(required = true, value = JSON_PROPERTY_JIRA_ACCOUNT_ID) String jiraAccountId,
-      @JsonProperty(required = true, value = JSON_PROPERTY_PROJECT_ID) String projectId) {
-    this.issueTypeId = issueTypeId;
-    this.jiraAccountId = jiraAccountId;
-    this.projectId = projectId;
-  }
+  public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
+  private UUID templateId;
 
   public JiraIssueCreateAttributes fields(Map<String, Object> fields) {
     this.fields = fields;
@@ -66,7 +61,8 @@ public class JiraIssueCreateAttributes {
   }
 
   /**
-   * Additional Jira fields
+   * Additional Jira fields. When <code>template_id</code> is set, these fields override the fields
+   * the template fills in.
    *
    * @return fields
    */
@@ -87,12 +83,14 @@ public class JiraIssueCreateAttributes {
   }
 
   /**
-   * Jira issue type ID
+   * Jira issue type ID. Required unless <code>template_id</code> is set. Ignored when <code>
+   * template_id</code> is set.
    *
    * @return issueTypeId
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ISSUE_TYPE_ID)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public String getIssueTypeId() {
     return issueTypeId;
   }
@@ -107,12 +105,14 @@ public class JiraIssueCreateAttributes {
   }
 
   /**
-   * Jira account ID
+   * Jira account ID. Required unless <code>template_id</code> is set. Ignored when <code>
+   * template_id</code> is set.
    *
    * @return jiraAccountId
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_JIRA_ACCOUNT_ID)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public String getJiraAccountId() {
     return jiraAccountId;
   }
@@ -127,18 +127,43 @@ public class JiraIssueCreateAttributes {
   }
 
   /**
-   * Jira project ID
+   * Jira project ID. Required unless <code>template_id</code> is set. Ignored when <code>
+   * template_id</code> is set.
    *
    * @return projectId
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_PROJECT_ID)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public String getProjectId() {
     return projectId;
   }
 
   public void setProjectId(String projectId) {
     this.projectId = projectId;
+  }
+
+  public JiraIssueCreateAttributes templateId(UUID templateId) {
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * ID of the Jira integration template to create the issue from. The template supplies the Jira
+   * account, project, issue type, and fields. It must be a Jira template for cases, and the work
+   * item must be a case that doesn't already sync with another ticket.
+   *
+   * @return templateId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getTemplateId() {
+    return templateId;
+  }
+
+  public void setTemplateId(UUID templateId) {
+    this.templateId = templateId;
   }
 
   /**
@@ -201,13 +226,15 @@ public class JiraIssueCreateAttributes {
         && Objects.equals(this.issueTypeId, jiraIssueCreateAttributes.issueTypeId)
         && Objects.equals(this.jiraAccountId, jiraIssueCreateAttributes.jiraAccountId)
         && Objects.equals(this.projectId, jiraIssueCreateAttributes.projectId)
+        && Objects.equals(this.templateId, jiraIssueCreateAttributes.templateId)
         && Objects.equals(
             this.additionalProperties, jiraIssueCreateAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fields, issueTypeId, jiraAccountId, projectId, additionalProperties);
+    return Objects.hash(
+        fields, issueTypeId, jiraAccountId, projectId, templateId, additionalProperties);
   }
 
   @Override
@@ -218,6 +245,7 @@ public class JiraIssueCreateAttributes {
     sb.append("    issueTypeId: ").append(toIndentedString(issueTypeId)).append("\n");
     sb.append("    jiraAccountId: ").append(toIndentedString(jiraAccountId)).append("\n");
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
