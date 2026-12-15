@@ -57,11 +57,42 @@ jobs:
       - name: Install the core and build each split package against it
         run: ./scripts/check-packages.sh
 
+  bdd:
+    name: Run BDD scenarios
+    if: >
+      github.event_name == 'push' ||
+      (github.event.pull_request.draft == false &&
+       !contains(github.event.pull_request.labels.*.name, 'ci/skip') &&
+       !contains(github.event.pull_request.head.ref, 'datadog-api-spec/test/'))
+    strategy:
+      fail-fast: false
+      matrix:
+        java-version: ["8", "17"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install Java
+        uses: actions/setup-java@17f84c3641ba7b8f6deff6309fc4c864478f5d62 # v3
+        with:
+          java-version: ${{ matrix.java-version }}
+          distribution: "temurin"
+      - uses: actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf # v4.2.2
+        with:
+          path: ~/.m2/repository
+          key: maven|bdd|${{ matrix.java-version }}|${{ hashFiles('packages/core/pom.xml', 'tests/pom.xml') }}
+          restore-keys: |
+            maven|bdd|${{ matrix.java-version }}|
+      - name: Run the scenarios against the generated test server
+        run: ./run-tests.sh
+        env:
+          DD_USE_GENERATED_TESTS: "true"
+
   report:
     runs-on: ubuntu-latest
     if: always() && github.event_name == 'pull_request' && contains(github.event.pull_request.head.ref, 'datadog-api-spec/split/generated/')
     needs:
       - build-packages
+      - bdd
     permissions:
       id-token: write
     steps:
@@ -82,6 +113,6 @@ jobs:
           github-token: ${{ steps.get_token.outputs.token }}
           owner: ddoghq
           repo: datadog-api-spec
-          status: ${{ needs.build-packages.result == 'cancelled' && 'pending' || needs.build-packages.result == 'success' && 'success' || 'failure' }}
+          status: ${{ (needs.build-packages.result == 'cancelled' || needs.bdd.result == 'cancelled') && 'pending' || (needs.build-packages.result == 'success' && needs.bdd.result == 'success') && 'success' || 'failure' }}
           context: v3/unit
           pull-request: ${{ steps.get_pr_number.outputs.spec_pr }}

@@ -14,10 +14,10 @@ Building and using the API client packages requires Java 1.8+ and Maven or Gradl
 
 Every directory under [`packages/`](packages) is its own Maven project, with its own `pom.xml` and its code under `src/main/java`. There is no root `pom.xml`:
 
-| Directory            | Artifact                                     | Java package                                                | Contents                                                                                                 |
-| -------------------- | -------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `packages/core`      | `com.datadoghq:datadog-api-client-core`      | `com.datadog.api.client.core`                               | Configuration, authentication, HTTP, retries, compression, servers, errors, pagination and serialization |
-| `packages/<package>` | `com.datadoghq:datadog-api-client-<package>` | `com.datadog.api.client.<package>`, with `-` written as `_` | The APIs and models of one product area, in the `v1` and `v2` namespaces                                 |
+| Directory            | Artifact                                     | Java package                                                 | Contents                                                                                                 |
+| -------------------- | -------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `packages/core`      | `com.datadoghq:datadog-api-client-core`      | `com.datadog.api.client.core`                                | Configuration, authentication, HTTP, retries, compression, servers, errors, pagination and serialization |
+| `packages/<package>` | `com.datadoghq:datadog-api-client-<package>` | `com.datadog.api.client.<package>`, with the hyphens removed | The APIs and models of one product area, in the `v1` and `v2` namespaces                                 |
 
 For example, `packages/security-findings` is the artifact `com.datadoghq:datadog-api-client-security-findings`, with the Java package `com.datadog.api.client.securityfindings`, and `packages/monitors` holds `MonitorsApi` in `com.datadog.api.client.monitors.v1.api` and `DowntimesApi` in `com.datadog.api.client.monitors.v2.api`. Each package's README describes its APIs; see `packages/` for the full list.
 
@@ -98,9 +98,21 @@ Each request sends `datadog-api-client-java/<package>/<package version>` followe
 
 Each artifact is versioned on its own, with its version in the first `<version>` element of its `pom.xml`. Every package requires the core version it was generated with; when you add the core yourself, use at least that version.
 
+## Tests
+
+`src/test` holds the BDD scenario runner and its data, and [`tests/pom.xml`](tests/pom.xml) is the Maven project that runs it against the split packages. Generation writes the features, `given.json`, `undo.json` and the `src/test/resources/generated-test` data. The runner files under `src/test/java` are kept by hand as copies of `master`'s, changed to find each operation's package class through [`package-mapping.json`](package-mapping.json). The test project depends only on the core; `run-tests.sh` builds every package and puts its jar on the test classpath, so the project needs no change when packages are added or removed.
+
+The scenarios replay recordings through the generated test server, which needs `python3`; there are no cassettes on this branch:
+
+```sh
+DD_USE_GENERATED_TESTS=true ./run-tests.sh
+```
+
+Arguments go to every Maven call. `-Dcucumber.filter.tags` replaces the runner's default filter, `not @skip and not @skip-java`, so keep it in your own, such as `-Dcucumber.filter.tags='@team:DataDog/api-clients and not @skip and not @skip-java'`. A scenario whose operation no package holds, or that uses a dated operation version, fails.
+
 ## Contributing
 
-The code on this branch is generated: don't edit it by hand. Changes to the APIs come from Datadog's OpenAPI specifications, and generated pull requests are opened against this branch by internal tooling. Changes to the branch's tooling (pre-commit hooks, CI and the scripts under `scripts/`) are welcome as pull requests.
+The code on this branch is generated: don't edit it by hand. Changes to the APIs come from Datadog's OpenAPI specifications, and generated pull requests are opened against this branch by internal tooling. Changes to the branch's hand-kept tooling (pre-commit hooks, CI, the scripts under `scripts/`, the scenario runner under `src/test/java`, `tests/pom.xml` and `run-tests.sh`) are welcome as pull requests.
 
 ## License
 
