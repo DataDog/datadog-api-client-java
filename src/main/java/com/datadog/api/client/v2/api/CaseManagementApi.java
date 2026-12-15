@@ -258,6 +258,40 @@ public class CaseManagementApi {
         new GenericType<CaseResponse>() {});
   }
 
+  /** Manage optional parameters to aggregateCases. */
+  public static class AggregateCasesOptionalParameters {
+    private Long from;
+    private Long to;
+
+    /**
+     * Set from.
+     *
+     * @param from Start of the aggregation time range in Unix milliseconds. Both <code>from</code>
+     *     and <code>to</code> must be positive integers with <code>to</code> at least 1 second (
+     *     <code>1000</code> milliseconds) after <code>from</code>. Omitting either parameter
+     *     returns a <code>400</code> error. (optional)
+     * @return AggregateCasesOptionalParameters
+     */
+    public AggregateCasesOptionalParameters from(Long from) {
+      this.from = from;
+      return this;
+    }
+
+    /**
+     * Set to.
+     *
+     * @param to End of the aggregation time range in Unix milliseconds. Both <code>from</code> and
+     *     <code>to</code> must be positive integers with <code>to</code> at least 1 second (<code>
+     *     1000</code> milliseconds) after <code>from</code>. Omitting either parameter returns a
+     *     <code>400</code> error. (optional)
+     * @return AggregateCasesOptionalParameters
+     */
+    public AggregateCasesOptionalParameters to(Long to) {
+      this.to = to;
+      return this;
+    }
+  }
+
   /**
    * Aggregate cases.
    *
@@ -268,7 +302,7 @@ public class CaseManagementApi {
    * @throws ApiException if fails to make API call
    */
   public CaseAggregateResponse aggregateCases(CaseAggregateRequest body) throws ApiException {
-    return aggregateCasesWithHttpInfo(body).getData();
+    return aggregateCasesWithHttpInfo(body, new AggregateCasesOptionalParameters()).getData();
   }
 
   /**
@@ -280,7 +314,40 @@ public class CaseManagementApi {
    * @return CompletableFuture&lt;CaseAggregateResponse&gt;
    */
   public CompletableFuture<CaseAggregateResponse> aggregateCasesAsync(CaseAggregateRequest body) {
-    return aggregateCasesWithHttpInfoAsync(body)
+    return aggregateCasesWithHttpInfoAsync(body, new AggregateCasesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Aggregate cases.
+   *
+   * <p>See {@link #aggregateCasesWithHttpInfo}.
+   *
+   * @param body Work item aggregate request payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CaseAggregateResponse
+   * @throws ApiException if fails to make API call
+   */
+  public CaseAggregateResponse aggregateCases(
+      CaseAggregateRequest body, AggregateCasesOptionalParameters parameters) throws ApiException {
+    return aggregateCasesWithHttpInfo(body, parameters).getData();
+  }
+
+  /**
+   * Aggregate cases.
+   *
+   * <p>See {@link #aggregateCasesWithHttpInfoAsync}.
+   *
+   * @param body Work item aggregate request payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;CaseAggregateResponse&gt;
+   */
+  public CompletableFuture<CaseAggregateResponse> aggregateCasesAsync(
+      CaseAggregateRequest body, AggregateCasesOptionalParameters parameters) {
+    return aggregateCasesWithHttpInfoAsync(body, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -292,6 +359,7 @@ public class CaseManagementApi {
    * returning counts per group along with a total. Useful for dashboards and analytics.
    *
    * @param body Work item aggregate request payload. (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;CaseAggregateResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -306,8 +374,8 @@ public class CaseManagementApi {
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<CaseAggregateResponse> aggregateCasesWithHttpInfo(CaseAggregateRequest body)
-      throws ApiException {
+  public ApiResponse<CaseAggregateResponse> aggregateCasesWithHttpInfo(
+      CaseAggregateRequest body, AggregateCasesOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -315,16 +383,22 @@ public class CaseManagementApi {
       throw new ApiException(
           400, "Missing the required parameter 'body' when calling aggregateCases");
     }
+    Long from = parameters.from;
+    Long to = parameters.to;
     // create path and map variables
     String localVarPath = "/api/v2/cases/aggregate";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "from", from));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "to", to));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.CaseManagementApi.aggregateCases",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -346,10 +420,11 @@ public class CaseManagementApi {
    * <p>See {@link #aggregateCasesWithHttpInfo}.
    *
    * @param body Work item aggregate request payload. (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;CaseAggregateResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<CaseAggregateResponse>> aggregateCasesWithHttpInfoAsync(
-      CaseAggregateRequest body) {
+      CaseAggregateRequest body, AggregateCasesOptionalParameters parameters) {
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -360,10 +435,16 @@ public class CaseManagementApi {
               400, "Missing the required parameter 'body' when calling aggregateCases"));
       return result;
     }
+    Long from = parameters.from;
+    Long to = parameters.to;
     // create path and map variables
     String localVarPath = "/api/v2/cases/aggregate";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "from", from));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "to", to));
 
     Invocation.Builder builder;
     try {
@@ -371,7 +452,7 @@ public class CaseManagementApi {
           apiClient.createBuilder(
               "v2.CaseManagementApi.aggregateCases",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
