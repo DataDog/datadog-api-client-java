@@ -25,6 +25,7 @@ public class Example {
                     .attributes(
                         new AiGatewayModelGroupUpdateAttributes()
                             .allowFastMode(true)
+                            .expiresAt(null)
                             .maxReasoningLevel(AiGatewayNullableMaxReasoningLevel.HIGH)
                             .modelIds(Collections.singletonList(101L))
                             .name("Coding models")

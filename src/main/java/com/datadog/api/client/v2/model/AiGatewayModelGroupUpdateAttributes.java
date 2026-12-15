@@ -12,6 +12,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,6 +24,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 @JsonPropertyOrder({
   AiGatewayModelGroupUpdateAttributes.JSON_PROPERTY_ALLOW_FAST_MODE,
   AiGatewayModelGroupUpdateAttributes.JSON_PROPERTY_EXPECTED_REVISION,
+  AiGatewayModelGroupUpdateAttributes.JSON_PROPERTY_EXPIRES_AT,
   AiGatewayModelGroupUpdateAttributes.JSON_PROPERTY_MAX_REASONING_LEVEL,
   AiGatewayModelGroupUpdateAttributes.JSON_PROPERTY_MODEL_IDS,
   AiGatewayModelGroupUpdateAttributes.JSON_PROPERTY_NAME,
@@ -38,6 +40,9 @@ public class AiGatewayModelGroupUpdateAttributes {
 
   public static final String JSON_PROPERTY_EXPECTED_REVISION = "expected_revision";
   private Long expectedRevision;
+
+  public static final String JSON_PROPERTY_EXPIRES_AT = "expires_at";
+  private JsonNullable<OffsetDateTime> expiresAt = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_MAX_REASONING_LEVEL = "max_reasoning_level";
   private JsonNullable<AiGatewayNullableMaxReasoningLevel> maxReasoningLevel =
@@ -96,6 +101,39 @@ public class AiGatewayModelGroupUpdateAttributes {
 
   public void setExpectedRevision(Long expectedRevision) {
     this.expectedRevision = expectedRevision;
+  }
+
+  public AiGatewayModelGroupUpdateAttributes expiresAt(OffsetDateTime expiresAt) {
+    this.expiresAt = JsonNullable.<OffsetDateTime>of(expiresAt);
+    return this;
+  }
+
+  /**
+   * Time when the model group stops granting access. Stored in UTC at whole-second precision. Null
+   * removes the expiry. A time in the past expires the model group immediately. Omit to leave the
+   * expiry unchanged. The default model group cannot expire, so only null is accepted for it.
+   *
+   * @return expiresAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public OffsetDateTime getExpiresAt() {
+    return expiresAt.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<OffsetDateTime> getExpiresAt_JsonNullable() {
+    return expiresAt;
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+  public void setExpiresAt_JsonNullable(JsonNullable<OffsetDateTime> expiresAt) {
+    this.expiresAt = expiresAt;
+  }
+
+  public void setExpiresAt(OffsetDateTime expiresAt) {
+    this.expiresAt = JsonNullable.<OffsetDateTime>of(expiresAt);
   }
 
   public AiGatewayModelGroupUpdateAttributes maxReasoningLevel(
@@ -309,6 +347,7 @@ public class AiGatewayModelGroupUpdateAttributes {
     return Objects.equals(this.allowFastMode, aiGatewayModelGroupUpdateAttributes.allowFastMode)
         && Objects.equals(
             this.expectedRevision, aiGatewayModelGroupUpdateAttributes.expectedRevision)
+        && Objects.equals(this.expiresAt, aiGatewayModelGroupUpdateAttributes.expiresAt)
         && Objects.equals(
             this.maxReasoningLevel, aiGatewayModelGroupUpdateAttributes.maxReasoningLevel)
         && Objects.equals(this.modelIds, aiGatewayModelGroupUpdateAttributes.modelIds)
@@ -325,6 +364,7 @@ public class AiGatewayModelGroupUpdateAttributes {
     return Objects.hash(
         allowFastMode,
         expectedRevision,
+        expiresAt,
         maxReasoningLevel,
         modelIds,
         name,
@@ -339,6 +379,7 @@ public class AiGatewayModelGroupUpdateAttributes {
     sb.append("class AiGatewayModelGroupUpdateAttributes {\n");
     sb.append("    allowFastMode: ").append(toIndentedString(allowFastMode)).append("\n");
     sb.append("    expectedRevision: ").append(toIndentedString(expectedRevision)).append("\n");
+    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    maxReasoningLevel: ").append(toIndentedString(maxReasoningLevel)).append("\n");
     sb.append("    modelIds: ").append(toIndentedString(modelIds)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");

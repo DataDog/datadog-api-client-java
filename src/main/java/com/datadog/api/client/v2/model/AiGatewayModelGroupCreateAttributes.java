@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,6 +24,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   AiGatewayModelGroupCreateAttributes.JSON_PROPERTY_ALLOW_FAST_MODE,
   AiGatewayModelGroupCreateAttributes.JSON_PROPERTY_BINDINGS,
+  AiGatewayModelGroupCreateAttributes.JSON_PROPERTY_EXPIRES_AT,
   AiGatewayModelGroupCreateAttributes.JSON_PROPERTY_MAX_REASONING_LEVEL,
   AiGatewayModelGroupCreateAttributes.JSON_PROPERTY_MODEL_IDS,
   AiGatewayModelGroupCreateAttributes.JSON_PROPERTY_NAME,
@@ -38,6 +40,9 @@ public class AiGatewayModelGroupCreateAttributes {
 
   public static final String JSON_PROPERTY_BINDINGS = "bindings";
   private List<AiGatewayModelGroupBinding> bindings = null;
+
+  public static final String JSON_PROPERTY_EXPIRES_AT = "expires_at";
+  private OffsetDateTime expiresAt;
 
   public static final String JSON_PROPERTY_MAX_REASONING_LEVEL = "max_reasoning_level";
   private AiGatewayMaxReasoningLevel maxReasoningLevel;
@@ -122,6 +127,28 @@ public class AiGatewayModelGroupCreateAttributes {
         this.unparsed |= item.unparsed;
       }
     }
+  }
+
+  public AiGatewayModelGroupCreateAttributes expiresAt(OffsetDateTime expiresAt) {
+    this.expiresAt = expiresAt;
+    return this;
+  }
+
+  /**
+   * Optional time when the model group stops granting access, for a time-limited trial. Must be in
+   * the future. Stored in UTC at whole-second precision. Omit for a model group that never expires.
+   *
+   * @return expiresAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OffsetDateTime getExpiresAt() {
+    return expiresAt;
+  }
+
+  public void setExpiresAt(OffsetDateTime expiresAt) {
+    this.expiresAt = expiresAt;
   }
 
   public AiGatewayModelGroupCreateAttributes maxReasoningLevel(
@@ -318,6 +345,7 @@ public class AiGatewayModelGroupCreateAttributes {
         (AiGatewayModelGroupCreateAttributes) o;
     return Objects.equals(this.allowFastMode, aiGatewayModelGroupCreateAttributes.allowFastMode)
         && Objects.equals(this.bindings, aiGatewayModelGroupCreateAttributes.bindings)
+        && Objects.equals(this.expiresAt, aiGatewayModelGroupCreateAttributes.expiresAt)
         && Objects.equals(
             this.maxReasoningLevel, aiGatewayModelGroupCreateAttributes.maxReasoningLevel)
         && Objects.equals(this.modelIds, aiGatewayModelGroupCreateAttributes.modelIds)
@@ -334,6 +362,7 @@ public class AiGatewayModelGroupCreateAttributes {
     return Objects.hash(
         allowFastMode,
         bindings,
+        expiresAt,
         maxReasoningLevel,
         modelIds,
         name,
@@ -348,6 +377,7 @@ public class AiGatewayModelGroupCreateAttributes {
     sb.append("class AiGatewayModelGroupCreateAttributes {\n");
     sb.append("    allowFastMode: ").append(toIndentedString(allowFastMode)).append("\n");
     sb.append("    bindings: ").append(toIndentedString(bindings)).append("\n");
+    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    maxReasoningLevel: ").append(toIndentedString(maxReasoningLevel)).append("\n");
     sb.append("    modelIds: ").append(toIndentedString(modelIds)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
