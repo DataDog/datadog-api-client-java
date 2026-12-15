@@ -20,18 +20,23 @@ import java.util.Set;
 
 /**
  * The type of automated action to perform when the rule triggers. <code>EXECUTE_WORKFLOW</code>
- * runs a Datadog workflow; <code>ASSIGN_AGENT</code> assigns an AI agent to the work item.
+ * runs a Datadog workflow; <code>ASSIGN_AGENT</code> assigns an AI agent to the work item; <code>
+ * ROUTE_TO_INTEGRATION</code> routes the work item to a third-party ticket using an integration
+ * template.
  */
 @JsonSerialize(using = AutomationRuleActionType.AutomationRuleActionTypeSerializer.class)
 public class AutomationRuleActionType extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("EXECUTE_WORKFLOW", "ASSIGN_AGENT"));
+      new HashSet<String>(
+          Arrays.asList("EXECUTE_WORKFLOW", "ASSIGN_AGENT", "ROUTE_TO_INTEGRATION"));
 
   public static final AutomationRuleActionType EXECUTE_WORKFLOW =
       new AutomationRuleActionType("EXECUTE_WORKFLOW");
   public static final AutomationRuleActionType ASSIGN_AGENT =
       new AutomationRuleActionType("ASSIGN_AGENT");
+  public static final AutomationRuleActionType ROUTE_TO_INTEGRATION =
+      new AutomationRuleActionType("ROUTE_TO_INTEGRATION");
 
   AutomationRuleActionType(String value) {
     super(value, allowedValues);

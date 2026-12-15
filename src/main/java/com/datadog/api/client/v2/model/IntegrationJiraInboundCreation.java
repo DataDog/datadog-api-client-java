@@ -16,34 +16,64 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Sync property configuration. */
-@JsonPropertyOrder({SyncProperty.JSON_PROPERTY_SYNC_TYPE})
+/**
+ * Configuration for creating Datadog work items from incoming Jira issues using the project's
+ * pinned Jira integration template.
+ */
+@JsonPropertyOrder({
+  IntegrationJiraInboundCreation.JSON_PROPERTY_ENABLED,
+  IntegrationJiraInboundCreation.JSON_PROPERTY_WORK_TYPE_ID
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
-public class SyncProperty {
+public class IntegrationJiraInboundCreation {
   @JsonIgnore public boolean unparsed = false;
-  public static final String JSON_PROPERTY_SYNC_TYPE = "sync_type";
-  private String syncType;
+  public static final String JSON_PROPERTY_ENABLED = "enabled";
+  private Boolean enabled;
 
-  public SyncProperty syncType(String syncType) {
-    this.syncType = syncType;
+  public static final String JSON_PROPERTY_WORK_TYPE_ID = "work_type_id";
+  private String workTypeId;
+
+  public IntegrationJiraInboundCreation enabled(Boolean enabled) {
+    this.enabled = enabled;
     return this;
   }
 
   /**
-   * The direction and type of synchronization for this property.
+   * Whether inbound Jira issue creation is enabled for this project.
    *
-   * @return syncType
+   * @return enabled
    */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_SYNC_TYPE)
+  @JsonProperty(JSON_PROPERTY_ENABLED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getSyncType() {
-    return syncType;
+  public Boolean getEnabled() {
+    return enabled;
   }
 
-  public void setSyncType(String syncType) {
-    this.syncType = syncType;
+  public void setEnabled(Boolean enabled) {
+    this.enabled = enabled;
+  }
+
+  public IntegrationJiraInboundCreation workTypeId(String workTypeId) {
+    this.workTypeId = workTypeId;
+    return this;
+  }
+
+  /**
+   * Work item type identifier assigned to work items created from Jira issues.
+   *
+   * @return workTypeId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_WORK_TYPE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getWorkTypeId() {
+    return workTypeId;
+  }
+
+  public void setWorkTypeId(String workTypeId) {
+    this.workTypeId = workTypeId;
   }
 
   /**
@@ -58,10 +88,10 @@ public class SyncProperty {
    *
    * @param key The arbitrary key to set
    * @param value The associated value
-   * @return SyncProperty
+   * @return IntegrationJiraInboundCreation
    */
   @JsonAnySetter
-  public SyncProperty putAdditionalProperty(String key, Object value) {
+  public IntegrationJiraInboundCreation putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
       this.additionalProperties = new HashMap<String, Object>();
     }
@@ -92,7 +122,7 @@ public class SyncProperty {
     return this.additionalProperties.get(key);
   }
 
-  /** Return true if this SyncProperty object is equal to o. */
+  /** Return true if this IntegrationJiraInboundCreation object is equal to o. */
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -101,21 +131,25 @@ public class SyncProperty {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    SyncProperty syncProperty = (SyncProperty) o;
-    return Objects.equals(this.syncType, syncProperty.syncType)
-        && Objects.equals(this.additionalProperties, syncProperty.additionalProperties);
+    IntegrationJiraInboundCreation integrationJiraInboundCreation =
+        (IntegrationJiraInboundCreation) o;
+    return Objects.equals(this.enabled, integrationJiraInboundCreation.enabled)
+        && Objects.equals(this.workTypeId, integrationJiraInboundCreation.workTypeId)
+        && Objects.equals(
+            this.additionalProperties, integrationJiraInboundCreation.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(syncType, additionalProperties);
+    return Objects.hash(enabled, workTypeId, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class SyncProperty {\n");
-    sb.append("    syncType: ").append(toIndentedString(syncType)).append("\n");
+    sb.append("class IntegrationJiraInboundCreation {\n");
+    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    workTypeId: ").append(toIndentedString(workTypeId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

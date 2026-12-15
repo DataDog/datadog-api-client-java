@@ -18,7 +18,10 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** The work item event that activates the automation rule. */
+/**
+ * The work item event that activates the automation rule. <code>CASE_UPDATED</code> is supported
+ * with <code>ROUTE_TO_INTEGRATION</code> rules.
+ */
 @JsonSerialize(using = AutomationRuleTriggerType.AutomationRuleTriggerTypeSerializer.class)
 public class AutomationRuleTriggerType extends ModelEnum<String> {
 
@@ -30,7 +33,9 @@ public class AutomationRuleTriggerType extends ModelEnum<String> {
               "ATTRIBUTE_VALUE_CHANGED",
               "EVENT_CORRELATION_SIGNAL_CORRELATED",
               "CASE_REVIEW_APPROVED",
-              "COMMENT_ADDED"));
+              "COMMENT_ADDED",
+              "CASE_MOVED_TO_PROJECT",
+              "CASE_UPDATED"));
 
   public static final AutomationRuleTriggerType CASE_CREATED =
       new AutomationRuleTriggerType("CASE_CREATED");
@@ -44,6 +49,10 @@ public class AutomationRuleTriggerType extends ModelEnum<String> {
       new AutomationRuleTriggerType("CASE_REVIEW_APPROVED");
   public static final AutomationRuleTriggerType COMMENT_ADDED =
       new AutomationRuleTriggerType("COMMENT_ADDED");
+  public static final AutomationRuleTriggerType CASE_MOVED_TO_PROJECT =
+      new AutomationRuleTriggerType("CASE_MOVED_TO_PROJECT");
+  public static final AutomationRuleTriggerType CASE_UPDATED =
+      new AutomationRuleTriggerType("CASE_UPDATED");
 
   AutomationRuleTriggerType(String value) {
     super(value, allowedValues);
