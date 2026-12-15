@@ -34,13 +34,17 @@ public class MonitorFormulaAndFunctionDataJobsMonitorOptions {
   }
 
   /**
-   * Alert separately for each failed run instead of on the count of trailing failures. Only
-   * supported for <code>failed_runs</code> monitors with the <code>aastra</code> query dialect. It
-   * requires a <code>&gt; 0</code> threshold with no warning threshold, an evaluation window of at
-   * most two days, and renotification disabled.
+   * Deprecated compatibility option retained for existing configurations. Has no effect without
+   * organization-level enablement; contact Datadog Support before new use. Preserve existing values
+   * until a coordinated migration is available. Alert separately for each failed run instead of on
+   * the count of trailing failures. Only supported for <code>failed_runs</code> monitors with the
+   * <code>aastra</code> query dialect. It requires a <code>&gt; 0</code> threshold with no warning
+   * threshold, an evaluation window of at most two days, and renotification disabled.
    *
    * @return alertOnEveryFailure
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ALERT_ON_EVERY_FAILURE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -48,6 +52,7 @@ public class MonitorFormulaAndFunctionDataJobsMonitorOptions {
     return alertOnEveryFailure;
   }
 
+  @Deprecated
   public void setAlertOnEveryFailure(Boolean alertOnEveryFailure) {
     this.alertOnEveryFailure = alertOnEveryFailure;
   }

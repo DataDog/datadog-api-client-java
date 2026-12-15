@@ -4,7 +4,6 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v1.api.MonitorsApi;
 import com.datadog.api.client.v1.model.Monitor;
-import com.datadog.api.client.v1.model.MonitorFormulaAndFunctionDataJobsMonitorOptions;
 import com.datadog.api.client.v1.model.MonitorFormulaAndFunctionDataJobsQueryDefinition;
 import com.datadog.api.client.v1.model.MonitorFormulaAndFunctionQueryDefinition;
 import com.datadog.api.client.v1.model.MonitorOptions;
@@ -40,10 +39,7 @@ formula("failed_runs(run_query)").by(name,workspace_name,entity_id).last(1d) > 0
                                     .jobsQuery("search for databricks_job")
                                     .jobType("databricks.job")
                                     .queryDialect("aastra")
-                                    .runFilter("env:prod")
-                                    .monitorOptions(
-                                        new MonitorFormulaAndFunctionDataJobsMonitorOptions()
-                                            .alertOnEveryFailure(true))))));
+                                    .runFilter("env:prod")))));
 
     try {
       Monitor result = apiInstance.createMonitor(body);
