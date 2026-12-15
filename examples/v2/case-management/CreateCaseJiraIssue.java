@@ -19,13 +19,13 @@ public class Example {
         new JiraIssueCreateRequest()
             .data(
                 new JiraIssueCreateData()
+                    .type(JiraIssueResourceType.ISSUES)
                     .attributes(
                         new JiraIssueCreateAttributes()
-                            .fields(Map.ofEntries())
-                            .issueTypeId("10001")
                             .jiraAccountId("1234")
-                            .projectId("5678"))
-                    .type(JiraIssueResourceType.ISSUES));
+                            .projectId("5678")
+                            .issueTypeId("10001")
+                            .fields(Map.ofEntries())));
 
     try {
       apiInstance.createCaseJiraIssue("f98a5a5b-e0ff-45d4-b2f5-afe6e74de504", body);

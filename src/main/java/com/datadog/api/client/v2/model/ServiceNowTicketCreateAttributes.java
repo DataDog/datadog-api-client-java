@@ -8,7 +8,6 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -16,11 +15,16 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
-/** ServiceNow ticket creation attributes */
+/**
+ * ServiceNow ticket creation attributes. Either set <code>template_id</code>, or set <code>
+ * instance_name</code>.
+ */
 @JsonPropertyOrder({
   ServiceNowTicketCreateAttributes.JSON_PROPERTY_ASSIGNMENT_GROUP,
-  ServiceNowTicketCreateAttributes.JSON_PROPERTY_INSTANCE_NAME
+  ServiceNowTicketCreateAttributes.JSON_PROPERTY_INSTANCE_NAME,
+  ServiceNowTicketCreateAttributes.JSON_PROPERTY_TEMPLATE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -32,13 +36,8 @@ public class ServiceNowTicketCreateAttributes {
   public static final String JSON_PROPERTY_INSTANCE_NAME = "instance_name";
   private String instanceName;
 
-  public ServiceNowTicketCreateAttributes() {}
-
-  @JsonCreator
-  public ServiceNowTicketCreateAttributes(
-      @JsonProperty(required = true, value = JSON_PROPERTY_INSTANCE_NAME) String instanceName) {
-    this.instanceName = instanceName;
-  }
+  public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
+  private UUID templateId;
 
   public ServiceNowTicketCreateAttributes assignmentGroup(String assignmentGroup) {
     this.assignmentGroup = assignmentGroup;
@@ -46,7 +45,7 @@ public class ServiceNowTicketCreateAttributes {
   }
 
   /**
-   * ServiceNow assignment group
+   * ServiceNow assignment group. Ignored when <code>template_id</code> is set.
    *
    * @return assignmentGroup
    */
@@ -67,18 +66,44 @@ public class ServiceNowTicketCreateAttributes {
   }
 
   /**
-   * ServiceNow instance name
+   * ServiceNow instance name. Required unless <code>template_id</code> is set. Ignored when <code>
+   * template_id</code> is set.
    *
    * @return instanceName
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_INSTANCE_NAME)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public String getInstanceName() {
     return instanceName;
   }
 
   public void setInstanceName(String instanceName) {
     this.instanceName = instanceName;
+  }
+
+  public ServiceNowTicketCreateAttributes templateId(UUID templateId) {
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * ID of the ServiceNow integration template to create the ticket from. The template supplies the
+   * instance, the assignment group, and the impact and urgency mapped from the case priority. It
+   * must be a ServiceNow template for cases, and the work item must be a case that doesn't already
+   * sync with another ticket.
+   *
+   * @return templateId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getTemplateId() {
+    return templateId;
+  }
+
+  public void setTemplateId(UUID templateId) {
+    this.templateId = templateId;
   }
 
   /**
@@ -140,13 +165,14 @@ public class ServiceNowTicketCreateAttributes {
         (ServiceNowTicketCreateAttributes) o;
     return Objects.equals(this.assignmentGroup, serviceNowTicketCreateAttributes.assignmentGroup)
         && Objects.equals(this.instanceName, serviceNowTicketCreateAttributes.instanceName)
+        && Objects.equals(this.templateId, serviceNowTicketCreateAttributes.templateId)
         && Objects.equals(
             this.additionalProperties, serviceNowTicketCreateAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(assignmentGroup, instanceName, additionalProperties);
+    return Objects.hash(assignmentGroup, instanceName, templateId, additionalProperties);
   }
 
   @Override
@@ -155,6 +181,7 @@ public class ServiceNowTicketCreateAttributes {
     sb.append("class ServiceNowTicketCreateAttributes {\n");
     sb.append("    assignmentGroup: ").append(toIndentedString(assignmentGroup)).append("\n");
     sb.append("    instanceName: ").append(toIndentedString(instanceName)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

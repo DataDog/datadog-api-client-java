@@ -18,11 +18,11 @@ public class Example {
         new ServiceNowTicketCreateRequest()
             .data(
                 new ServiceNowTicketCreateData()
+                    .type(ServiceNowTicketResourceType.TICKETS)
                     .attributes(
                         new ServiceNowTicketCreateAttributes()
-                            .assignmentGroup("IT Support")
-                            .instanceName("my-instance"))
-                    .type(ServiceNowTicketResourceType.TICKETS));
+                            .instanceName("my-instance")
+                            .assignmentGroup("IT Support")));
 
     try {
       apiInstance.createCaseServiceNowTicket("f98a5a5b-e0ff-45d4-b2f5-afe6e74de504", body);

@@ -52,7 +52,8 @@ public class JiraIssueCreateData {
   }
 
   /**
-   * Jira issue creation attributes
+   * Jira issue creation attributes. Either set <code>template_id</code>, or set <code>
+   * jira_account_id</code>, <code>project_id</code>, and <code>issue_type_id</code>.
    *
    * @return attributes
    */

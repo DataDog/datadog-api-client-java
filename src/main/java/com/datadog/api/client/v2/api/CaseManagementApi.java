@@ -1515,7 +1515,10 @@ public class CaseManagementApi {
   }
 
   /**
-   * Create a new Jira issue and link it to a work item
+   * Create a new Jira issue and link it to a work item. Set <code>template_id</code> to create the
+   * issue from a Jira integration template instead of passing the Jira account, project, and issue
+   * type. A creation from a template returns <code>409</code> when the work item already syncs with
+   * another ticket, or when a ticket is still being created for it.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Jira issue creation request (required)
@@ -1530,6 +1533,7 @@ public class CaseManagementApi {
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -1963,7 +1967,10 @@ public class CaseManagementApi {
   }
 
   /**
-   * Create a new ServiceNow incident ticket and link it to a work item
+   * Create a new ServiceNow incident ticket and link it to a work item. Set <code>template_id
+   * </code> to create the ticket from a ServiceNow integration template instead of passing the
+   * instance. A creation from a template returns <code>409</code> when the work item already syncs
+   * with another ticket, or when a ticket is still being created for it.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body ServiceNow ticket creation request (required)
@@ -1978,6 +1985,7 @@ public class CaseManagementApi {
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
