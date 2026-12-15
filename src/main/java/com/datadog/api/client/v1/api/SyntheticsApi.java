@@ -3785,8 +3785,8 @@ public class SyntheticsApi {
    * <p>See {@link #patchTestWithHttpInfo}.
    *
    * @param publicId The public ID of the test to patch. (required)
-   * @param body <a href="https://jsonpatch.com/">JSON Patch</a> compliant list of operations
-   *     (required)
+   * @param body An object containing a <code>data</code> array of <a
+   *     href="https://jsonpatch.com/">JSON Patch</a> operations. (required)
    * @return SyntheticsTestDetails
    * @throws ApiException if fails to make API call
    */
@@ -3801,8 +3801,8 @@ public class SyntheticsApi {
    * <p>See {@link #patchTestWithHttpInfoAsync}.
    *
    * @param publicId The public ID of the test to patch. (required)
-   * @param body <a href="https://jsonpatch.com/">JSON Patch</a> compliant list of operations
-   *     (required)
+   * @param body An object containing a <code>data</code> array of <a
+   *     href="https://jsonpatch.com/">JSON Patch</a> operations. (required)
    * @return CompletableFuture&lt;SyntheticsTestDetails&gt;
    */
   public CompletableFuture<SyntheticsTestDetails> patchTestAsync(
@@ -3815,13 +3815,19 @@ public class SyntheticsApi {
   }
 
   /**
-   * Apply JSON Patch operations to specific fields of a saved Synthetic test. Before editing an
-   * assertion or step by array index, retrieve the current test configuration to identify the entry
-   * you want to change.
+   * Update and return a saved Synthetic test using JSON Patch. Use API field names in patch paths.
+   *
+   * <p>To pause or resume scheduled runs without changing other fields, use the Pause or start a
+   * test endpoint. To change the run interval and resume scheduled runs in one request, replace
+   * <code>/options/tick_every</code> and set <code>/status</code> to <code>live</code> in the same
+   * <code>data</code> array.
+   *
+   * <p>Before editing an assertion or step by array index, retrieve the current test configuration
+   * to identify the entry you want to change.
    *
    * @param publicId The public ID of the test to patch. (required)
-   * @param body <a href="https://jsonpatch.com/">JSON Patch</a> compliant list of operations
-   *     (required)
+   * @param body An object containing a <code>data</code> array of <a
+   *     href="https://jsonpatch.com/">JSON Patch</a> operations. (required)
    * @return ApiResponse&lt;SyntheticsTestDetails&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -3882,8 +3888,8 @@ public class SyntheticsApi {
    * <p>See {@link #patchTestWithHttpInfo}.
    *
    * @param publicId The public ID of the test to patch. (required)
-   * @param body <a href="https://jsonpatch.com/">JSON Patch</a> compliant list of operations
-   *     (required)
+   * @param body An object containing a <code>data</code> array of <a
+   *     href="https://jsonpatch.com/">JSON Patch</a> operations. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;SyntheticsTestDetails&gt;&gt;
    */
   public CompletableFuture<ApiResponse<SyntheticsTestDetails>> patchTestWithHttpInfoAsync(
@@ -4531,8 +4537,12 @@ public class SyntheticsApi {
   }
 
   /**
-   * Update the configuration of a saved Synthetic API test. To change specific fields, use the
-   * Patch a Synthetic test endpoint.
+   * Save and return the updated configuration of a Synthetic API test. Include all required
+   * configuration fields, even if they are unchanged. To change specific fields, use the Patch a
+   * Synthetic test endpoint.
+   *
+   * <p>To accept several HTTP status codes, use a <code>statusCode</code> assertion with <code>
+   * matches</code> and a string pattern.
    *
    * @param publicId The public ID of the test to get details from. (required)
    * @param body New test details to be saved. (required)
@@ -4689,8 +4699,12 @@ public class SyntheticsApi {
   }
 
   /**
-   * Update the configuration of a saved Synthetic browser test. To change specific fields, use the
-   * Patch a Synthetic test endpoint.
+   * Save and return the updated configuration of a Synthetic browser test. Include all required
+   * configuration fields, even if they are unchanged. To change specific fields, use the Patch a
+   * Synthetic test endpoint.
+   *
+   * <p>Omit <code>steps</code> to keep the current steps. If you include <code>steps</code>, send
+   * the full list of steps you want to save. Send <code>steps: []</code> to clear all steps.
    *
    * @param publicId The public ID of the test to edit. (required)
    * @param body New test details to be saved. (required)
