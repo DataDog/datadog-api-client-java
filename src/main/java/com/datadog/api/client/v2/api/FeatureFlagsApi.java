@@ -2985,11 +2985,12 @@ public class FeatureFlagsApi {
    * its columns match the CSV export on the flag history page: Flag Version, Flag Name, Flag Key,
    * Flag UUID, Action, User Name, User Email, User Type, Environment, and Timestamp.
    *
-   * <p>If an export fails before the file starts, the response is a JSON:API error. Large exports
-   * stream as they are read. If an export fails after streaming starts, the connection closes
-   * before the file ends, so the download fails instead of returning a file with missing rows. An
-   * export must finish within the 60-second request timeout. If an export times out, narrow the
-   * date range.
+   * <p>If an export fails before the file starts to stream, for example because of an invalid
+   * filter, the response is a JSON:API error. A <code>403</code> response lists its error messages
+   * as strings instead. Large exports stream as they are read. If an export fails after streaming
+   * starts, the connection closes before the file ends, so the download fails instead of returning
+   * a file with missing rows. An export must finish within the 60-second request timeout. If an
+   * export times out, narrow the date range.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;String&gt;
