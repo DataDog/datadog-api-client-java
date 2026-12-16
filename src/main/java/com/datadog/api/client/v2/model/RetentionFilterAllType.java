@@ -27,7 +27,8 @@ public class RetentionFilterAllType extends ModelEnum<String> {
           Arrays.asList(
               "spans-sampling-processor",
               "spans-errors-sampling-processor",
-              "spans-appsec-sampling-processor"));
+              "spans-appsec-sampling-processor",
+              "spans-aiguard-sampling-processor"));
 
   public static final RetentionFilterAllType SPANS_SAMPLING_PROCESSOR =
       new RetentionFilterAllType("spans-sampling-processor");
@@ -35,6 +36,8 @@ public class RetentionFilterAllType extends ModelEnum<String> {
       new RetentionFilterAllType("spans-errors-sampling-processor");
   public static final RetentionFilterAllType SPANS_APPSEC_SAMPLING_PROCESSOR =
       new RetentionFilterAllType("spans-appsec-sampling-processor");
+  public static final RetentionFilterAllType SPANS_AIGUARD_SAMPLING_PROCESSOR =
+      new RetentionFilterAllType("spans-aiguard-sampling-processor");
 
   RetentionFilterAllType(String value) {
     super(value, allowedValues);
