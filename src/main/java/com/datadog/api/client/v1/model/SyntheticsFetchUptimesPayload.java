@@ -81,7 +81,7 @@ public class SyntheticsFetchUptimesPayload {
   }
 
   /**
-   * An array of Synthetic test IDs you want uptimes for.
+   * At least one Synthetic test public ID.
    *
    * @return publicIds
    */
