@@ -23,6 +23,11 @@ import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeResponse
 import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeSort;
 import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeStatus;
 import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeUpdateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentSkillCreateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentSkillListResponse;
+import com.datadog.api.client.v2.model.SecurityAgentSkillResponse;
+import com.datadog.api.client.v2.model.SecurityAgentSkillStatus;
+import com.datadog.api.client.v2.model.SecurityAgentSkillUpdateRequest;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.time.OffsetDateTime;
@@ -970,6 +975,157 @@ public class BitsSecurityAnalystApi {
   }
 
   /**
+   * Create a skill.
+   *
+   * <p>See {@link #createSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param body The skill to create. (required)
+   * @return SecurityAgentSkillResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSkillResponse createSecurityAgentSkill(SecurityAgentSkillCreateRequest body)
+      throws ApiException {
+    return createSecurityAgentSkillWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a skill.
+   *
+   * <p>See {@link #createSecurityAgentSkillWithHttpInfoAsync}.
+   *
+   * @param body The skill to create. (required)
+   * @return CompletableFuture&lt;SecurityAgentSkillResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSkillResponse> createSecurityAgentSkillAsync(
+      SecurityAgentSkillCreateRequest body) {
+    return createSecurityAgentSkillWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a skill (also called a playbook).
+   *
+   * @param body The skill to create. (required)
+   * @return ApiResponse&lt;SecurityAgentSkillResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSkillResponse> createSecurityAgentSkillWithHttpInfo(
+      SecurityAgentSkillCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createSecurityAgentSkill");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/skills";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.createSecurityAgentSkill",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillResponse>() {});
+  }
+
+  /**
+   * Create a skill.
+   *
+   * <p>See {@link #createSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param body The skill to create. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSkillResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSkillResponse>>
+      createSecurityAgentSkillWithHttpInfoAsync(SecurityAgentSkillCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createSecurityAgentSkill"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/skills";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.createSecurityAgentSkill",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillResponse>() {});
+  }
+
+  /**
    * Delete a situational knowledge entry.
    *
    * <p>See {@link #deleteSecurityAgentSituationalKnowledgeWithHttpInfo}.
@@ -1106,6 +1262,163 @@ public class BitsSecurityAnalystApi {
       builder =
           apiClient.createBuilder(
               "v2.BitsSecurityAnalystApi.deleteSecurityAgentSituationalKnowledge",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a skill.
+   *
+   * <p>See {@link #deleteSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSecurityAgentSkill(String knowledgeId) throws ApiException {
+    deleteSecurityAgentSkillWithHttpInfo(knowledgeId);
+  }
+
+  /**
+   * Delete a skill.
+   *
+   * <p>See {@link #deleteSecurityAgentSkillWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteSecurityAgentSkillAsync(String knowledgeId) {
+    return deleteSecurityAgentSkillWithHttpInfoAsync(knowledgeId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a skill (also called a playbook).
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteSecurityAgentSkillWithHttpInfo(String knowledgeId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling deleteSecurityAgentSkill");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.deleteSecurityAgentSkill",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a skill.
+   *
+   * <p>See {@link #deleteSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteSecurityAgentSkillWithHttpInfoAsync(
+      String knowledgeId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " deleteSecurityAgentSkill"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.deleteSecurityAgentSkill",
               localVarPath,
               new ArrayList<Pair>(),
               localVarHeaderParams,
@@ -1800,6 +2113,163 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Get a skill.
+   *
+   * <p>See {@link #getSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @return SecurityAgentSkillResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSkillResponse getSecurityAgentSkill(String knowledgeId) throws ApiException {
+    return getSecurityAgentSkillWithHttpInfo(knowledgeId).getData();
+  }
+
+  /**
+   * Get a skill.
+   *
+   * <p>See {@link #getSecurityAgentSkillWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @return CompletableFuture&lt;SecurityAgentSkillResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSkillResponse> getSecurityAgentSkillAsync(
+      String knowledgeId) {
+    return getSecurityAgentSkillWithHttpInfoAsync(knowledgeId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a skill (also called a playbook) by its ID.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @return ApiResponse&lt;SecurityAgentSkillResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSkillResponse> getSecurityAgentSkillWithHttpInfo(
+      String knowledgeId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'knowledgeId' when calling getSecurityAgentSkill");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.getSecurityAgentSkill",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillResponse>() {});
+  }
+
+  /**
+   * Get a skill.
+   *
+   * <p>See {@link #getSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSkillResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSkillResponse>>
+      getSecurityAgentSkillWithHttpInfoAsync(String knowledgeId) {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling getSecurityAgentSkill"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.getSecurityAgentSkill",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillResponse>() {});
   }
 
   /** Manage optional parameters to listSecurityAgentInvestigations. */
@@ -2606,6 +3076,231 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentSituationalKnowledgeListResponse>() {});
+  }
+
+  /** Manage optional parameters to listSecurityAgentSkills. */
+  public static class ListSecurityAgentSkillsOptionalParameters {
+    private SecurityAgentSkillStatus filterStatus;
+    private Long pageNumber;
+    private Long pageSize;
+
+    /**
+     * Set filterStatus.
+     *
+     * @param filterStatus Only return skills with this status. (optional)
+     * @return ListSecurityAgentSkillsOptionalParameters
+     */
+    public ListSecurityAgentSkillsOptionalParameters filterStatus(
+        SecurityAgentSkillStatus filterStatus) {
+      this.filterStatus = filterStatus;
+      return this;
+    }
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber Page number, starting at 1. (optional, default to 1)
+     * @return ListSecurityAgentSkillsOptionalParameters
+     */
+    public ListSecurityAgentSkillsOptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Number of skills per page, at most 50. Larger values return <code>400</code>.
+     *     (optional, default to 10)
+     * @return ListSecurityAgentSkillsOptionalParameters
+     */
+    public ListSecurityAgentSkillsOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+  }
+
+  /**
+   * List skills.
+   *
+   * <p>See {@link #listSecurityAgentSkillsWithHttpInfo}.
+   *
+   * @return SecurityAgentSkillListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSkillListResponse listSecurityAgentSkills() throws ApiException {
+    return listSecurityAgentSkillsWithHttpInfo(new ListSecurityAgentSkillsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List skills.
+   *
+   * <p>See {@link #listSecurityAgentSkillsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityAgentSkillListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSkillListResponse> listSecurityAgentSkillsAsync() {
+    return listSecurityAgentSkillsWithHttpInfoAsync(new ListSecurityAgentSkillsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List skills.
+   *
+   * <p>See {@link #listSecurityAgentSkillsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return SecurityAgentSkillListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSkillListResponse listSecurityAgentSkills(
+      ListSecurityAgentSkillsOptionalParameters parameters) throws ApiException {
+    return listSecurityAgentSkillsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List skills.
+   *
+   * <p>See {@link #listSecurityAgentSkillsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SecurityAgentSkillListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSkillListResponse> listSecurityAgentSkillsAsync(
+      ListSecurityAgentSkillsOptionalParameters parameters) {
+    return listSecurityAgentSkillsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the organization's skills: step-by-step guidance, also called playbooks, that Bits
+   * Security Analyst follows in the investigations their tags match.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SecurityAgentSkillListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSkillListResponse> listSecurityAgentSkillsWithHttpInfo(
+      ListSecurityAgentSkillsOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityAgentSkills";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    SecurityAgentSkillStatus filterStatus = parameters.filterStatus;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/skills";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.listSecurityAgentSkills",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillListResponse>() {});
+  }
+
+  /**
+   * List skills.
+   *
+   * <p>See {@link #listSecurityAgentSkillsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSkillListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSkillListResponse>>
+      listSecurityAgentSkillsWithHttpInfoAsync(
+          ListSecurityAgentSkillsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityAgentSkills";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSkillListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    SecurityAgentSkillStatus filterStatus = parameters.filterStatus;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/skills";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.listSecurityAgentSkills",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillListResponse>() {});
   }
 
   /**
@@ -3453,5 +4148,189 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentSituationalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Update a skill.
+   *
+   * <p>See {@link #updateSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @param body The new skill. (required)
+   * @return SecurityAgentSkillResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSkillResponse updateSecurityAgentSkill(
+      String knowledgeId, SecurityAgentSkillUpdateRequest body) throws ApiException {
+    return updateSecurityAgentSkillWithHttpInfo(knowledgeId, body).getData();
+  }
+
+  /**
+   * Update a skill.
+   *
+   * <p>See {@link #updateSecurityAgentSkillWithHttpInfoAsync}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @param body The new skill. (required)
+   * @return CompletableFuture&lt;SecurityAgentSkillResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSkillResponse> updateSecurityAgentSkillAsync(
+      String knowledgeId, SecurityAgentSkillUpdateRequest body) {
+    return updateSecurityAgentSkillWithHttpInfoAsync(knowledgeId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace a skill (also called a playbook). The request replaces the whole skill: send <code>name
+   * </code>, <code>content</code>, <code>status</code>, and the tags to keep, and omit <code>tags
+   * </code> to clear them. The skill keeps its ID and gets a new version.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @param body The new skill. (required)
+   * @return ApiResponse&lt;SecurityAgentSkillResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSkillResponse> updateSecurityAgentSkillWithHttpInfo(
+      String knowledgeId, SecurityAgentSkillUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'knowledgeId' when calling updateSecurityAgentSkill");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateSecurityAgentSkill");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.updateSecurityAgentSkill",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillResponse>() {});
+  }
+
+  /**
+   * Update a skill.
+   *
+   * <p>See {@link #updateSecurityAgentSkillWithHttpInfo}.
+   *
+   * @param knowledgeId The ID of the skill. (required)
+   * @param body The new skill. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSkillResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSkillResponse>>
+      updateSecurityAgentSkillWithHttpInfoAsync(
+          String knowledgeId, SecurityAgentSkillUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateSecurityAgentSkill";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'knowledgeId' is set
+    if (knowledgeId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'knowledgeId' when calling"
+                  + " updateSecurityAgentSkill"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateSecurityAgentSkill"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}"
+            .replaceAll(
+                "\\{" + "knowledge_id" + "\\}", apiClient.escapeString(knowledgeId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.updateSecurityAgentSkill",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSkillResponse>() {});
   }
 }
