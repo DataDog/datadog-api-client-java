@@ -1060,11 +1060,16 @@ public class ApiClient {
   protected final Map<String, Boolean> unstableOperations =
       new HashMap<String, Boolean>() {
         {
+          put("v2.createFleetConfigPolicyV2", false);
           put("v2.createFleetSchedule", false);
+          put("v2.deleteFleetConfigPolicyV2", false);
           put("v2.deleteFleetSchedule", false);
+          put("v2.getFleetConfigPolicyV2", false);
           put("v2.listFleetAgentTracers", false);
+          put("v2.listFleetConfigPoliciesV2", false);
           put("v2.listFleetTracers", false);
           put("v2.triggerFleetSchedule", false);
+          put("v2.updateFleetConfigPolicyV2", false);
           put("v2.updateFleetSchedule", false);
           put("v2.evaluateAIGuardRequest", false);
           put("v2.createAnnotation", false);
