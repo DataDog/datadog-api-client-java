@@ -19,11 +19,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Complete AI Gateway model group configuration. */
 @JsonPropertyOrder({
   AiGatewayModelGroupAttributes.JSON_PROPERTY_ALLOW_FAST_MODE,
   AiGatewayModelGroupAttributes.JSON_PROPERTY_CREATED_AT,
+  AiGatewayModelGroupAttributes.JSON_PROPERTY_EXPIRED,
+  AiGatewayModelGroupAttributes.JSON_PROPERTY_EXPIRES_AT,
   AiGatewayModelGroupAttributes.JSON_PROPERTY_MAX_REASONING_LEVEL,
   AiGatewayModelGroupAttributes.JSON_PROPERTY_MODEL_IDS,
   AiGatewayModelGroupAttributes.JSON_PROPERTY_MODELS,
@@ -46,6 +49,12 @@ public class AiGatewayModelGroupAttributes {
 
   public static final String JSON_PROPERTY_CREATED_AT = "created_at";
   private OffsetDateTime createdAt;
+
+  public static final String JSON_PROPERTY_EXPIRED = "expired";
+  private Boolean expired;
+
+  public static final String JSON_PROPERTY_EXPIRES_AT = "expires_at";
+  private JsonNullable<OffsetDateTime> expiresAt = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_MAX_REASONING_LEVEL = "max_reasoning_level";
   private AiGatewayNullableMaxReasoningLevel maxReasoningLevel;
@@ -163,6 +172,52 @@ public class AiGatewayModelGroupAttributes {
 
   public void setCreatedAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
+  }
+
+  /**
+   * Whether <code>expires_at</code> has passed. An expired model group grants no access until its
+   * expiry is moved or removed; its members fall back to their other model groups or the default
+   * model group.
+   *
+   * @return expired
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EXPIRED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getExpired() {
+    return expired;
+  }
+
+  public AiGatewayModelGroupAttributes expiresAt(OffsetDateTime expiresAt) {
+    this.expiresAt = JsonNullable.<OffsetDateTime>of(expiresAt);
+    return this;
+  }
+
+  /**
+   * Time when the model group stops granting access, for a time-limited trial. Null means the model
+   * group never expires. Always null for the default model group.
+   *
+   * @return expiresAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public OffsetDateTime getExpiresAt() {
+    return expiresAt.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<OffsetDateTime> getExpiresAt_JsonNullable() {
+    return expiresAt;
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+  public void setExpiresAt_JsonNullable(JsonNullable<OffsetDateTime> expiresAt) {
+    this.expiresAt = expiresAt;
+  }
+
+  public void setExpiresAt(OffsetDateTime expiresAt) {
+    this.expiresAt = JsonNullable.<OffsetDateTime>of(expiresAt);
   }
 
   public AiGatewayModelGroupAttributes maxReasoningLevel(
@@ -510,6 +565,8 @@ public class AiGatewayModelGroupAttributes {
     AiGatewayModelGroupAttributes aiGatewayModelGroupAttributes = (AiGatewayModelGroupAttributes) o;
     return Objects.equals(this.allowFastMode, aiGatewayModelGroupAttributes.allowFastMode)
         && Objects.equals(this.createdAt, aiGatewayModelGroupAttributes.createdAt)
+        && Objects.equals(this.expired, aiGatewayModelGroupAttributes.expired)
+        && Objects.equals(this.expiresAt, aiGatewayModelGroupAttributes.expiresAt)
         && Objects.equals(this.maxReasoningLevel, aiGatewayModelGroupAttributes.maxReasoningLevel)
         && Objects.equals(this.modelIds, aiGatewayModelGroupAttributes.modelIds)
         && Objects.equals(this.models, aiGatewayModelGroupAttributes.models)
@@ -533,6 +590,8 @@ public class AiGatewayModelGroupAttributes {
     return Objects.hash(
         allowFastMode,
         createdAt,
+        expired,
+        expiresAt,
         maxReasoningLevel,
         modelIds,
         models,
@@ -554,6 +613,8 @@ public class AiGatewayModelGroupAttributes {
     sb.append("class AiGatewayModelGroupAttributes {\n");
     sb.append("    allowFastMode: ").append(toIndentedString(allowFastMode)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    expired: ").append(toIndentedString(expired)).append("\n");
+    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    maxReasoningLevel: ").append(toIndentedString(maxReasoningLevel)).append("\n");
     sb.append("    modelIds: ").append(toIndentedString(modelIds)).append("\n");
     sb.append("    models: ").append(toIndentedString(models)).append("\n");
