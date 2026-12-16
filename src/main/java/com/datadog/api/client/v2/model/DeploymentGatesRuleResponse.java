@@ -24,6 +24,7 @@ import java.util.Objects;
   DeploymentGatesRuleResponse.JSON_PROPERTY_EVIDENCE,
   DeploymentGatesRuleResponse.JSON_PROPERTY_NAME,
   DeploymentGatesRuleResponse.JSON_PROPERTY_REASON,
+  DeploymentGatesRuleResponse.JSON_PROPERTY_RECOMMENDATION,
   DeploymentGatesRuleResponse.JSON_PROPERTY_RELEVANT_SIGNALS,
   DeploymentGatesRuleResponse.JSON_PROPERTY_STATUS
 })
@@ -42,6 +43,9 @@ public class DeploymentGatesRuleResponse {
 
   public static final String JSON_PROPERTY_REASON = "reason";
   private String reason;
+
+  public static final String JSON_PROPERTY_RECOMMENDATION = "recommendation";
+  private DeploymentGatesRuleRecommendation recommendation;
 
   public static final String JSON_PROPERTY_RELEVANT_SIGNALS = "relevant_signals";
   private List<String> relevantSignals = null;
@@ -151,6 +155,35 @@ public class DeploymentGatesRuleResponse {
 
   public void setReason(String reason) {
     this.reason = reason;
+  }
+
+  public DeploymentGatesRuleResponse recommendation(
+      DeploymentGatesRuleRecommendation recommendation) {
+    this.recommendation = recommendation;
+    this.unparsed |= recommendation.unparsed;
+    return this;
+  }
+
+  /**
+   * The follow-up action suggested for a failed Bits Deployment Analysis rule. Only set when a Bits
+   * Deployment Analysis rule fails, including in dry-run mode. Recommendations from dry-run rules
+   * or gates are informational; check both the rule-level and gate-level <code>dry_run</code> flags
+   * before acting on the action.
+   *
+   * @return recommendation
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RECOMMENDATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public DeploymentGatesRuleRecommendation getRecommendation() {
+    return recommendation;
+  }
+
+  public void setRecommendation(DeploymentGatesRuleRecommendation recommendation) {
+    this.recommendation = recommendation;
+    if (recommendation != null) {
+      this.unparsed |= recommendation.unparsed;
+    }
   }
 
   public DeploymentGatesRuleResponse relevantSignals(List<String> relevantSignals) {
@@ -270,6 +303,7 @@ public class DeploymentGatesRuleResponse {
         && Objects.equals(this.evidence, deploymentGatesRuleResponse.evidence)
         && Objects.equals(this.name, deploymentGatesRuleResponse.name)
         && Objects.equals(this.reason, deploymentGatesRuleResponse.reason)
+        && Objects.equals(this.recommendation, deploymentGatesRuleResponse.recommendation)
         && Objects.equals(this.relevantSignals, deploymentGatesRuleResponse.relevantSignals)
         && Objects.equals(this.status, deploymentGatesRuleResponse.status)
         && Objects.equals(
@@ -279,7 +313,14 @@ public class DeploymentGatesRuleResponse {
   @Override
   public int hashCode() {
     return Objects.hash(
-        dryRun, evidence, name, reason, relevantSignals, status, additionalProperties);
+        dryRun,
+        evidence,
+        name,
+        reason,
+        recommendation,
+        relevantSignals,
+        status,
+        additionalProperties);
   }
 
   @Override
@@ -290,6 +331,7 @@ public class DeploymentGatesRuleResponse {
     sb.append("    evidence: ").append(toIndentedString(evidence)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    recommendation: ").append(toIndentedString(recommendation)).append("\n");
     sb.append("    relevantSignals: ").append(toIndentedString(relevantSignals)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ")
