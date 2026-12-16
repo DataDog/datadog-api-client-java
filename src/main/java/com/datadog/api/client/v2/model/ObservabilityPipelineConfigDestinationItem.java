@@ -1432,6 +1432,55 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
             e);
       }
 
+      // deserialize ObservabilityPipelineXsiamDestination
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (ObservabilityPipelineXsiamDestination.class.equals(Integer.class)
+            || ObservabilityPipelineXsiamDestination.class.equals(Long.class)
+            || ObservabilityPipelineXsiamDestination.class.equals(Float.class)
+            || ObservabilityPipelineXsiamDestination.class.equals(Double.class)
+            || ObservabilityPipelineXsiamDestination.class.equals(Boolean.class)
+            || ObservabilityPipelineXsiamDestination.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((ObservabilityPipelineXsiamDestination.class.equals(Integer.class)
+                        || ObservabilityPipelineXsiamDestination.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((ObservabilityPipelineXsiamDestination.class.equals(Float.class)
+                        || ObservabilityPipelineXsiamDestination.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (ObservabilityPipelineXsiamDestination.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (ObservabilityPipelineXsiamDestination.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp =
+              tree.traverse(jp.getCodec()).readValueAs(ObservabilityPipelineXsiamDestination.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((ObservabilityPipelineXsiamDestination) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(Level.FINER, "Input data matches schema 'ObservabilityPipelineXsiamDestination'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(
+            Level.FINER,
+            "Input data does not match schema 'ObservabilityPipelineXsiamDestination'",
+            e);
+      }
+
       // deserialize ObservabilityPipelineDatadogMetricsDestination
       try {
         boolean attemptParsing = true;
@@ -1869,6 +1918,11 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
     setActualInstance(o);
   }
 
+  public ObservabilityPipelineConfigDestinationItem(ObservabilityPipelineXsiamDestination o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   public ObservabilityPipelineConfigDestinationItem(
       ObservabilityPipelineDatadogMetricsDestination o) {
     super("oneOf", Boolean.FALSE);
@@ -1975,6 +2029,9 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
         "ObservabilityPipelineDatabricksZerobusDestination",
         new GenericType<ObservabilityPipelineDatabricksZerobusDestination>() {});
     schemas.put(
+        "ObservabilityPipelineXsiamDestination",
+        new GenericType<ObservabilityPipelineXsiamDestination>() {});
+    schemas.put(
         "ObservabilityPipelineDatadogMetricsDestination",
         new GenericType<ObservabilityPipelineDatadogMetricsDestination>() {});
     schemas.put(
@@ -2015,7 +2072,7 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
    * ObservabilityPipelineSentinelOneDestination, ObservabilityPipelineSocketDestination,
    * ObservabilityPipelineSplunkHecDestination, ObservabilityPipelineSumoLogicDestination,
    * ObservabilityPipelineSyslogNgDestination, ObservabilityPipelineDatabricksZerobusDestination,
-   * ObservabilityPipelineDatadogMetricsDestination,
+   * ObservabilityPipelineXsiamDestination, ObservabilityPipelineDatadogMetricsDestination,
    * ObservabilityPipelinePrometheusRemoteWriteDestination,
    * ObservabilityPipelineSplunkHecMetricsDestination,
    * ObservabilityPipelineOpentelemetryDestination, ObservabilityPipelineDatadogTracesDestination
@@ -2166,6 +2223,11 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
       return;
     }
     if (JSON.isInstanceOf(
+        ObservabilityPipelineXsiamDestination.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
+    if (JSON.isInstanceOf(
         ObservabilityPipelineDatadogMetricsDestination.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
       return;
@@ -2223,6 +2285,7 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
             + " ObservabilityPipelineSumoLogicDestination,"
             + " ObservabilityPipelineSyslogNgDestination,"
             + " ObservabilityPipelineDatabricksZerobusDestination,"
+            + " ObservabilityPipelineXsiamDestination,"
             + " ObservabilityPipelineDatadogMetricsDestination,"
             + " ObservabilityPipelinePrometheusRemoteWriteDestination,"
             + " ObservabilityPipelineSplunkHecMetricsDestination,"
@@ -2247,7 +2310,7 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
    * ObservabilityPipelineSentinelOneDestination, ObservabilityPipelineSocketDestination,
    * ObservabilityPipelineSplunkHecDestination, ObservabilityPipelineSumoLogicDestination,
    * ObservabilityPipelineSyslogNgDestination, ObservabilityPipelineDatabricksZerobusDestination,
-   * ObservabilityPipelineDatadogMetricsDestination,
+   * ObservabilityPipelineXsiamDestination, ObservabilityPipelineDatadogMetricsDestination,
    * ObservabilityPipelinePrometheusRemoteWriteDestination,
    * ObservabilityPipelineSplunkHecMetricsDestination,
    * ObservabilityPipelineOpentelemetryDestination, ObservabilityPipelineDatadogTracesDestination
@@ -2269,7 +2332,7 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
    *     ObservabilityPipelineSentinelOneDestination, ObservabilityPipelineSocketDestination,
    *     ObservabilityPipelineSplunkHecDestination, ObservabilityPipelineSumoLogicDestination,
    *     ObservabilityPipelineSyslogNgDestination,
-   *     ObservabilityPipelineDatabricksZerobusDestination,
+   *     ObservabilityPipelineDatabricksZerobusDestination, ObservabilityPipelineXsiamDestination,
    *     ObservabilityPipelineDatadogMetricsDestination,
    *     ObservabilityPipelinePrometheusRemoteWriteDestination,
    *     ObservabilityPipelineSplunkHecMetricsDestination,
@@ -2611,6 +2674,18 @@ public class ObservabilityPipelineConfigDestinationItem extends AbstractOpenApiS
   public ObservabilityPipelineDatabricksZerobusDestination
       getObservabilityPipelineDatabricksZerobusDestination() throws ClassCastException {
     return (ObservabilityPipelineDatabricksZerobusDestination) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `ObservabilityPipelineXsiamDestination`. If the actual instance is
+   * not `ObservabilityPipelineXsiamDestination`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `ObservabilityPipelineXsiamDestination`
+   * @throws ClassCastException if the instance is not `ObservabilityPipelineXsiamDestination`
+   */
+  public ObservabilityPipelineXsiamDestination getObservabilityPipelineXsiamDestination()
+      throws ClassCastException {
+    return (ObservabilityPipelineXsiamDestination) super.getActualInstance();
   }
 
   /**
