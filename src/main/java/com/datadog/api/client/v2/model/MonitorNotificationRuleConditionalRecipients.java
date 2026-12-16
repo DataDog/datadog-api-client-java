@@ -21,7 +21,7 @@ import java.util.Objects;
 
 /**
  * Use conditional recipients to define different recipients for different situations. Cannot be
- * used with <code>recipients</code>.
+ * used with <code>recipients</code> or <code>dynamic_recipients</code>.
  */
 @JsonPropertyOrder({
   MonitorNotificationRuleConditionalRecipients.JSON_PROPERTY_CONDITIONS,
@@ -102,7 +102,8 @@ public class MonitorNotificationRuleConditionalRecipients {
 
   /**
    * A list of recipients to notify. Uses the same format as the monitor <code>message</code> field.
-   * Must not start with an '@'. Cannot be used with <code>conditional_recipients</code>.
+   * Must not start with an '@'. Cannot be used with <code>conditional_recipients</code> or <code>
+   * dynamic_recipients</code>.
    *
    * @return fallbackRecipients
    */
