@@ -19,13 +19,19 @@ import java.util.Map;
 import java.util.Objects;
 
 /** Represents the attributes of a request to update or create team routing rules. */
-@JsonPropertyOrder({TeamRoutingRulesRequestDataAttributes.JSON_PROPERTY_RULES})
+@JsonPropertyOrder({
+  TeamRoutingRulesRequestDataAttributes.JSON_PROPERTY_RULES,
+  TeamRoutingRulesRequestDataAttributes.JSON_PROPERTY_TRANSFORMATIONS
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class TeamRoutingRulesRequestDataAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_RULES = "rules";
   private List<TeamRoutingRulesRequestRule> rules = null;
+
+  public static final String JSON_PROPERTY_TRANSFORMATIONS = "transformations";
+  private List<RoutingRuleTransformation> transformations = null;
 
   public TeamRoutingRulesRequestDataAttributes rules(List<TeamRoutingRulesRequestRule> rules) {
     this.rules = rules;
@@ -62,6 +68,50 @@ public class TeamRoutingRulesRequestDataAttributes {
     this.rules = rules;
     if (rules != null) {
       for (TeamRoutingRulesRequestRule item : rules) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
+  public TeamRoutingRulesRequestDataAttributes transformations(
+      List<RoutingRuleTransformation> transformations) {
+    this.transformations = transformations;
+    if (transformations != null) {
+      for (RoutingRuleTransformation item : transformations) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public TeamRoutingRulesRequestDataAttributes addTransformationsItem(
+      RoutingRuleTransformation transformationsItem) {
+    if (this.transformations == null) {
+      this.transformations = new ArrayList<>();
+    }
+    this.transformations.add(transformationsItem);
+    this.unparsed |= transformationsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Transformations to apply to every Page routed to this team. These transformations are part of
+   * the entry-point rule, which runs before the configured routing rules, and are limited to five
+   * per rule.
+   *
+   * @return transformations
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TRANSFORMATIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<RoutingRuleTransformation> getTransformations() {
+    return transformations;
+  }
+
+  public void setTransformations(List<RoutingRuleTransformation> transformations) {
+    this.transformations = transformations;
+    if (transformations != null) {
+      for (RoutingRuleTransformation item : transformations) {
         this.unparsed |= item.unparsed;
       }
     }
@@ -126,12 +176,14 @@ public class TeamRoutingRulesRequestDataAttributes {
         (TeamRoutingRulesRequestDataAttributes) o;
     return Objects.equals(this.rules, teamRoutingRulesRequestDataAttributes.rules)
         && Objects.equals(
+            this.transformations, teamRoutingRulesRequestDataAttributes.transformations)
+        && Objects.equals(
             this.additionalProperties, teamRoutingRulesRequestDataAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rules, additionalProperties);
+    return Objects.hash(rules, transformations, additionalProperties);
   }
 
   @Override
@@ -139,6 +191,7 @@ public class TeamRoutingRulesRequestDataAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class TeamRoutingRulesRequestDataAttributes {\n");
     sb.append("    rules: ").append(toIndentedString(rules)).append("\n");
+    sb.append("    transformations: ").append(toIndentedString(transformations)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

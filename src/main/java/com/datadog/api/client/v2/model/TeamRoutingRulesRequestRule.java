@@ -25,6 +25,7 @@ import java.util.Objects;
   TeamRoutingRulesRequestRule.JSON_PROPERTY_POLICY_ID,
   TeamRoutingRulesRequestRule.JSON_PROPERTY_QUERY,
   TeamRoutingRulesRequestRule.JSON_PROPERTY_TIME_RESTRICTION,
+  TeamRoutingRulesRequestRule.JSON_PROPERTY_TRANSFORMATIONS,
   TeamRoutingRulesRequestRule.JSON_PROPERTY_URGENCY
 })
 @jakarta.annotation.Generated(
@@ -45,6 +46,9 @@ public class TeamRoutingRulesRequestRule {
 
   public static final String JSON_PROPERTY_TIME_RESTRICTION = "time_restriction";
   private TimeRestrictions timeRestriction;
+
+  public static final String JSON_PROPERTY_TRANSFORMATIONS = "transformations";
+  private List<RoutingRuleTransformation> transformations = null;
 
   public static final String JSON_PROPERTY_URGENCY = "urgency";
   private Urgency urgency;
@@ -180,6 +184,49 @@ public class TeamRoutingRulesRequestRule {
     }
   }
 
+  public TeamRoutingRulesRequestRule transformations(
+      List<RoutingRuleTransformation> transformations) {
+    this.transformations = transformations;
+    if (transformations != null) {
+      for (RoutingRuleTransformation item : transformations) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public TeamRoutingRulesRequestRule addTransformationsItem(
+      RoutingRuleTransformation transformationsItem) {
+    if (this.transformations == null) {
+      this.transformations = new ArrayList<>();
+    }
+    this.transformations.add(transformationsItem);
+    this.unparsed |= transformationsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Transformations to apply when this routing rule matches. A rule can include up to five
+   * transformations.
+   *
+   * @return transformations
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TRANSFORMATIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<RoutingRuleTransformation> getTransformations() {
+    return transformations;
+  }
+
+  public void setTransformations(List<RoutingRuleTransformation> transformations) {
+    this.transformations = transformations;
+    if (transformations != null) {
+      for (RoutingRuleTransformation item : transformations) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
   public TeamRoutingRulesRequestRule urgency(Urgency urgency) {
     this.urgency = urgency;
     this.unparsed |= !urgency.isValid();
@@ -266,6 +313,7 @@ public class TeamRoutingRulesRequestRule {
         && Objects.equals(this.policyId, teamRoutingRulesRequestRule.policyId)
         && Objects.equals(this.query, teamRoutingRulesRequestRule.query)
         && Objects.equals(this.timeRestriction, teamRoutingRulesRequestRule.timeRestriction)
+        && Objects.equals(this.transformations, teamRoutingRulesRequestRule.transformations)
         && Objects.equals(this.urgency, teamRoutingRulesRequestRule.urgency)
         && Objects.equals(
             this.additionalProperties, teamRoutingRulesRequestRule.additionalProperties);
@@ -274,7 +322,14 @@ public class TeamRoutingRulesRequestRule {
   @Override
   public int hashCode() {
     return Objects.hash(
-        actions, id, policyId, query, timeRestriction, urgency, additionalProperties);
+        actions,
+        id,
+        policyId,
+        query,
+        timeRestriction,
+        transformations,
+        urgency,
+        additionalProperties);
   }
 
   @Override
@@ -286,6 +341,7 @@ public class TeamRoutingRulesRequestRule {
     sb.append("    policyId: ").append(toIndentedString(policyId)).append("\n");
     sb.append("    query: ").append(toIndentedString(query)).append("\n");
     sb.append("    timeRestriction: ").append(toIndentedString(timeRestriction)).append("\n");
+    sb.append("    transformations: ").append(toIndentedString(transformations)).append("\n");
     sb.append("    urgency: ").append(toIndentedString(urgency)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
