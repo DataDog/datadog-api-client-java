@@ -18,10 +18,11 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Represents the top-level data object for team routing rules, containing the ID, relationships,
- * and resource type.
+ * Represents the top-level data object for team routing rules, containing the ID, attributes,
+ * relationships, and resource type.
  */
 @JsonPropertyOrder({
+  TeamRoutingRulesData.JSON_PROPERTY_ATTRIBUTES,
   TeamRoutingRulesData.JSON_PROPERTY_ID,
   TeamRoutingRulesData.JSON_PROPERTY_RELATIONSHIPS,
   TeamRoutingRulesData.JSON_PROPERTY_TYPE
@@ -30,6 +31,9 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class TeamRoutingRulesData {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
+  private TeamRoutingRulesDataAttributes attributes;
+
   public static final String JSON_PROPERTY_ID = "id";
   private String id;
 
@@ -46,6 +50,31 @@ public class TeamRoutingRulesData {
       @JsonProperty(required = true, value = JSON_PROPERTY_TYPE) TeamRoutingRulesDataType type) {
     this.type = type;
     this.unparsed |= !type.isValid();
+  }
+
+  public TeamRoutingRulesData attributes(TeamRoutingRulesDataAttributes attributes) {
+    this.attributes = attributes;
+    this.unparsed |= attributes.unparsed;
+    return this;
+  }
+
+  /**
+   * Attributes for the team routing-rules entry-point rule.
+   *
+   * @return attributes
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TeamRoutingRulesDataAttributes getAttributes() {
+    return attributes;
+  }
+
+  public void setAttributes(TeamRoutingRulesDataAttributes attributes) {
+    this.attributes = attributes;
+    if (attributes != null) {
+      this.unparsed |= attributes.unparsed;
+    }
   }
 
   public TeamRoutingRulesData id(String id) {
@@ -174,7 +203,8 @@ public class TeamRoutingRulesData {
       return false;
     }
     TeamRoutingRulesData teamRoutingRulesData = (TeamRoutingRulesData) o;
-    return Objects.equals(this.id, teamRoutingRulesData.id)
+    return Objects.equals(this.attributes, teamRoutingRulesData.attributes)
+        && Objects.equals(this.id, teamRoutingRulesData.id)
         && Objects.equals(this.relationships, teamRoutingRulesData.relationships)
         && Objects.equals(this.type, teamRoutingRulesData.type)
         && Objects.equals(this.additionalProperties, teamRoutingRulesData.additionalProperties);
@@ -182,13 +212,14 @@ public class TeamRoutingRulesData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, relationships, type, additionalProperties);
+    return Objects.hash(attributes, id, relationships, type, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class TeamRoutingRulesData {\n");
+    sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    relationships: ").append(toIndentedString(relationships)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
