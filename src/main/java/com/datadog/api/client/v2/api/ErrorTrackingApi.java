@@ -673,7 +673,9 @@ public class ErrorTrackingApi {
      *     <code>case</code>, <code>lifecycle</code>, <code>pull_requests</code>, <code>samples
      *     </code>, <code>team_owners</code>, and <code>watches</code>. Values must not contain
      *     spaces. <code>case</code> and <code>assignee</code> return nothing, without an error, if
-     *     the caller lacks the <code>cases_read</code> permission. (optional)
+     *     the caller lacks the <code>cases_read</code> permission. <code>case</code> doesn't
+     *     include the case's comments: read them with the Case Management <code>ListCaseTimeline
+     *     </code> endpoint, using the case ID. (optional)
      * @return GetIssueOptionalParameters
      */
     public GetIssueOptionalParameters include(List<GetIssueIncludeQueryParameterItem> include) {
