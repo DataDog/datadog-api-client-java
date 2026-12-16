@@ -17,12 +17,17 @@ import com.datadog.api.client.v2.model.GovernanceInsightsResponse;
 import com.datadog.api.client.v2.model.GovernanceMitigationRequest;
 import com.datadog.api.client.v2.model.GovernanceNotificationSettingsResponse;
 import com.datadog.api.client.v2.model.GovernanceNotificationSettingsUpdateRequest;
+import com.datadog.api.client.v2.model.TelemetryQuotaCreateRequest;
+import com.datadog.api.client.v2.model.TelemetryQuotaResponse;
+import com.datadog.api.client.v2.model.TelemetryQuotaUpdateRequest;
+import com.datadog.api.client.v2.model.TelemetryQuotasResponse;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -54,6 +59,321 @@ public class GovernanceConsoleApi {
    */
   public void setApiClient(ApiClient apiClient) {
     this.apiClient = apiClient;
+  }
+
+  /**
+   * Create a telemetry quota.
+   *
+   * <p>See {@link #createTelemetryQuotaWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return TelemetryQuotaResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TelemetryQuotaResponse createTelemetryQuota(TelemetryQuotaCreateRequest body)
+      throws ApiException {
+    return createTelemetryQuotaWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a telemetry quota.
+   *
+   * <p>See {@link #createTelemetryQuotaWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;TelemetryQuotaResponse&gt;
+   */
+  public CompletableFuture<TelemetryQuotaResponse> createTelemetryQuotaAsync(
+      TelemetryQuotaCreateRequest body) {
+    return createTelemetryQuotaWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a telemetry quota that caps how many events of one telemetry origin the organization
+   * ingests in each daily or monthly window. Once usage passes the configured thresholds, the quota
+   * can send notifications, sample events, or drop events.
+   *
+   * <p>An organization can have one quota for each combination of origin and granularity; creating
+   * another returns <code>409 Conflict</code>. An organization can have at most 100 quotas.
+   *
+   * <p>Requires the <code>telemetry_quota_write</code> permission. Creating a quota that samples or
+   * drops events (with <code>sampling_rate</code> and <code>sampling_threshold</code>, or <code>
+   * dropping_threshold</code>) also requires the <code>telemetry_quotas_enforce</code> permission.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;TelemetryQuotaResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found: telemetry quotas are not enabled for the organization, or not for the requested origin </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<TelemetryQuotaResponse> createTelemetryQuotaWithHttpInfo(
+      TelemetryQuotaCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createTelemetryQuota");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/governance/telemetry_quotas";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.GovernanceConsoleApi.createTelemetryQuota",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotaResponse>() {});
+  }
+
+  /**
+   * Create a telemetry quota.
+   *
+   * <p>See {@link #createTelemetryQuotaWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;TelemetryQuotaResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<TelemetryQuotaResponse>>
+      createTelemetryQuotaWithHttpInfoAsync(TelemetryQuotaCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createTelemetryQuota"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/governance/telemetry_quotas";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.GovernanceConsoleApi.createTelemetryQuota",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotaResponse>() {});
+  }
+
+  /**
+   * Delete a telemetry quota.
+   *
+   * <p>See {@link #deleteTelemetryQuotaWithHttpInfo}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteTelemetryQuota(UUID quotaId) throws ApiException {
+    deleteTelemetryQuotaWithHttpInfo(quotaId);
+  }
+
+  /**
+   * Delete a telemetry quota.
+   *
+   * <p>See {@link #deleteTelemetryQuotaWithHttpInfoAsync}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteTelemetryQuotaAsync(UUID quotaId) {
+    return deleteTelemetryQuotaWithHttpInfoAsync(quotaId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a telemetry quota. The quota stops being enforced. Requires the <code>
+   * telemetry_quota_write</code> permission.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found: the quota doesn&#39;t exist, or telemetry quotas are not enabled for the organization </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteTelemetryQuotaWithHttpInfo(UUID quotaId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'quotaId' is set
+    if (quotaId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'quotaId' when calling deleteTelemetryQuota");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/governance/telemetry_quotas/{quota_id}"
+            .replaceAll("\\{" + "quota_id" + "\\}", apiClient.escapeString(quotaId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.GovernanceConsoleApi.deleteTelemetryQuota",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a telemetry quota.
+   *
+   * <p>See {@link #deleteTelemetryQuotaWithHttpInfo}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteTelemetryQuotaWithHttpInfoAsync(UUID quotaId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'quotaId' is set
+    if (quotaId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'quotaId' when calling deleteTelemetryQuota"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/governance/telemetry_quotas/{quota_id}"
+            .replaceAll("\\{" + "quota_id" + "\\}", apiClient.escapeString(quotaId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.GovernanceConsoleApi.deleteTelemetryQuota",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
   }
 
   /**
@@ -819,6 +1139,161 @@ public class GovernanceConsoleApi {
         new GenericType<GovernanceNotificationSettingsResponse>() {});
   }
 
+  /**
+   * Get a telemetry quota.
+   *
+   * <p>See {@link #getTelemetryQuotaWithHttpInfo}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @return TelemetryQuotaResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TelemetryQuotaResponse getTelemetryQuota(UUID quotaId) throws ApiException {
+    return getTelemetryQuotaWithHttpInfo(quotaId).getData();
+  }
+
+  /**
+   * Get a telemetry quota.
+   *
+   * <p>See {@link #getTelemetryQuotaWithHttpInfoAsync}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @return CompletableFuture&lt;TelemetryQuotaResponse&gt;
+   */
+  public CompletableFuture<TelemetryQuotaResponse> getTelemetryQuotaAsync(UUID quotaId) {
+    return getTelemetryQuotaWithHttpInfoAsync(quotaId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Retrieve a single telemetry quota by its unique identifier, with its current enforcement
+   * status. Requires the <code>telemetry_quota_read</code> permission.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @return ApiResponse&lt;TelemetryQuotaResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found: the quota doesn&#39;t exist, or telemetry quotas are not enabled for the organization </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<TelemetryQuotaResponse> getTelemetryQuotaWithHttpInfo(UUID quotaId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'quotaId' is set
+    if (quotaId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'quotaId' when calling getTelemetryQuota");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/governance/telemetry_quotas/{quota_id}"
+            .replaceAll("\\{" + "quota_id" + "\\}", apiClient.escapeString(quotaId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.GovernanceConsoleApi.getTelemetryQuota",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotaResponse>() {});
+  }
+
+  /**
+   * Get a telemetry quota.
+   *
+   * <p>See {@link #getTelemetryQuotaWithHttpInfo}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;TelemetryQuotaResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<TelemetryQuotaResponse>> getTelemetryQuotaWithHttpInfoAsync(
+      UUID quotaId) {
+    // Check if unstable operation is enabled
+    String operationId = "getTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'quotaId' is set
+    if (quotaId == null) {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'quotaId' when calling getTelemetryQuota"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/governance/telemetry_quotas/{quota_id}"
+            .replaceAll("\\{" + "quota_id" + "\\}", apiClient.escapeString(quotaId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.GovernanceConsoleApi.getTelemetryQuota",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotaResponse>() {});
+  }
+
   /** Manage optional parameters to listGovernanceControlDetections. */
   public static class ListGovernanceControlDetectionsOptionalParameters {
     private String filterState;
@@ -1451,6 +1926,137 @@ public class GovernanceConsoleApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<GovernanceInsightsResponse>() {});
+  }
+
+  /**
+   * List telemetry quotas.
+   *
+   * <p>See {@link #listTelemetryQuotasWithHttpInfo}.
+   *
+   * @return TelemetryQuotasResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TelemetryQuotasResponse listTelemetryQuotas() throws ApiException {
+    return listTelemetryQuotasWithHttpInfo().getData();
+  }
+
+  /**
+   * List telemetry quotas.
+   *
+   * <p>See {@link #listTelemetryQuotasWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;TelemetryQuotasResponse&gt;
+   */
+  public CompletableFuture<TelemetryQuotasResponse> listTelemetryQuotasAsync() {
+    return listTelemetryQuotasWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Retrieve all telemetry quotas configured for the organization, with the current enforcement
+   * status of each quota. Requires the <code>telemetry_quota_read</code> permission.
+   *
+   * @return ApiResponse&lt;TelemetryQuotasResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found: telemetry quotas are not enabled for the organization </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<TelemetryQuotasResponse> listTelemetryQuotasWithHttpInfo()
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listTelemetryQuotas";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/governance/telemetry_quotas";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.GovernanceConsoleApi.listTelemetryQuotas",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotasResponse>() {});
+  }
+
+  /**
+   * List telemetry quotas.
+   *
+   * <p>See {@link #listTelemetryQuotasWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;TelemetryQuotasResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<TelemetryQuotasResponse>>
+      listTelemetryQuotasWithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "listTelemetryQuotas";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<TelemetryQuotasResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/governance/telemetry_quotas";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.GovernanceConsoleApi.listTelemetryQuotas",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<TelemetryQuotasResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotasResponse>() {});
   }
 
   /**
@@ -2335,5 +2941,189 @@ public class GovernanceConsoleApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<GovernanceNotificationSettingsResponse>() {});
+  }
+
+  /**
+   * Update a telemetry quota.
+   *
+   * <p>See {@link #updateTelemetryQuotaWithHttpInfo}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @param body (required)
+   * @return TelemetryQuotaResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TelemetryQuotaResponse updateTelemetryQuota(UUID quotaId, TelemetryQuotaUpdateRequest body)
+      throws ApiException {
+    return updateTelemetryQuotaWithHttpInfo(quotaId, body).getData();
+  }
+
+  /**
+   * Update a telemetry quota.
+   *
+   * <p>See {@link #updateTelemetryQuotaWithHttpInfoAsync}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;TelemetryQuotaResponse&gt;
+   */
+  public CompletableFuture<TelemetryQuotaResponse> updateTelemetryQuotaAsync(
+      UUID quotaId, TelemetryQuotaUpdateRequest body) {
+    return updateTelemetryQuotaWithHttpInfoAsync(quotaId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update a telemetry quota. Only the attributes present in the request are changed. The <code>
+   * origin</code> and <code>granularity</code> of a quota can't be changed; requests that include
+   * them are rejected. Send <code>0</code> for both <code>sampling_rate</code> and <code>
+   * sampling_threshold</code> to turn off sampling, or <code>0</code> for <code>dropping_threshold
+   * </code> to turn off dropping. <code>notification_thresholds</code> replaces the whole list.
+   *
+   * <p>Requires the <code>telemetry_quota_write</code> permission. Adding sampling or dropping to a
+   * quota, or re-enabling a quota that samples or drops events, also requires the <code>
+   * telemetry_quotas_enforce</code> permission.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;TelemetryQuotaResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found: the quota doesn&#39;t exist, or telemetry quotas are not enabled for the organization </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<TelemetryQuotaResponse> updateTelemetryQuotaWithHttpInfo(
+      UUID quotaId, TelemetryQuotaUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'quotaId' is set
+    if (quotaId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'quotaId' when calling updateTelemetryQuota");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateTelemetryQuota");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/governance/telemetry_quotas/{quota_id}"
+            .replaceAll("\\{" + "quota_id" + "\\}", apiClient.escapeString(quotaId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.GovernanceConsoleApi.updateTelemetryQuota",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotaResponse>() {});
+  }
+
+  /**
+   * Update a telemetry quota.
+   *
+   * <p>See {@link #updateTelemetryQuotaWithHttpInfo}.
+   *
+   * @param quotaId The unique identifier (UUID) of the telemetry quota. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;TelemetryQuotaResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<TelemetryQuotaResponse>>
+      updateTelemetryQuotaWithHttpInfoAsync(UUID quotaId, TelemetryQuotaUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateTelemetryQuota";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'quotaId' is set
+    if (quotaId == null) {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'quotaId' when calling updateTelemetryQuota"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateTelemetryQuota"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/governance/telemetry_quotas/{quota_id}"
+            .replaceAll("\\{" + "quota_id" + "\\}", apiClient.escapeString(quotaId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.GovernanceConsoleApi.updateTelemetryQuota",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<TelemetryQuotaResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TelemetryQuotaResponse>() {});
   }
 }
