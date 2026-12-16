@@ -12203,6 +12203,9 @@ public class SecurityMonitoringApi {
    * accounts include AWS Organization management accounts and any accounts that users were
    * collected from.
    *
+   * <p>This endpoint requires the <code>aws_configuration_read</code> permission and either the
+   * <code>siem_entities_read</code> or <code>siem_entities_admin</code> permission.
+   *
    * @return ApiResponse&lt;SecurityMonitoringAWSIdentityCenterAWSAccountsResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -13355,6 +13358,9 @@ public class SecurityMonitoringApi {
    * Get the Azure App Registrations discovered for the organization and whether at least one of
    * them has resource collection enabled, which is a prerequisite for activating the Entra ID
    * entity context sync integration.
+   *
+   * <p>This endpoint requires the <code>azure_configuration_read</code> permission and either the
+   * <code>siem_entities_read</code> or <code>siem_entities_admin</code> permission.
    *
    * @return ApiResponse&lt;SecurityMonitoringEntraIdAzureAppRegistrationsResponse&gt;
    * @throws ApiException if fails to make API call
