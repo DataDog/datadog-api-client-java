@@ -51,6 +51,10 @@ import com.datadog.api.client.v2.model.IncidentOnCallPageLinkRequest;
 import com.datadog.api.client.v2.model.IncidentOrgSettingsListResponse;
 import com.datadog.api.client.v2.model.IncidentOrgSettingsResponse;
 import com.datadog.api.client.v2.model.IncidentPageUUIDResponse;
+import com.datadog.api.client.v2.model.IncidentPostmortemCreateRequest;
+import com.datadog.api.client.v2.model.IncidentPostmortemRelatedObject;
+import com.datadog.api.client.v2.model.IncidentPostmortemResponse;
+import com.datadog.api.client.v2.model.IncidentPostmortemUpdateRequest;
 import com.datadog.api.client.v2.model.IncidentRelatedObject;
 import com.datadog.api.client.v2.model.IncidentResponderRelatedObject;
 import com.datadog.api.client.v2.model.IncidentResponderRequest;
@@ -2146,6 +2150,191 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentNotificationTemplate>() {});
+  }
+
+  /**
+   * Create incident postmortem.
+   *
+   * <p>See {@link #createIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @return IncidentPostmortemResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentPostmortemResponse createIncidentPostmortem(
+      String incidentId, IncidentPostmortemCreateRequest body) throws ApiException {
+    return createIncidentPostmortemWithHttpInfo(incidentId, body).getData();
+  }
+
+  /**
+   * Create incident postmortem.
+   *
+   * <p>See {@link #createIncidentPostmortemWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;IncidentPostmortemResponse&gt;
+   */
+  public CompletableFuture<IncidentPostmortemResponse> createIncidentPostmortemAsync(
+      String incidentId, IncidentPostmortemCreateRequest body) {
+    return createIncidentPostmortemWithHttpInfoAsync(incidentId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create the postmortem of an incident. An incident has at most one postmortem.
+   *
+   * <p>To link an existing document, send <code>title</code> and <code>document_url</code>. To
+   * generate a document from a postmortem template, send <code>postmortem_template_id</code>. For a
+   * template stored in Confluence, Google Docs, or Notion, send the postmortem as Markdown in
+   * <code>content</code>. For a template stored in Datadog Notebooks, send the postmortem as <code>
+   * cells</code>.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;IncidentPostmortemResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentPostmortemResponse> createIncidentPostmortemWithHttpInfo(
+      String incidentId, IncidentPostmortemCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'incidentId' when calling createIncidentPostmortem");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createIncidentPostmortem");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.createIncidentPostmortem",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
+  }
+
+  /**
+   * Create incident postmortem.
+   *
+   * <p>See {@link #createIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentPostmortemResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentPostmortemResponse>>
+      createIncidentPostmortemWithHttpInfoAsync(
+          String incidentId, IncidentPostmortemCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'incidentId' when calling createIncidentPostmortem"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createIncidentPostmortem"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.createIncidentPostmortem",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
   }
 
   /**
@@ -5736,6 +5925,161 @@ public class IncidentsApi {
   }
 
   /**
+   * Delete incident postmortem.
+   *
+   * <p>See {@link #deleteIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteIncidentPostmortem(String incidentId) throws ApiException {
+    deleteIncidentPostmortemWithHttpInfo(incidentId);
+  }
+
+  /**
+   * Delete incident postmortem.
+   *
+   * <p>See {@link #deleteIncidentPostmortemWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteIncidentPostmortemAsync(String incidentId) {
+    return deleteIncidentPostmortemWithHttpInfoAsync(incidentId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete the postmortem of an incident. The linked document is not deleted.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteIncidentPostmortemWithHttpInfo(String incidentId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'incidentId' when calling deleteIncidentPostmortem");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.deleteIncidentPostmortem",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete incident postmortem.
+   *
+   * <p>See {@link #deleteIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteIncidentPostmortemWithHttpInfoAsync(
+      String incidentId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'incidentId' when calling deleteIncidentPostmortem"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.deleteIncidentPostmortem",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete postmortem template.
    *
    * <p>See {@link #deleteIncidentPostmortemTemplateWithHttpInfo}.
@@ -8185,6 +8529,456 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentNotificationTemplate>() {});
+  }
+
+  /** Manage optional parameters to getIncidentPostmortem. */
+  public static class GetIncidentPostmortemOptionalParameters {
+    private List<IncidentPostmortemRelatedObject> include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of related resources to include in the response.
+     *     (optional)
+     * @return GetIncidentPostmortemOptionalParameters
+     */
+    public GetIncidentPostmortemOptionalParameters include(
+        List<IncidentPostmortemRelatedObject> include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Get incident postmortem.
+   *
+   * <p>See {@link #getIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @return IncidentPostmortemResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentPostmortemResponse getIncidentPostmortem(String incidentId) throws ApiException {
+    return getIncidentPostmortemWithHttpInfo(
+            incidentId, new GetIncidentPostmortemOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get incident postmortem.
+   *
+   * <p>See {@link #getIncidentPostmortemWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @return CompletableFuture&lt;IncidentPostmortemResponse&gt;
+   */
+  public CompletableFuture<IncidentPostmortemResponse> getIncidentPostmortemAsync(
+      String incidentId) {
+    return getIncidentPostmortemWithHttpInfoAsync(
+            incidentId, new GetIncidentPostmortemOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get incident postmortem.
+   *
+   * <p>See {@link #getIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentPostmortemResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentPostmortemResponse getIncidentPostmortem(
+      String incidentId, GetIncidentPostmortemOptionalParameters parameters) throws ApiException {
+    return getIncidentPostmortemWithHttpInfo(incidentId, parameters).getData();
+  }
+
+  /**
+   * Get incident postmortem.
+   *
+   * <p>See {@link #getIncidentPostmortemWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentPostmortemResponse&gt;
+   */
+  public CompletableFuture<IncidentPostmortemResponse> getIncidentPostmortemAsync(
+      String incidentId, GetIncidentPostmortemOptionalParameters parameters) {
+    return getIncidentPostmortemWithHttpInfoAsync(incidentId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the postmortem of an incident, including its review status (<code>draft</code>, <code>
+   * in_review</code>, or <code>completed</code>) and the linked document.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentPostmortemResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentPostmortemResponse> getIncidentPostmortemWithHttpInfo(
+      String incidentId, GetIncidentPostmortemOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'incidentId' when calling getIncidentPostmortem");
+    }
+    List<IncidentPostmortemRelatedObject> include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.getIncidentPostmortem",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
+  }
+
+  /**
+   * Get incident postmortem.
+   *
+   * <p>See {@link #getIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentPostmortemResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentPostmortemResponse>>
+      getIncidentPostmortemWithHttpInfoAsync(
+          String incidentId, GetIncidentPostmortemOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'incidentId' when calling getIncidentPostmortem"));
+      return result;
+    }
+    List<IncidentPostmortemRelatedObject> include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.getIncidentPostmortem",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
+  }
+
+  /** Manage optional parameters to getIncidentPostmortemByID. */
+  public static class GetIncidentPostmortemByIDOptionalParameters {
+    private List<IncidentPostmortemRelatedObject> include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of related resources to include in the response.
+     *     (optional)
+     * @return GetIncidentPostmortemByIDOptionalParameters
+     */
+    public GetIncidentPostmortemByIDOptionalParameters include(
+        List<IncidentPostmortemRelatedObject> include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Get incident postmortem by ID.
+   *
+   * <p>See {@link #getIncidentPostmortemByIDWithHttpInfo}.
+   *
+   * @param postmortemId The ID of the incident postmortem. (required)
+   * @return IncidentPostmortemResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentPostmortemResponse getIncidentPostmortemByID(String postmortemId)
+      throws ApiException {
+    return getIncidentPostmortemByIDWithHttpInfo(
+            postmortemId, new GetIncidentPostmortemByIDOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get incident postmortem by ID.
+   *
+   * <p>See {@link #getIncidentPostmortemByIDWithHttpInfoAsync}.
+   *
+   * @param postmortemId The ID of the incident postmortem. (required)
+   * @return CompletableFuture&lt;IncidentPostmortemResponse&gt;
+   */
+  public CompletableFuture<IncidentPostmortemResponse> getIncidentPostmortemByIDAsync(
+      String postmortemId) {
+    return getIncidentPostmortemByIDWithHttpInfoAsync(
+            postmortemId, new GetIncidentPostmortemByIDOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get incident postmortem by ID.
+   *
+   * <p>See {@link #getIncidentPostmortemByIDWithHttpInfo}.
+   *
+   * @param postmortemId The ID of the incident postmortem. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentPostmortemResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentPostmortemResponse getIncidentPostmortemByID(
+      String postmortemId, GetIncidentPostmortemByIDOptionalParameters parameters)
+      throws ApiException {
+    return getIncidentPostmortemByIDWithHttpInfo(postmortemId, parameters).getData();
+  }
+
+  /**
+   * Get incident postmortem by ID.
+   *
+   * <p>See {@link #getIncidentPostmortemByIDWithHttpInfoAsync}.
+   *
+   * @param postmortemId The ID of the incident postmortem. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentPostmortemResponse&gt;
+   */
+  public CompletableFuture<IncidentPostmortemResponse> getIncidentPostmortemByIDAsync(
+      String postmortemId, GetIncidentPostmortemByIDOptionalParameters parameters) {
+    return getIncidentPostmortemByIDWithHttpInfoAsync(postmortemId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get an incident postmortem by its own ID.
+   *
+   * @param postmortemId The ID of the incident postmortem. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentPostmortemResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentPostmortemResponse> getIncidentPostmortemByIDWithHttpInfo(
+      String postmortemId, GetIncidentPostmortemByIDOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getIncidentPostmortemByID";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'postmortemId' is set
+    if (postmortemId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'postmortemId' when calling getIncidentPostmortemByID");
+    }
+    List<IncidentPostmortemRelatedObject> include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/postmortems/{postmortem_id}"
+            .replaceAll(
+                "\\{" + "postmortem_id" + "\\}", apiClient.escapeString(postmortemId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.getIncidentPostmortemByID",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
+  }
+
+  /**
+   * Get incident postmortem by ID.
+   *
+   * <p>See {@link #getIncidentPostmortemByIDWithHttpInfo}.
+   *
+   * @param postmortemId The ID of the incident postmortem. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentPostmortemResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentPostmortemResponse>>
+      getIncidentPostmortemByIDWithHttpInfoAsync(
+          String postmortemId, GetIncidentPostmortemByIDOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getIncidentPostmortemByID";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'postmortemId' is set
+    if (postmortemId == null) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'postmortemId' when calling"
+                  + " getIncidentPostmortemByID"));
+      return result;
+    }
+    List<IncidentPostmortemRelatedObject> include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/postmortems/{postmortem_id}"
+            .replaceAll(
+                "\\{" + "postmortem_id" + "\\}", apiClient.escapeString(postmortemId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.getIncidentPostmortemByID",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
   }
 
   /**
@@ -16616,6 +17410,260 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentNotificationTemplate>() {});
+  }
+
+  /** Manage optional parameters to updateIncidentPostmortem. */
+  public static class UpdateIncidentPostmortemOptionalParameters {
+    private List<IncidentPostmortemRelatedObject> include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of related resources to include in the response.
+     *     (optional)
+     * @return UpdateIncidentPostmortemOptionalParameters
+     */
+    public UpdateIncidentPostmortemOptionalParameters include(
+        List<IncidentPostmortemRelatedObject> include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Update incident postmortem.
+   *
+   * <p>See {@link #updateIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @return IncidentPostmortemResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentPostmortemResponse updateIncidentPostmortem(
+      String incidentId, IncidentPostmortemUpdateRequest body) throws ApiException {
+    return updateIncidentPostmortemWithHttpInfo(
+            incidentId, body, new UpdateIncidentPostmortemOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Update incident postmortem.
+   *
+   * <p>See {@link #updateIncidentPostmortemWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;IncidentPostmortemResponse&gt;
+   */
+  public CompletableFuture<IncidentPostmortemResponse> updateIncidentPostmortemAsync(
+      String incidentId, IncidentPostmortemUpdateRequest body) {
+    return updateIncidentPostmortemWithHttpInfoAsync(
+            incidentId, body, new UpdateIncidentPostmortemOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update incident postmortem.
+   *
+   * <p>See {@link #updateIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentPostmortemResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentPostmortemResponse updateIncidentPostmortem(
+      String incidentId,
+      IncidentPostmortemUpdateRequest body,
+      UpdateIncidentPostmortemOptionalParameters parameters)
+      throws ApiException {
+    return updateIncidentPostmortemWithHttpInfo(incidentId, body, parameters).getData();
+  }
+
+  /**
+   * Update incident postmortem.
+   *
+   * <p>See {@link #updateIncidentPostmortemWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentPostmortemResponse&gt;
+   */
+  public CompletableFuture<IncidentPostmortemResponse> updateIncidentPostmortemAsync(
+      String incidentId,
+      IncidentPostmortemUpdateRequest body,
+      UpdateIncidentPostmortemOptionalParameters parameters) {
+    return updateIncidentPostmortemWithHttpInfoAsync(incidentId, body, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update the review status of the postmortem of an incident.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentPostmortemResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentPostmortemResponse> updateIncidentPostmortemWithHttpInfo(
+      String incidentId,
+      IncidentPostmortemUpdateRequest body,
+      UpdateIncidentPostmortemOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'incidentId' when calling updateIncidentPostmortem");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateIncidentPostmortem");
+    }
+    List<IncidentPostmortemRelatedObject> include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.updateIncidentPostmortem",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
+  }
+
+  /**
+   * Update incident postmortem.
+   *
+   * <p>See {@link #updateIncidentPostmortemWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentPostmortemResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentPostmortemResponse>>
+      updateIncidentPostmortemWithHttpInfoAsync(
+          String incidentId,
+          IncidentPostmortemUpdateRequest body,
+          UpdateIncidentPostmortemOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "updateIncidentPostmortem";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'incidentId' is set
+    if (incidentId == null) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'incidentId' when calling updateIncidentPostmortem"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateIncidentPostmortem"));
+      return result;
+    }
+    List<IncidentPostmortemRelatedObject> include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/{incident_id}/postmortem"
+            .replaceAll(
+                "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.updateIncidentPostmortem",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentPostmortemResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentPostmortemResponse>() {});
   }
 
   /**
