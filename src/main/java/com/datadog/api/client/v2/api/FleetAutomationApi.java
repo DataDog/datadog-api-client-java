@@ -7,6 +7,11 @@ import com.datadog.api.client.Pair;
 import com.datadog.api.client.v2.model.FleetAgentDetailV2Response;
 import com.datadog.api.client.v2.model.FleetAgentVersionsV2Response;
 import com.datadog.api.client.v2.model.FleetAgentsV2Response;
+import com.datadog.api.client.v2.model.FleetConfigPoliciesV2Response;
+import com.datadog.api.client.v2.model.FleetConfigPolicyV2CreateRequest;
+import com.datadog.api.client.v2.model.FleetConfigPolicyV2Response;
+import com.datadog.api.client.v2.model.FleetConfigPolicyV2UpdateRequest;
+import com.datadog.api.client.v2.model.FleetConfigPolicyV2WriteResponse;
 import com.datadog.api.client.v2.model.FleetDeploymentConfigureV2CreateRequest;
 import com.datadog.api.client.v2.model.FleetDeploymentConfigureV2DryRunResponse;
 import com.datadog.api.client.v2.model.FleetDeploymentPackageUpgradeV2CreateRequest;
@@ -214,6 +219,164 @@ public class FleetAutomationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FleetDeploymentV2CancelResponse>() {});
+  }
+
+  /**
+   * Create a configuration policy.
+   *
+   * <p>See {@link #createFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param body Configuration policy payload to create. (required)
+   * @return FleetConfigPolicyV2WriteResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FleetConfigPolicyV2WriteResponse createFleetConfigPolicyV2(
+      FleetConfigPolicyV2CreateRequest body) throws ApiException {
+    return createFleetConfigPolicyV2WithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a configuration policy.
+   *
+   * <p>See {@link #createFleetConfigPolicyV2WithHttpInfoAsync}.
+   *
+   * @param body Configuration policy payload to create. (required)
+   * @return CompletableFuture&lt;FleetConfigPolicyV2WriteResponse&gt;
+   */
+  public CompletableFuture<FleetConfigPolicyV2WriteResponse> createFleetConfigPolicyV2Async(
+      FleetConfigPolicyV2CreateRequest body) {
+    return createFleetConfigPolicyV2WithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a reusable host query and set of configuration operations in the authenticated
+   * organization. The server assigns the policy ID and version <code>1</code>; supplying a
+   * non-empty <code>data.id</code> returns <code>400</code> and server-owned fields are ignored.
+   * Omitted optional fields use defaults (<code>active</code> status, empty description and query,
+   * empty packages and tags). Creating a policy does not deploy configuration to hosts.
+   *
+   * @param body Configuration policy payload to create. (required)
+   * @return ApiResponse&lt;FleetConfigPolicyV2WriteResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetConfigPolicyV2WriteResponse> createFleetConfigPolicyV2WithHttpInfo(
+      FleetConfigPolicyV2CreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createFleetConfigPolicyV2");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/config_policies";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.createFleetConfigPolicyV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPolicyV2WriteResponse>() {});
+  }
+
+  /**
+   * Create a configuration policy.
+   *
+   * <p>See {@link #createFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param body Configuration policy payload to create. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetConfigPolicyV2WriteResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>>
+      createFleetConfigPolicyV2WithHttpInfoAsync(FleetConfigPolicyV2CreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createFleetConfigPolicyV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/config_policies";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.createFleetConfigPolicyV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPolicyV2WriteResponse>() {});
   }
 
   /**
@@ -691,6 +854,159 @@ public class FleetAutomationApi {
   }
 
   /**
+   * Delete a configuration policy.
+   *
+   * <p>See {@link #deleteFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteFleetConfigPolicyV2(String id) throws ApiException {
+    deleteFleetConfigPolicyV2WithHttpInfo(id);
+  }
+
+  /**
+   * Delete a configuration policy.
+   *
+   * <p>See {@link #deleteFleetConfigPolicyV2WithHttpInfoAsync}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteFleetConfigPolicyV2Async(String id) {
+    return deleteFleetConfigPolicyV2WithHttpInfoAsync(id)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a configuration policy in the authenticated organization. Historical deployment records
+   * and immutable secret snapshots are retained. Deleting a missing policy or one in another
+   * organization returns <code>404</code>.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteFleetConfigPolicyV2WithHttpInfo(String id) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling deleteFleetConfigPolicyV2");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/config_policies/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.deleteFleetConfigPolicyV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a configuration policy.
+   *
+   * <p>See {@link #deleteFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteFleetConfigPolicyV2WithHttpInfoAsync(
+      String id) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling deleteFleetConfigPolicyV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/config_policies/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.deleteFleetConfigPolicyV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete a schedule.
    *
    * <p>See {@link #deleteFleetScheduleWithHttpInfo}.
@@ -1059,6 +1375,164 @@ public class FleetAutomationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FleetAgentDetailV2Response>() {});
+  }
+
+  /**
+   * Get a configuration policy.
+   *
+   * <p>See {@link #getFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @return FleetConfigPolicyV2Response
+   * @throws ApiException if fails to make API call
+   */
+  public FleetConfigPolicyV2Response getFleetConfigPolicyV2(String id) throws ApiException {
+    return getFleetConfigPolicyV2WithHttpInfo(id).getData();
+  }
+
+  /**
+   * Get a configuration policy.
+   *
+   * <p>See {@link #getFleetConfigPolicyV2WithHttpInfoAsync}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @return CompletableFuture&lt;FleetConfigPolicyV2Response&gt;
+   */
+  public CompletableFuture<FleetConfigPolicyV2Response> getFleetConfigPolicyV2Async(String id) {
+    return getFleetConfigPolicyV2WithHttpInfoAsync(id)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Retrieve a single configuration policy and its latest reconciliation summary in the
+   * authenticated organization. Missing IDs and IDs belonging to another organization return <code>
+   * 404</code>. Secret values are returned as <code>SEC[uuid]</code> references, never plain text.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @return ApiResponse&lt;FleetConfigPolicyV2Response&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetConfigPolicyV2Response> getFleetConfigPolicyV2WithHttpInfo(String id)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling getFleetConfigPolicyV2");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/config_policies/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.getFleetConfigPolicyV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPolicyV2Response>() {});
+  }
+
+  /**
+   * Get a configuration policy.
+   *
+   * <p>See {@link #getFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetConfigPolicyV2Response&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetConfigPolicyV2Response>>
+      getFleetConfigPolicyV2WithHttpInfoAsync(String id) {
+    // Check if unstable operation is enabled
+    String operationId = "getFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2Response>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2Response>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling getFleetConfigPolicyV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/config_policies/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.getFleetConfigPolicyV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2Response>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPolicyV2Response>() {});
   }
 
   /**
@@ -1992,6 +2466,139 @@ public class FleetAutomationApi {
         new GenericType<FleetAgentVersionsV2Response>() {});
   }
 
+  /**
+   * List configuration policies.
+   *
+   * <p>See {@link #listFleetConfigPoliciesV2WithHttpInfo}.
+   *
+   * @return FleetConfigPoliciesV2Response
+   * @throws ApiException if fails to make API call
+   */
+  public FleetConfigPoliciesV2Response listFleetConfigPoliciesV2() throws ApiException {
+    return listFleetConfigPoliciesV2WithHttpInfo().getData();
+  }
+
+  /**
+   * List configuration policies.
+   *
+   * <p>See {@link #listFleetConfigPoliciesV2WithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;FleetConfigPoliciesV2Response&gt;
+   */
+  public CompletableFuture<FleetConfigPoliciesV2Response> listFleetConfigPoliciesV2Async() {
+    return listFleetConfigPoliciesV2WithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Retrieve all configuration policies in the authenticated organization, ordered by most recent
+   * update. This endpoint does not support pagination or filtering. Secret values are always
+   * returned as <code>SEC[uuid]</code> references, never plain text.
+   *
+   * @return ApiResponse&lt;FleetConfigPoliciesV2Response&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetConfigPoliciesV2Response> listFleetConfigPoliciesV2WithHttpInfo()
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listFleetConfigPoliciesV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/config_policies";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.listFleetConfigPoliciesV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPoliciesV2Response>() {});
+  }
+
+  /**
+   * List configuration policies.
+   *
+   * <p>See {@link #listFleetConfigPoliciesV2WithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetConfigPoliciesV2Response&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetConfigPoliciesV2Response>>
+      listFleetConfigPoliciesV2WithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "listFleetConfigPoliciesV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetConfigPoliciesV2Response>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/config_policies";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.listFleetConfigPoliciesV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetConfigPoliciesV2Response>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPoliciesV2Response>() {});
+  }
+
   /** Manage optional parameters to listFleetDeploymentsV2. */
   public static class ListFleetDeploymentsV2OptionalParameters {
     private Long pageSize;
@@ -2773,6 +3380,193 @@ public class FleetAutomationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FleetDeploymentResponse>() {});
+  }
+
+  /**
+   * Replace a configuration policy.
+   *
+   * <p>See {@link #updateFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @param body Full replacement payload for the configuration policy. (required)
+   * @return FleetConfigPolicyV2WriteResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FleetConfigPolicyV2WriteResponse updateFleetConfigPolicyV2(
+      String id, FleetConfigPolicyV2UpdateRequest body) throws ApiException {
+    return updateFleetConfigPolicyV2WithHttpInfo(id, body).getData();
+  }
+
+  /**
+   * Replace a configuration policy.
+   *
+   * <p>See {@link #updateFleetConfigPolicyV2WithHttpInfoAsync}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @param body Full replacement payload for the configuration policy. (required)
+   * @return CompletableFuture&lt;FleetConfigPolicyV2WriteResponse&gt;
+   */
+  public CompletableFuture<FleetConfigPolicyV2WriteResponse> updateFleetConfigPolicyV2Async(
+      String id, FleetConfigPolicyV2UpdateRequest body) {
+    return updateFleetConfigPolicyV2WithHttpInfoAsync(id, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace all mutable fields of a configuration policy while preserving creation metadata and
+   * increasing the version. Omitted optional fields reset to their defaults (<code>active</code>
+   * status, empty description and query, empty packages and tags). Supply <code>version</code> for
+   * optimistic concurrency control (<code>409</code> on mismatch). Retaining the exact unchanged
+   * set of <code>SEC[uuid]</code> references reuses the existing secret revision; modifying managed
+   * secrets while retaining existing <code>SEC[uuid]</code> references requires
+   * organization-matching secret access and returns <code>403</code> without saving if denied.
+   * Replacing a policy does not deploy configuration to hosts.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @param body Full replacement payload for the configuration policy. (required)
+   * @return ApiResponse&lt;FleetConfigPolicyV2WriteResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetConfigPolicyV2WriteResponse> updateFleetConfigPolicyV2WithHttpInfo(
+      String id, FleetConfigPolicyV2UpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling updateFleetConfigPolicyV2");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateFleetConfigPolicyV2");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/config_policies/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.updateFleetConfigPolicyV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPolicyV2WriteResponse>() {});
+  }
+
+  /**
+   * Replace a configuration policy.
+   *
+   * <p>See {@link #updateFleetConfigPolicyV2WithHttpInfo}.
+   *
+   * @param id Configuration policy ID in the authenticated organization. (required)
+   * @param body Full replacement payload for the configuration policy. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetConfigPolicyV2WriteResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>>
+      updateFleetConfigPolicyV2WithHttpInfoAsync(String id, FleetConfigPolicyV2UpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateFleetConfigPolicyV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling updateFleetConfigPolicyV2"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateFleetConfigPolicyV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/config_policies/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.updateFleetConfigPolicyV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetConfigPolicyV2WriteResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetConfigPolicyV2WriteResponse>() {});
   }
 
   /**
