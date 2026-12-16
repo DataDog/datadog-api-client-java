@@ -22,6 +22,8 @@ import java.util.Objects;
 /** Attributes of an entity risk score. */
 @JsonPropertyOrder({
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_ACCOUNT_IDS,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_BASE_RISK_SCORE,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_CHILD_ENTITY_COUNT,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_CONFIG_RISKS,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_ENTITY_METADATA,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_ENTITY_NAME,
@@ -31,12 +33,17 @@ import java.util.Objects;
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_ENTITY_TYPE,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_ENTITY_TYPES,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_FIRST_DETECTED,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_IDENTITY_ATTRIBUTES,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_LAST_ACTIVITY_TITLE,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_LAST_DETECTED,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RESOLVED_ENTITY_ID,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RESOLVED_ENTITY_NAME,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RISK_SCORE,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RISK_SCORE_EVOLUTION,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_SEVERITY,
-  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_SIGNALS_DETECTED
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_SIGNALS_DETECTED,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_TOP_CONTRIBUTOR_NAMES,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_TOP_CONTRIBUTOR_SCORES
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -44,6 +51,12 @@ public class SecurityEntityRiskScoreAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_ACCOUNT_IDS = "accountIds";
   private List<String> accountIds = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_BASE_RISK_SCORE = "baseRiskScore";
+  private Double baseRiskScore;
+
+  public static final String JSON_PROPERTY_CHILD_ENTITY_COUNT = "childEntityCount";
+  private Long childEntityCount;
 
   public static final String JSON_PROPERTY_CONFIG_RISKS = "configRisks";
   private SecurityEntityConfigRisks configRisks;
@@ -72,23 +85,38 @@ public class SecurityEntityRiskScoreAttributes {
   public static final String JSON_PROPERTY_FIRST_DETECTED = "firstDetected";
   private Long firstDetected;
 
+  public static final String JSON_PROPERTY_IDENTITY_ATTRIBUTES = "identityAttributes";
+  private SecurityEntityIdentityAttributes identityAttributes;
+
   public static final String JSON_PROPERTY_LAST_ACTIVITY_TITLE = "lastActivityTitle";
   private String lastActivityTitle;
 
   public static final String JSON_PROPERTY_LAST_DETECTED = "lastDetected";
   private Long lastDetected;
 
+  public static final String JSON_PROPERTY_RESOLVED_ENTITY_ID = "resolvedEntityID";
+  private String resolvedEntityId;
+
+  public static final String JSON_PROPERTY_RESOLVED_ENTITY_NAME = "resolvedEntityName";
+  private String resolvedEntityName;
+
   public static final String JSON_PROPERTY_RISK_SCORE = "riskScore";
-  private Long riskScore;
+  private Double riskScore;
 
   public static final String JSON_PROPERTY_RISK_SCORE_EVOLUTION = "riskScoreEvolution";
-  private Long riskScoreEvolution;
+  private Double riskScoreEvolution;
 
   public static final String JSON_PROPERTY_SEVERITY = "severity";
   private SecurityEntityRiskScoreAttributesSeverity severity;
 
   public static final String JSON_PROPERTY_SIGNALS_DETECTED = "signalsDetected";
   private Long signalsDetected;
+
+  public static final String JSON_PROPERTY_TOP_CONTRIBUTOR_NAMES = "topContributorNames";
+  private List<String> topContributorNames = null;
+
+  public static final String JSON_PROPERTY_TOP_CONTRIBUTOR_SCORES = "topContributorScores";
+  private List<Double> topContributorScores = null;
 
   public SecurityEntityRiskScoreAttributes() {}
 
@@ -107,9 +135,9 @@ public class SecurityEntityRiskScoreAttributes {
       @JsonProperty(required = true, value = JSON_PROPERTY_LAST_ACTIVITY_TITLE)
           String lastActivityTitle,
       @JsonProperty(required = true, value = JSON_PROPERTY_LAST_DETECTED) Long lastDetected,
-      @JsonProperty(required = true, value = JSON_PROPERTY_RISK_SCORE) Long riskScore,
+      @JsonProperty(required = true, value = JSON_PROPERTY_RISK_SCORE) Double riskScore,
       @JsonProperty(required = true, value = JSON_PROPERTY_RISK_SCORE_EVOLUTION)
-          Long riskScoreEvolution,
+          Double riskScoreEvolution,
       @JsonProperty(required = true, value = JSON_PROPERTY_SEVERITY)
           SecurityEntityRiskScoreAttributesSeverity severity,
       @JsonProperty(required = true, value = JSON_PROPERTY_SIGNALS_DETECTED) Long signalsDetected) {
@@ -153,6 +181,48 @@ public class SecurityEntityRiskScoreAttributes {
 
   public void setAccountIds(List<String> accountIds) {
     this.accountIds = accountIds;
+  }
+
+  public SecurityEntityRiskScoreAttributes baseRiskScore(Double baseRiskScore) {
+    this.baseRiskScore = baseRiskScore;
+    return this;
+  }
+
+  /**
+   * Pre-modifier risk score, before any entity-level multipliers are applied.
+   *
+   * @return baseRiskScore
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_BASE_RISK_SCORE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Double getBaseRiskScore() {
+    return baseRiskScore;
+  }
+
+  public void setBaseRiskScore(Double baseRiskScore) {
+    this.baseRiskScore = baseRiskScore;
+  }
+
+  public SecurityEntityRiskScoreAttributes childEntityCount(Long childEntityCount) {
+    this.childEntityCount = childEntityCount;
+    return this;
+  }
+
+  /**
+   * Number of raw entities collapsed under this resolved identity. Absent on unresolved rows.
+   *
+   * @return childEntityCount
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CHILD_ENTITY_COUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getChildEntityCount() {
+    return childEntityCount;
+  }
+
+  public void setChildEntityCount(Long childEntityCount) {
+    this.childEntityCount = childEntityCount;
   }
 
   public SecurityEntityRiskScoreAttributes configRisks(SecurityEntityConfigRisks configRisks) {
@@ -373,6 +443,34 @@ public class SecurityEntityRiskScoreAttributes {
     this.firstDetected = firstDetected;
   }
 
+  public SecurityEntityRiskScoreAttributes identityAttributes(
+      SecurityEntityIdentityAttributes identityAttributes) {
+    this.identityAttributes = identityAttributes;
+    this.unparsed |= identityAttributes.unparsed;
+    return this;
+  }
+
+  /**
+   * Identity-provider attributes associated with the entity. Every field is optional and only
+   * present when the underlying identity source provides it. Array-valued fields can hold multiple
+   * values when several identity sources map to the same entity.
+   *
+   * @return identityAttributes
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_IDENTITY_ATTRIBUTES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SecurityEntityIdentityAttributes getIdentityAttributes() {
+    return identityAttributes;
+  }
+
+  public void setIdentityAttributes(SecurityEntityIdentityAttributes identityAttributes) {
+    this.identityAttributes = identityAttributes;
+    if (identityAttributes != null) {
+      this.unparsed |= identityAttributes.unparsed;
+    }
+  }
+
   public SecurityEntityRiskScoreAttributes lastActivityTitle(String lastActivityTitle) {
     this.lastActivityTitle = lastActivityTitle;
     return this;
@@ -413,7 +511,51 @@ public class SecurityEntityRiskScoreAttributes {
     this.lastDetected = lastDetected;
   }
 
-  public SecurityEntityRiskScoreAttributes riskScore(Long riskScore) {
+  public SecurityEntityRiskScoreAttributes resolvedEntityId(String resolvedEntityId) {
+    this.resolvedEntityId = resolvedEntityId;
+    return this;
+  }
+
+  /**
+   * Grouping key for entities resolved against an identity provider. Set to the resolved identity
+   * (for example, an email address) for grouped rows, and absent for unresolved entities.
+   *
+   * @return resolvedEntityId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESOLVED_ENTITY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getResolvedEntityId() {
+    return resolvedEntityId;
+  }
+
+  public void setResolvedEntityId(String resolvedEntityId) {
+    this.resolvedEntityId = resolvedEntityId;
+  }
+
+  public SecurityEntityRiskScoreAttributes resolvedEntityName(String resolvedEntityName) {
+    this.resolvedEntityName = resolvedEntityName;
+    return this;
+  }
+
+  /**
+   * Human-readable name of the resolved identity, when the row represents a group of entities
+   * collapsed under a single identity.
+   *
+   * @return resolvedEntityName
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESOLVED_ENTITY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getResolvedEntityName() {
+    return resolvedEntityName;
+  }
+
+  public void setResolvedEntityName(String resolvedEntityName) {
+    this.resolvedEntityName = resolvedEntityName;
+  }
+
+  public SecurityEntityRiskScoreAttributes riskScore(Double riskScore) {
     this.riskScore = riskScore;
     return this;
   }
@@ -425,15 +567,15 @@ public class SecurityEntityRiskScoreAttributes {
    */
   @JsonProperty(JSON_PROPERTY_RISK_SCORE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Long getRiskScore() {
+  public Double getRiskScore() {
     return riskScore;
   }
 
-  public void setRiskScore(Long riskScore) {
+  public void setRiskScore(Double riskScore) {
     this.riskScore = riskScore;
   }
 
-  public SecurityEntityRiskScoreAttributes riskScoreEvolution(Long riskScoreEvolution) {
+  public SecurityEntityRiskScoreAttributes riskScoreEvolution(Double riskScoreEvolution) {
     this.riskScoreEvolution = riskScoreEvolution;
     return this;
   }
@@ -445,11 +587,11 @@ public class SecurityEntityRiskScoreAttributes {
    */
   @JsonProperty(JSON_PROPERTY_RISK_SCORE_EVOLUTION)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Long getRiskScoreEvolution() {
+  public Double getRiskScoreEvolution() {
     return riskScoreEvolution;
   }
 
-  public void setRiskScoreEvolution(Long riskScoreEvolution) {
+  public void setRiskScoreEvolution(Double riskScoreEvolution) {
     this.riskScoreEvolution = riskScoreEvolution;
   }
 
@@ -496,6 +638,68 @@ public class SecurityEntityRiskScoreAttributes {
 
   public void setSignalsDetected(Long signalsDetected) {
     this.signalsDetected = signalsDetected;
+  }
+
+  public SecurityEntityRiskScoreAttributes topContributorNames(List<String> topContributorNames) {
+    this.topContributorNames = topContributorNames;
+    return this;
+  }
+
+  public SecurityEntityRiskScoreAttributes addTopContributorNamesItem(
+      String topContributorNamesItem) {
+    if (this.topContributorNames == null) {
+      this.topContributorNames = new ArrayList<>();
+    }
+    this.topContributorNames.add(topContributorNamesItem);
+    return this;
+  }
+
+  /**
+   * Names of the top contributing entities, ordered by contribution. Populated only in grouped-mode
+   * responses.
+   *
+   * @return topContributorNames
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TOP_CONTRIBUTOR_NAMES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getTopContributorNames() {
+    return topContributorNames;
+  }
+
+  public void setTopContributorNames(List<String> topContributorNames) {
+    this.topContributorNames = topContributorNames;
+  }
+
+  public SecurityEntityRiskScoreAttributes topContributorScores(List<Double> topContributorScores) {
+    this.topContributorScores = topContributorScores;
+    return this;
+  }
+
+  public SecurityEntityRiskScoreAttributes addTopContributorScoresItem(
+      Double topContributorScoresItem) {
+    if (this.topContributorScores == null) {
+      this.topContributorScores = new ArrayList<>();
+    }
+    this.topContributorScores.add(topContributorScoresItem);
+    return this;
+  }
+
+  /**
+   * Risk scores of the top contributing entities, aligned by index with the top contributor names.
+   * Populated only in grouped-mode responses.
+   *
+   * @return topContributorScores
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TOP_CONTRIBUTOR_SCORES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<Double> getTopContributorScores() {
+    return topContributorScores;
+  }
+
+  public void setTopContributorScores(List<Double> topContributorScores) {
+    this.topContributorScores = topContributorScores;
   }
 
   /**
@@ -556,6 +760,8 @@ public class SecurityEntityRiskScoreAttributes {
     SecurityEntityRiskScoreAttributes securityEntityRiskScoreAttributes =
         (SecurityEntityRiskScoreAttributes) o;
     return Objects.equals(this.accountIds, securityEntityRiskScoreAttributes.accountIds)
+        && Objects.equals(this.baseRiskScore, securityEntityRiskScoreAttributes.baseRiskScore)
+        && Objects.equals(this.childEntityCount, securityEntityRiskScoreAttributes.childEntityCount)
         && Objects.equals(this.configRisks, securityEntityRiskScoreAttributes.configRisks)
         && Objects.equals(this.entityMetadata, securityEntityRiskScoreAttributes.entityMetadata)
         && Objects.equals(this.entityName, securityEntityRiskScoreAttributes.entityName)
@@ -566,13 +772,22 @@ public class SecurityEntityRiskScoreAttributes {
         && Objects.equals(this.entityTypes, securityEntityRiskScoreAttributes.entityTypes)
         && Objects.equals(this.firstDetected, securityEntityRiskScoreAttributes.firstDetected)
         && Objects.equals(
+            this.identityAttributes, securityEntityRiskScoreAttributes.identityAttributes)
+        && Objects.equals(
             this.lastActivityTitle, securityEntityRiskScoreAttributes.lastActivityTitle)
         && Objects.equals(this.lastDetected, securityEntityRiskScoreAttributes.lastDetected)
+        && Objects.equals(this.resolvedEntityId, securityEntityRiskScoreAttributes.resolvedEntityId)
+        && Objects.equals(
+            this.resolvedEntityName, securityEntityRiskScoreAttributes.resolvedEntityName)
         && Objects.equals(this.riskScore, securityEntityRiskScoreAttributes.riskScore)
         && Objects.equals(
             this.riskScoreEvolution, securityEntityRiskScoreAttributes.riskScoreEvolution)
         && Objects.equals(this.severity, securityEntityRiskScoreAttributes.severity)
         && Objects.equals(this.signalsDetected, securityEntityRiskScoreAttributes.signalsDetected)
+        && Objects.equals(
+            this.topContributorNames, securityEntityRiskScoreAttributes.topContributorNames)
+        && Objects.equals(
+            this.topContributorScores, securityEntityRiskScoreAttributes.topContributorScores)
         && Objects.equals(
             this.additionalProperties, securityEntityRiskScoreAttributes.additionalProperties);
   }
@@ -581,6 +796,8 @@ public class SecurityEntityRiskScoreAttributes {
   public int hashCode() {
     return Objects.hash(
         accountIds,
+        baseRiskScore,
+        childEntityCount,
         configRisks,
         entityMetadata,
         entityName,
@@ -590,12 +807,17 @@ public class SecurityEntityRiskScoreAttributes {
         entityType,
         entityTypes,
         firstDetected,
+        identityAttributes,
         lastActivityTitle,
         lastDetected,
+        resolvedEntityId,
+        resolvedEntityName,
         riskScore,
         riskScoreEvolution,
         severity,
         signalsDetected,
+        topContributorNames,
+        topContributorScores,
         additionalProperties);
   }
 
@@ -604,6 +826,8 @@ public class SecurityEntityRiskScoreAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class SecurityEntityRiskScoreAttributes {\n");
     sb.append("    accountIds: ").append(toIndentedString(accountIds)).append("\n");
+    sb.append("    baseRiskScore: ").append(toIndentedString(baseRiskScore)).append("\n");
+    sb.append("    childEntityCount: ").append(toIndentedString(childEntityCount)).append("\n");
     sb.append("    configRisks: ").append(toIndentedString(configRisks)).append("\n");
     sb.append("    entityMetadata: ").append(toIndentedString(entityMetadata)).append("\n");
     sb.append("    entityName: ").append(toIndentedString(entityName)).append("\n");
@@ -613,12 +837,21 @@ public class SecurityEntityRiskScoreAttributes {
     sb.append("    entityType: ").append(toIndentedString(entityType)).append("\n");
     sb.append("    entityTypes: ").append(toIndentedString(entityTypes)).append("\n");
     sb.append("    firstDetected: ").append(toIndentedString(firstDetected)).append("\n");
+    sb.append("    identityAttributes: ").append(toIndentedString(identityAttributes)).append("\n");
     sb.append("    lastActivityTitle: ").append(toIndentedString(lastActivityTitle)).append("\n");
     sb.append("    lastDetected: ").append(toIndentedString(lastDetected)).append("\n");
+    sb.append("    resolvedEntityId: ").append(toIndentedString(resolvedEntityId)).append("\n");
+    sb.append("    resolvedEntityName: ").append(toIndentedString(resolvedEntityName)).append("\n");
     sb.append("    riskScore: ").append(toIndentedString(riskScore)).append("\n");
     sb.append("    riskScoreEvolution: ").append(toIndentedString(riskScoreEvolution)).append("\n");
     sb.append("    severity: ").append(toIndentedString(severity)).append("\n");
     sb.append("    signalsDetected: ").append(toIndentedString(signalsDetected)).append("\n");
+    sb.append("    topContributorNames: ")
+        .append(toIndentedString(topContributorNames))
+        .append("\n");
+    sb.append("    topContributorScores: ")
+        .append(toIndentedString(topContributorScores))
+        .append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
