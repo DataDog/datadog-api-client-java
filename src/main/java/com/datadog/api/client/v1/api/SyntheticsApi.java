@@ -507,10 +507,13 @@ public class SyntheticsApi {
   }
 
   /**
-   * Create a Synthetic browser test. Set <code>status</code> to <code>paused</code> to create the
-   * test without enabling scheduled runs. If you omit <code>status</code>, it defaults to <code>
-   * live</code>. To verify a paused test, use the Trigger Synthetic tests endpoint before enabling
-   * scheduled runs.
+   * Create a Synthetic browser test and return its configuration. Each step's <code>type</code>
+   * determines which fields it accepts in <code>params</code>.
+   *
+   * <p>Set <code>status</code> to <code>paused</code> to create the test without enabling scheduled
+   * runs. If you omit <code>status</code>, it defaults to <code>live</code>. To verify a paused
+   * test, pass the returned <code>public_id</code> to the Trigger Synthetic tests endpoint before
+   * enabling scheduled runs.
    *
    * @param body Details of the test to create. (required)
    * @return ApiResponse&lt;SyntheticsBrowserTest&gt;
