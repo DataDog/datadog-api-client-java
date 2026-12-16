@@ -19,6 +19,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   MonitorNotificationRuleAttributes.JSON_PROPERTY_BUNDLE_CONFIG,
   MonitorNotificationRuleAttributes.JSON_PROPERTY_CONDITIONAL_RECIPIENTS,
+  MonitorNotificationRuleAttributes.JSON_PROPERTY_DYNAMIC_RECIPIENTS,
   MonitorNotificationRuleAttributes.JSON_PROPERTY_FILTER,
   MonitorNotificationRuleAttributes.JSON_PROPERTY_NAME,
   MonitorNotificationRuleAttributes.JSON_PROPERTY_RECIPIENTS,
@@ -33,6 +34,9 @@ public class MonitorNotificationRuleAttributes {
 
   public static final String JSON_PROPERTY_CONDITIONAL_RECIPIENTS = "conditional_recipients";
   private MonitorNotificationRuleConditionalRecipients conditionalRecipients;
+
+  public static final String JSON_PROPERTY_DYNAMIC_RECIPIENTS = "dynamic_recipients";
+  private MonitorNotificationRuleDynamicRecipients dynamicRecipients;
 
   public static final String JSON_PROPERTY_FILTER = "filter";
   private MonitorNotificationRuleFilter filter;
@@ -91,7 +95,7 @@ public class MonitorNotificationRuleAttributes {
 
   /**
    * Use conditional recipients to define different recipients for different situations. Cannot be
-   * used with <code>recipients</code>.
+   * used with <code>recipients</code> or <code>dynamic_recipients</code>.
    *
    * @return conditionalRecipients
    */
@@ -107,6 +111,34 @@ public class MonitorNotificationRuleAttributes {
     this.conditionalRecipients = conditionalRecipients;
     if (conditionalRecipients != null) {
       this.unparsed |= conditionalRecipients.unparsed;
+    }
+  }
+
+  public MonitorNotificationRuleAttributes dynamicRecipients(
+      MonitorNotificationRuleDynamicRecipients dynamicRecipients) {
+    this.dynamicRecipients = dynamicRecipients;
+    this.unparsed |= dynamicRecipients.unparsed;
+    return this;
+  }
+
+  /**
+   * Use dynamic recipients to route notifications to the owners of the team or service tagged on
+   * the monitor alert, instead of a fixed list of recipients. Cannot be used with <code>recipients
+   * </code> or <code>conditional_recipients</code>, or with an enabled <code>bundle_config</code>.
+   *
+   * @return dynamicRecipients
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DYNAMIC_RECIPIENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public MonitorNotificationRuleDynamicRecipients getDynamicRecipients() {
+    return dynamicRecipients;
+  }
+
+  public void setDynamicRecipients(MonitorNotificationRuleDynamicRecipients dynamicRecipients) {
+    this.dynamicRecipients = dynamicRecipients;
+    if (dynamicRecipients != null) {
+      this.unparsed |= dynamicRecipients.unparsed;
     }
   }
 
@@ -170,7 +202,8 @@ public class MonitorNotificationRuleAttributes {
 
   /**
    * A list of recipients to notify. Uses the same format as the monitor <code>message</code> field.
-   * Must not start with an '@'. Cannot be used with <code>conditional_recipients</code>.
+   * Must not start with an '@'. Cannot be used with <code>conditional_recipients</code> or <code>
+   * dynamic_recipients</code>.
    *
    * @return recipients
    */
@@ -224,6 +257,8 @@ public class MonitorNotificationRuleAttributes {
     return Objects.equals(this.bundleConfig, monitorNotificationRuleAttributes.bundleConfig)
         && Objects.equals(
             this.conditionalRecipients, monitorNotificationRuleAttributes.conditionalRecipients)
+        && Objects.equals(
+            this.dynamicRecipients, monitorNotificationRuleAttributes.dynamicRecipients)
         && Objects.equals(this.filter, monitorNotificationRuleAttributes.filter)
         && Objects.equals(this.name, monitorNotificationRuleAttributes.name)
         && Objects.equals(this.recipients, monitorNotificationRuleAttributes.recipients)
@@ -232,7 +267,14 @@ public class MonitorNotificationRuleAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bundleConfig, conditionalRecipients, filter, name, recipients, ruleOptions);
+    return Objects.hash(
+        bundleConfig,
+        conditionalRecipients,
+        dynamicRecipients,
+        filter,
+        name,
+        recipients,
+        ruleOptions);
   }
 
   @Override
@@ -243,6 +285,7 @@ public class MonitorNotificationRuleAttributes {
     sb.append("    conditionalRecipients: ")
         .append(toIndentedString(conditionalRecipients))
         .append("\n");
+    sb.append("    dynamicRecipients: ").append(toIndentedString(dynamicRecipients)).append("\n");
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    recipients: ").append(toIndentedString(recipients)).append("\n");
