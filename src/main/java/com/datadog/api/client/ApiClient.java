@@ -1323,11 +1323,6 @@ public class ApiClient {
           put("v2.listDashboardsUsage", false);
           put("v2.getDataObservabilityMonitorRunStatus", false);
           put("v2.runDataObservabilityMonitor", false);
-          put("v2.createDataset", false);
-          put("v2.deleteDataset", false);
-          put("v2.getAllDatasets", false);
-          put("v2.getDataset", false);
-          put("v2.updateDataset", false);
           put("v2.addErrorTrackingIssueTeamOwner", false);
           put("v2.getErrorTrackingIngestionSummary", false);
           put("v2.getIssueImpact", false);

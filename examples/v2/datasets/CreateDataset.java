@@ -15,7 +15,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
-    defaultClient.setUnstableOperationEnabled("v2.createDataset", true);
     DatasetsApi apiInstance = new DatasetsApi(defaultClient);
 
     DatasetCreateRequest body =
