@@ -26,6 +26,7 @@ import java.util.Objects;
   DeploymentGatesRuleResponse.JSON_PROPERTY_REASON,
   DeploymentGatesRuleResponse.JSON_PROPERTY_RECOMMENDATION,
   DeploymentGatesRuleResponse.JSON_PROPERTY_RELEVANT_SIGNALS,
+  DeploymentGatesRuleResponse.JSON_PROPERTY_ROOT_CAUSE,
   DeploymentGatesRuleResponse.JSON_PROPERTY_STATUS
 })
 @jakarta.annotation.Generated(
@@ -49,6 +50,9 @@ public class DeploymentGatesRuleResponse {
 
   public static final String JSON_PROPERTY_RELEVANT_SIGNALS = "relevant_signals";
   private List<String> relevantSignals = null;
+
+  public static final String JSON_PROPERTY_ROOT_CAUSE = "root_cause";
+  private List<DeploymentGatesRuleRootCause> rootCause = null;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   private DeploymentGatesEvaluationResultResponseAttributesGateStatus status;
@@ -215,6 +219,47 @@ public class DeploymentGatesRuleResponse {
     this.relevantSignals = relevantSignals;
   }
 
+  public DeploymentGatesRuleResponse rootCause(List<DeploymentGatesRuleRootCause> rootCause) {
+    this.rootCause = rootCause;
+    if (rootCause != null) {
+      for (DeploymentGatesRuleRootCause item : rootCause) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public DeploymentGatesRuleResponse addRootCauseItem(DeploymentGatesRuleRootCause rootCauseItem) {
+    if (this.rootCause == null) {
+      this.rootCause = new ArrayList<>();
+    }
+    this.rootCause.add(rootCauseItem);
+    this.unparsed |= rootCauseItem.unparsed;
+    return this;
+  }
+
+  /**
+   * The causes of a failed Bits Deployment Analysis rule, as attributed by the evaluation. Only set
+   * when a Bits Deployment Analysis rule fails and names at least one cause.
+   *
+   * @return rootCause
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ROOT_CAUSE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<DeploymentGatesRuleRootCause> getRootCause() {
+    return rootCause;
+  }
+
+  public void setRootCause(List<DeploymentGatesRuleRootCause> rootCause) {
+    this.rootCause = rootCause;
+    if (rootCause != null) {
+      for (DeploymentGatesRuleRootCause item : rootCause) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
   public DeploymentGatesRuleResponse status(
       DeploymentGatesEvaluationResultResponseAttributesGateStatus status) {
     this.status = status;
@@ -305,6 +350,7 @@ public class DeploymentGatesRuleResponse {
         && Objects.equals(this.reason, deploymentGatesRuleResponse.reason)
         && Objects.equals(this.recommendation, deploymentGatesRuleResponse.recommendation)
         && Objects.equals(this.relevantSignals, deploymentGatesRuleResponse.relevantSignals)
+        && Objects.equals(this.rootCause, deploymentGatesRuleResponse.rootCause)
         && Objects.equals(this.status, deploymentGatesRuleResponse.status)
         && Objects.equals(
             this.additionalProperties, deploymentGatesRuleResponse.additionalProperties);
@@ -319,6 +365,7 @@ public class DeploymentGatesRuleResponse {
         reason,
         recommendation,
         relevantSignals,
+        rootCause,
         status,
         additionalProperties);
   }
@@ -333,6 +380,7 @@ public class DeploymentGatesRuleResponse {
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    recommendation: ").append(toIndentedString(recommendation)).append("\n");
     sb.append("    relevantSignals: ").append(toIndentedString(relevantSignals)).append("\n");
+    sb.append("    rootCause: ").append(toIndentedString(rootCause)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
