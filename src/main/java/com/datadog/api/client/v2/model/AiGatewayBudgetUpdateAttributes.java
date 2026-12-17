@@ -17,6 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Mutable attributes of an AI Gateway budget. Only the attributes sent are changed. */
 @JsonPropertyOrder({
@@ -25,6 +26,7 @@ import java.util.Objects;
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_ENABLED,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_ENFORCEMENT,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_EXPECTED_SCOPE_UPDATED_AT,
+  AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_NAME,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_REASON,
   AiGatewayBudgetUpdateAttributes.JSON_PROPERTY_SELECTOR,
@@ -52,6 +54,9 @@ public class AiGatewayBudgetUpdateAttributes {
 
   public static final String JSON_PROPERTY_EXPECTED_SCOPE_UPDATED_AT = "expected_scope_updated_at";
   private String expectedScopeUpdatedAt;
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private JsonNullable<List<String>> monitorTags = JsonNullable.<List<String>>undefined();
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -190,6 +195,51 @@ public class AiGatewayBudgetUpdateAttributes {
 
   public void setExpectedScopeUpdatedAt(String expectedScopeUpdatedAt) {
     this.expectedScopeUpdatedAt = expectedScopeUpdatedAt;
+  }
+
+  public AiGatewayBudgetUpdateAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = JsonNullable.<List<String>>of(monitorTags);
+    return this;
+  }
+
+  public AiGatewayBudgetUpdateAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null || !this.monitorTags.isPresent()) {
+      this.monitorTags = JsonNullable.<List<String>>of(new ArrayList<>());
+    }
+    try {
+      this.monitorTags.get().add(monitorTagsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Replaces the tags added to the budget's Datadog monitor and updates the monitor. An empty array
+   * removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor
+   * Gateway rejects the monitor with the new tags.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public List<String> getMonitorTags() {
+    return monitorTags.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<String>> getMonitorTags_JsonNullable() {
+    return monitorTags;
+  }
+
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  public void setMonitorTags_JsonNullable(JsonNullable<List<String>> monitorTags) {
+    this.monitorTags = monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = JsonNullable.<List<String>>of(monitorTags);
   }
 
   public AiGatewayBudgetUpdateAttributes name(String name) {
@@ -473,6 +523,7 @@ public class AiGatewayBudgetUpdateAttributes {
         && Objects.equals(this.enforcement, aiGatewayBudgetUpdateAttributes.enforcement)
         && Objects.equals(
             this.expectedScopeUpdatedAt, aiGatewayBudgetUpdateAttributes.expectedScopeUpdatedAt)
+        && Objects.equals(this.monitorTags, aiGatewayBudgetUpdateAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayBudgetUpdateAttributes.name)
         && Objects.equals(this.reason, aiGatewayBudgetUpdateAttributes.reason)
         && Objects.equals(this.selector, aiGatewayBudgetUpdateAttributes.selector)
@@ -493,6 +544,7 @@ public class AiGatewayBudgetUpdateAttributes {
         enabled,
         enforcement,
         expectedScopeUpdatedAt,
+        monitorTags,
         name,
         reason,
         selector,
@@ -517,6 +569,7 @@ public class AiGatewayBudgetUpdateAttributes {
     sb.append("    expectedScopeUpdatedAt: ")
         .append(toIndentedString(expectedScopeUpdatedAt))
         .append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    selector: ").append(toIndentedString(selector)).append("\n");

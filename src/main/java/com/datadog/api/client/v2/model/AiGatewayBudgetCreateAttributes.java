@@ -26,6 +26,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_BINDINGS,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_CAPACITY_MICROCENTS,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_ENFORCEMENT,
+  AiGatewayBudgetCreateAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_NAME,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_SELECTOR,
   AiGatewayBudgetCreateAttributes.JSON_PROPERTY_TAGS,
@@ -47,6 +48,9 @@ public class AiGatewayBudgetCreateAttributes {
 
   public static final String JSON_PROPERTY_ENFORCEMENT = "enforcement";
   private AiGatewayBudgetEnforcement enforcement;
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private List<String> monitorTags = null;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -177,6 +181,38 @@ public class AiGatewayBudgetCreateAttributes {
       this.unparsed = true;
     }
     this.enforcement = enforcement;
+  }
+
+  public AiGatewayBudgetCreateAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
+    return this;
+  }
+
+  public AiGatewayBudgetCreateAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null) {
+      this.monitorTags = new ArrayList<>();
+    }
+    this.monitorTags.add(monitorTagsItem);
+    return this;
+  }
+
+  /**
+   * Tags added to the Datadog monitor that alerts on this budget as <code>key:value</code> strings,
+   * for example to meet the organization's monitor tag policy. At most 20, lowercased and
+   * deduplicated. The keys <code>managed_by</code>, <code>rate_limit_id</code>, <code>budget_id
+   * </code>, <code>aigw_rl_revision</code> and <code>aigw_rl_msg</code> are reserved.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getMonitorTags() {
+    return monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
   }
 
   public AiGatewayBudgetCreateAttributes name(String name) {
@@ -444,6 +480,7 @@ public class AiGatewayBudgetCreateAttributes {
         && Objects.equals(
             this.capacityMicrocents, aiGatewayBudgetCreateAttributes.capacityMicrocents)
         && Objects.equals(this.enforcement, aiGatewayBudgetCreateAttributes.enforcement)
+        && Objects.equals(this.monitorTags, aiGatewayBudgetCreateAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayBudgetCreateAttributes.name)
         && Objects.equals(this.selector, aiGatewayBudgetCreateAttributes.selector)
         && Objects.equals(this.tags, aiGatewayBudgetCreateAttributes.tags)
@@ -462,6 +499,7 @@ public class AiGatewayBudgetCreateAttributes {
         bindings,
         capacityMicrocents,
         enforcement,
+        monitorTags,
         name,
         selector,
         tags,
@@ -480,6 +518,7 @@ public class AiGatewayBudgetCreateAttributes {
     sb.append("    bindings: ").append(toIndentedString(bindings)).append("\n");
     sb.append("    capacityMicrocents: ").append(toIndentedString(capacityMicrocents)).append("\n");
     sb.append("    enforcement: ").append(toIndentedString(enforcement)).append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    selector: ").append(toIndentedString(selector)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
