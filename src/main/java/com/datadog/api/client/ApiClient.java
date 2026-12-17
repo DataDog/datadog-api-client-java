@@ -1407,6 +1407,7 @@ public class ApiClient {
           put("v2.getGPUBenchmarkDataset", false);
           put("v2.getGPUBenchmarkRun", false);
           put("v2.getGPUBenchmarkSweep", false);
+          put("v2.importGPUBenchmarkRun", false);
           put("v2.listGPUBenchmarkDatasets", false);
           put("v2.listGPUBenchmarkRuns", false);
           put("v2.listGPUBenchmarks", false);

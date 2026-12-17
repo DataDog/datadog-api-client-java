@@ -20,18 +20,22 @@ import java.util.Set;
 
 /**
  * Whether two runs measure the same thing. <code>settings_changed</code>: a field of the run
- * definition differs; across benchmarks, only the workload and the request body count.
+ * definition differs; across benchmarks, only the workload and the request body count. <code>
+ * source_changed</code>: the settings match, but only one of the runs was imported, so they were
+ * measured from different networks.
  */
 @JsonSerialize(using = GpuBenchmarkComparability.GpuBenchmarkComparabilitySerializer.class)
 public class GpuBenchmarkComparability extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("comparable", "settings_changed"));
+      new HashSet<String>(Arrays.asList("comparable", "settings_changed", "source_changed"));
 
   public static final GpuBenchmarkComparability COMPARABLE =
       new GpuBenchmarkComparability("comparable");
   public static final GpuBenchmarkComparability SETTINGS_CHANGED =
       new GpuBenchmarkComparability("settings_changed");
+  public static final GpuBenchmarkComparability SOURCE_CHANGED =
+      new GpuBenchmarkComparability("source_changed");
 
   GpuBenchmarkComparability(String value) {
     super(value, allowedValues);
