@@ -2909,6 +2909,244 @@ public class GpuBenchmarksApi {
         new GenericType<GpuBenchmarkSweepResponse>() {});
   }
 
+  /** Manage optional parameters to importGPUBenchmarkRun. */
+  public static class ImportGPUBenchmarkRunOptionalParameters {
+    private File file;
+
+    /**
+     * Set file.
+     *
+     * @param file The run's AIPerf summary file, <code>profile_export_aiperf.json</code>, from
+     *     AIPerf 0.13 or later. Required. (optional)
+     * @return ImportGPUBenchmarkRunOptionalParameters
+     */
+    public ImportGPUBenchmarkRunOptionalParameters file(File file) {
+      this.file = file;
+      return this;
+    }
+  }
+
+  /**
+   * Import a GPU benchmark run.
+   *
+   * <p>See {@link #importGPUBenchmarkRunWithHttpInfo}.
+   *
+   * @param benchmarkId ID of the benchmark. (required)
+   * @return GpuBenchmarkRunResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GpuBenchmarkRunResponse importGPUBenchmarkRun(UUID benchmarkId) throws ApiException {
+    return importGPUBenchmarkRunWithHttpInfo(
+            benchmarkId, new ImportGPUBenchmarkRunOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Import a GPU benchmark run.
+   *
+   * <p>See {@link #importGPUBenchmarkRunWithHttpInfoAsync}.
+   *
+   * @param benchmarkId ID of the benchmark. (required)
+   * @return CompletableFuture&lt;GpuBenchmarkRunResponse&gt;
+   */
+  public CompletableFuture<GpuBenchmarkRunResponse> importGPUBenchmarkRunAsync(UUID benchmarkId) {
+    return importGPUBenchmarkRunWithHttpInfoAsync(
+            benchmarkId, new ImportGPUBenchmarkRunOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Import a GPU benchmark run.
+   *
+   * <p>See {@link #importGPUBenchmarkRunWithHttpInfo}.
+   *
+   * @param benchmarkId ID of the benchmark. (required)
+   * @param parameters Optional parameters for the request.
+   * @return GpuBenchmarkRunResponse
+   * @throws ApiException if fails to make API call
+   */
+  public GpuBenchmarkRunResponse importGPUBenchmarkRun(
+      UUID benchmarkId, ImportGPUBenchmarkRunOptionalParameters parameters) throws ApiException {
+    return importGPUBenchmarkRunWithHttpInfo(benchmarkId, parameters).getData();
+  }
+
+  /**
+   * Import a GPU benchmark run.
+   *
+   * <p>See {@link #importGPUBenchmarkRunWithHttpInfoAsync}.
+   *
+   * @param benchmarkId ID of the benchmark. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;GpuBenchmarkRunResponse&gt;
+   */
+  public CompletableFuture<GpuBenchmarkRunResponse> importGPUBenchmarkRunAsync(
+      UUID benchmarkId, ImportGPUBenchmarkRunOptionalParameters parameters) {
+    return importGPUBenchmarkRunWithHttpInfoAsync(benchmarkId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later. Send
+   * its summary file, <code>profile_export_aiperf.json</code>, as the multipart field <code>file
+   * </code>. It can be at most 16 MiB. The run is recorded as <code>completed</code> on the
+   * benchmark's current definition, with <code>source</code> set to <code>imported</code>. Its
+   * <code>created_at</code> and <code>finished_at</code> are the file's <code>start_time</code> and
+   * <code>end_time</code>. Imported runs have the summary's numbers only: no metrics during the
+   * run, request distributions or captured deployment configuration. When the run settings match,
+   * comparing an imported run with a run that was not imported reports <code>source_changed</code>,
+   * because they were measured from different networks.
+   *
+   * <p>The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no
+   * successful request, or ends in the future. An organization can import the same file only once:
+   * importing it again returns 409.
+   *
+   * @param benchmarkId ID of the benchmark. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;GpuBenchmarkRunResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 413 </td><td> Payload Too Large </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<GpuBenchmarkRunResponse> importGPUBenchmarkRunWithHttpInfo(
+      UUID benchmarkId, ImportGPUBenchmarkRunOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "importGPUBenchmarkRun";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'benchmarkId' is set
+    if (benchmarkId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'benchmarkId' when calling importGPUBenchmarkRun");
+    }
+    File file = parameters.file;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/gpu/benchmarks/{benchmark_id}/runs/import"
+            .replaceAll(
+                "\\{" + "benchmark_id" + "\\}", apiClient.escapeString(benchmarkId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (file != null) {
+      localVarFormParams.put("file", file);
+    }
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.GpuBenchmarksApi.importGPUBenchmarkRun",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"multipart/form-data"},
+        localVarPostBody,
+        localVarFormParams,
+        false,
+        new GenericType<GpuBenchmarkRunResponse>() {});
+  }
+
+  /**
+   * Import a GPU benchmark run.
+   *
+   * <p>See {@link #importGPUBenchmarkRunWithHttpInfo}.
+   *
+   * @param benchmarkId ID of the benchmark. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;GpuBenchmarkRunResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<GpuBenchmarkRunResponse>>
+      importGPUBenchmarkRunWithHttpInfoAsync(
+          UUID benchmarkId, ImportGPUBenchmarkRunOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "importGPUBenchmarkRun";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<GpuBenchmarkRunResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'benchmarkId' is set
+    if (benchmarkId == null) {
+      CompletableFuture<ApiResponse<GpuBenchmarkRunResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'benchmarkId' when calling importGPUBenchmarkRun"));
+      return result;
+    }
+    File file = parameters.file;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/gpu/benchmarks/{benchmark_id}/runs/import"
+            .replaceAll(
+                "\\{" + "benchmark_id" + "\\}", apiClient.escapeString(benchmarkId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (file != null) {
+      localVarFormParams.put("file", file);
+    }
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.GpuBenchmarksApi.importGPUBenchmarkRun",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<GpuBenchmarkRunResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"multipart/form-data"},
+        localVarPostBody,
+        localVarFormParams,
+        false,
+        new GenericType<GpuBenchmarkRunResponse>() {});
+  }
+
   /** Manage optional parameters to listGPUBenchmarkDatasets. */
   public static class ListGPUBenchmarkDatasetsOptionalParameters {
     private Long pageLimit;

@@ -107,7 +107,9 @@ public class GpuBenchmarkRunComparisonAttributes {
 
   /**
    * Whether two runs measure the same thing. <code>settings_changed</code>: a field of the run
-   * definition differs; across benchmarks, only the workload and the request body count.
+   * definition differs; across benchmarks, only the workload and the request body count. <code>
+   * source_changed</code>: the settings match, but only one of the runs was imported, so they were
+   * measured from different networks.
    *
    * @return comparability
    */

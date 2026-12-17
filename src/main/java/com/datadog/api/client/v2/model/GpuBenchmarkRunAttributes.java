@@ -37,9 +37,11 @@ import java.util.UUID;
   GpuBenchmarkRunAttributes.JSON_PROPERTY_ENDPOINT,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_FINISHED_AT,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_GPU,
+  GpuBenchmarkRunAttributes.JSON_PROPERTY_IMPORTED_AT,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_LOCATION,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_MAX_DURATION_SECONDS,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_REASON,
+  GpuBenchmarkRunAttributes.JSON_PROPERTY_SOURCE,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_STATUS,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_SUMMARY,
   GpuBenchmarkRunAttributes.JSON_PROPERTY_SWEEP_ID,
@@ -86,6 +88,9 @@ public class GpuBenchmarkRunAttributes {
   public static final String JSON_PROPERTY_GPU = "gpu";
   private GpuBenchmarkGpu gpu;
 
+  public static final String JSON_PROPERTY_IMPORTED_AT = "imported_at";
+  private OffsetDateTime importedAt;
+
   public static final String JSON_PROPERTY_LOCATION = "location";
   private GpuBenchmarkLocation location;
 
@@ -94,6 +99,9 @@ public class GpuBenchmarkRunAttributes {
 
   public static final String JSON_PROPERTY_REASON = "reason";
   private String reason;
+
+  public static final String JSON_PROPERTY_SOURCE = "source";
+  private GpuBenchmarkRunSource source;
 
   public static final String JSON_PROPERTY_STATUS = "status";
   private GpuBenchmarkRunStatus status;
@@ -409,6 +417,28 @@ public class GpuBenchmarkRunAttributes {
     }
   }
 
+  public GpuBenchmarkRunAttributes importedAt(OffsetDateTime importedAt) {
+    this.importedAt = importedAt;
+    return this;
+  }
+
+  /**
+   * When an imported run was imported. Its <code>created_at</code> and <code>finished_at</code> are
+   * when it ran.
+   *
+   * @return importedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_IMPORTED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OffsetDateTime getImportedAt() {
+    return importedAt;
+  }
+
+  public void setImportedAt(OffsetDateTime importedAt) {
+    this.importedAt = importedAt;
+  }
+
   public GpuBenchmarkRunAttributes location(GpuBenchmarkLocation location) {
     this.location = location;
     this.unparsed |= location.unparsed;
@@ -472,6 +502,33 @@ public class GpuBenchmarkRunAttributes {
 
   public void setReason(String reason) {
     this.reason = reason;
+  }
+
+  public GpuBenchmarkRunAttributes source(GpuBenchmarkRunSource source) {
+    this.source = source;
+    this.unparsed |= !source.isValid();
+    return this;
+  }
+
+  /**
+   * Who ran the run: <code>datadog</code> from Datadog's infrastructure, <code>cluster</code> in
+   * your cluster through its Private Action Runner, or <code>imported</code>: run by you and
+   * imported from its AIPerf summary.
+   *
+   * @return source
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SOURCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public GpuBenchmarkRunSource getSource() {
+    return source;
+  }
+
+  public void setSource(GpuBenchmarkRunSource source) {
+    if (!source.isValid()) {
+      this.unparsed = true;
+    }
+    this.source = source;
   }
 
   public GpuBenchmarkRunAttributes status(GpuBenchmarkRunStatus status) {
@@ -748,9 +805,11 @@ public class GpuBenchmarkRunAttributes {
         && Objects.equals(this.endpoint, gpuBenchmarkRunAttributes.endpoint)
         && Objects.equals(this.finishedAt, gpuBenchmarkRunAttributes.finishedAt)
         && Objects.equals(this.gpu, gpuBenchmarkRunAttributes.gpu)
+        && Objects.equals(this.importedAt, gpuBenchmarkRunAttributes.importedAt)
         && Objects.equals(this.location, gpuBenchmarkRunAttributes.location)
         && Objects.equals(this.maxDurationSeconds, gpuBenchmarkRunAttributes.maxDurationSeconds)
         && Objects.equals(this.reason, gpuBenchmarkRunAttributes.reason)
+        && Objects.equals(this.source, gpuBenchmarkRunAttributes.source)
         && Objects.equals(this.status, gpuBenchmarkRunAttributes.status)
         && Objects.equals(this.summary, gpuBenchmarkRunAttributes.summary)
         && Objects.equals(this.sweepId, gpuBenchmarkRunAttributes.sweepId)
@@ -777,9 +836,11 @@ public class GpuBenchmarkRunAttributes {
         endpoint,
         finishedAt,
         gpu,
+        importedAt,
         location,
         maxDurationSeconds,
         reason,
+        source,
         status,
         summary,
         sweepId,
@@ -806,9 +867,11 @@ public class GpuBenchmarkRunAttributes {
     sb.append("    endpoint: ").append(toIndentedString(endpoint)).append("\n");
     sb.append("    finishedAt: ").append(toIndentedString(finishedAt)).append("\n");
     sb.append("    gpu: ").append(toIndentedString(gpu)).append("\n");
+    sb.append("    importedAt: ").append(toIndentedString(importedAt)).append("\n");
     sb.append("    location: ").append(toIndentedString(location)).append("\n");
     sb.append("    maxDurationSeconds: ").append(toIndentedString(maxDurationSeconds)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    sweepId: ").append(toIndentedString(sweepId)).append("\n");
