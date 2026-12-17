@@ -14,6 +14,7 @@ import com.datadog.api.client.v2.model.RUMPermanentRetentionFilterUpdateRequest;
 import com.datadog.api.client.v2.model.RUMPermanentRetentionFiltersResponse;
 import com.datadog.api.client.v2.model.RUMRetentionFilterCreateRequest;
 import com.datadog.api.client.v2.model.RUMRetentionFilterResponse;
+import com.datadog.api.client.v2.model.RUMRetentionFilterSuggestionsResponse;
 import com.datadog.api.client.v2.model.RUMRetentionFilterUpdateRequest;
 import com.datadog.api.client.v2.model.RUMRetentionFiltersOrderRequest;
 import com.datadog.api.client.v2.model.RUMRetentionFiltersOrderResponse;
@@ -1583,6 +1584,153 @@ public class RumRetentionFiltersApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<RUMRetentionFiltersResponse>() {});
+  }
+
+  /**
+   * List RUM retention filter suggestions.
+   *
+   * <p>See {@link #listRUMRetentionFilterSuggestionsWithHttpInfo}.
+   *
+   * @param appId RUM application ID. (required)
+   * @return RUMRetentionFilterSuggestionsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public RUMRetentionFilterSuggestionsResponse listRUMRetentionFilterSuggestions(UUID appId)
+      throws ApiException {
+    return listRUMRetentionFilterSuggestionsWithHttpInfo(appId).getData();
+  }
+
+  /**
+   * List RUM retention filter suggestions.
+   *
+   * <p>See {@link #listRUMRetentionFilterSuggestionsWithHttpInfoAsync}.
+   *
+   * @param appId RUM application ID. (required)
+   * @return CompletableFuture&lt;RUMRetentionFilterSuggestionsResponse&gt;
+   */
+  public CompletableFuture<RUMRetentionFilterSuggestionsResponse>
+      listRUMRetentionFilterSuggestionsAsync(UUID appId) {
+    return listRUMRetentionFilterSuggestionsWithHttpInfoAsync(appId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List retention filter suggestions for a RUM application. The response includes static
+   * suggestions and, when available, suggestions based on the application's RUM data. If no
+   * app-specific suggestions are available, including for an unknown application ID, the response
+   * contains generic suggestions. When coverage information is available, the response identifies
+   * existing filters that cover the suggestions. The response can also suggest lowering the
+   * retention rate of an existing filter.
+   *
+   * @param appId RUM application ID. (required)
+   * @return ApiResponse&lt;RUMRetentionFilterSuggestionsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<RUMRetentionFilterSuggestionsResponse>
+      listRUMRetentionFilterSuggestionsWithHttpInfo(UUID appId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'appId' is set
+    if (appId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'appId' when calling listRUMRetentionFilterSuggestions");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/rum/applications/{app_id}/retention_filter_suggestions"
+            .replaceAll("\\{" + "app_id" + "\\}", apiClient.escapeString(appId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.RumRetentionFiltersApi.listRUMRetentionFilterSuggestions",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMRetentionFilterSuggestionsResponse>() {});
+  }
+
+  /**
+   * List RUM retention filter suggestions.
+   *
+   * <p>See {@link #listRUMRetentionFilterSuggestionsWithHttpInfo}.
+   *
+   * @param appId RUM application ID. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;RUMRetentionFilterSuggestionsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<RUMRetentionFilterSuggestionsResponse>>
+      listRUMRetentionFilterSuggestionsWithHttpInfoAsync(UUID appId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'appId' is set
+    if (appId == null) {
+      CompletableFuture<ApiResponse<RUMRetentionFilterSuggestionsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'appId' when calling"
+                  + " listRUMRetentionFilterSuggestions"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/rum/applications/{app_id}/retention_filter_suggestions"
+            .replaceAll("\\{" + "app_id" + "\\}", apiClient.escapeString(appId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.RumRetentionFiltersApi.listRUMRetentionFilterSuggestions",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<RUMRetentionFilterSuggestionsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<RUMRetentionFilterSuggestionsResponse>() {});
   }
 
   /**
