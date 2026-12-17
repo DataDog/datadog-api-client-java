@@ -12,9 +12,13 @@ public class Example {
     defaultClient.setUnstableOperationEnabled("v2.getSecurityFindingsNotificationRule", true);
     SecurityMonitoringApi apiInstance = new SecurityMonitoringApi(defaultClient);
 
+    // there is a valid "valid_finding_notification_rule" in the system
+    String VALID_FINDING_NOTIFICATION_RULE_DATA_ID =
+        System.getenv("VALID_FINDING_NOTIFICATION_RULE_DATA_ID");
+
     try {
       FindingNotificationRuleResponse result =
-          apiInstance.getSecurityFindingsNotificationRule("aaa-bbb-ccc");
+          apiInstance.getSecurityFindingsNotificationRule(VALID_FINDING_NOTIFICATION_RULE_DATA_ID);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println(
