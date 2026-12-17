@@ -66,8 +66,9 @@ public class RemediationGroupData {
   }
 
   /**
-   * Attributes of a remediation group. Each group includes one remediation kind object, <code>
-   * package_update</code> or <code>image_update</code>, depending on its grouping definition.
+   * Attributes of a remediation group. Each group includes one remediation details object, which
+   * describes the change to make: <code>package_update</code> for library vulnerabilities, or
+   * <code>image_update</code> for host and container vulnerabilities.
    *
    * @return attributes
    */
@@ -90,8 +91,8 @@ public class RemediationGroupData {
   }
 
   /**
-   * Remediation key of the group: the grouping definition ID, a colon, and the group's dimensions
-   * encoded in base64url. It identifies the group across searches.
+   * Unique identifier of the group, which stays the same across searches. The get remediation group
+   * endpoint takes it as <code>remediation_group_id</code>. Treat it as an opaque string.
    *
    * @return id
    */

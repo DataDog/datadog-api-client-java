@@ -14478,15 +14478,19 @@ public class SecurityMonitoringApi {
    * Get a remediation group of your organization. A remediation group gathers the security findings
    * that one change fixes, such as updating a package in a repository or upgrading an image.
    *
+   * <p>To identify the group, use the <code>id</code> that the <a
+   * href="https://docs.datadoghq.com/api/latest/security-monitoring/#search-remediation-groups">search
+   * remediation groups endpoint</a> returns for it.
+   *
    * <p>The group has the same attributes as in a search, with these differences:
    *
    * <ul>
    *   <li>The group's case is always added to <code>included</code>.
    *   <li>Its owner lists list up to 100 owners instead of 5.
-   *   <li>When the group has no open findings left, its counts and its kind object cover its
+   *   <li>When the group has no open findings left, its counts and its details object cover its
    *       auto-closed findings.
    *   <li>When the group has no findings left, open or auto-closed, but has a case, it is returned
-   *       with zero counts. Its kind object has zero counts and no <code>target_version</code>.
+   *       with zero counts. Its details object has zero counts and no <code>target_version</code>.
    *   <li>When the group has neither findings nor a case, the request returns 404.
    * </ul>
    *
@@ -31199,9 +31203,8 @@ public class SecurityMonitoringApi {
     /**
      * Set filterFindingType.
      *
-     * @param filterFindingType Returns only groups whose grouping definition covers this <code>
-     *     @finding_type</code> value. To match more than one finding type, repeat the parameter.
-     *     (optional)
+     * @param filterFindingType Returns only groups of findings with this <code>@finding_type</code>
+     *     value. To match more than one finding type, repeat the parameter. (optional)
      * @return SearchRemediationGroupsOptionalParameters
      */
     public SearchRemediationGroupsOptionalParameters filterFindingType(
@@ -31428,19 +31431,15 @@ public class SecurityMonitoringApi {
    * security findings that one change fixes, such as updating a package in a repository or
    * upgrading an image.
    *
-   * <p>Each group comes from a grouping definition, which sets the finding type it covers and the
-   * remediation kind object the group returns:
-   *
-   * <p>| Grouping definition | Finding type | Remediation kind object | | ---------------------- |
-   * ---------------------------------- | ----------------------- | | <code>sca.package_update
-   * </code> | <code>library_vulnerability</code> | <code>package_update</code> | | <code>
-   * cloudvm.image_update</code> | <code>host_and_container_vulnerability</code> | <code>
-   * image_update</code> |
+   * <p>Each group includes one remediation details object, which describes the change to make:
+   * <code>package_update</code> for library vulnerabilities (<code>library_vulnerability</code>),
+   * or <code>image_update</code> for host and container vulnerabilities (<code>
+   * host_and_container_vulnerability</code>).
    *
    * <p>Groups are computed from the attributes of security findings, described in the <a
    * href="https://docs.datadoghq.com/security/guide/findings-schema/">security findings schema</a>.
-   * The description of each remediation kind object lists the findings its grouping definition
-   * reads and the attribute each field comes from.
+   * The description of each remediation details object lists the findings that the group gathers
+   * and the attribute each field comes from.
    *
    * <p>For a closed group with no open findings, the counts and query cover its auto-closed
    * findings.

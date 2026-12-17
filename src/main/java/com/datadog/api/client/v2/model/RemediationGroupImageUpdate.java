@@ -19,9 +19,9 @@ import java.util.Objects;
 
 /**
  * A container image, base image, or package to upgrade, for a group of host and container
- * vulnerabilities (<code>cloudvm.image_update</code>). The group gathers the open vulnerabilities
- * of running production images that have a fix available, and groups them by <code>repository_id
- * </code>, <code>grouping_location</code>, <code>remediation_kind</code>, and <code>action</code>.
+ * vulnerabilities. The group gathers the open vulnerabilities of running production images that
+ * have a fix available, and groups them by <code>repository_id</code>, <code>grouping_location
+ * </code>, <code>remediation_kind</code>, and <code>action</code>.
  */
 @JsonPropertyOrder({
   RemediationGroupImageUpdate.JSON_PROPERTY_ACTION,
