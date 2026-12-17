@@ -1144,6 +1144,12 @@ public class ApiClient {
           put("v2.updateAiGatewayRateLimit", false);
           put("v2.updateAiGatewayRoutingRule", false);
           put("v2.upsertAiGatewayPolicy", false);
+          put("v2.createCloudIntegrationAccount", false);
+          put("v2.deleteCloudIntegrationAccount", false);
+          put("v2.getCloudIntegrationAccount", false);
+          put("v2.getCloudIntegrationAccountSchema", false);
+          put("v2.listCloudIntegrationAccounts", false);
+          put("v2.updateCloudIntegrationAccount", false);
           put("v2.activateContentPack", false);
           put("v2.activateIntegration", false);
           put("v2.batchGetSecurityMonitoringDatasetDependencies", false);
