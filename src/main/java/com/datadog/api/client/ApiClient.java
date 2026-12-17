@@ -1713,7 +1713,12 @@ public class ApiClient {
           put("v2.listProductCatalogSKUs", false);
           put("v2.getPrunedTraceByID", false);
           put("v2.getTraceByID", false);
+          put("v2.createApplicationSecurityDataScanner", false);
+          put("v2.deleteApplicationSecurityDataScanner", false);
+          put("v2.getApplicationSecurityDataScanner", false);
           put("v2.getAsmServiceByName", false);
+          put("v2.listApplicationSecurityDataScanners", false);
+          put("v2.updateApplicationSecurityDataScanner", false);
           put("v2.getRUMSdkConfig", false);
           put("v2.updateRUMSdkConfig", false);
           put("v2.createReportSchedule", false);
