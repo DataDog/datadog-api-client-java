@@ -72,7 +72,7 @@ public class IpAllowlistApi {
   }
 
   /**
-   * Returns the IP allowlist and its enabled or disabled state.
+   * Returns the IP allowlist and its current enabled or disabled state.
    *
    * @return ApiResponse&lt;IPAllowlistResponse&gt;
    * @throws ApiException if fails to make API call
