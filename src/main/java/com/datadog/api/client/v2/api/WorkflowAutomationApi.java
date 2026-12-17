@@ -1213,6 +1213,7 @@ public class WorkflowAutomationApi {
     private Long page;
     private String sort;
     private String filterQuery;
+    private String filterSearch;
     private List<String> filterTriggerIds;
     private Boolean filterIncludeUnpublished;
     private Boolean filterIncludeSpecs;
@@ -1259,11 +1260,39 @@ public class WorkflowAutomationApi {
      * @param filterQuery A search query used to filter the returned workflows. The query performs a
      *     case-insensitive substring match against each workflow's name, creator name, and handle.
      *     If the query contains a colon (for example, <code>team:infra</code>), the query is
-     *     treated as a <code>key:value</code> tag filter. (optional)
+     *     treated as a <code>key:value</code> tag filter. To filter by owner, status, or other
+     *     fields, or to combine conditions, use <code>filter[search]</code> instead. (optional)
      * @return ListWorkflowsOptionalParameters
      */
     public ListWorkflowsOptionalParameters filterQuery(String filterQuery) {
       this.filterQuery = filterQuery;
+      return this;
+    }
+
+    /**
+     * Set filterSearch.
+     *
+     * @param filterSearch A search expression used to filter the returned workflows, using the same
+     *     syntax as the Workflow Automation search bar. A term without a field, such as <code>
+     *     deploy</code>, matches the workflow name, creator, owner, or handle (same as <code>
+     *     text:deploy</code>). To filter on a field, name it, for example <code>
+     *     owner:jane@example.com</code>, <code>name:deploy*</code>, <code>status:published</code>,
+     *     <code>trigger:monitor</code>, <code>tag:env:prod</code>, <code>team:infra</code>, or
+     *     <code>createdAt:&gt;2025-01-01</code>. Adjacent terms are combined with <code>AND</code>.
+     *     Combine terms with <code>AND</code>, <code>OR</code>, <code>NOT</code> (or <code>-</code>
+     *     ), and parentheses. <code>*</code> and <code>?</code> wildcards are supported for text
+     *     fields. Supported fields are <code>id</code>, <code>name</code>, <code>text</code>,
+     *     <code>owner</code>, <code>trigger</code>, <code>status</code>, <code>handle</code>,
+     *     <code>createdAt</code>, <code>updatedAt</code>, <code>lastExecutedAt</code>, <code>
+     *     hasDraft</code>, <code>tag</code>, <code>team</code>, and <code>service</code>. Unlike
+     *     the other filters, workflows of every status are returned unless the expression filters
+     *     on <code>status</code>. Cannot be combined with <code>filter[query]</code>, <code>
+     *     filter[triggerIds]</code>, or <code>filter[includeUnpublished]</code>. An invalid
+     *     expression returns a 400 error. (optional)
+     * @return ListWorkflowsOptionalParameters
+     */
+    public ListWorkflowsOptionalParameters filterSearch(String filterSearch) {
+      this.filterSearch = filterSearch;
       return this;
     }
 
@@ -1447,6 +1476,7 @@ public class WorkflowAutomationApi {
     Long page = parameters.page;
     String sort = parameters.sort;
     String filterQuery = parameters.filterQuery;
+    String filterSearch = parameters.filterSearch;
     List<String> filterTriggerIds = parameters.filterTriggerIds;
     Boolean filterIncludeUnpublished = parameters.filterIncludeUnpublished;
     Boolean filterIncludeSpecs = parameters.filterIncludeSpecs;
@@ -1460,6 +1490,7 @@ public class WorkflowAutomationApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page", page));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[search]", filterSearch));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "filter[triggerIds]", filterTriggerIds));
     localVarQueryParams.addAll(
@@ -1502,6 +1533,7 @@ public class WorkflowAutomationApi {
     Long page = parameters.page;
     String sort = parameters.sort;
     String filterQuery = parameters.filterQuery;
+    String filterSearch = parameters.filterSearch;
     List<String> filterTriggerIds = parameters.filterTriggerIds;
     Boolean filterIncludeUnpublished = parameters.filterIncludeUnpublished;
     Boolean filterIncludeSpecs = parameters.filterIncludeSpecs;
@@ -1515,6 +1547,7 @@ public class WorkflowAutomationApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page", page));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[search]", filterSearch));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "filter[triggerIds]", filterTriggerIds));
     localVarQueryParams.addAll(
