@@ -12,10 +12,17 @@ public class Example {
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
     RumApi apiInstance = new RumApi(defaultClient);
 
+    // there is a valid "rum_application" in the system
+    UUID RUM_APPLICATION_DATA_ID = null;
+    try {
+      RUM_APPLICATION_DATA_ID = UUID.fromString(System.getenv("RUM_APPLICATION_DATA_ID"));
+    } catch (IllegalArgumentException e) {
+      System.err.println("Error parsing UUID: " + e.getMessage());
+    }
+
     try {
       RUMGeoIPProcessingResponse result =
-          apiInstance.getRUMGeoIPProcessing(
-              UUID.fromString("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"));
+          apiInstance.getRUMGeoIPProcessing(RUM_APPLICATION_DATA_ID);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumApi#getRUMGeoIPProcessing");
