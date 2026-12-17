@@ -13,16 +13,24 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** Attributes for updating a comment. */
-@JsonPropertyOrder({CaseUpdateCommentAttributes.JSON_PROPERTY_COMMENT})
+@JsonPropertyOrder({
+  CaseUpdateCommentAttributes.JSON_PROPERTY_ATTACHMENT_IDS,
+  CaseUpdateCommentAttributes.JSON_PROPERTY_COMMENT
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CaseUpdateCommentAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ATTACHMENT_IDS = "attachment_ids";
+  private List<String> attachmentIds = null;
+
   public static final String JSON_PROPERTY_COMMENT = "comment";
   private String comment;
 
@@ -34,13 +42,44 @@ public class CaseUpdateCommentAttributes {
     this.comment = comment;
   }
 
+  public CaseUpdateCommentAttributes attachmentIds(List<String> attachmentIds) {
+    this.attachmentIds = attachmentIds;
+    return this;
+  }
+
+  public CaseUpdateCommentAttributes addAttachmentIdsItem(String attachmentIdsItem) {
+    if (this.attachmentIds == null) {
+      this.attachmentIds = new ArrayList<>();
+    }
+    this.attachmentIds.add(attachmentIdsItem);
+    return this;
+  }
+
+  /**
+   * UUIDs of attachments to link to the comment. The attachments must already be uploaded to the
+   * work item. Attachments already linked to the comment are preserved.
+   *
+   * @return attachmentIds
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ATTACHMENT_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getAttachmentIds() {
+    return attachmentIds;
+  }
+
+  public void setAttachmentIds(List<String> attachmentIds) {
+    this.attachmentIds = attachmentIds;
+  }
+
   public CaseUpdateCommentAttributes comment(String comment) {
     this.comment = comment;
     return this;
   }
 
   /**
-   * The updated comment message.
+   * The updated comment message. Supports Markdown formatting. The maximum length is 20,000
+   * characters.
    *
    * @return comment
    */
@@ -110,20 +149,22 @@ public class CaseUpdateCommentAttributes {
       return false;
     }
     CaseUpdateCommentAttributes caseUpdateCommentAttributes = (CaseUpdateCommentAttributes) o;
-    return Objects.equals(this.comment, caseUpdateCommentAttributes.comment)
+    return Objects.equals(this.attachmentIds, caseUpdateCommentAttributes.attachmentIds)
+        && Objects.equals(this.comment, caseUpdateCommentAttributes.comment)
         && Objects.equals(
             this.additionalProperties, caseUpdateCommentAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(comment, additionalProperties);
+    return Objects.hash(attachmentIds, comment, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CaseUpdateCommentAttributes {\n");
+    sb.append("    attachmentIds: ").append(toIndentedString(attachmentIds)).append("\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

@@ -13,18 +13,38 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** Work item comment attributes */
-@JsonPropertyOrder({CaseCommentAttributes.JSON_PROPERTY_COMMENT})
+@JsonPropertyOrder({
+  CaseCommentAttributes.JSON_PROPERTY_ACTION_METADATA,
+  CaseCommentAttributes.JSON_PROPERTY_ATTACHMENT_IDS,
+  CaseCommentAttributes.JSON_PROPERTY_COMMENT,
+  CaseCommentAttributes.JSON_PROPERTY_MENTIONED_USERS_UUIDS,
+  CaseCommentAttributes.JSON_PROPERTY_PARENT_CELL_ID
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CaseCommentAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ACTION_METADATA = "action_metadata";
+  private Map<String, Object> actionMetadata = null;
+
+  public static final String JSON_PROPERTY_ATTACHMENT_IDS = "attachment_ids";
+  private List<String> attachmentIds = null;
+
   public static final String JSON_PROPERTY_COMMENT = "comment";
   private String comment;
+
+  public static final String JSON_PROPERTY_MENTIONED_USERS_UUIDS = "mentioned_users_uuids";
+  private List<String> mentionedUsersUuids = null;
+
+  public static final String JSON_PROPERTY_PARENT_CELL_ID = "parent_cell_id";
+  private String parentCellId;
 
   public CaseCommentAttributes() {}
 
@@ -34,13 +54,72 @@ public class CaseCommentAttributes {
     this.comment = comment;
   }
 
+  public CaseCommentAttributes actionMetadata(Map<String, Object> actionMetadata) {
+    this.actionMetadata = actionMetadata;
+    return this;
+  }
+
+  public CaseCommentAttributes putActionMetadataItem(String key, Object actionMetadataItem) {
+    if (this.actionMetadata == null) {
+      this.actionMetadata = new HashMap<>();
+    }
+    this.actionMetadata.put(key, actionMetadataItem);
+    return this;
+  }
+
+  /**
+   * Client-specific key-value metadata to store on the created timeline cell.
+   *
+   * @return actionMetadata
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ACTION_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, Object> getActionMetadata() {
+    return actionMetadata;
+  }
+
+  public void setActionMetadata(Map<String, Object> actionMetadata) {
+    this.actionMetadata = actionMetadata;
+  }
+
+  public CaseCommentAttributes attachmentIds(List<String> attachmentIds) {
+    this.attachmentIds = attachmentIds;
+    return this;
+  }
+
+  public CaseCommentAttributes addAttachmentIdsItem(String attachmentIdsItem) {
+    if (this.attachmentIds == null) {
+      this.attachmentIds = new ArrayList<>();
+    }
+    this.attachmentIds.add(attachmentIdsItem);
+    return this;
+  }
+
+  /**
+   * UUIDs of attachments to link to the comment. The attachments must already be uploaded to the
+   * work item.
+   *
+   * @return attachmentIds
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ATTACHMENT_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getAttachmentIds() {
+    return attachmentIds;
+  }
+
+  public void setAttachmentIds(List<String> attachmentIds) {
+    this.attachmentIds = attachmentIds;
+  }
+
   public CaseCommentAttributes comment(String comment) {
     this.comment = comment;
     return this;
   }
 
   /**
-   * The <code>CaseCommentAttributes</code> <code>message</code>.
+   * The comment message. Supports Markdown formatting. The maximum length is 20,000 characters.
    *
    * @return comment
    */
@@ -52,6 +131,58 @@ public class CaseCommentAttributes {
 
   public void setComment(String comment) {
     this.comment = comment;
+  }
+
+  public CaseCommentAttributes mentionedUsersUuids(List<String> mentionedUsersUuids) {
+    this.mentionedUsersUuids = mentionedUsersUuids;
+    return this;
+  }
+
+  public CaseCommentAttributes addMentionedUsersUuidsItem(String mentionedUsersUuidsItem) {
+    if (this.mentionedUsersUuids == null) {
+      this.mentionedUsersUuids = new ArrayList<>();
+    }
+    this.mentionedUsersUuids.add(mentionedUsersUuidsItem);
+    return this;
+  }
+
+  /**
+   * UUIDs of users mentioned in the comment.
+   *
+   * @return mentionedUsersUuids
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MENTIONED_USERS_UUIDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getMentionedUsersUuids() {
+    return mentionedUsersUuids;
+  }
+
+  public void setMentionedUsersUuids(List<String> mentionedUsersUuids) {
+    this.mentionedUsersUuids = mentionedUsersUuids;
+  }
+
+  public CaseCommentAttributes parentCellId(String parentCellId) {
+    this.parentCellId = parentCellId;
+    return this;
+  }
+
+  /**
+   * The UUID of the root timeline cell to reply to. Omit to post a top-level comment. If the target
+   * cell's <code>can_reply</code> value is <code>false</code>, the request returns a <code>400
+   * </code> error.
+   *
+   * @return parentCellId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PARENT_CELL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getParentCellId() {
+    return parentCellId;
+  }
+
+  public void setParentCellId(String parentCellId) {
+    this.parentCellId = parentCellId;
   }
 
   /**
@@ -110,20 +241,36 @@ public class CaseCommentAttributes {
       return false;
     }
     CaseCommentAttributes caseCommentAttributes = (CaseCommentAttributes) o;
-    return Objects.equals(this.comment, caseCommentAttributes.comment)
+    return Objects.equals(this.actionMetadata, caseCommentAttributes.actionMetadata)
+        && Objects.equals(this.attachmentIds, caseCommentAttributes.attachmentIds)
+        && Objects.equals(this.comment, caseCommentAttributes.comment)
+        && Objects.equals(this.mentionedUsersUuids, caseCommentAttributes.mentionedUsersUuids)
+        && Objects.equals(this.parentCellId, caseCommentAttributes.parentCellId)
         && Objects.equals(this.additionalProperties, caseCommentAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(comment, additionalProperties);
+    return Objects.hash(
+        actionMetadata,
+        attachmentIds,
+        comment,
+        mentionedUsersUuids,
+        parentCellId,
+        additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CaseCommentAttributes {\n");
+    sb.append("    actionMetadata: ").append(toIndentedString(actionMetadata)).append("\n");
+    sb.append("    attachmentIds: ").append(toIndentedString(attachmentIds)).append("\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
+    sb.append("    mentionedUsersUuids: ")
+        .append(toIndentedString(mentionedUsersUuids))
+        .append("\n");
+    sb.append("    parentCellId: ").append(toIndentedString(parentCellId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

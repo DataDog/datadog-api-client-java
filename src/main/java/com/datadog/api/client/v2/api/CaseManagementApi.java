@@ -947,7 +947,10 @@ public class CaseManagementApi {
   }
 
   /**
-   * Add a comment to a work item.
+   * Add a comment to a work item. To reply to a thread, set <code>parent_cell_id</code>. You can
+   * also mention users with <code>mentioned_users_uuids</code>, link attachments already uploaded
+   * to the work item with <code>attachment_ids</code>, and store client metadata with <code>
+   * action_metadata</code>.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item comment payload (required)
@@ -2909,7 +2912,7 @@ public class CaseManagementApi {
    * <p>See {@link #deleteCaseCommentWithHttpInfo}.
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @throws ApiException if fails to make API call
    */
   public void deleteCaseComment(String caseId, String cellId) throws ApiException {
@@ -2922,7 +2925,7 @@ public class CaseManagementApi {
    * <p>See {@link #deleteCaseCommentWithHttpInfoAsync}.
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @return CompletableFuture
    */
   public CompletableFuture<Void> deleteCaseCommentAsync(String caseId, String cellId) {
@@ -2937,7 +2940,7 @@ public class CaseManagementApi {
    * Delete work item comment
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -3001,7 +3004,7 @@ public class CaseManagementApi {
    * <p>See {@link #deleteCaseCommentWithHttpInfo}.
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
   public CompletableFuture<ApiResponse<Void>> deleteCaseCommentWithHttpInfoAsync(
@@ -5912,6 +5915,7 @@ public class CaseManagementApi {
     private Long pageSize;
     private Long pageNumber;
     private Boolean sortAscending;
+    private String parentCellId;
 
     /**
      * Set pageSize.
@@ -5945,6 +5949,18 @@ public class CaseManagementApi {
      */
     public ListCaseTimelineOptionalParameters sortAscending(Boolean sortAscending) {
       this.sortAscending = sortAscending;
+      return this;
+    }
+
+    /**
+     * Set parentCellId.
+     *
+     * @param parentCellId UUID of a root timeline cell to list active direct replies for. When
+     *     omitted, only root timeline cells are returned. (optional)
+     * @return ListCaseTimelineOptionalParameters
+     */
+    public ListCaseTimelineOptionalParameters parentCellId(String parentCellId) {
+      this.parentCellId = parentCellId;
       return this;
     }
   }
@@ -6013,7 +6029,8 @@ public class CaseManagementApi {
 
   /**
    * Returns the timeline of events for a work item, including comments, status changes, and other
-   * activity. Supports pagination and sort order.
+   * activity. Supports pagination, sort order, and listing direct replies to a root timeline cell
+   * with <code>parent_cell_id</code>.
    *
    * @param caseId Work item's UUID or key (required)
    * @param parameters Optional parameters for the request.
@@ -6043,6 +6060,7 @@ public class CaseManagementApi {
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
     Boolean sortAscending = parameters.sortAscending;
+    String parentCellId = parameters.parentCellId;
     // create path and map variables
     String localVarPath =
         "/api/v2/cases/{case_id}/timelines"
@@ -6054,6 +6072,7 @@ public class CaseManagementApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort[ascending]", sortAscending));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "parent_cell_id", parentCellId));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
@@ -6099,6 +6118,7 @@ public class CaseManagementApi {
     Long pageSize = parameters.pageSize;
     Long pageNumber = parameters.pageNumber;
     Boolean sortAscending = parameters.sortAscending;
+    String parentCellId = parameters.parentCellId;
     // create path and map variables
     String localVarPath =
         "/api/v2/cases/{case_id}/timelines"
@@ -6110,6 +6130,7 @@ public class CaseManagementApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort[ascending]", sortAscending));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "parent_cell_id", parentCellId));
 
     Invocation.Builder builder;
     try {
@@ -8344,7 +8365,7 @@ public class CaseManagementApi {
    * <p>See {@link #updateCaseCommentWithHttpInfo}.
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @param body Work item update comment payload. (required)
    * @throws ApiException if fails to make API call
    */
@@ -8359,7 +8380,7 @@ public class CaseManagementApi {
    * <p>See {@link #updateCaseCommentWithHttpInfoAsync}.
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @param body Work item update comment payload. (required)
    * @return CompletableFuture
    */
@@ -8373,11 +8394,12 @@ public class CaseManagementApi {
   }
 
   /**
-   * Updates the text content of an existing comment on a work item timeline. The comment is
-   * identified by its cell ID.
+   * Updates the text content of an existing comment on a work item timeline. To link attachments
+   * already uploaded to the work item, set <code>attachment_ids</code>. The comment is identified
+   * by its cell ID.
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @param body Work item update comment payload. (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -8448,7 +8470,7 @@ public class CaseManagementApi {
    * <p>See {@link #updateCaseCommentWithHttpInfo}.
    *
    * @param caseId Work item's UUID or key (required)
-   * @param cellId The UUID of the timeline cell (comment) to update. (required)
+   * @param cellId The UUID of the timeline cell (comment). (required)
    * @param body Work item update comment payload. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */

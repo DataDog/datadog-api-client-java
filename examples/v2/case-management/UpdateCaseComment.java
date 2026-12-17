@@ -7,6 +7,7 @@ import com.datadog.api.client.v2.model.CaseResourceType;
 import com.datadog.api.client.v2.model.CaseUpdateComment;
 import com.datadog.api.client.v2.model.CaseUpdateCommentAttributes;
 import com.datadog.api.client.v2.model.CaseUpdateCommentRequest;
+import java.util.Collections;
 
 public class Example {
   public static void main(String[] args) {
@@ -18,7 +19,11 @@ public class Example {
         new CaseUpdateCommentRequest()
             .data(
                 new CaseUpdateComment()
-                    .attributes(new CaseUpdateCommentAttributes().comment("Updated comment text"))
+                    .attributes(
+                        new CaseUpdateCommentAttributes()
+                            .attachmentIds(
+                                Collections.singletonList("aeadc05e-98a8-11ec-ac2c-da7ad0900002"))
+                            .comment("Updated comment text"))
                     .type(CaseResourceType.CASE));
 
     try {

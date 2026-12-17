@@ -22,19 +22,30 @@ import java.util.Objects;
  * activity log (for example, a comment, status change, or assignment update).
  */
 @JsonPropertyOrder({
+  TimelineCell.JSON_PROPERTY_ACTION_METADATA,
   TimelineCell.JSON_PROPERTY_AUTHOR,
+  TimelineCell.JSON_PROPERTY_CAN_REPLY,
   TimelineCell.JSON_PROPERTY_CELL_CONTENT,
   TimelineCell.JSON_PROPERTY_CREATED_AT,
   TimelineCell.JSON_PROPERTY_DELETED_AT,
+  TimelineCell.JSON_PROPERTY_DELETED_BY,
   TimelineCell.JSON_PROPERTY_MODIFIED_AT,
+  TimelineCell.JSON_PROPERTY_PARENT_CELL_ID,
+  TimelineCell.JSON_PROPERTY_REPLY_COUNT,
   TimelineCell.JSON_PROPERTY_TYPE
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class TimelineCell {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ACTION_METADATA = "action_metadata";
+  private Map<String, Object> actionMetadata = null;
+
   public static final String JSON_PROPERTY_AUTHOR = "author";
   private TimelineCellAuthor author;
+
+  public static final String JSON_PROPERTY_CAN_REPLY = "can_reply";
+  private Boolean canReply;
 
   public static final String JSON_PROPERTY_CELL_CONTENT = "cell_content";
   private TimelineCellContent cellContent;
@@ -45,11 +56,32 @@ public class TimelineCell {
   public static final String JSON_PROPERTY_DELETED_AT = "deleted_at";
   private OffsetDateTime deletedAt;
 
+  public static final String JSON_PROPERTY_DELETED_BY = "deleted_by";
+  private String deletedBy;
+
   public static final String JSON_PROPERTY_MODIFIED_AT = "modified_at";
   private OffsetDateTime modifiedAt;
 
+  public static final String JSON_PROPERTY_PARENT_CELL_ID = "parent_cell_id";
+  private String parentCellId;
+
+  public static final String JSON_PROPERTY_REPLY_COUNT = "reply_count";
+  private Long replyCount;
+
   public static final String JSON_PROPERTY_TYPE = "type";
   private TimelineCellType type;
+
+  /**
+   * Optional client-specific metadata attached when the timeline cell was created.
+   *
+   * @return actionMetadata
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ACTION_METADATA)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Map<String, Object> getActionMetadata() {
+    return actionMetadata;
+  }
 
   public TimelineCell author(TimelineCellAuthor author) {
     this.author = author;
@@ -74,6 +106,18 @@ public class TimelineCell {
     if (author != null) {
       this.unparsed |= author.unparsed;
     }
+  }
+
+  /**
+   * Whether replies can be posted to this timeline cell using <code>parent_cell_id</code>.
+   *
+   * @return canReply
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CAN_REPLY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getCanReply() {
+    return canReply;
   }
 
   public TimelineCell cellContent(TimelineCellContent cellContent) {
@@ -128,6 +172,18 @@ public class TimelineCell {
   }
 
   /**
+   * The UUID of the user who deleted the cell.
+   *
+   * @return deletedBy
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DELETED_BY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDeletedBy() {
+    return deletedBy;
+  }
+
+  /**
    * Timestamp of when the cell was last modified
    *
    * @return modifiedAt
@@ -137,6 +193,31 @@ public class TimelineCell {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public OffsetDateTime getModifiedAt() {
     return modifiedAt;
+  }
+
+  /**
+   * The UUID of the root timeline cell this cell replies to. Omitted for root cells.
+   *
+   * @return parentCellId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PARENT_CELL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getParentCellId() {
+    return parentCellId;
+  }
+
+  /**
+   * The number of active direct replies to this root timeline cell. Always 0 for reply cells.
+   * minimum: 0
+   *
+   * @return replyCount
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_REPLY_COUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getReplyCount() {
+    return replyCount;
   }
 
   public TimelineCell type(TimelineCellType type) {
@@ -224,11 +305,16 @@ public class TimelineCell {
       return false;
     }
     TimelineCell timelineCell = (TimelineCell) o;
-    return Objects.equals(this.author, timelineCell.author)
+    return Objects.equals(this.actionMetadata, timelineCell.actionMetadata)
+        && Objects.equals(this.author, timelineCell.author)
+        && Objects.equals(this.canReply, timelineCell.canReply)
         && Objects.equals(this.cellContent, timelineCell.cellContent)
         && Objects.equals(this.createdAt, timelineCell.createdAt)
         && Objects.equals(this.deletedAt, timelineCell.deletedAt)
+        && Objects.equals(this.deletedBy, timelineCell.deletedBy)
         && Objects.equals(this.modifiedAt, timelineCell.modifiedAt)
+        && Objects.equals(this.parentCellId, timelineCell.parentCellId)
+        && Objects.equals(this.replyCount, timelineCell.replyCount)
         && Objects.equals(this.type, timelineCell.type)
         && Objects.equals(this.additionalProperties, timelineCell.additionalProperties);
   }
@@ -236,18 +322,34 @@ public class TimelineCell {
   @Override
   public int hashCode() {
     return Objects.hash(
-        author, cellContent, createdAt, deletedAt, modifiedAt, type, additionalProperties);
+        actionMetadata,
+        author,
+        canReply,
+        cellContent,
+        createdAt,
+        deletedAt,
+        deletedBy,
+        modifiedAt,
+        parentCellId,
+        replyCount,
+        type,
+        additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class TimelineCell {\n");
+    sb.append("    actionMetadata: ").append(toIndentedString(actionMetadata)).append("\n");
     sb.append("    author: ").append(toIndentedString(author)).append("\n");
+    sb.append("    canReply: ").append(toIndentedString(canReply)).append("\n");
     sb.append("    cellContent: ").append(toIndentedString(cellContent)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    deletedAt: ").append(toIndentedString(deletedAt)).append("\n");
+    sb.append("    deletedBy: ").append(toIndentedString(deletedBy)).append("\n");
     sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
+    sb.append("    parentCellId: ").append(toIndentedString(parentCellId)).append("\n");
+    sb.append("    replyCount: ").append(toIndentedString(replyCount)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

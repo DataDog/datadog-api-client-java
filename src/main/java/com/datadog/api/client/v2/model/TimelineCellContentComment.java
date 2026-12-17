@@ -13,16 +13,24 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** The content of a comment timeline cell. */
-@JsonPropertyOrder({TimelineCellContentComment.JSON_PROPERTY_MESSAGE})
+@JsonPropertyOrder({
+  TimelineCellContentComment.JSON_PROPERTY_ATTACHMENTS,
+  TimelineCellContentComment.JSON_PROPERTY_MESSAGE
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class TimelineCellContentComment {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ATTACHMENTS = "attachments";
+  private List<TimelineCellContentCommentAttachment> attachments = null;
+
   public static final String JSON_PROPERTY_MESSAGE = "message";
   private String message;
 
@@ -32,6 +40,48 @@ public class TimelineCellContentComment {
   public TimelineCellContentComment(
       @JsonProperty(required = true, value = JSON_PROPERTY_MESSAGE) String message) {
     this.message = message;
+  }
+
+  public TimelineCellContentComment attachments(
+      List<TimelineCellContentCommentAttachment> attachments) {
+    this.attachments = attachments;
+    if (attachments != null) {
+      for (TimelineCellContentCommentAttachment item : attachments) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public TimelineCellContentComment addAttachmentsItem(
+      TimelineCellContentCommentAttachment attachmentsItem) {
+    if (this.attachments == null) {
+      this.attachments = new ArrayList<>();
+    }
+    this.attachments.add(attachmentsItem);
+    this.unparsed |= attachmentsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Attachments linked to the comment.
+   *
+   * @return attachments
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ATTACHMENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<TimelineCellContentCommentAttachment> getAttachments() {
+    return attachments;
+  }
+
+  public void setAttachments(List<TimelineCellContentCommentAttachment> attachments) {
+    this.attachments = attachments;
+    if (attachments != null) {
+      for (TimelineCellContentCommentAttachment item : attachments) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public TimelineCellContentComment message(String message) {
@@ -110,20 +160,22 @@ public class TimelineCellContentComment {
       return false;
     }
     TimelineCellContentComment timelineCellContentComment = (TimelineCellContentComment) o;
-    return Objects.equals(this.message, timelineCellContentComment.message)
+    return Objects.equals(this.attachments, timelineCellContentComment.attachments)
+        && Objects.equals(this.message, timelineCellContentComment.message)
         && Objects.equals(
             this.additionalProperties, timelineCellContentComment.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(message, additionalProperties);
+    return Objects.hash(attachments, message, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class TimelineCellContentComment {\n");
+    sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
