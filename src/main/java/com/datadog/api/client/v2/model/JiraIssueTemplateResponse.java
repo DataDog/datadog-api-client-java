@@ -32,7 +32,7 @@ public class JiraIssueTemplateResponse {
   private JiraIssueTemplateData data;
 
   public static final String JSON_PROPERTY_INCLUDED = "included";
-  private List<JiraAccountData> included = null;
+  private List<JiraAccountReference> included = null;
 
   public JiraIssueTemplateResponse() {}
 
@@ -67,17 +67,17 @@ public class JiraIssueTemplateResponse {
     }
   }
 
-  public JiraIssueTemplateResponse included(List<JiraAccountData> included) {
+  public JiraIssueTemplateResponse included(List<JiraAccountReference> included) {
     this.included = included;
     if (included != null) {
-      for (JiraAccountData item : included) {
+      for (JiraAccountReference item : included) {
         this.unparsed |= item.unparsed;
       }
     }
     return this;
   }
 
-  public JiraIssueTemplateResponse addIncludedItem(JiraAccountData includedItem) {
+  public JiraIssueTemplateResponse addIncludedItem(JiraAccountReference includedItem) {
     if (this.included == null) {
       this.included = new ArrayList<>();
     }
@@ -87,21 +87,21 @@ public class JiraIssueTemplateResponse {
   }
 
   /**
-   * Array of Jira account data objects
+   * Array of Jira account references included in the response
    *
    * @return included
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_INCLUDED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<JiraAccountData> getIncluded() {
+  public List<JiraAccountReference> getIncluded() {
     return included;
   }
 
-  public void setIncluded(List<JiraAccountData> included) {
+  public void setIncluded(List<JiraAccountReference> included) {
     this.included = included;
     if (included != null) {
-      for (JiraAccountData item : included) {
+      for (JiraAccountReference item : included) {
         this.unparsed |= item.unparsed;
       }
     }
