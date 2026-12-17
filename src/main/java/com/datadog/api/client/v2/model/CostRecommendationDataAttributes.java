@@ -36,8 +36,7 @@ import java.util.Objects;
   CostRecommendationDataAttributes.JSON_PROPERTY_STATUS,
   CostRecommendationDataAttributes.JSON_PROPERTY_TAG,
   CostRecommendationDataAttributes.JSON_PROPERTY_TAGS,
-  CostRecommendationDataAttributes.JSON_PROPERTY_TIMESTAMP,
-  CostRecommendationDataAttributes.JSON_PROPERTY_WORK_ITEM
+  CostRecommendationDataAttributes.JSON_PROPERTY_TIMESTAMP
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -91,9 +90,6 @@ public class CostRecommendationDataAttributes {
   public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
   private OffsetDateTime timestamp;
 
-  public static final String JSON_PROPERTY_WORK_ITEM = "work_item";
-  private CostRecommendationWorkItem workItem;
-
   public CostRecommendationDataAttributes cloudProvider(String cloudProvider) {
     this.cloudProvider = cloudProvider;
     return this;
@@ -130,9 +126,12 @@ public class CostRecommendationDataAttributes {
 
   /**
    * The parts of the recommendation's attributes selected by the request's <code>@</code> <code>
-   * projection</code> paths, with the event's structure and JSON types: <code>custom.a.b</code>
-   * holds the attribute <code>@a.b</code>. Present only when the request has <code>projection
-   * </code> and a path matched.
+   * projection</code> paths and the default paths, with the event's structure and JSON types:
+   * <code>custom.a.b</code> holds the attribute <code>@a.b</code>, so any value returned here can
+   * be used as a filter on <code>@a.b</code>. The default paths are always selected: <code>
+   * @code_location.file_path</code>, <code>@actions.recommender.id</code>, and each action's work
+   * item <code>@actions.ccm_work_item.id</code>, <code>@actions.ccm_work_item.key</code>, and
+   * <code>@actions.ccm_work_item.status</code>. Absent when nothing matched.
    *
    * @return custom
    */
@@ -510,33 +509,6 @@ public class CostRecommendationDataAttributes {
     this.timestamp = timestamp;
   }
 
-  public CostRecommendationDataAttributes workItem(CostRecommendationWorkItem workItem) {
-    this.workItem = workItem;
-    this.unparsed |= workItem.unparsed;
-    return this;
-  }
-
-  /**
-   * The Cloud Cost Management work item tracking the recommendation. Omitted when the
-   * recommendation has no work item. Use its <code>key</code> with the Case Management API to read
-   * or update the work item.
-   *
-   * @return workItem
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_WORK_ITEM)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public CostRecommendationWorkItem getWorkItem() {
-    return workItem;
-  }
-
-  public void setWorkItem(CostRecommendationWorkItem workItem) {
-    this.workItem = workItem;
-    if (workItem != null) {
-      this.unparsed |= workItem.unparsed;
-    }
-  }
-
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -612,7 +584,6 @@ public class CostRecommendationDataAttributes {
         && Objects.equals(this.tag, costRecommendationDataAttributes.tag)
         && Objects.equals(this.tags, costRecommendationDataAttributes.tags)
         && Objects.equals(this.timestamp, costRecommendationDataAttributes.timestamp)
-        && Objects.equals(this.workItem, costRecommendationDataAttributes.workItem)
         && Objects.equals(
             this.additionalProperties, costRecommendationDataAttributes.additionalProperties);
   }
@@ -636,7 +607,6 @@ public class CostRecommendationDataAttributes {
         tag,
         tags,
         timestamp,
-        workItem,
         additionalProperties);
   }
 
@@ -662,7 +632,6 @@ public class CostRecommendationDataAttributes {
     sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    timestamp: ").append(toIndentedString(timestamp)).append("\n");
-    sb.append("    workItem: ").append(toIndentedString(workItem)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

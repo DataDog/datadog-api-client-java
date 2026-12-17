@@ -177,6 +177,15 @@ public class RecommendationsFilterRequestDataAttributes {
    * 256 paths can be requested. A request can't have both <code>projection</code> and <code>
    * extra_fields</code>.
    *
+   * <p>The default paths <code>@code_location.file_path</code>, <code>@actions.recommender.id
+   * </code>, <code>@actions.ccm_work_item.id</code>, <code>@actions.ccm_work_item.key</code>, and
+   * <code>@actions.ccm_work_item.status</code> are always added to the request's paths, so each
+   * result shows the file that defines the resource, when known, and its actions' Cloud Cost
+   * Management work items. Add paths for more fields, for example <code>@code_location.*</code>,
+   * <code>@actions.ccm_work_item.updated_at</code>, or <code>@actions.ccm_work_item.*</code>. An
+   * action without a work item still returns its <code>recommender.id</code>, so the actions stay
+   * aligned with the event's <code>actions</code>.
+   *
    * @return projection
    */
   @jakarta.annotation.Nullable
