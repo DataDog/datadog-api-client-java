@@ -30,6 +30,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayBudgetAttributes.JSON_PROPERTY_ENABLED,
   AiGatewayBudgetAttributes.JSON_PROPERTY_ENFORCEMENT,
   AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_ID,
+  AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayBudgetAttributes.JSON_PROPERTY_NAME,
   AiGatewayBudgetAttributes.JSON_PROPERTY_SCOPE_RESTRICTED,
   AiGatewayBudgetAttributes.JSON_PROPERTY_SCOPE_UPDATED_AT,
@@ -63,6 +64,9 @@ public class AiGatewayBudgetAttributes {
 
   public static final String JSON_PROPERTY_MONITOR_ID = "monitor_id";
   private Long monitorId;
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private List<String> monitorTags = null;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -261,6 +265,35 @@ public class AiGatewayBudgetAttributes {
 
   public void setMonitorId(Long monitorId) {
     this.monitorId = monitorId;
+  }
+
+  public AiGatewayBudgetAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
+    return this;
+  }
+
+  public AiGatewayBudgetAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null) {
+      this.monitorTags = new ArrayList<>();
+    }
+    this.monitorTags.add(monitorTagsItem);
+    return this;
+  }
+
+  /**
+   * Tags added to the budget's Datadog monitor. Empty when there are none.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getMonitorTags() {
+    return monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
   }
 
   public AiGatewayBudgetAttributes name(String name) {
@@ -604,6 +637,7 @@ public class AiGatewayBudgetAttributes {
         && Objects.equals(this.enabled, aiGatewayBudgetAttributes.enabled)
         && Objects.equals(this.enforcement, aiGatewayBudgetAttributes.enforcement)
         && Objects.equals(this.monitorId, aiGatewayBudgetAttributes.monitorId)
+        && Objects.equals(this.monitorTags, aiGatewayBudgetAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayBudgetAttributes.name)
         && Objects.equals(this.scopeRestricted, aiGatewayBudgetAttributes.scopeRestricted)
         && Objects.equals(this.scopeUpdatedAt, aiGatewayBudgetAttributes.scopeUpdatedAt)
@@ -628,6 +662,7 @@ public class AiGatewayBudgetAttributes {
         enabled,
         enforcement,
         monitorId,
+        monitorTags,
         name,
         scopeRestricted,
         scopeUpdatedAt,
@@ -652,6 +687,7 @@ public class AiGatewayBudgetAttributes {
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    enforcement: ").append(toIndentedString(enforcement)).append("\n");
     sb.append("    monitorId: ").append(toIndentedString(monitorId)).append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    scopeRestricted: ").append(toIndentedString(scopeRestricted)).append("\n");
     sb.append("    scopeUpdatedAt: ").append(toIndentedString(scopeUpdatedAt)).append("\n");

@@ -32,6 +32,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayRateLimitAttributes.JSON_PROPERTY_IS_TEMPLATE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_MODE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_MONITOR_ID,
+  AiGatewayRateLimitAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_NAME,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_OUTPUT_TOKENS_PER_MINUTE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_REQUESTS_PER_MINUTE,
@@ -74,6 +75,9 @@ public class AiGatewayRateLimitAttributes {
 
   public static final String JSON_PROPERTY_MONITOR_ID = "monitor_id";
   private JsonNullable<Long> monitorId = JsonNullable.<Long>undefined();
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private List<String> monitorTags = null;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -348,6 +352,35 @@ public class AiGatewayRateLimitAttributes {
 
   public void setMonitorId(Long monitorId) {
     this.monitorId = JsonNullable.<Long>of(monitorId);
+  }
+
+  public AiGatewayRateLimitAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
+    return this;
+  }
+
+  public AiGatewayRateLimitAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null) {
+      this.monitorTags = new ArrayList<>();
+    }
+    this.monitorTags.add(monitorTagsItem);
+    return this;
+  }
+
+  /**
+   * Tags added to the rate limit's Datadog monitor. Empty when there are none.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getMonitorTags() {
+    return monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
   }
 
   public AiGatewayRateLimitAttributes name(String name) {
@@ -788,6 +821,7 @@ public class AiGatewayRateLimitAttributes {
         && Objects.equals(this.isTemplate, aiGatewayRateLimitAttributes.isTemplate)
         && Objects.equals(this.mode, aiGatewayRateLimitAttributes.mode)
         && Objects.equals(this.monitorId, aiGatewayRateLimitAttributes.monitorId)
+        && Objects.equals(this.monitorTags, aiGatewayRateLimitAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayRateLimitAttributes.name)
         && Objects.equals(
             this.outputTokensPerMinute, aiGatewayRateLimitAttributes.outputTokensPerMinute)
@@ -817,6 +851,7 @@ public class AiGatewayRateLimitAttributes {
         isTemplate,
         mode,
         monitorId,
+        monitorTags,
         name,
         outputTokensPerMinute,
         requestsPerMinute,
@@ -849,6 +884,7 @@ public class AiGatewayRateLimitAttributes {
     sb.append("    isTemplate: ").append(toIndentedString(isTemplate)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    monitorId: ").append(toIndentedString(monitorId)).append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    outputTokensPerMinute: ")
         .append(toIndentedString(outputTokensPerMinute))
