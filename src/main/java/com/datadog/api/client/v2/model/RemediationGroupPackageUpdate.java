@@ -18,10 +18,10 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * A package to update in a repository, for a group of library vulnerabilities (<code>
- * sca.package_update</code>). The group gathers the open vulnerabilities of direct dependencies
- * that have a recommended fix, and groups them by <code>@git.repository_id</code>, <code>
- * @vulnerability.stack.ecosystem</code>, and <code>@remediation.recommended.name</code>.
+ * A package to update in a repository, for a group of library vulnerabilities. The group gathers
+ * the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
+ * <code>@git.repository_id</code>, <code>@vulnerability.stack.ecosystem</code>, and <code>
+ * @remediation.recommended.name</code>.
  */
 @JsonPropertyOrder({
   RemediationGroupPackageUpdate.JSON_PROPERTY_ADVISORY_COUNT,

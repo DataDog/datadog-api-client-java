@@ -18,8 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Attributes of a remediation group. Each group includes one remediation kind object, <code>
- * package_update</code> or <code>image_update</code>, depending on its grouping definition.
+ * Attributes of a remediation group. Each group includes one remediation details object, which
+ * describes the change to make: <code>package_update</code> for library vulnerabilities, or <code>
+ * image_update</code> for host and container vulnerabilities.
  */
 @JsonPropertyOrder({
   RemediationGroupAttributes.JSON_PROPERTY_ASSIGNEE_ID,
@@ -132,8 +133,10 @@ public class RemediationGroupAttributes {
   }
 
   /**
-   * Grouping definition that formed the group: <code>sca.package_update</code> or <code>
-   * cloudvm.image_update</code>.
+   * Identifier of the type of group: <code>sca.package_update</code> for library vulnerabilities,
+   * or <code>cloudvm.image_update</code> for host and container vulnerabilities. The group's
+   * remediation details object, <code>package_update</code> or <code>image_update</code>, describes
+   * the change to make.
    *
    * @return groupingDefinitionId
    */
@@ -155,10 +158,9 @@ public class RemediationGroupAttributes {
 
   /**
    * A container image, base image, or package to upgrade, for a group of host and container
-   * vulnerabilities (<code>cloudvm.image_update</code>). The group gathers the open vulnerabilities
-   * of running production images that have a fix available, and groups them by <code>repository_id
-   * </code>, <code>grouping_location</code>, <code>remediation_kind</code>, and <code>action</code>
-   * .
+   * vulnerabilities. The group gathers the open vulnerabilities of running production images that
+   * have a fix available, and groups them by <code>repository_id</code>, <code>grouping_location
+   * </code>, <code>remediation_kind</code>, and <code>action</code>.
    *
    * @return imageUpdate
    */
@@ -209,10 +211,10 @@ public class RemediationGroupAttributes {
   }
 
   /**
-   * A package to update in a repository, for a group of library vulnerabilities (<code>
-   * sca.package_update</code>). The group gathers the open vulnerabilities of direct dependencies
-   * that have a recommended fix, and groups them by <code>@git.repository_id</code>, <code>
-   * @vulnerability.stack.ecosystem</code>, and <code>@remediation.recommended.name</code>.
+   * A package to update in a repository, for a group of library vulnerabilities. The group gathers
+   * the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
+   * <code>@git.repository_id</code>, <code>@vulnerability.stack.ecosystem</code>, and <code>
+   * @remediation.recommended.name</code>.
    *
    * @return packageUpdate
    */

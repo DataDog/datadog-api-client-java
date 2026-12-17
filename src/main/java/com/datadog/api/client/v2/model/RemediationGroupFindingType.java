@@ -18,9 +18,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Value of the findings' <code>@finding_type</code> attribute that a grouping definition covers.
- */
+/** Value of the findings' <code>@finding_type</code> attribute that a remediation group covers. */
 @JsonSerialize(using = RemediationGroupFindingType.RemediationGroupFindingTypeSerializer.class)
 public class RemediationGroupFindingType extends ModelEnum<String> {
 

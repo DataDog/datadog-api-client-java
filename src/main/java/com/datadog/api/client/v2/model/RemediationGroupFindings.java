@@ -81,16 +81,9 @@ public class RemediationGroupFindings {
   }
 
   /**
-   * Query that selects exactly the findings that the counts cover, to use with the <a
+   * Query to list the findings that the remediation group contains, to use with the <a
    * href="https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings">search
-   * security findings endpoint</a>. It contains the grouping definition's search, the <code>
-   * @finding_type</code> it covers, and one exact term for each field that identifies the group,
-   * such as <code>repository_id</code>, <code>ecosystem</code>, and <code>package_name</code> for
-   * <code>package_update</code>. It searches for <code>@status:auto_closed</code> findings when the
-   * counts are of auto-closed findings. For <code>cloudvm.image_update</code>, it matches findings
-   * with no <code>@git.repository_id</code> when <code>repository_id</code> is <code>unknown</code>
-   * , and matches <code>grouping_location</code> against <code>@code_location.filename</code>, or
-   * against <code>@container_image.repository</code> for findings with no file.
+   * security findings endpoint</a>.
    *
    * @return query
    */
