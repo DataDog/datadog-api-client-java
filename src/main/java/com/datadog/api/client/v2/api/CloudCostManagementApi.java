@@ -11802,6 +11802,15 @@ public class CloudCostManagementApi {
    * in <code>custom.a.b</code>, and a bare <code>a</code> refers to the tag <code>a</code>, which
    * <code>projection</code> returns in <code>tag.a</code>.
    *
+   * <p>Each result's <code>custom</code> always holds <code>code_location.file_path</code>, the
+   * file that defines the resource when it is known, and in <code>actions</code> every action's
+   * <code>recommender.id</code> and its work item's <code>id</code>, <code>key</code>, and <code>
+   * status</code> under <code>ccm_work_item</code>. They are at the same paths as the filter
+   * attributes <code>@code_location.file_path</code>, <code>@actions.recommender.id</code>, and
+   * <code>@actions.ccm_work_item.*</code>. For example, <code>
+   * @actions.ccm_work_item.status:"In Progress"</code> matches a recommendation when any of its
+   * actions has a work item in progress.
+   *
    * <p>Savings and costs are daily amounts in the organization's Cloud Cost Management display
    * currency, the same amounts as the <code>@potential_daily_savings</code> and <code>@daily_cost
    * </code> attributes and the monetary computes of <code>AggregateCostRecommendations</code>.
@@ -11813,7 +11822,10 @@ public class CloudCostManagementApi {
    * @status</code> attribute can take up to about 3 minutes to reflect. Otherwise, for any range
    * that includes an older generation (even one alone), every row, including those of the latest
    * generation, is returned as stored: <code>status</code>, a projected <code>@status</code>, and
-   * <code>view</code> use the stored status.
+   * <code>view</code> use the stored status. Projected <code>@actions.ccm_work_item.*</code> fields
+   * follow the same rule, but <code>filter</code> always matches the stored values: right after a
+   * work item changes, a filter on <code>@status</code> or <code>@actions.ccm_work_item.*</code>
+   * can match or miss a recommendation according to its previous values for up to about 3 minutes.
    *
    * <p>To get the next page, send the same request with <code>page[token]</code> set to <code>
    * meta.page.next_page_token</code>. With absolute <code>from</code> and <code>to</code>, the
