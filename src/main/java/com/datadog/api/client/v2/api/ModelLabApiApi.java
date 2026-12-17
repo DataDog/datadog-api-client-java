@@ -14,6 +14,7 @@ import com.datadog.api.client.v2.model.ModelLabProjectsResponse;
 import com.datadog.api.client.v2.model.ModelLabRunArtifactsResponse;
 import com.datadog.api.client.v2.model.ModelLabRunResponse;
 import com.datadog.api.client.v2.model.ModelLabRunStatus;
+import com.datadog.api.client.v2.model.ModelLabRunUpdateRequest;
 import com.datadog.api.client.v2.model.ModelLabRunsResponse;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
@@ -3405,5 +3406,181 @@ public class ModelLabApiApi {
         new HashMap<String, Object>(),
         false,
         null);
+  }
+
+  /**
+   * Update a Model Lab run.
+   *
+   * <p>See {@link #updateModelLabRunWithHttpInfo}.
+   *
+   * @param runId The ID of the Model Lab run. (required)
+   * @param body Update run payload. (required)
+   * @return ModelLabRunResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ModelLabRunResponse updateModelLabRun(Long runId, ModelLabRunUpdateRequest body)
+      throws ApiException {
+    return updateModelLabRunWithHttpInfo(runId, body).getData();
+  }
+
+  /**
+   * Update a Model Lab run.
+   *
+   * <p>See {@link #updateModelLabRunWithHttpInfoAsync}.
+   *
+   * @param runId The ID of the Model Lab run. (required)
+   * @param body Update run payload. (required)
+   * @return CompletableFuture&lt;ModelLabRunResponse&gt;
+   */
+  public CompletableFuture<ModelLabRunResponse> updateModelLabRunAsync(
+      Long runId, ModelLabRunUpdateRequest body) {
+    return updateModelLabRunWithHttpInfoAsync(runId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Rename a Model Lab run. If the run has an <code>mlflow.runName</code> tag, the tag is updated
+   * to the new name.
+   *
+   * @param runId The ID of the Model Lab run. (required)
+   * @param body Update run payload. (required)
+   * @return ApiResponse&lt;ModelLabRunResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ModelLabRunResponse> updateModelLabRunWithHttpInfo(
+      Long runId, ModelLabRunUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateModelLabRun";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'runId' is set
+    if (runId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'runId' when calling updateModelLabRun");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateModelLabRun");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/model-lab-api/runs/{run_id}"
+            .replaceAll("\\{" + "run_id" + "\\}", apiClient.escapeString(runId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ModelLabApiApi.updateModelLabRun",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ModelLabRunResponse>() {});
+  }
+
+  /**
+   * Update a Model Lab run.
+   *
+   * <p>See {@link #updateModelLabRunWithHttpInfo}.
+   *
+   * @param runId The ID of the Model Lab run. (required)
+   * @param body Update run payload. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ModelLabRunResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ModelLabRunResponse>> updateModelLabRunWithHttpInfoAsync(
+      Long runId, ModelLabRunUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateModelLabRun";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ModelLabRunResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'runId' is set
+    if (runId == null) {
+      CompletableFuture<ApiResponse<ModelLabRunResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'runId' when calling updateModelLabRun"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ModelLabRunResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateModelLabRun"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/model-lab-api/runs/{run_id}"
+            .replaceAll("\\{" + "run_id" + "\\}", apiClient.escapeString(runId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ModelLabApiApi.updateModelLabRun",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ModelLabRunResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ModelLabRunResponse>() {});
   }
 }

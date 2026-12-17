@@ -1650,6 +1650,7 @@ public class ApiClient {
           put("v2.starModelLabProject", false);
           put("v2.unpinModelLabRun", false);
           put("v2.unstarModelLabProject", false);
+          put("v2.updateModelLabRun", false);
           put("v2.createMonitorUserTemplate", false);
           put("v2.deleteMonitorUserTemplate", false);
           put("v2.getMonitorUserTemplate", false);
