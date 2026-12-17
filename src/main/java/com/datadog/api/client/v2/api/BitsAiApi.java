@@ -8,6 +8,10 @@ import com.datadog.api.client.Pair;
 import com.datadog.api.client.v2.model.GetInvestigationResponse;
 import com.datadog.api.client.v2.model.ListInvestigationsResponse;
 import com.datadog.api.client.v2.model.ListInvestigationsResponseData;
+import com.datadog.api.client.v2.model.ResumeInvestigationRequest;
+import com.datadog.api.client.v2.model.ResumeInvestigationResponse;
+import com.datadog.api.client.v2.model.SteerInvestigationRequest;
+import com.datadog.api.client.v2.model.SteerInvestigationResponse;
 import com.datadog.api.client.v2.model.TriggerInvestigationRequest;
 import com.datadog.api.client.v2.model.TriggerInvestigationResponse;
 import jakarta.ws.rs.client.Invocation;
@@ -439,6 +443,385 @@ public class BitsAiApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ListInvestigationsResponse>() {});
+  }
+
+  /**
+   * Resume a Bits AI investigation.
+   *
+   * <p>See {@link #resumeInvestigationWithHttpInfo}.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Resume investigation request body. (required)
+   * @return ResumeInvestigationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ResumeInvestigationResponse resumeInvestigation(String id, ResumeInvestigationRequest body)
+      throws ApiException {
+    return resumeInvestigationWithHttpInfo(id, body).getData();
+  }
+
+  /**
+   * Resume a Bits AI investigation.
+   *
+   * <p>See {@link #resumeInvestigationWithHttpInfoAsync}.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Resume investigation request body. (required)
+   * @return CompletableFuture&lt;ResumeInvestigationResponse&gt;
+   */
+  public CompletableFuture<ResumeInvestigationResponse> resumeInvestigationAsync(
+      String id, ResumeInvestigationRequest body) {
+    return resumeInvestigationWithHttpInfoAsync(id, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Resume a finished Bits AI investigation with a follow-up message. The investigation runs again
+   * as a new attempt under the same investigation ID, starting from the conversation of its
+   * previous attempt, and its status changes to <code>in progress</code>. A resumed attempt uses AI
+   * credits like any other investigation run.
+   *
+   * <p>The request is rejected when: - The investigation has not finished (its status is <code>
+   * pending</code> or <code>in progress</code>): <code>400</code> with the error code <code>
+   * FAILED_PRECONDITION</code>. To guide a running investigation, steer it instead. - The
+   * investigation has no stored conversation to resume from: <code>400</code> with the error code
+   * <code>FAILED_PRECONDITION</code>. - Another resume of the investigation is already in flight:
+   * <code>409</code> with the error code <code>ALREADY_EXISTS</code>. - AI credit products are
+   * disabled for the organization: <code>403</code> with the error code <code>AI_CREDITS_DISABLED
+   * </code>. - The organization does not have enough AI credits: <code>429</code> with the error
+   * code <code>AI_CREDITS_EXHAUSTED</code>.
+   *
+   * <p>Resuming must be enabled for the organization.
+   *
+   * <p>This endpoint requires the <code>bits_investigations_write</code> permission.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Resume investigation request body. (required)
+   * @return ApiResponse&lt;ResumeInvestigationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ResumeInvestigationResponse> resumeInvestigationWithHttpInfo(
+      String id, ResumeInvestigationRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "resumeInvestigation";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling resumeInvestigation");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling resumeInvestigation");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/bits-ai/investigations/{id}/resume"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsAiApi.resumeInvestigation",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ResumeInvestigationResponse>() {});
+  }
+
+  /**
+   * Resume a Bits AI investigation.
+   *
+   * <p>See {@link #resumeInvestigationWithHttpInfo}.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Resume investigation request body. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ResumeInvestigationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ResumeInvestigationResponse>>
+      resumeInvestigationWithHttpInfoAsync(String id, ResumeInvestigationRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "resumeInvestigation";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ResumeInvestigationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<ResumeInvestigationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling resumeInvestigation"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ResumeInvestigationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling resumeInvestigation"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/bits-ai/investigations/{id}/resume"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsAiApi.resumeInvestigation",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ResumeInvestigationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ResumeInvestigationResponse>() {});
+  }
+
+  /**
+   * Steer a Bits AI investigation.
+   *
+   * <p>See {@link #steerInvestigationWithHttpInfo}.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Steer investigation request body. (required)
+   * @return SteerInvestigationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SteerInvestigationResponse steerInvestigation(String id, SteerInvestigationRequest body)
+      throws ApiException {
+    return steerInvestigationWithHttpInfo(id, body).getData();
+  }
+
+  /**
+   * Steer a Bits AI investigation.
+   *
+   * <p>See {@link #steerInvestigationWithHttpInfoAsync}.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Steer investigation request body. (required)
+   * @return CompletableFuture&lt;SteerInvestigationResponse&gt;
+   */
+  public CompletableFuture<SteerInvestigationResponse> steerInvestigationAsync(
+      String id, SteerInvestigationRequest body) {
+    return steerInvestigationWithHttpInfoAsync(id, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Send a steering message to a Bits AI investigation that is still running. The investigation
+   * takes the message into account as it continues.
+   *
+   * <p>The request is rejected when: - The investigation has already finished: <code>400</code>
+   * with the error code <code>FAILED_PRECONDITION</code>. To follow up on a finished investigation,
+   * resume it instead.
+   *
+   * <p>Steering must be enabled for the organization.
+   *
+   * <p>This endpoint requires the <code>bits_investigations_write</code> permission.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Steer investigation request body. (required)
+   * @return ApiResponse&lt;SteerInvestigationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SteerInvestigationResponse> steerInvestigationWithHttpInfo(
+      String id, SteerInvestigationRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "steerInvestigation";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling steerInvestigation");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling steerInvestigation");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/bits-ai/investigations/{id}/steer"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsAiApi.steerInvestigation",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SteerInvestigationResponse>() {});
+  }
+
+  /**
+   * Steer a Bits AI investigation.
+   *
+   * <p>See {@link #steerInvestigationWithHttpInfo}.
+   *
+   * @param id The ID of the investigation. (required)
+   * @param body Steer investigation request body. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SteerInvestigationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SteerInvestigationResponse>>
+      steerInvestigationWithHttpInfoAsync(String id, SteerInvestigationRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "steerInvestigation";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SteerInvestigationResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<SteerInvestigationResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling steerInvestigation"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SteerInvestigationResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling steerInvestigation"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/bits-ai/investigations/{id}/steer"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsAiApi.steerInvestigation",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SteerInvestigationResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SteerInvestigationResponse>() {});
   }
 
   /**
