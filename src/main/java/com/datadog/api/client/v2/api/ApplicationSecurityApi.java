@@ -4,6 +4,10 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.ApplicationSecurityDataScannerCreateRequest;
+import com.datadog.api.client.v2.model.ApplicationSecurityDataScannerResponse;
+import com.datadog.api.client.v2.model.ApplicationSecurityDataScannerUpdateRequest;
+import com.datadog.api.client.v2.model.ApplicationSecurityDataScannersResponse;
 import com.datadog.api.client.v2.model.ApplicationSecurityPolicyCreateRequest;
 import com.datadog.api.client.v2.model.ApplicationSecurityPolicyListResponse;
 import com.datadog.api.client.v2.model.ApplicationSecurityPolicyResponse;
@@ -54,6 +58,169 @@ public class ApplicationSecurityApi {
    */
   public void setApiClient(ApiClient apiClient) {
     this.apiClient = apiClient;
+  }
+
+  /**
+   * Create an API data scanner.
+   *
+   * <p>See {@link #createApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param body The definition of the new custom API data scanner. (required)
+   * @return ApplicationSecurityDataScannerResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ApplicationSecurityDataScannerResponse createApplicationSecurityDataScanner(
+      ApplicationSecurityDataScannerCreateRequest body) throws ApiException {
+    return createApplicationSecurityDataScannerWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create an API data scanner.
+   *
+   * <p>See {@link #createApplicationSecurityDataScannerWithHttpInfoAsync}.
+   *
+   * @param body The definition of the new custom API data scanner. (required)
+   * @return CompletableFuture&lt;ApplicationSecurityDataScannerResponse&gt;
+   */
+  public CompletableFuture<ApplicationSecurityDataScannerResponse>
+      createApplicationSecurityDataScannerAsync(ApplicationSecurityDataScannerCreateRequest body) {
+    return createApplicationSecurityDataScannerWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a custom sensitive data scanner for the API endpoints of the organization. The server
+   * generates the scanner ID. New scanners start enabled. The scanner needs a <code>name</code>,
+   * <code>tags</code> with <code>category</code> and <code>type</code>, and at least one of <code>
+   * key</code> or <code>value</code>.
+   *
+   * @param body The definition of the new custom API data scanner. (required)
+   * @return ApiResponse&lt;ApplicationSecurityDataScannerResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ApplicationSecurityDataScannerResponse>
+      createApplicationSecurityDataScannerWithHttpInfo(
+          ApplicationSecurityDataScannerCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " createApplicationSecurityDataScanner");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security/application_security/data_scanners";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ApplicationSecurityApi.createApplicationSecurityDataScanner",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannerResponse>() {});
+  }
+
+  /**
+   * Create an API data scanner.
+   *
+   * <p>See {@link #createApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param body The definition of the new custom API data scanner. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ApplicationSecurityDataScannerResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>>
+      createApplicationSecurityDataScannerWithHttpInfoAsync(
+          ApplicationSecurityDataScannerCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " createApplicationSecurityDataScanner"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security/application_security/data_scanners";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ApplicationSecurityApi.createApplicationSecurityDataScanner",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannerResponse>() {});
   }
 
   /**
@@ -496,6 +663,166 @@ public class ApplicationSecurityApi {
   }
 
   /**
+   * Delete an API data scanner.
+   *
+   * <p>See {@link #deleteApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteApplicationSecurityDataScanner(String scannerId) throws ApiException {
+    deleteApplicationSecurityDataScannerWithHttpInfo(scannerId);
+  }
+
+  /**
+   * Delete an API data scanner.
+   *
+   * <p>See {@link #deleteApplicationSecurityDataScannerWithHttpInfoAsync}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteApplicationSecurityDataScannerAsync(String scannerId) {
+    return deleteApplicationSecurityDataScannerWithHttpInfoAsync(scannerId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a custom API data scanner by its identifier. Datadog default scanners can't be deleted:
+   * the request returns <code>400</code>. Turn a default scanner off with <code>
+   * UpdateApplicationSecurityDataScanner</code> and <code>is_enabled</code> set to <code>false
+   * </code> instead. An unknown identifier returns <code>404</code>.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteApplicationSecurityDataScannerWithHttpInfo(String scannerId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'scannerId' is set
+    if (scannerId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'scannerId' when calling"
+              + " deleteApplicationSecurityDataScanner");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/application_security/data_scanners/{scanner_id}"
+            .replaceAll("\\{" + "scanner_id" + "\\}", apiClient.escapeString(scannerId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ApplicationSecurityApi.deleteApplicationSecurityDataScanner",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete an API data scanner.
+   *
+   * <p>See {@link #deleteApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteApplicationSecurityDataScannerWithHttpInfoAsync(
+      String scannerId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'scannerId' is set
+    if (scannerId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'scannerId' when calling"
+                  + " deleteApplicationSecurityDataScanner"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/application_security/data_scanners/{scanner_id}"
+            .replaceAll("\\{" + "scanner_id" + "\\}", apiClient.escapeString(scannerId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ApplicationSecurityApi.deleteApplicationSecurityDataScanner",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete a WAF Custom Rule.
    *
    * <p>See {@link #deleteApplicationSecurityWafCustomRuleWithHttpInfo}.
@@ -919,6 +1246,168 @@ public class ApplicationSecurityApi {
         new HashMap<String, Object>(),
         false,
         null);
+  }
+
+  /**
+   * Get an API data scanner.
+   *
+   * <p>See {@link #getApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @return ApplicationSecurityDataScannerResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ApplicationSecurityDataScannerResponse getApplicationSecurityDataScanner(String scannerId)
+      throws ApiException {
+    return getApplicationSecurityDataScannerWithHttpInfo(scannerId).getData();
+  }
+
+  /**
+   * Get an API data scanner.
+   *
+   * <p>See {@link #getApplicationSecurityDataScannerWithHttpInfoAsync}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @return CompletableFuture&lt;ApplicationSecurityDataScannerResponse&gt;
+   */
+  public CompletableFuture<ApplicationSecurityDataScannerResponse>
+      getApplicationSecurityDataScannerAsync(String scannerId) {
+    return getApplicationSecurityDataScannerWithHttpInfoAsync(scannerId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get one API data scanner, default or custom, by its identifier. An unknown identifier returns
+   * <code>404</code>.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @return ApiResponse&lt;ApplicationSecurityDataScannerResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ApplicationSecurityDataScannerResponse>
+      getApplicationSecurityDataScannerWithHttpInfo(String scannerId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'scannerId' is set
+    if (scannerId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'scannerId' when calling"
+              + " getApplicationSecurityDataScanner");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/application_security/data_scanners/{scanner_id}"
+            .replaceAll("\\{" + "scanner_id" + "\\}", apiClient.escapeString(scannerId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ApplicationSecurityApi.getApplicationSecurityDataScanner",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannerResponse>() {});
+  }
+
+  /**
+   * Get an API data scanner.
+   *
+   * <p>See {@link #getApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ApplicationSecurityDataScannerResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>>
+      getApplicationSecurityDataScannerWithHttpInfoAsync(String scannerId) {
+    // Check if unstable operation is enabled
+    String operationId = "getApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'scannerId' is set
+    if (scannerId == null) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'scannerId' when calling"
+                  + " getApplicationSecurityDataScanner"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/application_security/data_scanners/{scanner_id}"
+            .replaceAll("\\{" + "scanner_id" + "\\}", apiClient.escapeString(scannerId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ApplicationSecurityApi.getApplicationSecurityDataScanner",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannerResponse>() {});
   }
 
   /**
@@ -1524,6 +2013,142 @@ public class ApplicationSecurityApi {
   }
 
   /**
+   * List all API data scanners.
+   *
+   * <p>See {@link #listApplicationSecurityDataScannersWithHttpInfo}.
+   *
+   * @return ApplicationSecurityDataScannersResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ApplicationSecurityDataScannersResponse listApplicationSecurityDataScanners()
+      throws ApiException {
+    return listApplicationSecurityDataScannersWithHttpInfo().getData();
+  }
+
+  /**
+   * List all API data scanners.
+   *
+   * <p>See {@link #listApplicationSecurityDataScannersWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;ApplicationSecurityDataScannersResponse&gt;
+   */
+  public CompletableFuture<ApplicationSecurityDataScannersResponse>
+      listApplicationSecurityDataScannersAsync() {
+    return listApplicationSecurityDataScannersWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List every sensitive data scanner applied to the API endpoints of the organization: the Datadog
+   * default scanners, with the organization's changes, then the organization's custom scanners.
+   *
+   * <p>The list is complete. It is not paginated and accepts no pagination parameters: one response
+   * always holds every scanner of the organization.
+   *
+   * @return ApiResponse&lt;ApplicationSecurityDataScannersResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ApplicationSecurityDataScannersResponse>
+      listApplicationSecurityDataScannersWithHttpInfo() throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listApplicationSecurityDataScanners";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security/application_security/data_scanners";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ApplicationSecurityApi.listApplicationSecurityDataScanners",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannersResponse>() {});
+  }
+
+  /**
+   * List all API data scanners.
+   *
+   * <p>See {@link #listApplicationSecurityDataScannersWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;ApplicationSecurityDataScannersResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ApplicationSecurityDataScannersResponse>>
+      listApplicationSecurityDataScannersWithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "listApplicationSecurityDataScanners";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannersResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security/application_security/data_scanners";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ApplicationSecurityApi.listApplicationSecurityDataScanners",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannersResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannersResponse>() {});
+  }
+
+  /**
    * List all WAF custom rules.
    *
    * <p>See {@link #listApplicationSecurityWAFCustomRulesWithHttpInfo}.
@@ -1947,6 +2572,205 @@ public class ApplicationSecurityApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ApplicationSecurityPolicyListResponse>() {});
+  }
+
+  /**
+   * Update an API data scanner.
+   *
+   * <p>See {@link #updateApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @param body The API data scanner attributes that replace the current ones. (required)
+   * @return ApplicationSecurityDataScannerResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ApplicationSecurityDataScannerResponse updateApplicationSecurityDataScanner(
+      String scannerId, ApplicationSecurityDataScannerUpdateRequest body) throws ApiException {
+    return updateApplicationSecurityDataScannerWithHttpInfo(scannerId, body).getData();
+  }
+
+  /**
+   * Update an API data scanner.
+   *
+   * <p>See {@link #updateApplicationSecurityDataScannerWithHttpInfoAsync}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @param body The API data scanner attributes that replace the current ones. (required)
+   * @return CompletableFuture&lt;ApplicationSecurityDataScannerResponse&gt;
+   */
+  public CompletableFuture<ApplicationSecurityDataScannerResponse>
+      updateApplicationSecurityDataScannerAsync(
+          String scannerId, ApplicationSecurityDataScannerUpdateRequest body) {
+    return updateApplicationSecurityDataScannerWithHttpInfoAsync(scannerId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace an API data scanner by its identifier.
+   *
+   * <p>For a custom scanner, every attribute is replaced, so send the full scanner: <code>name
+   * </code>, <code>tags</code> with <code>category</code> and <code>type</code>, at least one of
+   * <code>key</code> or <code>value</code>, and <code>is_enabled</code>. For a Datadog default
+   * scanner, only <code>is_enabled</code> is applied: use it to turn the scanner on or off. The
+   * other attributes are ignored.
+   *
+   * <p><code>is_enabled</code> is always required, so a missing field never turns a scanner off. An
+   * unknown identifier returns <code>404</code>.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @param body The API data scanner attributes that replace the current ones. (required)
+   * @return ApiResponse&lt;ApplicationSecurityDataScannerResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ApplicationSecurityDataScannerResponse>
+      updateApplicationSecurityDataScannerWithHttpInfo(
+          String scannerId, ApplicationSecurityDataScannerUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'scannerId' is set
+    if (scannerId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'scannerId' when calling"
+              + " updateApplicationSecurityDataScanner");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " updateApplicationSecurityDataScanner");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/application_security/data_scanners/{scanner_id}"
+            .replaceAll("\\{" + "scanner_id" + "\\}", apiClient.escapeString(scannerId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ApplicationSecurityApi.updateApplicationSecurityDataScanner",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannerResponse>() {});
+  }
+
+  /**
+   * Update an API data scanner.
+   *
+   * <p>See {@link #updateApplicationSecurityDataScannerWithHttpInfo}.
+   *
+   * @param scannerId The identifier of the API data scanner. (required)
+   * @param body The API data scanner attributes that replace the current ones. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ApplicationSecurityDataScannerResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>>
+      updateApplicationSecurityDataScannerWithHttpInfoAsync(
+          String scannerId, ApplicationSecurityDataScannerUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateApplicationSecurityDataScanner";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'scannerId' is set
+    if (scannerId == null) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'scannerId' when calling"
+                  + " updateApplicationSecurityDataScanner"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateApplicationSecurityDataScanner"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security/application_security/data_scanners/{scanner_id}"
+            .replaceAll("\\{" + "scanner_id" + "\\}", apiClient.escapeString(scannerId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ApplicationSecurityApi.updateApplicationSecurityDataScanner",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ApplicationSecurityDataScannerResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ApplicationSecurityDataScannerResponse>() {});
   }
 
   /**
