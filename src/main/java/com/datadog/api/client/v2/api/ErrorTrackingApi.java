@@ -10,6 +10,8 @@ import com.datadog.api.client.v2.model.ErrorTrackingSkipReasonsResponse;
 import com.datadog.api.client.v2.model.GetIssueIncludeQueryParameterItem;
 import com.datadog.api.client.v2.model.IssueAddTeamOwnerRequest;
 import com.datadog.api.client.v2.model.IssueImpactResponse;
+import com.datadog.api.client.v2.model.IssueImpactedAccountsResponse;
+import com.datadog.api.client.v2.model.IssueImpactedUsersResponse;
 import com.datadog.api.client.v2.model.IssueResponse;
 import com.datadog.api.client.v2.model.IssueSampleBias;
 import com.datadog.api.client.v2.model.IssueSnoozeRequest;
@@ -658,6 +660,856 @@ public class ErrorTrackingApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ErrorTrackingIngestionSummaryResponse>() {});
+  }
+
+  /** Manage optional parameters to getErrorTrackingIssueImpactedAccounts. */
+  public static class GetErrorTrackingIssueImpactedAccountsOptionalParameters {
+    private String filterQuery;
+    private List<String> filterSegmentIds;
+    private List<String> filterSegmentNames;
+    private Boolean filterSegmentOnly;
+    private Long pageSize;
+
+    /**
+     * Set filterQuery.
+     *
+     * @param filterQuery Error search query that narrows the issue's errors. Only matching errors
+     *     are counted. Parentheses must be balanced. (optional)
+     * @return GetErrorTrackingIssueImpactedAccountsOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedAccountsOptionalParameters filterQuery(String filterQuery) {
+      this.filterQuery = filterQuery;
+      return this;
+    }
+
+    /**
+     * Set filterSegmentIds.
+     *
+     * @param filterSegmentIds Comma-separated list of Product Analytics segment IDs to count the
+     *     impact on. Up to 10 segments in total with <code>filter[segment_names]</code>. Segments
+     *     that aren't enabled in the organization for the requested entity are ignored. (optional)
+     * @return GetErrorTrackingIssueImpactedAccountsOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedAccountsOptionalParameters filterSegmentIds(
+        List<String> filterSegmentIds) {
+      this.filterSegmentIds = filterSegmentIds;
+      return this;
+    }
+
+    /**
+     * Set filterSegmentNames.
+     *
+     * @param filterSegmentNames Comma-separated list of Product Analytics segment names to count
+     *     the impact on, case-insensitive. Up to 10 segments in total with <code>
+     *     filter[segment_ids]</code>. (optional)
+     * @return GetErrorTrackingIssueImpactedAccountsOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedAccountsOptionalParameters filterSegmentNames(
+        List<String> filterSegmentNames) {
+      this.filterSegmentNames = filterSegmentNames;
+      return this;
+    }
+
+    /**
+     * Set filterSegmentOnly.
+     *
+     * @param filterSegmentOnly Whether to list only the entries that belong to at least one
+     *     requested segment. Without requested segments, no entries are listed. (optional, default
+     *     to false)
+     * @return GetErrorTrackingIssueImpactedAccountsOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedAccountsOptionalParameters filterSegmentOnly(
+        Boolean filterSegmentOnly) {
+      this.filterSegmentOnly = filterSegmentOnly;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Maximum number of most affected entries to list. Entries of the requested
+     *     segments can be listed in addition: see <code>accounts</code> and <code>users</code> in
+     *     the response. (optional, default to 100)
+     * @return GetErrorTrackingIssueImpactedAccountsOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedAccountsOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+  }
+
+  /**
+   * Get the accounts affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedAccountsWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return IssueImpactedAccountsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueImpactedAccountsResponse getErrorTrackingIssueImpactedAccounts(
+      String issueId, Long filterFrom, Long filterTo) throws ApiException {
+    return getErrorTrackingIssueImpactedAccountsWithHttpInfo(
+            issueId,
+            filterFrom,
+            filterTo,
+            new GetErrorTrackingIssueImpactedAccountsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get the accounts affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedAccountsWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return CompletableFuture&lt;IssueImpactedAccountsResponse&gt;
+   */
+  public CompletableFuture<IssueImpactedAccountsResponse>
+      getErrorTrackingIssueImpactedAccountsAsync(String issueId, Long filterFrom, Long filterTo) {
+    return getErrorTrackingIssueImpactedAccountsWithHttpInfoAsync(
+            issueId,
+            filterFrom,
+            filterTo,
+            new GetErrorTrackingIssueImpactedAccountsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the accounts affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedAccountsWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return IssueImpactedAccountsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueImpactedAccountsResponse getErrorTrackingIssueImpactedAccounts(
+      String issueId,
+      Long filterFrom,
+      Long filterTo,
+      GetErrorTrackingIssueImpactedAccountsOptionalParameters parameters)
+      throws ApiException {
+    return getErrorTrackingIssueImpactedAccountsWithHttpInfo(
+            issueId, filterFrom, filterTo, parameters)
+        .getData();
+  }
+
+  /**
+   * Get the accounts affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedAccountsWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IssueImpactedAccountsResponse&gt;
+   */
+  public CompletableFuture<IssueImpactedAccountsResponse>
+      getErrorTrackingIssueImpactedAccountsAsync(
+          String issueId,
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIssueImpactedAccountsOptionalParameters parameters) {
+    return getErrorTrackingIssueImpactedAccountsWithHttpInfoAsync(
+            issueId, filterFrom, filterTo, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the accounts affected by an issue over a time window, most errors first, and the impact on
+   * the requested Product Analytics account segments. Returns 400 for a missing or invalid time
+   * window, or an invalid filter or <code>page[size]</code>. Returns 403 if the caller lacks the
+   * <code>error_tracking_read</code> or <code>rum_apps_read</code> permission, or does not have
+   * access to the issue's data. Returns 404 if the issue doesn't exist.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IssueImpactedAccountsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueImpactedAccountsResponse>
+      getErrorTrackingIssueImpactedAccountsWithHttpInfo(
+          String issueId,
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIssueImpactedAccountsOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIssueImpactedAccounts";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'issueId' when calling"
+              + " getErrorTrackingIssueImpactedAccounts");
+    }
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterFrom' when calling"
+              + " getErrorTrackingIssueImpactedAccounts");
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterTo' when calling"
+              + " getErrorTrackingIssueImpactedAccounts");
+    }
+    String filterQuery = parameters.filterQuery;
+    List<String> filterSegmentIds = parameters.filterSegmentIds;
+    List<String> filterSegmentNames = parameters.filterSegmentNames;
+    Boolean filterSegmentOnly = parameters.filterSegmentOnly;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/impact/accounts"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_ids]", filterSegmentIds));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_names]", filterSegmentNames));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[segment_only]", filterSegmentOnly));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ErrorTrackingApi.getErrorTrackingIssueImpactedAccounts",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueImpactedAccountsResponse>() {});
+  }
+
+  /**
+   * Get the accounts affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedAccountsWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueImpactedAccountsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueImpactedAccountsResponse>>
+      getErrorTrackingIssueImpactedAccountsWithHttpInfoAsync(
+          String issueId,
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIssueImpactedAccountsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIssueImpactedAccounts";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IssueImpactedAccountsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueImpactedAccountsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'issueId' when calling"
+                  + " getErrorTrackingIssueImpactedAccounts"));
+      return result;
+    }
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      CompletableFuture<ApiResponse<IssueImpactedAccountsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterFrom' when calling"
+                  + " getErrorTrackingIssueImpactedAccounts"));
+      return result;
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      CompletableFuture<ApiResponse<IssueImpactedAccountsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterTo' when calling"
+                  + " getErrorTrackingIssueImpactedAccounts"));
+      return result;
+    }
+    String filterQuery = parameters.filterQuery;
+    List<String> filterSegmentIds = parameters.filterSegmentIds;
+    List<String> filterSegmentNames = parameters.filterSegmentNames;
+    Boolean filterSegmentOnly = parameters.filterSegmentOnly;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/impact/accounts"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_ids]", filterSegmentIds));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_names]", filterSegmentNames));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[segment_only]", filterSegmentOnly));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ErrorTrackingApi.getErrorTrackingIssueImpactedAccounts",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueImpactedAccountsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueImpactedAccountsResponse>() {});
+  }
+
+  /** Manage optional parameters to getErrorTrackingIssueImpactedUsers. */
+  public static class GetErrorTrackingIssueImpactedUsersOptionalParameters {
+    private String filterQuery;
+    private List<String> filterSegmentIds;
+    private List<String> filterSegmentNames;
+    private Boolean filterSegmentOnly;
+    private Long pageSize;
+
+    /**
+     * Set filterQuery.
+     *
+     * @param filterQuery Error search query that narrows the issue's errors. Only matching errors
+     *     are counted. Parentheses must be balanced. (optional)
+     * @return GetErrorTrackingIssueImpactedUsersOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedUsersOptionalParameters filterQuery(String filterQuery) {
+      this.filterQuery = filterQuery;
+      return this;
+    }
+
+    /**
+     * Set filterSegmentIds.
+     *
+     * @param filterSegmentIds Comma-separated list of Product Analytics segment IDs to count the
+     *     impact on. Up to 10 segments in total with <code>filter[segment_names]</code>. Segments
+     *     that aren't enabled in the organization for the requested entity are ignored. (optional)
+     * @return GetErrorTrackingIssueImpactedUsersOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedUsersOptionalParameters filterSegmentIds(
+        List<String> filterSegmentIds) {
+      this.filterSegmentIds = filterSegmentIds;
+      return this;
+    }
+
+    /**
+     * Set filterSegmentNames.
+     *
+     * @param filterSegmentNames Comma-separated list of Product Analytics segment names to count
+     *     the impact on, case-insensitive. Up to 10 segments in total with <code>
+     *     filter[segment_ids]</code>. (optional)
+     * @return GetErrorTrackingIssueImpactedUsersOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedUsersOptionalParameters filterSegmentNames(
+        List<String> filterSegmentNames) {
+      this.filterSegmentNames = filterSegmentNames;
+      return this;
+    }
+
+    /**
+     * Set filterSegmentOnly.
+     *
+     * @param filterSegmentOnly Whether to list only the entries that belong to at least one
+     *     requested segment. Without requested segments, no entries are listed. (optional, default
+     *     to false)
+     * @return GetErrorTrackingIssueImpactedUsersOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedUsersOptionalParameters filterSegmentOnly(
+        Boolean filterSegmentOnly) {
+      this.filterSegmentOnly = filterSegmentOnly;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Maximum number of most affected entries to list. Entries of the requested
+     *     segments can be listed in addition: see <code>accounts</code> and <code>users</code> in
+     *     the response. (optional, default to 100)
+     * @return GetErrorTrackingIssueImpactedUsersOptionalParameters
+     */
+    public GetErrorTrackingIssueImpactedUsersOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+  }
+
+  /**
+   * Get the users affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedUsersWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return IssueImpactedUsersResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueImpactedUsersResponse getErrorTrackingIssueImpactedUsers(
+      String issueId, Long filterFrom, Long filterTo) throws ApiException {
+    return getErrorTrackingIssueImpactedUsersWithHttpInfo(
+            issueId,
+            filterFrom,
+            filterTo,
+            new GetErrorTrackingIssueImpactedUsersOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get the users affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedUsersWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @return CompletableFuture&lt;IssueImpactedUsersResponse&gt;
+   */
+  public CompletableFuture<IssueImpactedUsersResponse> getErrorTrackingIssueImpactedUsersAsync(
+      String issueId, Long filterFrom, Long filterTo) {
+    return getErrorTrackingIssueImpactedUsersWithHttpInfoAsync(
+            issueId,
+            filterFrom,
+            filterTo,
+            new GetErrorTrackingIssueImpactedUsersOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the users affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedUsersWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return IssueImpactedUsersResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IssueImpactedUsersResponse getErrorTrackingIssueImpactedUsers(
+      String issueId,
+      Long filterFrom,
+      Long filterTo,
+      GetErrorTrackingIssueImpactedUsersOptionalParameters parameters)
+      throws ApiException {
+    return getErrorTrackingIssueImpactedUsersWithHttpInfo(issueId, filterFrom, filterTo, parameters)
+        .getData();
+  }
+
+  /**
+   * Get the users affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedUsersWithHttpInfoAsync}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IssueImpactedUsersResponse&gt;
+   */
+  public CompletableFuture<IssueImpactedUsersResponse> getErrorTrackingIssueImpactedUsersAsync(
+      String issueId,
+      Long filterFrom,
+      Long filterTo,
+      GetErrorTrackingIssueImpactedUsersOptionalParameters parameters) {
+    return getErrorTrackingIssueImpactedUsersWithHttpInfoAsync(
+            issueId, filterFrom, filterTo, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the users affected by an issue over a time window, most errors first, and the impact on the
+   * requested Product Analytics user segments. Returns 400 for a missing or invalid time window, or
+   * an invalid filter or <code>page[size]</code>. Returns 403 if the caller lacks the <code>
+   * error_tracking_read</code> or <code>rum_apps_read</code> permission, or does not have access to
+   * the issue's data. Returns 404 if the issue doesn't exist.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IssueImpactedUsersResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IssueImpactedUsersResponse> getErrorTrackingIssueImpactedUsersWithHttpInfo(
+      String issueId,
+      Long filterFrom,
+      Long filterTo,
+      GetErrorTrackingIssueImpactedUsersOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIssueImpactedUsers";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'issueId' when calling"
+              + " getErrorTrackingIssueImpactedUsers");
+    }
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterFrom' when calling"
+              + " getErrorTrackingIssueImpactedUsers");
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'filterTo' when calling"
+              + " getErrorTrackingIssueImpactedUsers");
+    }
+    String filterQuery = parameters.filterQuery;
+    List<String> filterSegmentIds = parameters.filterSegmentIds;
+    List<String> filterSegmentNames = parameters.filterSegmentNames;
+    Boolean filterSegmentOnly = parameters.filterSegmentOnly;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/impact/users"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_ids]", filterSegmentIds));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_names]", filterSegmentNames));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[segment_only]", filterSegmentOnly));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ErrorTrackingApi.getErrorTrackingIssueImpactedUsers",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueImpactedUsersResponse>() {});
+  }
+
+  /**
+   * Get the users affected by an issue.
+   *
+   * <p>See {@link #getErrorTrackingIssueImpactedUsersWithHttpInfo}.
+   *
+   * @param issueId The identifier of the issue. (required)
+   * @param filterFrom Start of the time window, inclusive, in milliseconds since the Unix epoch.
+   *     The window is evaluated in whole seconds: <code>filter[from]</code> is rounded down to the
+   *     second. Must be in an earlier second than <code>filter[to]</code>, otherwise the request
+   *     returns 400. (required)
+   * @param filterTo End of the time window, exclusive, in milliseconds since the Unix epoch. The
+   *     window is evaluated in whole seconds: <code>filter[to]</code> is rounded down to the
+   *     second. To include the issue's latest error, use its <code>last_seen</code> plus 1000.
+   *     (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IssueImpactedUsersResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IssueImpactedUsersResponse>>
+      getErrorTrackingIssueImpactedUsersWithHttpInfoAsync(
+          String issueId,
+          Long filterFrom,
+          Long filterTo,
+          GetErrorTrackingIssueImpactedUsersOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getErrorTrackingIssueImpactedUsers";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IssueImpactedUsersResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'issueId' is set
+    if (issueId == null) {
+      CompletableFuture<ApiResponse<IssueImpactedUsersResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'issueId' when calling"
+                  + " getErrorTrackingIssueImpactedUsers"));
+      return result;
+    }
+
+    // verify the required parameter 'filterFrom' is set
+    if (filterFrom == null) {
+      CompletableFuture<ApiResponse<IssueImpactedUsersResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterFrom' when calling"
+                  + " getErrorTrackingIssueImpactedUsers"));
+      return result;
+    }
+
+    // verify the required parameter 'filterTo' is set
+    if (filterTo == null) {
+      CompletableFuture<ApiResponse<IssueImpactedUsersResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'filterTo' when calling"
+                  + " getErrorTrackingIssueImpactedUsers"));
+      return result;
+    }
+    String filterQuery = parameters.filterQuery;
+    List<String> filterSegmentIds = parameters.filterSegmentIds;
+    List<String> filterSegmentNames = parameters.filterSegmentNames;
+    Boolean filterSegmentOnly = parameters.filterSegmentOnly;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/error-tracking/issues/{issue_id}/impact/users"
+            .replaceAll("\\{" + "issue_id" + "\\}", apiClient.escapeString(issueId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[from]", filterFrom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[to]", filterTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_ids]", filterSegmentIds));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("csv", "filter[segment_names]", filterSegmentNames));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[segment_only]", filterSegmentOnly));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ErrorTrackingApi.getErrorTrackingIssueImpactedUsers",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IssueImpactedUsersResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IssueImpactedUsersResponse>() {});
   }
 
   /** Manage optional parameters to getIssue. */
