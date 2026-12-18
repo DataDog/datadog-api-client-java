@@ -479,6 +479,60 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
             e);
       }
 
+      // deserialize MonitorFormulaAndFunctionApmMetricQueryDefinition
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Integer.class)
+            || MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Long.class)
+            || MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Float.class)
+            || MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Double.class)
+            || MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Boolean.class)
+            || MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Integer.class)
+                        || MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(
+                            Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Float.class)
+                        || MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(
+                            Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (MonitorFormulaAndFunctionApmMetricQueryDefinition.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp =
+              tree.traverse(jp.getCodec())
+                  .readValueAs(MonitorFormulaAndFunctionApmMetricQueryDefinition.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((MonitorFormulaAndFunctionApmMetricQueryDefinition) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(
+              Level.FINER,
+              "Input data matches schema 'MonitorFormulaAndFunctionApmMetricQueryDefinition'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(
+            Level.FINER,
+            "Input data does not match schema 'MonitorFormulaAndFunctionApmMetricQueryDefinition'",
+            e);
+      }
+
       MonitorFormulaAndFunctionQueryDefinition ret = new MonitorFormulaAndFunctionQueryDefinition();
       if (match == 1) {
         ret.setActualInstance(deserialized);
@@ -549,6 +603,12 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
     setActualInstance(o);
   }
 
+  public MonitorFormulaAndFunctionQueryDefinition(
+      MonitorFormulaAndFunctionApmMetricQueryDefinition o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put(
         "MonitorFormulaAndFunctionEventQueryDefinition",
@@ -571,6 +631,9 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
     schemas.put(
         "MonitorFormulaAndFunctionMetricQueryDefinition",
         new GenericType<MonitorFormulaAndFunctionMetricQueryDefinition>() {});
+    schemas.put(
+        "MonitorFormulaAndFunctionApmMetricQueryDefinition",
+        new GenericType<MonitorFormulaAndFunctionApmMetricQueryDefinition>() {});
     JSON.registerDescendants(
         MonitorFormulaAndFunctionQueryDefinition.class, Collections.unmodifiableMap(schemas));
   }
@@ -588,7 +651,8 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
    * MonitorFormulaAndFunctionDataJobsQueryDefinition,
    * MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition,
    * MonitorFormulaAndFunctionAggregateFilteredQueryDefinition,
-   * MonitorFormulaAndFunctionMetricQueryDefinition
+   * MonitorFormulaAndFunctionMetricQueryDefinition,
+   * MonitorFormulaAndFunctionApmMetricQueryDefinition
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -638,6 +702,13 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
       super.setActualInstance(instance);
       return;
     }
+    if (JSON.isInstanceOf(
+        MonitorFormulaAndFunctionApmMetricQueryDefinition.class,
+        instance,
+        new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     if (JSON.isInstanceOf(UnparsedObject.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
@@ -650,7 +721,8 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
             + " MonitorFormulaAndFunctionDataJobsQueryDefinition,"
             + " MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition,"
             + " MonitorFormulaAndFunctionAggregateFilteredQueryDefinition,"
-            + " MonitorFormulaAndFunctionMetricQueryDefinition");
+            + " MonitorFormulaAndFunctionMetricQueryDefinition,"
+            + " MonitorFormulaAndFunctionApmMetricQueryDefinition");
   }
 
   /**
@@ -660,7 +732,8 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
    * MonitorFormulaAndFunctionDataJobsQueryDefinition,
    * MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition,
    * MonitorFormulaAndFunctionAggregateFilteredQueryDefinition,
-   * MonitorFormulaAndFunctionMetricQueryDefinition
+   * MonitorFormulaAndFunctionMetricQueryDefinition,
+   * MonitorFormulaAndFunctionApmMetricQueryDefinition
    *
    * @return The actual instance (MonitorFormulaAndFunctionEventQueryDefinition,
    *     MonitorFormulaAndFunctionCostQueryDefinition,
@@ -668,7 +741,8 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
    *     MonitorFormulaAndFunctionDataJobsQueryDefinition,
    *     MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition,
    *     MonitorFormulaAndFunctionAggregateFilteredQueryDefinition,
-   *     MonitorFormulaAndFunctionMetricQueryDefinition)
+   *     MonitorFormulaAndFunctionMetricQueryDefinition,
+   *     MonitorFormulaAndFunctionApmMetricQueryDefinition)
    */
   @Override
   public Object getActualInstance() {
@@ -771,5 +845,19 @@ public class MonitorFormulaAndFunctionQueryDefinition extends AbstractOpenApiSch
   public MonitorFormulaAndFunctionMetricQueryDefinition
       getMonitorFormulaAndFunctionMetricQueryDefinition() throws ClassCastException {
     return (MonitorFormulaAndFunctionMetricQueryDefinition) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `MonitorFormulaAndFunctionApmMetricQueryDefinition`. If the actual
+   * instance is not `MonitorFormulaAndFunctionApmMetricQueryDefinition`, the ClassCastException
+   * will be thrown.
+   *
+   * @return The actual instance of `MonitorFormulaAndFunctionApmMetricQueryDefinition`
+   * @throws ClassCastException if the instance is not
+   *     `MonitorFormulaAndFunctionApmMetricQueryDefinition`
+   */
+  public MonitorFormulaAndFunctionApmMetricQueryDefinition
+      getMonitorFormulaAndFunctionApmMetricQueryDefinition() throws ClassCastException {
+    return (MonitorFormulaAndFunctionApmMetricQueryDefinition) super.getActualInstance();
   }
 }
