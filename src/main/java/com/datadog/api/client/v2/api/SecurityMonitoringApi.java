@@ -150,6 +150,7 @@ import com.datadog.api.client.v2.model.SecurityMonitoringDatasetUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityMonitoringDatasetVersionHistoryResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringDatasetsListResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringEntraIdAzureAppRegistrationsResponse;
+import com.datadog.api.client.v2.model.SecurityMonitoringFailedScheduledRulesResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringIntegrationActivateRequest;
 import com.datadog.api.client.v2.model.SecurityMonitoringIntegrationConfigCreateRequest;
 import com.datadog.api.client.v2.model.SecurityMonitoringIntegrationConfigResponse;
@@ -183,6 +184,7 @@ import com.datadog.api.client.v2.model.SecurityMonitoringRuleTestRequest;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleTestResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleUpdatePayload;
 import com.datadog.api.client.v2.model.SecurityMonitoringRuleValidatePayload;
+import com.datadog.api.client.v2.model.SecurityMonitoringScheduledRuleExecutionsResponse;
 import com.datadog.api.client.v2.model.SecurityMonitoringSignal;
 import com.datadog.api.client.v2.model.SecurityMonitoringSignalAssigneeUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityMonitoringSignalIncidentsUpdateRequest;
@@ -19154,6 +19156,178 @@ public class SecurityMonitoringApi {
   }
 
   /**
+   * Get a scheduled rule&#39;s execution history.
+   *
+   * <p>See {@link #getSecurityMonitoringScheduledRuleExecutionsWithHttpInfo}.
+   *
+   * @param ruleId The ID of the scheduled rule. (required)
+   * @return SecurityMonitoringScheduledRuleExecutionsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringScheduledRuleExecutionsResponse
+      getSecurityMonitoringScheduledRuleExecutions(String ruleId) throws ApiException {
+    return getSecurityMonitoringScheduledRuleExecutionsWithHttpInfo(ruleId).getData();
+  }
+
+  /**
+   * Get a scheduled rule&#39;s execution history.
+   *
+   * <p>See {@link #getSecurityMonitoringScheduledRuleExecutionsWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the scheduled rule. (required)
+   * @return CompletableFuture&lt;SecurityMonitoringScheduledRuleExecutionsResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringScheduledRuleExecutionsResponse>
+      getSecurityMonitoringScheduledRuleExecutionsAsync(String ruleId) {
+    return getSecurityMonitoringScheduledRuleExecutionsWithHttpInfoAsync(ruleId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get execution counts and the most recent outcome for a scheduled rule on its current compatible
+   * version, even if the rule is disabled. The compatible version is the rule version at which its
+   * detection logic last changed.
+   *
+   * <p>The counts cover a rolling window of 14 UTC dates: today and the previous 13 dates.
+   *
+   * <p>The failure history includes up to 100 failures, newest first, including those from earlier
+   * compatible versions. Non-scheduled rules return <code>400</code> with error code <code>
+   * unsupported_rule_type</code>.
+   *
+   * @param ruleId The ID of the scheduled rule. (required)
+   * @return ApiResponse&lt;SecurityMonitoringScheduledRuleExecutionsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringScheduledRuleExecutionsResponse>
+      getSecurityMonitoringScheduledRuleExecutionsWithHttpInfo(String ruleId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityMonitoringScheduledRuleExecutions";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling"
+              + " getSecurityMonitoringScheduledRuleExecutions");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/scheduled_executions"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.getSecurityMonitoringScheduledRuleExecutions",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringScheduledRuleExecutionsResponse>() {});
+  }
+
+  /**
+   * Get a scheduled rule&#39;s execution history.
+   *
+   * <p>See {@link #getSecurityMonitoringScheduledRuleExecutionsWithHttpInfo}.
+   *
+   * @param ruleId The ID of the scheduled rule. (required)
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringScheduledRuleExecutionsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringScheduledRuleExecutionsResponse>>
+      getSecurityMonitoringScheduledRuleExecutionsWithHttpInfoAsync(String ruleId) {
+    // Check if unstable operation is enabled
+    String operationId = "getSecurityMonitoringScheduledRuleExecutions";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityMonitoringScheduledRuleExecutionsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<SecurityMonitoringScheduledRuleExecutionsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " getSecurityMonitoringScheduledRuleExecutions"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/rules/{rule_id}/scheduled_executions"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.getSecurityMonitoringScheduledRuleExecutions",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringScheduledRuleExecutionsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringScheduledRuleExecutionsResponse>() {});
+  }
+
+  /**
    * Get a signal&#39;s details.
    *
    * <p>See {@link #getSecurityMonitoringSignalWithHttpInfo}.
@@ -26971,6 +27145,141 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityMonitoringDatasetsListResponse>() {});
+  }
+
+  /**
+   * List failing scheduled rules.
+   *
+   * <p>See {@link #listSecurityMonitoringFailedScheduledRulesWithHttpInfo}.
+   *
+   * @return SecurityMonitoringFailedScheduledRulesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityMonitoringFailedScheduledRulesResponse listSecurityMonitoringFailedScheduledRules()
+      throws ApiException {
+    return listSecurityMonitoringFailedScheduledRulesWithHttpInfo().getData();
+  }
+
+  /**
+   * List failing scheduled rules.
+   *
+   * <p>See {@link #listSecurityMonitoringFailedScheduledRulesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityMonitoringFailedScheduledRulesResponse&gt;
+   */
+  public CompletableFuture<SecurityMonitoringFailedScheduledRulesResponse>
+      listSecurityMonitoringFailedScheduledRulesAsync() {
+    return listSecurityMonitoringFailedScheduledRulesWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List enabled scheduled rules in your organization whose most recent execution failed. Results
+   * are sorted by most recent failure first.
+   *
+   * @return ApiResponse&lt;SecurityMonitoringFailedScheduledRulesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityMonitoringFailedScheduledRulesResponse>
+      listSecurityMonitoringFailedScheduledRulesWithHttpInfo() throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityMonitoringFailedScheduledRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/scheduled_executions/failed";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.listSecurityMonitoringFailedScheduledRules",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringFailedScheduledRulesResponse>() {});
+  }
+
+  /**
+   * List failing scheduled rules.
+   *
+   * <p>See {@link #listSecurityMonitoringFailedScheduledRulesWithHttpInfo}.
+   *
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;SecurityMonitoringFailedScheduledRulesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityMonitoringFailedScheduledRulesResponse>>
+      listSecurityMonitoringFailedScheduledRulesWithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "listSecurityMonitoringFailedScheduledRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SecurityMonitoringFailedScheduledRulesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/rules/scheduled_executions/failed";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.listSecurityMonitoringFailedScheduledRules",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityMonitoringFailedScheduledRulesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityMonitoringFailedScheduledRulesResponse>() {});
   }
 
   /** Manage optional parameters to listSecurityMonitoringHistsignals. */
