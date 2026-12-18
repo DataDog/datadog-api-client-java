@@ -14,6 +14,7 @@ import com.datadog.api.client.v2.model.TimeseriesFormulaRequest;
 import com.datadog.api.client.v2.model.TimeseriesFormulaRequestAttributes;
 import com.datadog.api.client.v2.model.TimeseriesFormulaRequestType;
 import com.datadog.api.client.v2.model.TimeseriesQuery;
+import java.util.Arrays;
 import java.util.Collections;
 
 public class Example {
@@ -39,11 +40,17 @@ public class Example {
                             .from(1568899800000L)
                             .interval(5000L)
                             .queries(
-                                Collections.singletonList(
+                                Arrays.asList(
                                     new TimeseriesQuery(
                                         new MetricsTimeseriesQuery()
                                             .dataSource(MetricsDataSource.METRICS)
-                                            .query("avg:system.cpu.user{*} by {env}"))))
+                                            .name("a")
+                                            .query("avg:system.cpu.user{*} by {env}")),
+                                    new TimeseriesQuery(
+                                        new MetricsTimeseriesQuery()
+                                            .dataSource(MetricsDataSource.METRICS)
+                                            .name("b")
+                                            .query("avg:system.cpu.system{*} by {env}"))))
                             .to(1568923200000L))
                     .type(TimeseriesFormulaRequestType.TIMESERIES_REQUEST));
 
