@@ -32,6 +32,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   FlakyTestAttributes.JSON_PROPERTY_HISTORY,
   FlakyTestAttributes.JSON_PROPERTY_IMPACT_LEVEL,
   FlakyTestAttributes.JSON_PROPERTY_IMPACT_SCORE,
+  FlakyTestAttributes.JSON_PROPERTY_IS_SUSPECTED_FLAKY,
   FlakyTestAttributes.JSON_PROPERTY_LAST_FLAKED_BRANCH,
   FlakyTestAttributes.JSON_PROPERTY_LAST_FLAKED_SHA,
   FlakyTestAttributes.JSON_PROPERTY_LAST_FLAKED_TS,
@@ -79,6 +80,9 @@ public class FlakyTestAttributes {
 
   public static final String JSON_PROPERTY_IMPACT_SCORE = "impact_score";
   private JsonNullable<Double> impactScore = JsonNullable.<Double>undefined();
+
+  public static final String JSON_PROPERTY_IS_SUSPECTED_FLAKY = "is_suspected_flaky";
+  private Boolean isSuspectedFlaky;
 
   public static final String JSON_PROPERTY_LAST_FLAKED_BRANCH = "last_flaked_branch";
   private String lastFlakedBranch;
@@ -413,6 +417,28 @@ public class FlakyTestAttributes {
     this.impactScore = JsonNullable.<Double>of(impactScore);
   }
 
+  public FlakyTestAttributes isSuspectedFlaky(Boolean isSuspectedFlaky) {
+    this.isSuspectedFlaky = isSuspectedFlaky;
+    return this;
+  }
+
+  /**
+   * Whether the test is suspected flaky: it has flaked, but its flakiness has not been confirmed
+   * yet. Only returned for organizations with suspected flaky detection enabled.
+   *
+   * @return isSuspectedFlaky
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_IS_SUSPECTED_FLAKY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getIsSuspectedFlaky() {
+    return isSuspectedFlaky;
+  }
+
+  public void setIsSuspectedFlaky(Boolean isSuspectedFlaky) {
+    this.isSuspectedFlaky = isSuspectedFlaky;
+  }
+
   public FlakyTestAttributes lastFlakedBranch(String lastFlakedBranch) {
     this.lastFlakedBranch = lastFlakedBranch;
     return this;
@@ -734,6 +760,7 @@ public class FlakyTestAttributes {
         && Objects.equals(this.history, flakyTestAttributes.history)
         && Objects.equals(this.impactLevel, flakyTestAttributes.impactLevel)
         && Objects.equals(this.impactScore, flakyTestAttributes.impactScore)
+        && Objects.equals(this.isSuspectedFlaky, flakyTestAttributes.isSuspectedFlaky)
         && Objects.equals(this.lastFlakedBranch, flakyTestAttributes.lastFlakedBranch)
         && Objects.equals(this.lastFlakedSha, flakyTestAttributes.lastFlakedSha)
         && Objects.equals(this.lastFlakedTs, flakyTestAttributes.lastFlakedTs)
@@ -761,6 +788,7 @@ public class FlakyTestAttributes {
         history,
         impactLevel,
         impactScore,
+        isSuspectedFlaky,
         lastFlakedBranch,
         lastFlakedSha,
         lastFlakedTs,
@@ -789,6 +817,7 @@ public class FlakyTestAttributes {
     sb.append("    history: ").append(toIndentedString(history)).append("\n");
     sb.append("    impactLevel: ").append(toIndentedString(impactLevel)).append("\n");
     sb.append("    impactScore: ").append(toIndentedString(impactScore)).append("\n");
+    sb.append("    isSuspectedFlaky: ").append(toIndentedString(isSuspectedFlaky)).append("\n");
     sb.append("    lastFlakedBranch: ").append(toIndentedString(lastFlakedBranch)).append("\n");
     sb.append("    lastFlakedSha: ").append(toIndentedString(lastFlakedSha)).append("\n");
     sb.append("    lastFlakedTs: ").append(toIndentedString(lastFlakedTs)).append("\n");
