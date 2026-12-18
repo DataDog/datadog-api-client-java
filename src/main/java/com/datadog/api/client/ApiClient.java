@@ -1734,8 +1734,6 @@ public class ApiClient {
           put("v2.createRUMConfig", false);
           put("v2.getRUMConfig", false);
           put("v2.updateRUMConfig", false);
-          put("v2.queryAggregatedLongTasks", false);
-          put("v2.queryAggregatedWaterfall", false);
           put("v2.createScorecardOutcomesBatch", false);
           put("v2.getEntityRiskContributors", false);
           put("v2.getEntityRiskScore", false);
