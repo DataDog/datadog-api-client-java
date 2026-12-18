@@ -404,6 +404,14 @@ public class WorkflowAutomationApi {
    * href="https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access">in the
    * UI</a>.
    *
+   * <p>The request body must be a JSON object. If the body includes a <code>meta.payload</code>
+   * object, Datadog maps its fields to the workflow's input parameters. Datadog does not map other
+   * fields, but the workflow can access the raw request body as a string through <code>
+   * Source.api.requestBody</code>. Requests with a body that is not valid JSON are rejected with a
+   * <code>400</code> error. For examples, see <a
+   * href="https://docs.datadoghq.com/actions/workflows/trigger/#pass-data-in-the-api-request-body">Pass
+   * data in the API request body</a>.
+   *
    * @param workflowId The ID of the workflow. (required)
    * @param body (required)
    * @return ApiResponse&lt;WorkflowInstanceCreateResponse&gt;
