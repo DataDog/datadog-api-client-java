@@ -202,7 +202,8 @@ public class EventsApi {
    *
    * <p>See {@link #getEventWithHttpInfo}.
    *
-   * @param eventId The UID of the event. (required)
+   * @param eventId The UID of the event. When present in a list or search result, the UID is at
+   *     <code>attributes.attributes.evt.uid</code>. (required)
    * @return V2EventResponse
    * @throws ApiException if fails to make API call
    */
@@ -215,7 +216,8 @@ public class EventsApi {
    *
    * <p>See {@link #getEventWithHttpInfoAsync}.
    *
-   * @param eventId The UID of the event. (required)
+   * @param eventId The UID of the event. When present in a list or search result, the UID is at
+   *     <code>attributes.attributes.evt.uid</code>. (required)
    * @return CompletableFuture&lt;V2EventResponse&gt;
    */
   public CompletableFuture<V2EventResponse> getEventAsync(String eventId) {
@@ -227,9 +229,12 @@ public class EventsApi {
   }
 
   /**
-   * Get the details of an event by <code>event_id</code>.
+   * Get the details of an event by <code>event_id</code>. Use <code>attributes.attributes.evt.uid
+   * </code> from a list or search result when that field is present. The top-level <code>id</code>
+   * of a list or search result is a different identifier and is not accepted here.
    *
-   * @param eventId The UID of the event. (required)
+   * @param eventId The UID of the event. When present in a list or search result, the UID is at
+   *     <code>attributes.attributes.evt.uid</code>. (required)
    * @return ApiResponse&lt;V2EventResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -283,7 +288,8 @@ public class EventsApi {
    *
    * <p>See {@link #getEventWithHttpInfo}.
    *
-   * @param eventId The UID of the event. (required)
+   * @param eventId The UID of the event. When present in a list or search result, the UID is at
+   *     <code>attributes.attributes.evt.uid</code>. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;V2EventResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<V2EventResponse>> getEventWithHttpInfoAsync(String eventId) {
