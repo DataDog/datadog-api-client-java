@@ -2308,80 +2308,6 @@ public class ApiClient {
     return userAgent;
   }
 
-  private static String agentUserAgentComment() {
-    try {
-      if (isTruthyEnv("CLAUDECODE") || isTruthyEnv("CLAUDE_CODE")) {
-        return "; ai-agent claude-code";
-      }
-      if (isTruthyEnv("CURSOR_AGENT") || isPresentEnv("CURSOR_TRACE_ID")) {
-        return "; ai-agent cursor";
-      }
-      if (isTruthyEnv("CODEX")
-          || isTruthyEnv("OPENAI_CODEX")
-          || isPresentEnv("CODEX_SESSION_ID")
-          || isPresentEnv("CODEX_THREAD_ID")
-          || isPresentEnv("CODEX_VERSION")
-          || isPresentEnv("CODEX_SANDBOX")
-          || isPresentEnv("CODEX_CI")) {
-        return "; ai-agent codex";
-      }
-      if (isTruthyEnv("OPENCODE")) {
-        return "; ai-agent opencode";
-      }
-      if (isTruthyEnv("AIDER")) {
-        return "; ai-agent aider";
-      }
-      if (isTruthyEnv("CLINE")) {
-        return "; ai-agent cline";
-      }
-      if (isTruthyEnv("WINDSURF_AGENT")) {
-        return "; ai-agent windsurf";
-      }
-      if (isTruthyEnv("GITHUB_COPILOT")
-          || isTruthyEnv("COPILOT_CLI")
-          || isPresentEnv("COPILOT_AGENT_SESSION_ID")) {
-        return "; ai-agent github-copilot";
-      }
-      if (isTruthyEnv("AMAZON_Q") || isTruthyEnv("AWS_Q_DEVELOPER")) {
-        return "; ai-agent amazon-q";
-      }
-      if (isTruthyEnv("GEMINI_CODE_ASSIST")) {
-        return "; ai-agent gemini-code";
-      }
-      if (isTruthyEnv("GEMINI_CLI")) {
-        return "; ai-agent gemini-cli";
-      }
-      if (isTruthyEnv("SRC_CODY")) {
-        return "; ai-agent sourcegraph-cody";
-      }
-      if (isTruthyEnv("PI_CODING_AGENT")) {
-        return "; ai-agent pi-dev";
-      }
-      if (isPresentEnv("DEVIN_SESSION_ID")) {
-        return "; ai-agent devin";
-      }
-      if (isTruthyEnv("HERMES_AGENT")) {
-        return "; ai-agent hermes";
-      }
-      if (isTruthyEnv("AGENT")) {
-        return "; ai-agent generic-agent";
-      }
-    } catch (SecurityException ignored) {
-      // The runtime can restrict access to environment variables.
-    }
-    return "";
-  }
-
-  private static boolean isTruthyEnv(String key) {
-    String value = System.getenv(key);
-    return "1".equals(value) || "true".equalsIgnoreCase(value);
-  }
-
-  private static boolean isPresentEnv(String key) {
-    String value = System.getenv(key);
-    return value != null && !value.isEmpty();
-  }
-
   /**
    * Set the default User-Agent header's value with telemetry information (by adding to the default
    * header map).
@@ -2415,7 +2341,6 @@ public class ApiClient {
             + "; "
             + "arch "
             + System.getProperty("os.arch")
-            + agentUserAgentComment()
             + ")";
     addDefaultHeader("User-Agent", userAgent);
     this.userAgent = userAgent;
