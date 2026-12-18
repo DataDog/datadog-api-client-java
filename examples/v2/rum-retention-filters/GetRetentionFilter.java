@@ -12,11 +12,14 @@ public class Example {
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
     RumRetentionFiltersApi apiInstance = new RumRetentionFiltersApi(defaultClient);
 
+    // there is a valid "rum_retention_filter" in the system
+    String RUM_RETENTION_FILTER_DATA_ID = System.getenv("RUM_RETENTION_FILTER_DATA_ID");
+
     try {
       RUMRetentionFilterResponse result =
           apiInstance.getRetentionFilter(
-              UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"),
-              "4b95d361-f65d-4515-9824-c9aaeba5ac2a");
+              UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"),
+              RUM_RETENTION_FILTER_DATA_ID);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRetentionFiltersApi#getRetentionFilter");

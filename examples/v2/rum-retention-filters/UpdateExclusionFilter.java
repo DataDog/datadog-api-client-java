@@ -33,7 +33,7 @@ public class Example {
     try {
       RUMExclusionFilterResponse result =
           apiInstance.updateExclusionFilter(
-              UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"),
+              UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"),
               RUM_EXCLUSION_FILTER_DATA_ID,
               body);
       System.out.println(result);

@@ -13,18 +13,11 @@ public class Example {
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
     RumRetentionQuotasApi apiInstance = new RumRetentionQuotasApi(defaultClient);
 
-    // there is a valid "rum_application" in the system
-    UUID RUM_APPLICATION_DATA_ID = null;
-    try {
-      RUM_APPLICATION_DATA_ID = UUID.fromString(System.getenv("RUM_APPLICATION_DATA_ID"));
-    } catch (IllegalArgumentException e) {
-      System.err.println("Error parsing UUID: " + e.getMessage());
-    }
-
     try {
       RUMRetentionQuotaConfigResponse result =
           apiInstance.getRUMQuotaConfig(
-              RUMRetentionQuotaScopeType.APPLICATION, RUM_APPLICATION_DATA_ID);
+              RUMRetentionQuotaScopeType.APPLICATION,
+              UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"));
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRetentionQuotasApi#getRUMQuotaConfig");

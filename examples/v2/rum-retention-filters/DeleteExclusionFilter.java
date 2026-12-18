@@ -16,7 +16,7 @@ public class Example {
 
     try {
       apiInstance.deleteExclusionFilter(
-          UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), RUM_EXCLUSION_FILTER_DATA_ID);
+          UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"), RUM_EXCLUSION_FILTER_DATA_ID);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRetentionFiltersApi#deleteExclusionFilter");
       System.err.println("Status code: " + e.getCode());

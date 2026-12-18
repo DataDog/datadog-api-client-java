@@ -15,26 +15,19 @@ public class Example {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     RumManagedArchivesApi apiInstance = new RumManagedArchivesApi(defaultClient);
 
-    // there is a valid "rum_application" in the system
-    UUID RUM_APPLICATION_DATA_ID = null;
-    try {
-      RUM_APPLICATION_DATA_ID = UUID.fromString(System.getenv("RUM_APPLICATION_DATA_ID"));
-    } catch (IllegalArgumentException e) {
-      System.err.println("Error parsing UUID: " + e.getMessage());
-    }
-
     RUMArchiveConfigUpsertRequest body =
         new RUMArchiveConfigUpsertRequest()
             .data(
                 new RUMArchiveConfigUpsertData()
                     .attributes(
                         new RUMArchiveConfigUpsertAttributes().enabled(true).retentionDays(90))
-                    .id(RUM_APPLICATION_DATA_ID)
+                    .id(UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"))
                     .type(RUMArchiveConfigType.RUM_ARCHIVE_CONFIG));
 
     try {
       RUMArchiveConfigResponse result =
-          apiInstance.updateRUMArchiveConfig(RUM_APPLICATION_DATA_ID, body);
+          apiInstance.updateRUMArchiveConfig(
+              UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"), body);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumManagedArchivesApi#updateRUMArchiveConfig");

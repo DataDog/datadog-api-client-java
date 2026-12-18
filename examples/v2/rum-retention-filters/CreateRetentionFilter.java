@@ -33,7 +33,7 @@ public class Example {
     try {
       RUMRetentionFilterResponse result =
           apiInstance.createRetentionFilter(
-              UUID.fromString("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body);
+              UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"), body);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RumRetentionFiltersApi#createRetentionFilter");
