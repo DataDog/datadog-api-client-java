@@ -4174,6 +4174,7 @@ public class MetricsApi {
 
   /** Manage optional parameters to listTagConfigurations. */
   public static class ListTagConfigurationsOptionalParameters {
+    private String filterMetricsId;
     private Boolean filterConfigured;
     private Boolean filterIsConfigurable;
     private String filterTagsConfigured;
@@ -4183,13 +4184,36 @@ public class MetricsApi {
     private Long filterQueriedWindowSeconds;
     private String filterTags;
     private Boolean filterRelatedAssets;
-    private String filterMetricsId;
     private Boolean filterHistoricalMetrics;
     private String include;
     private String sort;
     private Long windowSeconds;
     private Integer pageSize;
     private String pageCursor;
+
+    /**
+     * Set filterMetricsId.
+     *
+     * @param filterMetricsId Only return metrics whose name matches this value. A value without
+     *     <code>*</code> matches metric names that contain it, ignoring case (for example, <code>
+     *     http.request</code> matches <code>app.HTTP.request.count</code>). A full metric name also
+     *     matches longer names that contain it. <code>*</code> is a wildcard that can appear
+     *     anywhere and more than once, and these patterns also ignore case: <code>*.request.count
+     *     </code> matches names that end with <code>.request.count</code>, and <code>app.*.count
+     *     </code> matches names that start with <code>app.</code> and end with <code>.count</code>.
+     *     The exception is a value whose only <code>*</code> is at the end (for example, <code>
+     *     http.request*</code>): it matches names that start with that text and is case-sensitive.
+     *     Spaces are treated as <code>*</code>. Only one value is accepted; repeating the parameter
+     *     returns <code>400 Bad Request</code>. Allowed characters are letters, digits, <code>_
+     *     </code>, <code>.</code>, <code>*</code>, and spaces. Surrounding spaces are ignored, and
+     *     an empty or spaces-only value is ignored. The value can be at most 200 characters (the
+     *     longest metric name); a longer value returns <code>400 Bad Request</code>. (optional)
+     * @return ListTagConfigurationsOptionalParameters
+     */
+    public ListTagConfigurationsOptionalParameters filterMetricsId(String filterMetricsId) {
+      this.filterMetricsId = filterMetricsId;
+      return this;
+    }
 
     /**
      * Set filterConfigured.
@@ -4312,30 +4336,6 @@ public class MetricsApi {
     public ListTagConfigurationsOptionalParameters filterRelatedAssets(
         Boolean filterRelatedAssets) {
       this.filterRelatedAssets = filterRelatedAssets;
-      return this;
-    }
-
-    /**
-     * Set filterMetricsId.
-     *
-     * @param filterMetricsId Only return metrics whose name matches this value. A value without
-     *     <code>*</code> matches metric names that contain it, ignoring case (for example, <code>
-     *     http.request</code> matches <code>app.HTTP.request.count</code>). A full metric name also
-     *     matches longer names that contain it. <code>*</code> is a wildcard that can appear
-     *     anywhere and more than once, and these patterns also ignore case: <code>*.request.count
-     *     </code> matches names that end with <code>.request.count</code>, and <code>app.*.count
-     *     </code> matches names that start with <code>app.</code> and end with <code>.count</code>.
-     *     The exception is a value whose only <code>*</code> is at the end (for example, <code>
-     *     http.request*</code>): it matches names that start with that text and is case-sensitive.
-     *     Spaces are treated as <code>*</code>. Only one value is accepted; repeating the parameter
-     *     returns <code>400 Bad Request</code>. Allowed characters are letters, digits, <code>_
-     *     </code>, <code>.</code>, <code>*</code>, and spaces. Surrounding spaces are ignored, and
-     *     an empty or spaces-only value is ignored. The value can be at most 200 characters (the
-     *     longest metric name); a longer value returns <code>400 Bad Request</code>. (optional)
-     * @return ListTagConfigurationsOptionalParameters
-     */
-    public ListTagConfigurationsOptionalParameters filterMetricsId(String filterMetricsId) {
-      this.filterMetricsId = filterMetricsId;
       return this;
     }
 
@@ -4624,6 +4624,7 @@ public class MetricsApi {
   public ApiResponse<MetricsAndMetricTagConfigurationsResponse> listTagConfigurationsWithHttpInfo(
       ListTagConfigurationsOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = null;
+    String filterMetricsId = parameters.filterMetricsId;
     Boolean filterConfigured = parameters.filterConfigured;
     Boolean filterIsConfigurable = parameters.filterIsConfigurable;
     String filterTagsConfigured = parameters.filterTagsConfigured;
@@ -4633,7 +4634,6 @@ public class MetricsApi {
     Long filterQueriedWindowSeconds = parameters.filterQueriedWindowSeconds;
     String filterTags = parameters.filterTags;
     Boolean filterRelatedAssets = parameters.filterRelatedAssets;
-    String filterMetricsId = parameters.filterMetricsId;
     Boolean filterHistoricalMetrics = parameters.filterHistoricalMetrics;
     String include = parameters.include;
     String sort = parameters.sort;
@@ -4646,6 +4646,8 @@ public class MetricsApi {
     List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[metrics.id]", filterMetricsId));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[configured]", filterConfigured));
     localVarQueryParams.addAll(
@@ -4663,8 +4665,6 @@ public class MetricsApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[tags]", filterTags));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[related_assets]", filterRelatedAssets));
-    localVarQueryParams.addAll(
-        apiClient.parameterToPairs("", "filter[metrics.id]", filterMetricsId));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[historical_metrics]", filterHistoricalMetrics));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
@@ -4704,6 +4704,7 @@ public class MetricsApi {
   public CompletableFuture<ApiResponse<MetricsAndMetricTagConfigurationsResponse>>
       listTagConfigurationsWithHttpInfoAsync(ListTagConfigurationsOptionalParameters parameters) {
     Object localVarPostBody = null;
+    String filterMetricsId = parameters.filterMetricsId;
     Boolean filterConfigured = parameters.filterConfigured;
     Boolean filterIsConfigurable = parameters.filterIsConfigurable;
     String filterTagsConfigured = parameters.filterTagsConfigured;
@@ -4713,7 +4714,6 @@ public class MetricsApi {
     Long filterQueriedWindowSeconds = parameters.filterQueriedWindowSeconds;
     String filterTags = parameters.filterTags;
     Boolean filterRelatedAssets = parameters.filterRelatedAssets;
-    String filterMetricsId = parameters.filterMetricsId;
     Boolean filterHistoricalMetrics = parameters.filterHistoricalMetrics;
     String include = parameters.include;
     String sort = parameters.sort;
@@ -4726,6 +4726,8 @@ public class MetricsApi {
     List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[metrics.id]", filterMetricsId));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[configured]", filterConfigured));
     localVarQueryParams.addAll(
@@ -4743,8 +4745,6 @@ public class MetricsApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[tags]", filterTags));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[related_assets]", filterRelatedAssets));
-    localVarQueryParams.addAll(
-        apiClient.parameterToPairs("", "filter[metrics.id]", filterMetricsId));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[historical_metrics]", filterHistoricalMetrics));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
