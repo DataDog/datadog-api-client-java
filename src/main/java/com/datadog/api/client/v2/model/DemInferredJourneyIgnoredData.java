@@ -58,7 +58,8 @@ public class DemInferredJourneyIgnoredData {
   }
 
   /**
-   * Attributes of an ignored inferred journey.
+   * Attributes of an inferred journey that the current user dismissed. A dismissal applies only to
+   * the current user, not to the whole team.
    *
    * @return attributes
    */

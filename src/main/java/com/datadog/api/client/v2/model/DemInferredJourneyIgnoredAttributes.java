@@ -17,7 +17,10 @@ import java.util.List;
 import java.util.Objects;
 import org.openapitools.jackson.nullable.JsonNullable;
 
-/** Attributes of an ignored inferred journey. */
+/**
+ * Attributes of an inferred journey that the current user dismissed. A dismissal applies only to
+ * the current user, not to the whole team.
+ */
 @JsonPropertyOrder({
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_CREATED_AT,
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_DESCRIPTION,
@@ -25,6 +28,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_JOURNEY_RUM,
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_NAME,
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_ORG_ID,
+  DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_STATE,
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_TAGS,
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_TEST_SUITE,
   DemInferredJourneyIgnoredAttributes.JSON_PROPERTY_VARIANTS
@@ -51,6 +55,9 @@ public class DemInferredJourneyIgnoredAttributes {
   public static final String JSON_PROPERTY_ORG_ID = "org_id";
   private Long orgId;
 
+  public static final String JSON_PROPERTY_STATE = "state";
+  private DemJourneyState state;
+
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = new ArrayList<>();
 
@@ -58,7 +65,7 @@ public class DemInferredJourneyIgnoredAttributes {
   private DemTestSuiteNested testSuite;
 
   public static final String JSON_PROPERTY_VARIANTS = "variants";
-  private List<DemVariant> variants = new ArrayList<>();
+  private List<DemVariant> variants = null;
 
   public DemInferredJourneyIgnoredAttributes() {}
 
@@ -69,8 +76,7 @@ public class DemInferredJourneyIgnoredAttributes {
       @JsonProperty(required = true, value = JSON_PROPERTY_JOURNEY_RUM) DemJourneyRum journeyRum,
       @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name,
       @JsonProperty(required = true, value = JSON_PROPERTY_ORG_ID) Long orgId,
-      @JsonProperty(required = true, value = JSON_PROPERTY_TAGS) List<String> tags,
-      @JsonProperty(required = true, value = JSON_PROPERTY_VARIANTS) List<DemVariant> variants) {
+      @JsonProperty(required = true, value = JSON_PROPERTY_TAGS) List<String> tags) {
     this.createdAt = createdAt;
     this.ignoredAt = ignoredAt;
     this.journeyRum = journeyRum;
@@ -78,10 +84,6 @@ public class DemInferredJourneyIgnoredAttributes {
     this.name = name;
     this.orgId = orgId;
     this.tags = tags;
-    this.variants = variants;
-    for (DemVariant item : variants) {
-      this.unparsed |= item.unparsed;
-    }
   }
 
   /**
@@ -144,7 +146,10 @@ public class DemInferredJourneyIgnoredAttributes {
   }
 
   /**
-   * The RUM definition for a DEM journey.
+   * The saved RUM definition for a journey. <code>rum_steps</code> contains the ordered start and
+   * stop boundaries of the parent journey. <code>variants</code> contains saved named subflows and
+   * their ordered intermediate steps. Each variant applies between the parent boundaries and uses
+   * the applicable parent, node, and variant filters.
    *
    * @return journeyRum
    */
@@ -190,6 +195,33 @@ public class DemInferredJourneyIgnoredAttributes {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public Long getOrgId() {
     return orgId;
+  }
+
+  public DemInferredJourneyIgnoredAttributes state(DemJourneyState state) {
+    this.state = state;
+    this.unparsed |= state.unparsed;
+    return this;
+  }
+
+  /**
+   * The current technical health of the journey, evaluated from its contributing signals. Technical
+   * health is separate from journey conversion and observed user outcomes. An unknown or no-data
+   * state doesn't indicate a specific cause.
+   *
+   * @return state
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_STATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public DemJourneyState getState() {
+    return state;
+  }
+
+  public void setState(DemJourneyState state) {
+    this.state = state;
+    if (state != null) {
+      this.unparsed |= state.unparsed;
+    }
   }
 
   public DemInferredJourneyIgnoredAttributes tags(List<String> tags) {
@@ -244,13 +276,18 @@ public class DemInferredJourneyIgnoredAttributes {
 
   public DemInferredJourneyIgnoredAttributes variants(List<DemVariant> variants) {
     this.variants = variants;
-    for (DemVariant item : variants) {
-      this.unparsed |= item.unparsed;
+    if (variants != null) {
+      for (DemVariant item : variants) {
+        this.unparsed |= item.unparsed;
+      }
     }
     return this;
   }
 
   public DemInferredJourneyIgnoredAttributes addVariantsItem(DemVariant variantsItem) {
+    if (this.variants == null) {
+      this.variants = new ArrayList<>();
+    }
     this.variants.add(variantsItem);
     this.unparsed |= variantsItem.unparsed;
     return this;
@@ -261,8 +298,9 @@ public class DemInferredJourneyIgnoredAttributes {
    *
    * @return variants
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_VARIANTS)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public List<DemVariant> getVariants() {
     return variants;
   }
@@ -293,6 +331,7 @@ public class DemInferredJourneyIgnoredAttributes {
         && Objects.equals(this.journeyRum, demInferredJourneyIgnoredAttributes.journeyRum)
         && Objects.equals(this.name, demInferredJourneyIgnoredAttributes.name)
         && Objects.equals(this.orgId, demInferredJourneyIgnoredAttributes.orgId)
+        && Objects.equals(this.state, demInferredJourneyIgnoredAttributes.state)
         && Objects.equals(this.tags, demInferredJourneyIgnoredAttributes.tags)
         && Objects.equals(this.testSuite, demInferredJourneyIgnoredAttributes.testSuite)
         && Objects.equals(this.variants, demInferredJourneyIgnoredAttributes.variants);
@@ -301,7 +340,16 @@ public class DemInferredJourneyIgnoredAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        createdAt, description, ignoredAt, journeyRum, name, orgId, tags, testSuite, variants);
+        createdAt,
+        description,
+        ignoredAt,
+        journeyRum,
+        name,
+        orgId,
+        state,
+        tags,
+        testSuite,
+        variants);
   }
 
   @Override
@@ -314,6 +362,7 @@ public class DemInferredJourneyIgnoredAttributes {
     sb.append("    journeyRum: ").append(toIndentedString(journeyRum)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    orgId: ").append(toIndentedString(orgId)).append("\n");
+    sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    testSuite: ").append(toIndentedString(testSuite)).append("\n");
     sb.append("    variants: ").append(toIndentedString(variants)).append("\n");

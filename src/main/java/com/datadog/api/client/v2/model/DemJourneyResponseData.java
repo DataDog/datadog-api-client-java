@@ -58,7 +58,11 @@ public class DemJourneyResponseData {
   }
 
   /**
-   * Attributes returned in a DEM journey response.
+   * Attributes returned in a DEM journey response. The saved RUM boundaries, global filter, and
+   * nested variants are in <code>journey_rum</code>. <code>test_suite</code> contains the active
+   * Synthetic test suite associated with the journey. This field is omitted when no active suite is
+   * found or when the association can't be retrieved, so its absence doesn't confirm that the
+   * journey has no associated test suite.
    *
    * @return attributes
    */

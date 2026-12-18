@@ -87,7 +87,10 @@ public class DemJourneyCreateAttributes {
   }
 
   /**
-   * The RUM definition for a DEM journey.
+   * The saved RUM definition for a journey. <code>rum_steps</code> contains the ordered start and
+   * stop boundaries of the parent journey. <code>variants</code> contains saved named subflows and
+   * their ordered intermediate steps. Each variant applies between the parent boundaries and uses
+   * the applicable parent, node, and variant filters.
    *
    * @return journeyRum
    */
