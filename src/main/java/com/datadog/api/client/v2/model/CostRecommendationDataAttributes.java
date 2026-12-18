@@ -26,7 +26,6 @@ import java.util.Objects;
   CostRecommendationDataAttributes.JSON_PROPERTY_DAILY_COST,
   CostRecommendationDataAttributes.JSON_PROPERTY_DD_RESOURCE_KEY,
   CostRecommendationDataAttributes.JSON_PROPERTY_EFFORT,
-  CostRecommendationDataAttributes.JSON_PROPERTY_EXTRA_FIELDS,
   CostRecommendationDataAttributes.JSON_PROPERTY_POTENTIAL_DAILY_SAVINGS,
   CostRecommendationDataAttributes.JSON_PROPERTY_RECOMMENDATION_TYPE,
   CostRecommendationDataAttributes.JSON_PROPERTY_RECOMMENDER_ID,
@@ -56,9 +55,6 @@ public class CostRecommendationDataAttributes {
 
   public static final String JSON_PROPERTY_EFFORT = "effort";
   private String effort;
-
-  public static final String JSON_PROPERTY_EXTRA_FIELDS = "extra_fields";
-  private List<CostRecommendationExtraField> extraFields = null;
 
   public static final String JSON_PROPERTY_POTENTIAL_DAILY_SAVINGS = "potential_daily_savings";
   private CostRecommendationDataAttributesPotentialDailySavings potentialDailySavings;
@@ -215,52 +211,6 @@ public class CostRecommendationDataAttributes {
 
   public void setEffort(String effort) {
     this.effort = effort;
-  }
-
-  public CostRecommendationDataAttributes extraFields(
-      List<CostRecommendationExtraField> extraFields) {
-    this.extraFields = extraFields;
-    if (extraFields != null) {
-      for (CostRecommendationExtraField item : extraFields) {
-        this.unparsed |= item.unparsed;
-      }
-    }
-    return this;
-  }
-
-  public CostRecommendationDataAttributes addExtraFieldsItem(
-      CostRecommendationExtraField extraFieldsItem) {
-    if (this.extraFields == null) {
-      this.extraFields = new ArrayList<>();
-    }
-    this.extraFields.add(extraFieldsItem);
-    this.unparsed |= extraFieldsItem.unparsed;
-    return this;
-  }
-
-  /**
-   * Selected recommendation fields. Omitted when no requested fields match. Deprecated: use <code>
-   * projection</code> and the <code>custom</code> attribute instead.
-   *
-   * @return extraFields
-   * @deprecated
-   */
-  @Deprecated
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_EXTRA_FIELDS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<CostRecommendationExtraField> getExtraFields() {
-    return extraFields;
-  }
-
-  @Deprecated
-  public void setExtraFields(List<CostRecommendationExtraField> extraFields) {
-    this.extraFields = extraFields;
-    if (extraFields != null) {
-      for (CostRecommendationExtraField item : extraFields) {
-        this.unparsed |= item.unparsed;
-      }
-    }
   }
 
   public CostRecommendationDataAttributes potentialDailySavings(
@@ -571,7 +521,6 @@ public class CostRecommendationDataAttributes {
         && Objects.equals(this.dailyCost, costRecommendationDataAttributes.dailyCost)
         && Objects.equals(this.ddResourceKey, costRecommendationDataAttributes.ddResourceKey)
         && Objects.equals(this.effort, costRecommendationDataAttributes.effort)
-        && Objects.equals(this.extraFields, costRecommendationDataAttributes.extraFields)
         && Objects.equals(
             this.potentialDailySavings, costRecommendationDataAttributes.potentialDailySavings)
         && Objects.equals(
@@ -596,7 +545,6 @@ public class CostRecommendationDataAttributes {
         dailyCost,
         ddResourceKey,
         effort,
-        extraFields,
         potentialDailySavings,
         recommendationType,
         recommenderId,
@@ -619,7 +567,6 @@ public class CostRecommendationDataAttributes {
     sb.append("    dailyCost: ").append(toIndentedString(dailyCost)).append("\n");
     sb.append("    ddResourceKey: ").append(toIndentedString(ddResourceKey)).append("\n");
     sb.append("    effort: ").append(toIndentedString(effort)).append("\n");
-    sb.append("    extraFields: ").append(toIndentedString(extraFields)).append("\n");
     sb.append("    potentialDailySavings: ")
         .append(toIndentedString(potentialDailySavings))
         .append("\n");
