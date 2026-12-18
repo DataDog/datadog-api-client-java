@@ -18,13 +18,19 @@ import java.util.Map;
 import java.util.Objects;
 
 /** The multipart body of a run import. */
-@JsonPropertyOrder({GpuBenchmarkRunImportRequest.JSON_PROPERTY_FILE})
+@JsonPropertyOrder({
+  GpuBenchmarkRunImportRequest.JSON_PROPERTY_FILE,
+  GpuBenchmarkRunImportRequest.JSON_PROPERTY_UTC_OFFSET
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class GpuBenchmarkRunImportRequest {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_FILE = "file";
   private File file;
+
+  public static final String JSON_PROPERTY_UTC_OFFSET = "utc_offset";
+  private String utcOffset;
 
   public GpuBenchmarkRunImportRequest file(File file) {
     this.file = file;
@@ -46,6 +52,29 @@ public class GpuBenchmarkRunImportRequest {
 
   public void setFile(File file) {
     this.file = file;
+  }
+
+  public GpuBenchmarkRunImportRequest utcOffset(String utcOffset) {
+    this.utcOffset = utcOffset;
+    return this;
+  }
+
+  /**
+   * The UTC offset of the file's <code>start_time</code> and <code>end_time</code> when they have
+   * none, from <code>-12:00</code> to <code>+14:00</code>. Times with an offset keep it. Defaults
+   * to UTC.
+   *
+   * @return utcOffset
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_UTC_OFFSET)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getUtcOffset() {
+    return utcOffset;
+  }
+
+  public void setUtcOffset(String utcOffset) {
+    this.utcOffset = utcOffset;
   }
 
   /**
@@ -105,13 +134,14 @@ public class GpuBenchmarkRunImportRequest {
     }
     GpuBenchmarkRunImportRequest gpuBenchmarkRunImportRequest = (GpuBenchmarkRunImportRequest) o;
     return Objects.equals(this.file, gpuBenchmarkRunImportRequest.file)
+        && Objects.equals(this.utcOffset, gpuBenchmarkRunImportRequest.utcOffset)
         && Objects.equals(
             this.additionalProperties, gpuBenchmarkRunImportRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(file, additionalProperties);
+    return Objects.hash(file, utcOffset, additionalProperties);
   }
 
   @Override
@@ -119,6 +149,7 @@ public class GpuBenchmarkRunImportRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GpuBenchmarkRunImportRequest {\n");
     sb.append("    file: ").append(toIndentedString(file)).append("\n");
+    sb.append("    utcOffset: ").append(toIndentedString(utcOffset)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

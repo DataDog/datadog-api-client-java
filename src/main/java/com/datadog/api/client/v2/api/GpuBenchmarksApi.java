@@ -2912,6 +2912,7 @@ public class GpuBenchmarksApi {
   /** Manage optional parameters to importGPUBenchmarkRun. */
   public static class ImportGPUBenchmarkRunOptionalParameters {
     private File file;
+    private String utcOffset;
 
     /**
      * Set file.
@@ -2922,6 +2923,19 @@ public class GpuBenchmarksApi {
      */
     public ImportGPUBenchmarkRunOptionalParameters file(File file) {
       this.file = file;
+      return this;
+    }
+
+    /**
+     * Set utcOffset.
+     *
+     * @param utcOffset The UTC offset of the file's <code>start_time</code> and <code>end_time
+     *     </code> when they have none, from <code>-12:00</code> to <code>+14:00</code>. Times with
+     *     an offset keep it. Defaults to UTC. (optional)
+     * @return ImportGPUBenchmarkRunOptionalParameters
+     */
+    public ImportGPUBenchmarkRunOptionalParameters utcOffset(String utcOffset) {
+      this.utcOffset = utcOffset;
       return this;
     }
   }
@@ -3002,9 +3016,13 @@ public class GpuBenchmarksApi {
    * comparing an imported run with a run that was not imported reports <code>source_changed</code>,
    * because they were measured from different networks.
    *
+   * <p>AIPerf writes <code>start_time</code> and <code>end_time</code> in the time zone of the
+   * machine that ran it, without an offset. Send that time zone's offset, like <code>+02:00</code>,
+   * as the multipart field <code>utc_offset</code>, or the times are read as UTC.
+   *
    * <p>The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no
-   * successful request, or ends in the future. An organization can import the same file only once:
-   * importing it again returns 409.
+   * successful request, has a negative or out-of-range value, starts before 2025, or ends in the
+   * future. An organization can import the same file only once: importing it again returns 409.
    *
    * @param benchmarkId ID of the benchmark. (required)
    * @param parameters Optional parameters for the request.
@@ -3040,6 +3058,7 @@ public class GpuBenchmarksApi {
           400, "Missing the required parameter 'benchmarkId' when calling importGPUBenchmarkRun");
     }
     File file = parameters.file;
+    String utcOffset = parameters.utcOffset;
     // create path and map variables
     String localVarPath =
         "/api/v2/gpu/benchmarks/{benchmark_id}/runs/import"
@@ -3051,6 +3070,9 @@ public class GpuBenchmarksApi {
 
     if (file != null) {
       localVarFormParams.put("file", file);
+    }
+    if (utcOffset != null) {
+      localVarFormParams.put("utc_offset", utcOffset);
     }
 
     Invocation.Builder builder =
@@ -3107,6 +3129,7 @@ public class GpuBenchmarksApi {
       return result;
     }
     File file = parameters.file;
+    String utcOffset = parameters.utcOffset;
     // create path and map variables
     String localVarPath =
         "/api/v2/gpu/benchmarks/{benchmark_id}/runs/import"
@@ -3118,6 +3141,10 @@ public class GpuBenchmarksApi {
 
     if (file != null) {
       localVarFormParams.put("file", file);
+    }
+
+    if (utcOffset != null) {
+      localVarFormParams.put("utc_offset", utcOffset);
     }
 
     Invocation.Builder builder;
