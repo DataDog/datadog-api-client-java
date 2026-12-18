@@ -23968,7 +23968,7 @@ components:
     CIAppAggregateSort:
       description: |-
         A sort rule. The `aggregation` field is required when `type` is `measure`.
-      example: {"aggregation": "count", "order": "asc"}
+      example: {"aggregation": "count", "order": "asc", "type": "measure"}
       properties:
         aggregation:
           $ref: "#/components/schemas/CIAppAggregationFunction"
@@ -23983,7 +23983,7 @@ components:
       type: object
     CIAppAggregateSortType:
       default: "alphabetical"
-      description: The type of sorting algorithm.
+      description: The type of sorting algorithm. `alphabetical` sorts buckets by the facet value, while `measure` sorts them by a computed aggregation. A sort that sets `aggregation` or `metric` must use `measure`.
       enum: ["alphabetical", "measure"]
       type: string
       x-enum-varnames: ["ALPHABETICAL", "MEASURE"]
@@ -191044,6 +191044,7 @@ paths:
                       sort:
                         aggregation: count
                         order: asc
+                        type: measure
                   options:
                     timezone: GMT
             schema:
@@ -191586,6 +191587,7 @@ paths:
                       sort:
                         aggregation: count
                         order: asc
+                        type: measure
                   options:
                     timezone: GMT
             schema:
