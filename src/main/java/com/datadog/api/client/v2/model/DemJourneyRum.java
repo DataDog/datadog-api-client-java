@@ -19,7 +19,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** The RUM definition for a DEM journey. */
+/**
+ * The saved RUM definition for a journey. <code>rum_steps</code> contains the ordered start and
+ * stop boundaries of the parent journey. <code>variants</code> contains saved named subflows and
+ * their ordered intermediate steps. Each variant applies between the parent boundaries and uses the
+ * applicable parent, node, and variant filters.
+ */
 @JsonPropertyOrder({
   DemJourneyRum.JSON_PROPERTY_FILTER,
   DemJourneyRum.JSON_PROPERTY_RUM_STEPS,
@@ -55,7 +60,7 @@ public class DemJourneyRum {
   }
 
   /**
-   * An optional RUM query filter applied to the entire journey.
+   * An optional RUM query filter applied to the parent journey and all of its variants.
    *
    * @return filter
    */

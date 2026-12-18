@@ -86,7 +86,9 @@ public class DemApi {
   }
 
   /**
-   * Return DEM journeys associated with multiple given test suite IDs.
+   * Get the saved DEM journeys associated with the specified Synthetic test suite IDs. To find the
+   * journeys associated with a test, pass the IDs of the test suites that contain it. An
+   * association doesn't indicate exclusive coverage, a failed test run, or real user impact.
    *
    * @param body (required)
    * @return ApiResponse&lt;DemJourneysListResponse&gt;
@@ -1073,7 +1075,16 @@ public class DemApi {
   }
 
   /**
-   * Retrieve a single DEM journey by its ID.
+   * Get a saved DEM journey and its technical health, evaluated from composite SLOs. The response
+   * includes <code>journey_rum</code>, which contains the global filter, the ordered start and stop
+   * boundaries, and the saved variants. Each variant adds intermediate steps between the
+   * boundaries. The response also includes <code>test_suite</code>, if available. <code>
+   * state.signals</code> lists the contributing SLOs. For each signal, <code>signal_ref</code> is
+   * the SLO ID and <code>signal_type</code> is either <code>test_suite_slo</code> or <code>
+   * operation_slo</code>. An unhealthy operation SLO indicates a problem relative to that
+   * operation's configured objective. To investigate, review the SLO definition and its telemetry.
+   * Technical health doesn't measure journey conversion or observed user impact. A <code>No Data
+   * </code> status doesn't indicate a specific cause, missing RUM or test data, or zero users.
    *
    * @param journeyId The unique identifier of the DEM journey. (required)
    * @return ApiResponse&lt;DemJourneyResponse&gt;
@@ -1185,7 +1196,9 @@ public class DemApi {
    * @param journeyId The unique identifier of the journey. (required)
    * @return DemRecommendedTestsResponse
    * @throws ApiException if fails to make API call
+   * @deprecated
    */
+  @Deprecated
   public DemRecommendedTestsResponse getJourneyRecommendedTests(String journeyId)
       throws ApiException {
     return getJourneyRecommendedTestsWithHttpInfo(journeyId).getData();
@@ -1198,7 +1211,9 @@ public class DemApi {
    *
    * @param journeyId The unique identifier of the journey. (required)
    * @return CompletableFuture&lt;DemRecommendedTestsResponse&gt;
+   * @deprecated
    */
+  @Deprecated
   public CompletableFuture<DemRecommendedTestsResponse> getJourneyRecommendedTestsAsync(
       String journeyId) {
     return getJourneyRecommendedTestsWithHttpInfoAsync(journeyId)
@@ -1209,8 +1224,9 @@ public class DemApi {
   }
 
   /**
-   * Retrieve AI-recommended synthetic tests for a DEM journey. Returns an empty list when no
-   * recommendation is available.
+   * This endpoint is deprecated and doesn't return new test recommendations. To find the tests
+   * configured for a journey, read the journey's <code>test_suite</code> and its members. To find
+   * coverage by existing tests, use the Synthetics coverage API.
    *
    * @param journeyId The unique identifier of the journey. (required)
    * @return ApiResponse&lt;DemRecommendedTestsResponse&gt;
@@ -1223,7 +1239,10 @@ public class DemApi {
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
+   *
+   * @deprecated
    */
+  @Deprecated
   public ApiResponse<DemRecommendedTestsResponse> getJourneyRecommendedTestsWithHttpInfo(
       String journeyId) throws ApiException {
     Object localVarPostBody = null;
@@ -1268,7 +1287,9 @@ public class DemApi {
    *
    * @param journeyId The unique identifier of the journey. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;DemRecommendedTestsResponse&gt;&gt;
+   * @deprecated
    */
+  @Deprecated
   public CompletableFuture<ApiResponse<DemRecommendedTestsResponse>>
       getJourneyRecommendedTestsWithHttpInfoAsync(String journeyId) {
     Object localVarPostBody = null;
@@ -1462,8 +1483,8 @@ public class DemApi {
      * Set status.
      *
      * @param status Filter by inferred journey status. Use <code>candidate</code> (default) to
-     *     retrieve journeys suggested for promotion, or <code>ignored</code> to retrieve journeys
-     *     that have been dismissed. (optional, default to "candidate")
+     *     retrieve proposed journeys, or <code>ignored</code> to retrieve suggestions dismissed by
+     *     the current user. (optional, default to "candidate")
      * @return SearchInferredJourneysOptionalParameters
      */
     public SearchInferredJourneysOptionalParameters status(DemInferredJourneyStatus status) {
@@ -1554,9 +1575,12 @@ public class DemApi {
   }
 
   /**
-   * Search for inferred DEM journeys by status. Returns candidates (status=candidate, the default)
-   * or ignored journeys (status=ignored). Supports optional fuzzy name filtering and app ID
-   * filtering.
+   * Search inferred DEM journeys by status, with optional fuzzy name and application filtering.
+   * <code>status=candidate</code> (default) returns proposed journeys, and <code>status=ignored
+   * </code> returns suggestions that the current user dismissed. Candidates can include RUM
+   * predicates and variants, but they aren't saved journeys. A dismissal applies only to the
+   * current user, not to the whole team. The rank of a result doesn't reflect business impact or a
+   * display threshold.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;DemSearchInferredJourneysResponse&gt;
@@ -1693,7 +1717,8 @@ public class DemApi {
     /**
      * Set pageLimit.
      *
-     * @param pageLimit The maximum number of results to return. (optional)
+     * @param pageLimit The maximum number of results to return, from 1 to 100. Defaults to 50.
+     *     Values outside this range use the default. (optional)
      * @return SearchJourneysOptionalParameters
      */
     public SearchJourneysOptionalParameters pageLimit(Long pageLimit) {
@@ -1794,7 +1819,14 @@ public class DemApi {
   }
 
   /**
-   * Search for DEM journeys with optional filtering by query, creator, team, and app.
+   * Search saved DEM journeys with optional filtering by query, creator, team, and application.
+   * Results are paginated, so retrieve all pages to get the complete list. Each journey includes
+   * its saved RUM boundaries, global filter, and nested variants in <code>journey_rum</code>. The
+   * returned <code>state</code> and <code>signals</code> summarize technical health based on
+   * Synthetic test suite SLOs and RUM operation SLOs. Technical health is separate from journey
+   * conversion and user counts. A <code>No Data</code> status doesn't mean there are zero users or
+   * that RUM or test data is missing. To get detailed signal information, use the get journey
+   * endpoint.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;DemJourneysListResponse&gt;

@@ -19,8 +19,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
-/** Attributes returned in a DEM journey response. */
+/**
+ * Attributes returned in a DEM journey response. The saved RUM boundaries, global filter, and
+ * nested variants are in <code>journey_rum</code>. <code>test_suite</code> contains the active
+ * Synthetic test suite associated with the journey. This field is omitted when no active suite is
+ * found or when the association can't be retrieved, so its absence doesn't confirm that the journey
+ * has no associated test suite.
+ */
 @JsonPropertyOrder({
   DemJourneyResponseAttributes.JSON_PROPERTY_CREATED_AT,
   DemJourneyResponseAttributes.JSON_PROPERTY_CREATED_BY,
@@ -28,6 +35,7 @@ import java.util.Objects;
   DemJourneyResponseAttributes.JSON_PROPERTY_JOURNEY_RUM,
   DemJourneyResponseAttributes.JSON_PROPERTY_NAME,
   DemJourneyResponseAttributes.JSON_PROPERTY_ORG_ID,
+  DemJourneyResponseAttributes.JSON_PROPERTY_STATE,
   DemJourneyResponseAttributes.JSON_PROPERTY_TAGS,
   DemJourneyResponseAttributes.JSON_PROPERTY_TEST_SUITE,
   DemJourneyResponseAttributes.JSON_PROPERTY_UPDATED_AT,
@@ -45,7 +53,7 @@ public class DemJourneyResponseAttributes {
   private DemUser createdBy;
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
-  private String description;
+  private JsonNullable<String> description = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_JOURNEY_RUM = "journey_rum";
   private DemJourneyRum journeyRum;
@@ -56,6 +64,9 @@ public class DemJourneyResponseAttributes {
   public static final String JSON_PROPERTY_ORG_ID = "org_id";
   private Long orgId;
 
+  public static final String JSON_PROPERTY_STATE = "state";
+  private DemJourneyState state;
+
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = new ArrayList<>();
 
@@ -63,13 +74,13 @@ public class DemJourneyResponseAttributes {
   private DemTestSuiteNested testSuite;
 
   public static final String JSON_PROPERTY_UPDATED_AT = "updated_at";
-  private OffsetDateTime updatedAt;
+  private JsonNullable<OffsetDateTime> updatedAt = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_UPDATED_BY = "updated_by";
   private DemUser updatedBy;
 
   public static final String JSON_PROPERTY_VARIANTS = "variants";
-  private List<DemVariant> variants = new ArrayList<>();
+  private List<DemVariant> variants = null;
 
   public DemJourneyResponseAttributes() {}
 
@@ -77,35 +88,18 @@ public class DemJourneyResponseAttributes {
   public DemJourneyResponseAttributes(
       @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
       @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_BY) DemUser createdBy,
-      @JsonProperty(required = true, value = JSON_PROPERTY_DESCRIPTION) String description,
       @JsonProperty(required = true, value = JSON_PROPERTY_JOURNEY_RUM) DemJourneyRum journeyRum,
       @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name,
       @JsonProperty(required = true, value = JSON_PROPERTY_ORG_ID) Long orgId,
-      @JsonProperty(required = true, value = JSON_PROPERTY_TAGS) List<String> tags,
-      @JsonProperty(required = true, value = JSON_PROPERTY_TEST_SUITE) DemTestSuiteNested testSuite,
-      @JsonProperty(required = true, value = JSON_PROPERTY_UPDATED_AT) OffsetDateTime updatedAt,
-      @JsonProperty(required = true, value = JSON_PROPERTY_UPDATED_BY) DemUser updatedBy,
-      @JsonProperty(required = true, value = JSON_PROPERTY_VARIANTS) List<DemVariant> variants) {
+      @JsonProperty(required = true, value = JSON_PROPERTY_TAGS) List<String> tags) {
     this.createdAt = createdAt;
     this.createdBy = createdBy;
     this.unparsed |= createdBy.unparsed;
-    this.description = description;
-    if (description != null) {}
     this.journeyRum = journeyRum;
     this.unparsed |= journeyRum.unparsed;
     this.name = name;
     this.orgId = orgId;
     this.tags = tags;
-    this.testSuite = testSuite;
-    this.unparsed |= testSuite.unparsed;
-    this.updatedAt = updatedAt;
-    if (updatedAt != null) {}
-    this.updatedBy = updatedBy;
-    this.unparsed |= updatedBy.unparsed;
-    this.variants = variants;
-    for (DemVariant item : variants) {
-      this.unparsed |= item.unparsed;
-    }
   }
 
   /**
@@ -144,8 +138,7 @@ public class DemJourneyResponseAttributes {
   }
 
   public DemJourneyResponseAttributes description(String description) {
-    this.description = description;
-    if (description != null) {}
+    this.description = JsonNullable.<String>of(description);
     return this;
   }
 
@@ -155,14 +148,24 @@ public class DemJourneyResponseAttributes {
    * @return description
    */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonIgnore
   public String getDescription() {
+    return description.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<String> getDescription_JsonNullable() {
     return description;
   }
 
-  public void setDescription(String description) {
+  @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+  public void setDescription_JsonNullable(JsonNullable<String> description) {
     this.description = description;
+  }
+
+  public void setDescription(String description) {
+    this.description = JsonNullable.<String>of(description);
   }
 
   public DemJourneyResponseAttributes journeyRum(DemJourneyRum journeyRum) {
@@ -172,7 +175,10 @@ public class DemJourneyResponseAttributes {
   }
 
   /**
-   * The RUM definition for a DEM journey.
+   * The saved RUM definition for a journey. <code>rum_steps</code> contains the ordered start and
+   * stop boundaries of the parent journey. <code>variants</code> contains saved named subflows and
+   * their ordered intermediate steps. Each variant applies between the parent boundaries and uses
+   * the applicable parent, node, and variant filters.
    *
    * @return journeyRum
    */
@@ -220,6 +226,33 @@ public class DemJourneyResponseAttributes {
     return orgId;
   }
 
+  public DemJourneyResponseAttributes state(DemJourneyState state) {
+    this.state = state;
+    this.unparsed |= state.unparsed;
+    return this;
+  }
+
+  /**
+   * The current technical health of the journey, evaluated from its contributing signals. Technical
+   * health is separate from journey conversion and observed user outcomes. An unknown or no-data
+   * state doesn't indicate a specific cause.
+   *
+   * @return state
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_STATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public DemJourneyState getState() {
+    return state;
+  }
+
+  public void setState(DemJourneyState state) {
+    this.state = state;
+    if (state != null) {
+      this.unparsed |= state.unparsed;
+    }
+  }
+
   public DemJourneyResponseAttributes tags(List<String> tags) {
     this.tags = tags;
     return this;
@@ -256,8 +289,9 @@ public class DemJourneyResponseAttributes {
    *
    * @return testSuite
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_TEST_SUITE)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public DemTestSuiteNested getTestSuite() {
     return testSuite;
   }
@@ -270,15 +304,29 @@ public class DemJourneyResponseAttributes {
   }
 
   /**
-   * The timestamp when the journey was last updated.
+   * The timestamp when the journey was last updated. This field can be omitted or null.
    *
    * @return updatedAt
    */
   @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_UPDATED_AT)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonIgnore
   public OffsetDateTime getUpdatedAt() {
+
+    if (updatedAt == null) {
+      updatedAt = JsonNullable.<OffsetDateTime>undefined();
+    }
+    return updatedAt.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<OffsetDateTime> getUpdatedAt_JsonNullable() {
     return updatedAt;
+  }
+
+  @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+  private void setUpdatedAt_JsonNullable(JsonNullable<OffsetDateTime> updatedAt) {
+    this.updatedAt = updatedAt;
   }
 
   public DemJourneyResponseAttributes updatedBy(DemUser updatedBy) {
@@ -292,8 +340,9 @@ public class DemJourneyResponseAttributes {
    *
    * @return updatedBy
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_UPDATED_BY)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public DemUser getUpdatedBy() {
     return updatedBy;
   }
@@ -307,13 +356,18 @@ public class DemJourneyResponseAttributes {
 
   public DemJourneyResponseAttributes variants(List<DemVariant> variants) {
     this.variants = variants;
-    for (DemVariant item : variants) {
-      this.unparsed |= item.unparsed;
+    if (variants != null) {
+      for (DemVariant item : variants) {
+        this.unparsed |= item.unparsed;
+      }
     }
     return this;
   }
 
   public DemJourneyResponseAttributes addVariantsItem(DemVariant variantsItem) {
+    if (this.variants == null) {
+      this.variants = new ArrayList<>();
+    }
     this.variants.add(variantsItem);
     this.unparsed |= variantsItem.unparsed;
     return this;
@@ -324,8 +378,9 @@ public class DemJourneyResponseAttributes {
    *
    * @return variants
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_VARIANTS)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public List<DemVariant> getVariants() {
     return variants;
   }
@@ -401,6 +456,7 @@ public class DemJourneyResponseAttributes {
         && Objects.equals(this.journeyRum, demJourneyResponseAttributes.journeyRum)
         && Objects.equals(this.name, demJourneyResponseAttributes.name)
         && Objects.equals(this.orgId, demJourneyResponseAttributes.orgId)
+        && Objects.equals(this.state, demJourneyResponseAttributes.state)
         && Objects.equals(this.tags, demJourneyResponseAttributes.tags)
         && Objects.equals(this.testSuite, demJourneyResponseAttributes.testSuite)
         && Objects.equals(this.updatedAt, demJourneyResponseAttributes.updatedAt)
@@ -419,6 +475,7 @@ public class DemJourneyResponseAttributes {
         journeyRum,
         name,
         orgId,
+        state,
         tags,
         testSuite,
         updatedAt,
@@ -437,6 +494,7 @@ public class DemJourneyResponseAttributes {
     sb.append("    journeyRum: ").append(toIndentedString(journeyRum)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    orgId: ").append(toIndentedString(orgId)).append("\n");
+    sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    testSuite: ").append(toIndentedString(testSuite)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");

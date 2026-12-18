@@ -19,15 +19,18 @@ import java.util.Objects;
 
 /** A Datadog user associated with a DEM operation. */
 @JsonPropertyOrder({
+  DemUser.JSON_PROPERTY_UUID,
   DemUser.JSON_PROPERTY_EMAIL,
   DemUser.JSON_PROPERTY_HANDLE,
-  DemUser.JSON_PROPERTY_NAME,
-  DemUser.JSON_PROPERTY_UUID
+  DemUser.JSON_PROPERTY_NAME
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class DemUser {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_UUID = "UUID";
+  private String uuid;
+
   public static final String JSON_PROPERTY_EMAIL = "email";
   private String email;
 
@@ -37,20 +40,37 @@ public class DemUser {
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
 
-  public static final String JSON_PROPERTY_UUID = "uuid";
-  private String uuid;
-
   public DemUser() {}
 
   @JsonCreator
   public DemUser(
+      @JsonProperty(required = true, value = JSON_PROPERTY_UUID) String uuid,
       @JsonProperty(required = true, value = JSON_PROPERTY_EMAIL) String email,
       @JsonProperty(required = true, value = JSON_PROPERTY_HANDLE) String handle,
-      @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name,
-      @JsonProperty(required = true, value = JSON_PROPERTY_UUID) String uuid) {
+      @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name) {
+    this.uuid = uuid;
     this.email = email;
     this.handle = handle;
     this.name = name;
+  }
+
+  public DemUser uuid(String uuid) {
+    this.uuid = uuid;
+    return this;
+  }
+
+  /**
+   * The UUID of the user.
+   *
+   * @return uuid
+   */
+  @JsonProperty(JSON_PROPERTY_UUID)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public String getUuid() {
+    return uuid;
+  }
+
+  public void setUuid(String uuid) {
     this.uuid = uuid;
   }
 
@@ -114,26 +134,6 @@ public class DemUser {
     this.name = name;
   }
 
-  public DemUser uuid(String uuid) {
-    this.uuid = uuid;
-    return this;
-  }
-
-  /**
-   * The UUID of the user.
-   *
-   * @return uuid
-   */
-  @JsonProperty(JSON_PROPERTY_UUID)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public String getUuid() {
-    return uuid;
-  }
-
-  public void setUuid(String uuid) {
-    this.uuid = uuid;
-  }
-
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -190,26 +190,26 @@ public class DemUser {
       return false;
     }
     DemUser demUser = (DemUser) o;
-    return Objects.equals(this.email, demUser.email)
+    return Objects.equals(this.uuid, demUser.uuid)
+        && Objects.equals(this.email, demUser.email)
         && Objects.equals(this.handle, demUser.handle)
         && Objects.equals(this.name, demUser.name)
-        && Objects.equals(this.uuid, demUser.uuid)
         && Objects.equals(this.additionalProperties, demUser.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, handle, name, uuid, additionalProperties);
+    return Objects.hash(uuid, email, handle, name, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class DemUser {\n");
+    sb.append("    uuid: ").append(toIndentedString(uuid)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    handle: ").append(toIndentedString(handle)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    uuid: ").append(toIndentedString(uuid)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
