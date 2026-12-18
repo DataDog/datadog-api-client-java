@@ -106,13 +106,6 @@ public class AiGuardApi {
    */
   public ApiResponse<AIGuardEvaluateResponse> evaluateAIGuardRequestWithHttpInfo(
       AIGuardEvaluateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "evaluateAIGuardRequest";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -155,16 +148,6 @@ public class AiGuardApi {
    */
   public CompletableFuture<ApiResponse<AIGuardEvaluateResponse>>
       evaluateAIGuardRequestWithHttpInfoAsync(AIGuardEvaluateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "evaluateAIGuardRequest";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<AIGuardEvaluateResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
