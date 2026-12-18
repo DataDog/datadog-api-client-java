@@ -1,0 +1,43 @@
+// Detach a holdout from an experiment returns "The holdout was detached." response
+
+import com.datadog.api.client.ApiClient;
+import com.datadog.api.client.ApiException;
+import com.datadog.api.client.v2.api.ExperimentsApi;
+import java.util.UUID;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = ApiClient.getDefaultApiClient();
+    defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
+    ExperimentsApi apiInstance = new ExperimentsApi(defaultClient);
+
+    // there is a valid "configured_experiment" in the system
+    UUID CONFIGURED_EXPERIMENT_DATA_ID = null;
+    try {
+      CONFIGURED_EXPERIMENT_DATA_ID =
+          UUID.fromString(System.getenv("CONFIGURED_EXPERIMENT_DATA_ID"));
+    } catch (IllegalArgumentException e) {
+      System.err.println("Error parsing UUID: " + e.getMessage());
+    }
+
+    // there is a valid "holdout_with_experiment" in the system
+    UUID HOLDOUT_WITH_EXPERIMENT_DATA_ID = null;
+    try {
+      HOLDOUT_WITH_EXPERIMENT_DATA_ID =
+          UUID.fromString(System.getenv("HOLDOUT_WITH_EXPERIMENT_DATA_ID"));
+    } catch (IllegalArgumentException e) {
+      System.err.println("Error parsing UUID: " + e.getMessage());
+    }
+
+    try {
+      apiInstance.detachExperimentHoldout(
+          CONFIGURED_EXPERIMENT_DATA_ID, HOLDOUT_WITH_EXPERIMENT_DATA_ID);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling ExperimentsApi#detachExperimentHoldout");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}

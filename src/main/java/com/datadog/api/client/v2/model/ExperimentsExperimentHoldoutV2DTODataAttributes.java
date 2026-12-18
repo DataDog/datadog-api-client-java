@@ -25,7 +25,8 @@ import org.openapitools.jackson.nullable.JsonNullable;
   ExperimentsExperimentHoldoutV2DTODataAttributes.JSON_PROPERTY_KIND,
   ExperimentsExperimentHoldoutV2DTODataAttributes.JSON_PROPERTY_NAME,
   ExperimentsExperimentHoldoutV2DTODataAttributes.JSON_PROPERTY_STATE,
-  ExperimentsExperimentHoldoutV2DTODataAttributes.JSON_PROPERTY_TRAFFIC_ALLOCATION
+  ExperimentsExperimentHoldoutV2DTODataAttributes.JSON_PROPERTY_TRAFFIC_ALLOCATION,
+  ExperimentsExperimentHoldoutV2DTODataAttributes.JSON_PROPERTY_USES_DATADOG_FEATURE_FLAGS
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -52,6 +53,10 @@ public class ExperimentsExperimentHoldoutV2DTODataAttributes {
 
   public static final String JSON_PROPERTY_TRAFFIC_ALLOCATION = "traffic_allocation";
   private Double trafficAllocation;
+
+  public static final String JSON_PROPERTY_USES_DATADOG_FEATURE_FLAGS =
+      "uses_datadog_feature_flags";
+  private Boolean usesDatadogFeatureFlags;
 
   public ExperimentsExperimentHoldoutV2DTODataAttributes evaluationOrder(Long evaluationOrder) {
     this.evaluationOrder = JsonNullable.<Long>of(evaluationOrder);
@@ -156,11 +161,14 @@ public class ExperimentsExperimentHoldoutV2DTODataAttributes {
   }
 
   /**
-   * Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record
-   * what your own feature flagging system holds back, and Datadog does not serve them.
+   * Deprecated: use <code>uses_datadog_feature_flags</code> instead. Whether Datadog serves the
+   * holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature
+   * flagging system holds back, and Datadog does not serve them.
    *
    * @return kind
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_KIND)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -168,6 +176,7 @@ public class ExperimentsExperimentHoldoutV2DTODataAttributes {
     return kind;
   }
 
+  @Deprecated
   public void setKind(ExperimentsExperimentHoldoutV2DTODataAttributesKind kind) {
     if (!kind.isValid()) {
       this.unparsed = true;
@@ -248,6 +257,29 @@ public class ExperimentsExperimentHoldoutV2DTODataAttributes {
     this.trafficAllocation = trafficAllocation;
   }
 
+  public ExperimentsExperimentHoldoutV2DTODataAttributes usesDatadogFeatureFlags(
+      Boolean usesDatadogFeatureFlags) {
+    this.usesDatadogFeatureFlags = usesDatadogFeatureFlags;
+    return this;
+  }
+
+  /**
+   * Whether Datadog serves this holdout through its feature flags. When false, your flagging system
+   * serves the holdout and Datadog analyzes its exposures.
+   *
+   * @return usesDatadogFeatureFlags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_USES_DATADOG_FEATURE_FLAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getUsesDatadogFeatureFlags() {
+    return usesDatadogFeatureFlags;
+  }
+
+  public void setUsesDatadogFeatureFlags(Boolean usesDatadogFeatureFlags) {
+    this.usesDatadogFeatureFlags = usesDatadogFeatureFlags;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -319,6 +351,9 @@ public class ExperimentsExperimentHoldoutV2DTODataAttributes {
             this.trafficAllocation,
             experimentsExperimentHoldoutV2DtoDataAttributes.trafficAllocation)
         && Objects.equals(
+            this.usesDatadogFeatureFlags,
+            experimentsExperimentHoldoutV2DtoDataAttributes.usesDatadogFeatureFlags)
+        && Objects.equals(
             this.additionalProperties,
             experimentsExperimentHoldoutV2DtoDataAttributes.additionalProperties);
   }
@@ -333,6 +368,7 @@ public class ExperimentsExperimentHoldoutV2DTODataAttributes {
         name,
         state,
         trafficAllocation,
+        usesDatadogFeatureFlags,
         additionalProperties);
   }
 
@@ -347,6 +383,9 @@ public class ExperimentsExperimentHoldoutV2DTODataAttributes {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    trafficAllocation: ").append(toIndentedString(trafficAllocation)).append("\n");
+    sb.append("    usesDatadogFeatureFlags: ")
+        .append(toIndentedString(usesDatadogFeatureFlags))
+        .append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
