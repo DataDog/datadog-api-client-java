@@ -7,6 +7,7 @@ import com.datadog.api.client.Pair;
 import com.datadog.api.client.v2.model.ExperimentsAnalysisPlanV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsAnalysisPlanV2MutationResponse;
 import com.datadog.api.client.v2.model.ExperimentsAnalysisPlanWriteV2Request;
+import com.datadog.api.client.v2.model.ExperimentsAttachExperimentHoldoutV2Request;
 import com.datadog.api.client.v2.model.ExperimentsBanditPolicyHistoryV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsBanditRefreshV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsBanditResultsV2DTO;
@@ -15,11 +16,13 @@ import com.datadog.api.client.v2.model.ExperimentsBanditV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsBanditV2ListDTOArray;
 import com.datadog.api.client.v2.model.ExperimentsCancelExperimentV2Request;
 import com.datadog.api.client.v2.model.ExperimentsConcludeExperimentV2Request;
+import com.datadog.api.client.v2.model.ExperimentsCoveredExperimentV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsCreateBanditV2Request;
 import com.datadog.api.client.v2.model.ExperimentsCreateExperimentMetricGroupV2Request;
 import com.datadog.api.client.v2.model.ExperimentsCreateExperimentProtocolRequest;
 import com.datadog.api.client.v2.model.ExperimentsCreateExperimentV2Request;
 import com.datadog.api.client.v2.model.ExperimentsCreateExposureSQLModelV2Request;
+import com.datadog.api.client.v2.model.ExperimentsCreateHoldoutV2Request;
 import com.datadog.api.client.v2.model.ExperimentsCreateMetricCollectionV2Request;
 import com.datadog.api.client.v2.model.ExperimentsCreateMetricSQLModelV2Request;
 import com.datadog.api.client.v2.model.ExperimentsCreateMetricV2Request;
@@ -32,6 +35,18 @@ import com.datadog.api.client.v2.model.ExperimentsExperimentV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsExperimentV2ListDTOArray;
 import com.datadog.api.client.v2.model.ExperimentsExposureSQLModelV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsExposureSQLModelV2DTOArray;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutAnalysisPlanV2MutationResponse;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutAnalysisPlanV2Request;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutAnalysisPlanV2Response;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutFilterStatus;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutFilterType;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutInclude;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutResultsPhase;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutResultsRefreshV2DTO;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutV2DTO;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutV2DTOArray;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutV2MutationResponse;
+import com.datadog.api.client.v2.model.ExperimentsHoldoutVariantResultsV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsMetricCollectionV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsMetricCollectionV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsMetricSQLModelV2DTO;
@@ -56,7 +71,9 @@ import com.datadog.api.client.v2.model.ExperimentsStopBanditV2Request;
 import com.datadog.api.client.v2.model.ExperimentsSubjectTypeV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsSubjectTypeV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsTrafficSummaryV2DTO;
+import com.datadog.api.client.v2.model.ExperimentsUpdateExperimentHoldoutOrderV2Request;
 import com.datadog.api.client.v2.model.ExperimentsUpdateExposureSQLModelV2Response;
+import com.datadog.api.client.v2.model.ExperimentsUpdateHoldoutV2Request;
 import com.datadog.api.client.v2.model.ExperimentsUpdateMetricSQLModelV2Response;
 import com.datadog.api.client.v2.model.ExperimentsUpdateMetricV2Request;
 import com.datadog.api.client.v2.model.ExperimentsVariantResultsV2DTOArray;
@@ -466,6 +483,171 @@ public class ExperimentsApi {
   }
 
   /**
+   * Attach a holdout to an experiment.
+   *
+   * <p>See {@link #attachExperimentHoldoutWithHttpInfo}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Holdout resource identifier to attach. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void attachExperimentHoldout(
+      UUID experimentId, ExperimentsAttachExperimentHoldoutV2Request body) throws ApiException {
+    attachExperimentHoldoutWithHttpInfo(experimentId, body);
+  }
+
+  /**
+   * Attach a holdout to an experiment.
+   *
+   * <p>See {@link #attachExperimentHoldoutWithHttpInfoAsync}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Holdout resource identifier to attach. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> attachExperimentHoldoutAsync(
+      UUID experimentId, ExperimentsAttachExperimentHoldoutV2Request body) {
+    return attachExperimentHoldoutWithHttpInfoAsync(experimentId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Attach the eligible holdout identified by <code>data.id</code> to the experiment. Global
+   * coverage is computed, not explicitly attached.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Holdout resource identifier to attach. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> The holdout was attached. </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Invalid membership change, malformed ID, or invalid request body. For a managed holdout on a started experiment, the detail is &#x60;Holdouts can only be added or removed from draft experiments.&#x60; </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_write&#x60; permission or lacks edit access to the experiment, its linked flag environments, or the holdout. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The experiment or holdout was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The holdout is already attached or conflicts with the current experiment configuration. </td><td>  -  </td></tr>
+   *       <tr><td> 415 </td><td> Request body sent with a media type other than &#x60;application/json&#x60; or &#x60;application/vnd.api+json&#x60;. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> attachExperimentHoldoutWithHttpInfo(
+      UUID experimentId, ExperimentsAttachExperimentHoldoutV2Request body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'experimentId' is set
+    if (experimentId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'experimentId' when calling attachExperimentHoldout");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling attachExperimentHoldout");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/{experiment_id}/holdouts"
+            .replaceAll(
+                "\\{" + "experiment_id" + "\\}", apiClient.escapeString(experimentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.attachExperimentHoldout",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Attach a holdout to an experiment.
+   *
+   * <p>See {@link #attachExperimentHoldoutWithHttpInfo}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Holdout resource identifier to attach. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> attachExperimentHoldoutWithHttpInfoAsync(
+      UUID experimentId, ExperimentsAttachExperimentHoldoutV2Request body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'experimentId' is set
+    if (experimentId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'experimentId' when calling"
+                  + " attachExperimentHoldout"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling attachExperimentHoldout"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/{experiment_id}/holdouts"
+            .replaceAll(
+                "\\{" + "experiment_id" + "\\}", apiClient.escapeString(experimentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.attachExperimentHoldout",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Cancel experiment.
    *
    * <p>See {@link #cancelExperimentWithHttpInfo}.
@@ -626,6 +808,143 @@ public class ExperimentsApi {
         builder,
         localVarHeaderParams,
         new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Cancel holdout run.
+   *
+   * <p>See {@link #cancelHoldoutRunWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void cancelHoldoutRun(UUID holdoutId) throws ApiException {
+    cancelHoldoutRunWithHttpInfo(holdoutId);
+  }
+
+  /**
+   * Cancel holdout run.
+   *
+   * <p>See {@link #cancelHoldoutRunWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> cancelHoldoutRunAsync(UUID holdoutId) {
+    return cancelHoldoutRunWithHttpInfoAsync(holdoutId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Cancel the latest analysis run for the holdout's current phase without changing traffic or
+   * membership. A temporary pipeline outage returns <code>503</code>. Read the current state before
+   * retrying: a later request can target a different run.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> The analysis run was canceled. </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed holdout ID (not a valid UUID). </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_write&#x60; permission or lacks edit access to this holdout. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The holdout or analysis run does not exist. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The latest run has already ended, a newly triggered run is still starting, or the current state does not permit cancellation. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> cancelHoldoutRunWithHttpInfo(UUID holdoutId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling cancelHoldoutRun");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/runs/cancel"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.cancelHoldoutRun",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Cancel holdout run.
+   *
+   * <p>See {@link #cancelHoldoutRunWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> cancelHoldoutRunWithHttpInfoAsync(UUID holdoutId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'holdoutId' when calling cancelHoldoutRun"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/runs/cancel"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.cancelHoldoutRun",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
         localVarPostBody,
         new HashMap<String, Object>(),
         false,
@@ -1756,6 +2075,163 @@ public class ExperimentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ExperimentsExposureSQLModelV2DTO>() {});
+  }
+
+  /**
+   * Create a holdout.
+   *
+   * <p>See {@link #createHoldoutWithHttpInfo}.
+   *
+   * @param body Holdout creation payload. (required)
+   * @return ExperimentsHoldoutV2DTO
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutV2DTO createHoldout(ExperimentsCreateHoldoutV2Request body)
+      throws ApiException {
+    return createHoldoutWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a holdout.
+   *
+   * <p>See {@link #createHoldoutWithHttpInfoAsync}.
+   *
+   * @param body Holdout creation payload. (required)
+   * @return CompletableFuture&lt;ExperimentsHoldoutV2DTO&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutV2DTO> createHoldoutAsync(
+      ExperimentsCreateHoldoutV2Request body) {
+    return createHoldoutWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a holdout. <code>uses_datadog_feature_flags</code> defaults to <code>true</code>:
+   * Datadog serves the holdout through a Datadog feature flag. Supply <code>holdout_type</code> (
+   * <code>GLOBAL</code> or <code>SELECTIVE</code>). The inclusion window cannot start in the past.
+   * Set <code>uses_datadog_feature_flags</code> to <code>false</code> when your flagging system
+   * serves traffic and Datadog only analyzes the exposures. Omit <code>holdout_type</code>; supply
+   * <code>key</code>, <code>exposure_sql_model_id</code>, and <code>status_quo_weight</code>
+   * (greater than 0 and less than 1). An external holdout can describe a historical window.
+   * Warehouse-backed analysis requires external analysis to be enabled for the organization.
+   *
+   * <p>Supply <code>name</code>, <code>subject_type_id</code>, <code>traffic_allocation</code>,
+   * <code>experiment_inclusion_start</code>, <code>experiment_inclusion_end</code>, <code>
+   * analysis_start</code>, and <code>analysis_end</code>. Inclusion must end at or before analysis
+   * starts. Each window must have a positive duration. Use <code>covered_experiment_ids</code> to
+   * seed selective or external holdouts. Global coverage is computed.
+   *
+   * <p>Use <code>decision_metrics</code> entries with <code>metric_id</code> and <code>is_primary
+   * </code>; exactly one metric must be primary. <code>split_by_properties</code> entries use
+   * <code>column_name</code>, optional <code>name</code>, and <code>column_type</code> when the
+   * column is unknown. Omit split properties or supply an empty list for warehouse-backed holdouts.
+   * Optional <code>analysis_plan</code> accepts the settings of the holdout analysis-plan resource.
+   * Creation is not idempotent.
+   *
+   * @param body Holdout creation payload. (required)
+   * @return ApiResponse&lt;ExperimentsHoldoutV2DTO&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed body, client-supplied ID, or validation failure. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_write&#x60; permission, lacks access to referenced resources, or external analysis is not enabled for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> A referenced subject type, metric, exposure SQL model, or experiment was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> A global holdout overlaps the requested window for this subject type, or an external holdout key collides with an existing record. </td><td>  -  </td></tr>
+   *       <tr><td> 415 </td><td> Request body sent with a media type other than &#x60;application/json&#x60; or &#x60;application/vnd.api+json&#x60;. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutV2DTO> createHoldoutWithHttpInfo(
+      ExperimentsCreateHoldoutV2Request body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createHoldout");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/experiments/holdouts";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.createHoldout",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2DTO>() {});
+  }
+
+  /**
+   * Create a holdout.
+   *
+   * <p>See {@link #createHoldoutWithHttpInfo}.
+   *
+   * @param body Holdout creation payload. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutV2DTO&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTO>> createHoldoutWithHttpInfoAsync(
+      ExperimentsCreateHoldoutV2Request body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTO>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createHoldout"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/experiments/holdouts";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.createHoldout",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTO>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2DTO>() {});
   }
 
   /**
@@ -2992,6 +3468,142 @@ public class ExperimentsApi {
   }
 
   /**
+   * Delete a holdout.
+   *
+   * <p>See {@link #deleteHoldoutWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteHoldout(UUID holdoutId) throws ApiException {
+    deleteHoldoutWithHttpInfo(holdoutId);
+  }
+
+  /**
+   * Delete a holdout.
+   *
+   * <p>See {@link #deleteHoldoutWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteHoldoutAsync(UUID holdoutId) {
+    return deleteHoldoutWithHttpInfoAsync(holdoutId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete the holdout and its analysis experiments, not the experiments it covered. Traffic and
+   * approval guards still apply.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> The holdout was deleted. </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed holdout ID (not a valid UUID). </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_write&#x60; permission or lacks edit access to this holdout. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No holdout with this ID exists for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The holdout cannot be deleted due to active traffic, dependency, or approval guards. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteHoldoutWithHttpInfo(UUID holdoutId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling deleteHoldout");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.deleteHoldout",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a holdout.
+   *
+   * <p>See {@link #deleteHoldoutWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteHoldoutWithHttpInfoAsync(UUID holdoutId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'holdoutId' when calling deleteHoldout"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.deleteHoldout",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete metric.
    *
    * <p>See {@link #deleteMetricWithHttpInfo}.
@@ -3395,6 +4007,170 @@ public class ExperimentsApi {
       builder =
           apiClient.createBuilder(
               "v2.ExperimentsApi.deleteSubjectType",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Detach a holdout from an experiment.
+   *
+   * <p>See {@link #detachExperimentHoldoutWithHttpInfo}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param holdoutId The UUID of the holdout. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void detachExperimentHoldout(UUID experimentId, UUID holdoutId) throws ApiException {
+    detachExperimentHoldoutWithHttpInfo(experimentId, holdoutId);
+  }
+
+  /**
+   * Detach a holdout from an experiment.
+   *
+   * <p>See {@link #detachExperimentHoldoutWithHttpInfoAsync}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> detachExperimentHoldoutAsync(UUID experimentId, UUID holdoutId) {
+    return detachExperimentHoldoutWithHttpInfoAsync(experimentId, holdoutId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Remove the named membership, including a draft global opt-out. Does not delete the holdout.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> The holdout was detached. </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Invalid membership change or malformed ID. For a managed holdout on a started experiment, the detail is &#x60;Holdouts can only be added or removed from draft experiments.&#x60; </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_write&#x60; permission or lacks edit access to the experiment, its linked flag environments, or the holdout. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The experiment, holdout, or named membership was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The detach conflicts with the current experiment configuration. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> detachExperimentHoldoutWithHttpInfo(UUID experimentId, UUID holdoutId)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'experimentId' is set
+    if (experimentId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'experimentId' when calling detachExperimentHoldout");
+    }
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling detachExperimentHoldout");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/{experiment_id}/holdouts/{holdout_id}"
+            .replaceAll(
+                "\\{" + "experiment_id" + "\\}", apiClient.escapeString(experimentId.toString()))
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.detachExperimentHoldout",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Detach a holdout from an experiment.
+   *
+   * <p>See {@link #detachExperimentHoldoutWithHttpInfo}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> detachExperimentHoldoutWithHttpInfoAsync(
+      UUID experimentId, UUID holdoutId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'experimentId' is set
+    if (experimentId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'experimentId' when calling"
+                  + " detachExperimentHoldout"));
+      return result;
+    }
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'holdoutId' when calling detachExperimentHoldout"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/{experiment_id}/holdouts/{holdout_id}"
+            .replaceAll(
+                "\\{" + "experiment_id" + "\\}", apiClient.escapeString(experimentId.toString()))
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.detachExperimentHoldout",
               localVarPath,
               new ArrayList<Pair>(),
               localVarHeaderParams,
@@ -5155,6 +5931,532 @@ public class ExperimentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ExperimentsExposureSQLModelV2DTO>() {});
+  }
+
+  /** Manage optional parameters to getHoldout. */
+  public static class GetHoldoutOptionalParameters {
+    private ExperimentsHoldoutInclude include;
+
+    /**
+     * Set include.
+     *
+     * @param include Include writable configuration. Requires view access to the primary analysis
+     *     and its configured metrics. (optional)
+     * @return GetHoldoutOptionalParameters
+     */
+    public GetHoldoutOptionalParameters include(ExperimentsHoldoutInclude include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Get a holdout.
+   *
+   * <p>See {@link #getHoldoutWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ExperimentsHoldoutV2DTO
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutV2DTO getHoldout(UUID holdoutId) throws ApiException {
+    return getHoldoutWithHttpInfo(holdoutId, new GetHoldoutOptionalParameters()).getData();
+  }
+
+  /**
+   * Get a holdout.
+   *
+   * <p>See {@link #getHoldoutWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ExperimentsHoldoutV2DTO&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutV2DTO> getHoldoutAsync(UUID holdoutId) {
+    return getHoldoutWithHttpInfoAsync(holdoutId, new GetHoldoutOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a holdout.
+   *
+   * <p>See {@link #getHoldoutWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ExperimentsHoldoutV2DTO
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutV2DTO getHoldout(UUID holdoutId, GetHoldoutOptionalParameters parameters)
+      throws ApiException {
+    return getHoldoutWithHttpInfo(holdoutId, parameters).getData();
+  }
+
+  /**
+   * Get a holdout.
+   *
+   * <p>See {@link #getHoldoutWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ExperimentsHoldoutV2DTO&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutV2DTO> getHoldoutAsync(
+      UUID holdoutId, GetHoldoutOptionalParameters parameters) {
+    return getHoldoutWithHttpInfoAsync(holdoutId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Read the holdout identity, whether Datadog feature flags serve it, coverage type, current
+   * state, and inclusion and analysis windows. To read or change analysis settings and results, use
+   * the holdout analysis plan and phase results endpoints. With <code>include=configuration</code>,
+   * send <code>data.attributes.configuration</code> unchanged as PATCH <code>data.attributes</code>
+   * . It contains <code>decision_metrics</code> (omitted when none exist), <code>
+   * additional_metric_groups</code>, and <code>split_by_properties</code>. It does not contain the
+   * analysis plan. For an external holdout only, the include also returns the create-only <code>
+   * data.attributes.status_quo_weight</code> outside <code>configuration</code>. Without the
+   * include, both attributes are omitted.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ExperimentsHoldoutV2DTO&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed holdout ID or invalid &#x60;include&#x60; parameter. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Access denied. The caller lacks view access to the holdout, or (with &#x60;include&#x3D;configuration&#x60;) lacks view access to the primary analysis or its configured metrics. The response does not contain a partial configuration. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No holdout with this ID exists for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The primary analysis is unavailable or its decision group has bindings without a primary metric. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutV2DTO> getHoldoutWithHttpInfo(
+      UUID holdoutId, GetHoldoutOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling getHoldout");
+    }
+    ExperimentsHoldoutInclude include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.getHoldout",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2DTO>() {});
+  }
+
+  /**
+   * Get a holdout.
+   *
+   * <p>See {@link #getHoldoutWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutV2DTO&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTO>> getHoldoutWithHttpInfoAsync(
+      UUID holdoutId, GetHoldoutOptionalParameters parameters) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTO>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'holdoutId' when calling getHoldout"));
+      return result;
+    }
+    ExperimentsHoldoutInclude include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.getHoldout",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTO>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2DTO>() {});
+  }
+
+  /**
+   * Get holdout analysis plan.
+   *
+   * <p>See {@link #getHoldoutAnalysisPlanWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ExperimentsHoldoutAnalysisPlanV2Response
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutAnalysisPlanV2Response getHoldoutAnalysisPlan(UUID holdoutId)
+      throws ApiException {
+    return getHoldoutAnalysisPlanWithHttpInfo(holdoutId).getData();
+  }
+
+  /**
+   * Get holdout analysis plan.
+   *
+   * <p>See {@link #getHoldoutAnalysisPlanWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ExperimentsHoldoutAnalysisPlanV2Response&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutAnalysisPlanV2Response> getHoldoutAnalysisPlanAsync(
+      UUID holdoutId) {
+    return getHoldoutAnalysisPlanWithHttpInfoAsync(holdoutId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Read effective analysis settings, including inherited defaults, from the primary phase. The
+   * <code>analysis-plans</code> resource ID is the holdout ID. Send its attributes to PATCH on this
+   * route, not to the holdout record. Writing inherited values back makes them explicit.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ApiResponse&lt;ExperimentsHoldoutAnalysisPlanV2Response&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed holdout ID (not a valid UUID). </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller cannot view the holdout or its primary analysis. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No holdout with this ID exists for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The primary analysis is unavailable. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutAnalysisPlanV2Response> getHoldoutAnalysisPlanWithHttpInfo(
+      UUID holdoutId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling getHoldoutAnalysisPlan");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.getHoldoutAnalysisPlan",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutAnalysisPlanV2Response>() {});
+  }
+
+  /**
+   * Get holdout analysis plan.
+   *
+   * <p>See {@link #getHoldoutAnalysisPlanWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutAnalysisPlanV2Response&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutAnalysisPlanV2Response>>
+      getHoldoutAnalysisPlanWithHttpInfoAsync(UUID holdoutId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutAnalysisPlanV2Response>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'holdoutId' when calling getHoldoutAnalysisPlan"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.getHoldoutAnalysisPlan",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutAnalysisPlanV2Response>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutAnalysisPlanV2Response>() {});
+  }
+
+  /**
+   * Get holdout results.
+   *
+   * <p>See {@link #getHoldoutResultsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param phase Holdout analysis phase (<code>preliminary</code> or <code>primary</code>). Specify
+   *     exactly one value; there is no default. (required)
+   * @return ExperimentsHoldoutVariantResultsV2DTOArray
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutVariantResultsV2DTOArray getHoldoutResults(
+      UUID holdoutId, ExperimentsHoldoutResultsPhase phase) throws ApiException {
+    return getHoldoutResultsWithHttpInfo(holdoutId, phase).getData();
+  }
+
+  /**
+   * Get holdout results.
+   *
+   * <p>See {@link #getHoldoutResultsWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param phase Holdout analysis phase (<code>preliminary</code> or <code>primary</code>). Specify
+   *     exactly one value; there is no default. (required)
+   * @return CompletableFuture&lt;ExperimentsHoldoutVariantResultsV2DTOArray&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutVariantResultsV2DTOArray> getHoldoutResultsAsync(
+      UUID holdoutId, ExperimentsHoldoutResultsPhase phase) {
+    return getHoldoutResultsWithHttpInfoAsync(holdoutId, phase)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Return per-variant results from the latest successful run for the requested holdout phase, not
+   * necessarily the current phase. The metric result and freshness formats match experiments.
+   * Backing experiment IDs are omitted. The caller must be able to read the holdout, the selected
+   * phase, and the metrics in the results.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param phase Holdout analysis phase (<code>preliminary</code> or <code>primary</code>). Specify
+   *     exactly one value; there is no default. (required)
+   * @return ApiResponse&lt;ExperimentsHoldoutVariantResultsV2DTOArray&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Missing, repeated, or invalid &#x60;phase&#x60;, or a malformed holdout ID. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller cannot read the holdout, the selected phase, or the metrics in the results. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The holdout does not exist or the requested phase has no successful results yet. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The requested analysis phase is unavailable. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutVariantResultsV2DTOArray> getHoldoutResultsWithHttpInfo(
+      UUID holdoutId, ExperimentsHoldoutResultsPhase phase) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling getHoldoutResults");
+    }
+
+    // verify the required parameter 'phase' is set
+    if (phase == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'phase' when calling getHoldoutResults");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/results"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "phase", phase));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.getHoldoutResults",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutVariantResultsV2DTOArray>() {});
+  }
+
+  /**
+   * Get holdout results.
+   *
+   * <p>See {@link #getHoldoutResultsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param phase Holdout analysis phase (<code>preliminary</code> or <code>primary</code>). Specify
+   *     exactly one value; there is no default. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutVariantResultsV2DTOArray&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutVariantResultsV2DTOArray>>
+      getHoldoutResultsWithHttpInfoAsync(UUID holdoutId, ExperimentsHoldoutResultsPhase phase) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutVariantResultsV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'holdoutId' when calling getHoldoutResults"));
+      return result;
+    }
+
+    // verify the required parameter 'phase' is set
+    if (phase == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutVariantResultsV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'phase' when calling getHoldoutResults"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/results"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "phase", phase));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.getHoldoutResults",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutVariantResultsV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutVariantResultsV2DTOArray>() {});
   }
 
   /** Manage optional parameters to getMetric. */
@@ -7723,6 +9025,551 @@ public class ExperimentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ExperimentsExposureSQLModelV2DTOArray>() {});
+  }
+
+  /** Manage optional parameters to listHoldoutExperiments. */
+  public static class ListHoldoutExperimentsOptionalParameters {
+    private Long pageOffset;
+    private Long pageLimit;
+
+    /**
+     * Set pageOffset.
+     *
+     * @param pageOffset Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+     *     (optional, default to 0)
+     * @return ListHoldoutExperimentsOptionalParameters
+     */
+    public ListHoldoutExperimentsOptionalParameters pageOffset(Long pageOffset) {
+      this.pageOffset = pageOffset;
+      return this;
+    }
+
+    /**
+     * Set pageLimit.
+     *
+     * @param pageLimit Maximum number of visible rows to return. Defaults to 25 when omitted, and
+     *     values greater than 50 are capped at 50. (optional, default to 25)
+     * @return ListHoldoutExperimentsOptionalParameters
+     */
+    public ListHoldoutExperimentsOptionalParameters pageLimit(Long pageLimit) {
+      this.pageLimit = pageLimit;
+      return this;
+    }
+  }
+
+  /**
+   * List holdout experiments.
+   *
+   * <p>See {@link #listHoldoutExperimentsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ExperimentsCoveredExperimentV2DTOArray
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsCoveredExperimentV2DTOArray listHoldoutExperiments(UUID holdoutId)
+      throws ApiException {
+    return listHoldoutExperimentsWithHttpInfo(
+            holdoutId, new ListHoldoutExperimentsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List holdout experiments.
+   *
+   * <p>See {@link #listHoldoutExperimentsWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ExperimentsCoveredExperimentV2DTOArray&gt;
+   */
+  public CompletableFuture<ExperimentsCoveredExperimentV2DTOArray> listHoldoutExperimentsAsync(
+      UUID holdoutId) {
+    return listHoldoutExperimentsWithHttpInfoAsync(
+            holdoutId, new ListHoldoutExperimentsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List holdout experiments.
+   *
+   * <p>See {@link #listHoldoutExperimentsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ExperimentsCoveredExperimentV2DTOArray
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsCoveredExperimentV2DTOArray listHoldoutExperiments(
+      UUID holdoutId, ListHoldoutExperimentsOptionalParameters parameters) throws ApiException {
+    return listHoldoutExperimentsWithHttpInfo(holdoutId, parameters).getData();
+  }
+
+  /**
+   * List holdout experiments.
+   *
+   * <p>See {@link #listHoldoutExperimentsWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ExperimentsCoveredExperimentV2DTOArray&gt;
+   */
+  public CompletableFuture<ExperimentsCoveredExperimentV2DTOArray> listHoldoutExperimentsAsync(
+      UUID holdoutId, ListHoldoutExperimentsOptionalParameters parameters) {
+    return listHoldoutExperimentsWithHttpInfoAsync(holdoutId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the IDs and names of visible covered experiments, without metric results. Access checks
+   * apply before pagination and totals. A known archived holdout or one with no visible coverage
+   * returns an empty page.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ExperimentsCoveredExperimentV2DTOArray&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed holdout ID or invalid pagination parameter. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_read&#x60; permission or lacks view access to this holdout. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No holdout with this ID exists for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsCoveredExperimentV2DTOArray> listHoldoutExperimentsWithHttpInfo(
+      UUID holdoutId, ListHoldoutExperimentsOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling listHoldoutExperiments");
+    }
+    Long pageOffset = parameters.pageOffset;
+    Long pageLimit = parameters.pageLimit;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/experiments"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.listHoldoutExperiments",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsCoveredExperimentV2DTOArray>() {});
+  }
+
+  /**
+   * List holdout experiments.
+   *
+   * <p>See {@link #listHoldoutExperimentsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsCoveredExperimentV2DTOArray&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsCoveredExperimentV2DTOArray>>
+      listHoldoutExperimentsWithHttpInfoAsync(
+          UUID holdoutId, ListHoldoutExperimentsOptionalParameters parameters) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<ExperimentsCoveredExperimentV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'holdoutId' when calling listHoldoutExperiments"));
+      return result;
+    }
+    Long pageOffset = parameters.pageOffset;
+    Long pageLimit = parameters.pageLimit;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/experiments"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.listHoldoutExperiments",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsCoveredExperimentV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsCoveredExperimentV2DTOArray>() {});
+  }
+
+  /** Manage optional parameters to listHoldouts. */
+  public static class ListHoldoutsOptionalParameters {
+    private Long pageOffset;
+    private Long pageLimit;
+    private String search;
+    private List<ExperimentsHoldoutFilterStatus> status;
+    private Boolean usesDatadogFeatureFlags;
+    private List<ExperimentsHoldoutFilterType> type;
+    private List<UUID> subjectTypeId;
+    private UUID eligibleForExperimentId;
+    private String sort;
+
+    /**
+     * Set pageOffset.
+     *
+     * @param pageOffset Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+     *     (optional, default to 0)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters pageOffset(Long pageOffset) {
+      this.pageOffset = pageOffset;
+      return this;
+    }
+
+    /**
+     * Set pageLimit.
+     *
+     * @param pageLimit Maximum number of visible rows to return. Defaults to 25 when omitted, and
+     *     values greater than 50 are capped at 50. The response includes <code>meta.page</code>
+     *     (with <code>total</code>) and pagination links. (optional, default to 25)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters pageLimit(Long pageLimit) {
+      this.pageLimit = pageLimit;
+      return this;
+    }
+
+    /**
+     * Set search.
+     *
+     * @param search Match a substring of the holdout name, ignoring case. (optional)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters search(String search) {
+      this.search = search;
+      return this;
+    }
+
+    /**
+     * Set status.
+     *
+     * @param status Filter by holdout lifecycle status. Repeat this parameter to match any supplied
+     *     status. (optional)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters status(List<ExperimentsHoldoutFilterStatus> status) {
+      this.status = status;
+      return this;
+    }
+
+    /**
+     * Set usesDatadogFeatureFlags.
+     *
+     * @param usesDatadogFeatureFlags Filter by whether Datadog serves the holdout through its
+     *     feature flags (<code>true</code> for Datadog-served holdouts, <code>false</code> for
+     *     holdouts served by your own flagging system). (optional)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters usesDatadogFeatureFlags(Boolean usesDatadogFeatureFlags) {
+      this.usesDatadogFeatureFlags = usesDatadogFeatureFlags;
+      return this;
+    }
+
+    /**
+     * Set type.
+     *
+     * @param type Filter managed holdouts by coverage type (<code>GLOBAL</code> or <code>SELECTIVE
+     *     </code>). Repeat this parameter to match any supplied type. (optional)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters type(List<ExperimentsHoldoutFilterType> type) {
+      this.type = type;
+      return this;
+    }
+
+    /**
+     * Set subjectTypeId.
+     *
+     * @param subjectTypeId Filter by subject type UUID. Repeat this parameter to match any supplied
+     *     subject type. (optional)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters subjectTypeId(List<UUID> subjectTypeId) {
+      this.subjectTypeId = subjectTypeId;
+      return this;
+    }
+
+    /**
+     * Set eligibleForExperimentId.
+     *
+     * @param eligibleForExperimentId Return holdouts eligible for this experiment UUID. Requires
+     *     view access to the experiment. (optional)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters eligibleForExperimentId(UUID eligibleForExperimentId) {
+      this.eligibleForExperimentId = eligibleForExperimentId;
+      return this;
+    }
+
+    /**
+     * Set sort.
+     *
+     * @param sort Sort by one of <code>name</code>, <code>state</code>, <code>subject_type</code>,
+     *     <code>timeframe</code>, <code>type</code>, or <code>traffic_allocation</code>. Prefix the
+     *     field with <code>-</code> for descending order. (optional)
+     * @return ListHoldoutsOptionalParameters
+     */
+    public ListHoldoutsOptionalParameters sort(String sort) {
+      this.sort = sort;
+      return this;
+    }
+  }
+
+  /**
+   * List holdouts.
+   *
+   * <p>See {@link #listHoldoutsWithHttpInfo}.
+   *
+   * @return ExperimentsHoldoutV2DTOArray
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutV2DTOArray listHoldouts() throws ApiException {
+    return listHoldoutsWithHttpInfo(new ListHoldoutsOptionalParameters()).getData();
+  }
+
+  /**
+   * List holdouts.
+   *
+   * <p>See {@link #listHoldoutsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;ExperimentsHoldoutV2DTOArray&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutV2DTOArray> listHoldoutsAsync() {
+    return listHoldoutsWithHttpInfoAsync(new ListHoldoutsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List holdouts.
+   *
+   * <p>See {@link #listHoldoutsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ExperimentsHoldoutV2DTOArray
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutV2DTOArray listHoldouts(ListHoldoutsOptionalParameters parameters)
+      throws ApiException {
+    return listHoldoutsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List holdouts.
+   *
+   * <p>See {@link #listHoldoutsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ExperimentsHoldoutV2DTOArray&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutV2DTOArray> listHoldoutsAsync(
+      ListHoldoutsOptionalParameters parameters) {
+    return listHoldoutsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List non-archived holdouts that the caller can view. Access checks apply before pagination, so
+   * <code>meta.page.total</code> counts only visible matches. Pass filters as top-level query
+   * parameters, not as <code>filter[...]</code> parameters. Repeat a multi-value filter to match
+   * any of its values.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ExperimentsHoldoutV2DTOArray&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Invalid query parameter or pagination value. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_read&#x60; permission or lacks view access to &#x60;eligible_for_experiment_id&#x60;. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The experiment specified by &#x60;eligible_for_experiment_id&#x60; does not exist for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutV2DTOArray> listHoldoutsWithHttpInfo(
+      ListHoldoutsOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+    Long pageOffset = parameters.pageOffset;
+    Long pageLimit = parameters.pageLimit;
+    String search = parameters.search;
+    List<ExperimentsHoldoutFilterStatus> status = parameters.status;
+    Boolean usesDatadogFeatureFlags = parameters.usesDatadogFeatureFlags;
+    List<ExperimentsHoldoutFilterType> type = parameters.type;
+    List<UUID> subjectTypeId = parameters.subjectTypeId;
+    UUID eligibleForExperimentId = parameters.eligibleForExperimentId;
+    String sort = parameters.sort;
+    // create path and map variables
+    String localVarPath = "/api/v2/experiments/holdouts";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "search", search));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "status", status));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "uses_datadog_feature_flags", usesDatadogFeatureFlags));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "type", type));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "subject_type_id", subjectTypeId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "eligible_for_experiment_id", eligibleForExperimentId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.listHoldouts",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2DTOArray>() {});
+  }
+
+  /**
+   * List holdouts.
+   *
+   * <p>See {@link #listHoldoutsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutV2DTOArray&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTOArray>> listHoldoutsWithHttpInfoAsync(
+      ListHoldoutsOptionalParameters parameters) {
+    Object localVarPostBody = null;
+    Long pageOffset = parameters.pageOffset;
+    Long pageLimit = parameters.pageLimit;
+    String search = parameters.search;
+    List<ExperimentsHoldoutFilterStatus> status = parameters.status;
+    Boolean usesDatadogFeatureFlags = parameters.usesDatadogFeatureFlags;
+    List<ExperimentsHoldoutFilterType> type = parameters.type;
+    List<UUID> subjectTypeId = parameters.subjectTypeId;
+    UUID eligibleForExperimentId = parameters.eligibleForExperimentId;
+    String sort = parameters.sort;
+    // create path and map variables
+    String localVarPath = "/api/v2/experiments/holdouts";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "search", search));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "status", status));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "uses_datadog_feature_flags", usesDatadogFeatureFlags));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "type", type));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "subject_type_id", subjectTypeId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "eligible_for_experiment_id", eligibleForExperimentId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.listHoldouts",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2DTOArray>() {});
   }
 
   /** Manage optional parameters to listMetricCollections. */
@@ -10381,6 +12228,217 @@ public class ExperimentsApi {
         new GenericType<ExperimentsRefreshExperimentResultsV2DTOArray>() {});
   }
 
+  /** Manage optional parameters to refreshHoldoutResults. */
+  public static class RefreshHoldoutResultsOptionalParameters {
+    private Boolean fullRefresh;
+
+    /**
+     * Set fullRefresh.
+     *
+     * @param fullRefresh Set to <code>true</code> to request a full rebuild. Otherwise request an
+     *     incremental refresh. (optional, default to false)
+     * @return RefreshHoldoutResultsOptionalParameters
+     */
+    public RefreshHoldoutResultsOptionalParameters fullRefresh(Boolean fullRefresh) {
+      this.fullRefresh = fullRefresh;
+      return this;
+    }
+  }
+
+  /**
+   * Refresh holdout results.
+   *
+   * <p>See {@link #refreshHoldoutResultsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return ExperimentsHoldoutResultsRefreshV2DTO
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutResultsRefreshV2DTO refreshHoldoutResults(UUID holdoutId)
+      throws ApiException {
+    return refreshHoldoutResultsWithHttpInfo(
+            holdoutId, new RefreshHoldoutResultsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Refresh holdout results.
+   *
+   * <p>See {@link #refreshHoldoutResultsWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @return CompletableFuture&lt;ExperimentsHoldoutResultsRefreshV2DTO&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutResultsRefreshV2DTO> refreshHoldoutResultsAsync(
+      UUID holdoutId) {
+    return refreshHoldoutResultsWithHttpInfoAsync(
+            holdoutId, new RefreshHoldoutResultsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Refresh holdout results.
+   *
+   * <p>See {@link #refreshHoldoutResultsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ExperimentsHoldoutResultsRefreshV2DTO
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutResultsRefreshV2DTO refreshHoldoutResults(
+      UUID holdoutId, RefreshHoldoutResultsOptionalParameters parameters) throws ApiException {
+    return refreshHoldoutResultsWithHttpInfo(holdoutId, parameters).getData();
+  }
+
+  /**
+   * Refresh holdout results.
+   *
+   * <p>See {@link #refreshHoldoutResultsWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ExperimentsHoldoutResultsRefreshV2DTO&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutResultsRefreshV2DTO> refreshHoldoutResultsAsync(
+      UUID holdoutId, RefreshHoldoutResultsOptionalParameters parameters) {
+    return refreshHoldoutResultsWithHttpInfoAsync(holdoutId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Queue an analysis run for the holdout's current phase. Requires holdout edit access. Acceptance
+   * (<code>202</code>) does not mean results are ready. A duplicate run or state conflict returns
+   * <code>409</code>. The organization concurrency limit returns <code>429</code>. A temporary
+   * pipeline outage or workflow timeout returns <code>503</code>. An unexpected failure returns
+   * <code>500</code>.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ExperimentsHoldoutResultsRefreshV2DTO&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Invalid holdout ID or &#x60;full_refresh&#x60; value. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_write&#x60; permission or lacks edit access to this holdout. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No holdout with this ID exists for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> A refresh is already queued or running, or the current holdout state does not permit a refresh. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutResultsRefreshV2DTO> refreshHoldoutResultsWithHttpInfo(
+      UUID holdoutId, RefreshHoldoutResultsOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling refreshHoldoutResults");
+    }
+    Boolean fullRefresh = parameters.fullRefresh;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/results/refresh"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "full_refresh", fullRefresh));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.refreshHoldoutResults",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutResultsRefreshV2DTO>() {});
+  }
+
+  /**
+   * Refresh holdout results.
+   *
+   * <p>See {@link #refreshHoldoutResultsWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutResultsRefreshV2DTO&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutResultsRefreshV2DTO>>
+      refreshHoldoutResultsWithHttpInfoAsync(
+          UUID holdoutId, RefreshHoldoutResultsOptionalParameters parameters) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutResultsRefreshV2DTO>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'holdoutId' when calling refreshHoldoutResults"));
+      return result;
+    }
+    Boolean fullRefresh = parameters.fullRefresh;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/results/refresh"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "full_refresh", fullRefresh));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.refreshHoldoutResults",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutResultsRefreshV2DTO>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutResultsRefreshV2DTO>() {});
+  }
+
   /** Manage optional parameters to replaceExperimentProtocol. */
   public static class ReplaceExperimentProtocolOptionalParameters {
     private String expectedUpdatedAt;
@@ -11798,6 +13856,185 @@ public class ExperimentsApi {
   }
 
   /**
+   * Update experiment holdout evaluation order.
+   *
+   * <p>See {@link #updateExperimentHoldoutOrderWithHttpInfo}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Ordered list of managed selective holdout UUIDs. (required)
+   * @return ExperimentsExperimentHoldoutV2DTOArray
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsExperimentHoldoutV2DTOArray updateExperimentHoldoutOrder(
+      UUID experimentId, ExperimentsUpdateExperimentHoldoutOrderV2Request body)
+      throws ApiException {
+    return updateExperimentHoldoutOrderWithHttpInfo(experimentId, body).getData();
+  }
+
+  /**
+   * Update experiment holdout evaluation order.
+   *
+   * <p>See {@link #updateExperimentHoldoutOrderWithHttpInfoAsync}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Ordered list of managed selective holdout UUIDs. (required)
+   * @return CompletableFuture&lt;ExperimentsExperimentHoldoutV2DTOArray&gt;
+   */
+  public CompletableFuture<ExperimentsExperimentHoldoutV2DTOArray>
+      updateExperimentHoldoutOrderAsync(
+          UUID experimentId, ExperimentsUpdateExperimentHoldoutOrderV2Request body) {
+    return updateExperimentHoldoutOrderWithHttpInfoAsync(experimentId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Set the holdout evaluation order on a draft experiment. Supply every active managed selective
+   * holdout once in <code>data.attributes.holdout_ids</code> on an <code>experiment-holdout-orders
+   * </code> resource without attaching or detaching holdouts. The caller needs view and edit access
+   * to the experiment and edit access to the affected holdouts. Returns visible memberships in
+   * their actual evaluation positions without renumbering after filtering.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Ordered list of managed selective holdout UUIDs. (required)
+   * @return ApiResponse&lt;ExperimentsExperimentHoldoutV2DTOArray&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Invalid order. Supply a non-empty list of distinct UUIDs for the complete managed selective set. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks &#x60;product_analytics_experiments_read&#x60; and &#x60;product_analytics_experiments_write&#x60;, or lacks view and edit access to the experiment or edit access to the affected holdouts. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The experiment or a referenced holdout was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The requested order conflicts with the current experiment state or membership set. </td><td>  -  </td></tr>
+   *       <tr><td> 415 </td><td> Request body sent with a media type other than &#x60;application/json&#x60; or &#x60;application/vnd.api+json&#x60;. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsExperimentHoldoutV2DTOArray>
+      updateExperimentHoldoutOrderWithHttpInfo(
+          UUID experimentId, ExperimentsUpdateExperimentHoldoutOrderV2Request body)
+          throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'experimentId' is set
+    if (experimentId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'experimentId' when calling"
+              + " updateExperimentHoldoutOrder");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateExperimentHoldoutOrder");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/{experiment_id}/holdouts"
+            .replaceAll(
+                "\\{" + "experiment_id" + "\\}", apiClient.escapeString(experimentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.updateExperimentHoldoutOrder",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsExperimentHoldoutV2DTOArray>() {});
+  }
+
+  /**
+   * Update experiment holdout evaluation order.
+   *
+   * <p>See {@link #updateExperimentHoldoutOrderWithHttpInfo}.
+   *
+   * @param experimentId The UUID of the experiment. (required)
+   * @param body Ordered list of managed selective holdout UUIDs. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsExperimentHoldoutV2DTOArray&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsExperimentHoldoutV2DTOArray>>
+      updateExperimentHoldoutOrderWithHttpInfoAsync(
+          UUID experimentId, ExperimentsUpdateExperimentHoldoutOrderV2Request body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'experimentId' is set
+    if (experimentId == null) {
+      CompletableFuture<ApiResponse<ExperimentsExperimentHoldoutV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'experimentId' when calling"
+                  + " updateExperimentHoldoutOrder"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ExperimentsExperimentHoldoutV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling updateExperimentHoldoutOrder"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/{experiment_id}/holdouts"
+            .replaceAll(
+                "\\{" + "experiment_id" + "\\}", apiClient.escapeString(experimentId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.updateExperimentHoldoutOrder",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsExperimentHoldoutV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsExperimentHoldoutV2DTOArray>() {});
+  }
+
+  /**
    * Update experiment metric group.
    *
    * <p>See {@link #updateExperimentMetricGroupWithHttpInfo}.
@@ -12261,6 +14498,366 @@ public class ExperimentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ExperimentsUpdateExposureSQLModelV2Response>() {});
+  }
+
+  /**
+   * Update a holdout.
+   *
+   * <p>See {@link #updateHoldoutWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout update payload. (required)
+   * @return ExperimentsHoldoutV2MutationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutV2MutationResponse updateHoldout(
+      UUID holdoutId, ExperimentsUpdateHoldoutV2Request body) throws ApiException {
+    return updateHoldoutWithHttpInfo(holdoutId, body).getData();
+  }
+
+  /**
+   * Update a holdout.
+   *
+   * <p>See {@link #updateHoldoutWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout update payload. (required)
+   * @return CompletableFuture&lt;ExperimentsHoldoutV2MutationResponse&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutV2MutationResponse> updateHoldoutAsync(
+      UUID holdoutId, ExperimentsUpdateHoldoutV2Request body) {
+    return updateHoldoutWithHttpInfoAsync(holdoutId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Change <code>name</code>, <code>decision_metrics</code>, <code>additional_metric_groups</code>,
+   * or <code>split_by_properties</code> atomically. Omitted values do not change. A supplied list
+   * replaces its contents. Metrics and split properties use the same entries as create. <code>
+   * data.id</code> must match <code>holdout_id</code>. Use the analysis-plan resource to change
+   * statistical settings.
+   *
+   * <p>A successful <code>200</code> includes <code>meta.needs_pipeline_refresh</code>. If true,
+   * POST to <code>meta.refresh_endpoint</code> after the edits. PATCH does not start a run. A
+   * name-only change neither requests a run nor clears a refresh needed by an earlier edit. A
+   * server error can mean the change was saved. Use GET before you retry the write.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout update payload. (required)
+   * @return ApiResponse&lt;ExperimentsHoldoutV2MutationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed holdout ID, mismatched body ID, null or unknown field, or validation failure. </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks the &#x60;product_analytics_experiments_write&#x60; permission or lacks edit access to this holdout. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No holdout with this ID exists for the organization, or a referenced metric was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The update conflicts with the current holdout state. </td><td>  -  </td></tr>
+   *       <tr><td> 415 </td><td> Request body sent with a media type other than &#x60;application/json&#x60; or &#x60;application/vnd.api+json&#x60;. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutV2MutationResponse> updateHoldoutWithHttpInfo(
+      UUID holdoutId, ExperimentsUpdateHoldoutV2Request body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling updateHoldout");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateHoldout");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.updateHoldout",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2MutationResponse>() {});
+  }
+
+  /**
+   * Update a holdout.
+   *
+   * <p>See {@link #updateHoldoutWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout update payload. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutV2MutationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutV2MutationResponse>>
+      updateHoldoutWithHttpInfoAsync(UUID holdoutId, ExperimentsUpdateHoldoutV2Request body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2MutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'holdoutId' when calling updateHoldout"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2MutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateHoldout"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.updateHoldout",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutV2MutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutV2MutationResponse>() {});
+  }
+
+  /**
+   * Update holdout analysis plan.
+   *
+   * <p>See {@link #updateHoldoutAnalysisPlanWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout analysis plan update payload. (required)
+   * @return ExperimentsHoldoutAnalysisPlanV2MutationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsHoldoutAnalysisPlanV2MutationResponse updateHoldoutAnalysisPlan(
+      UUID holdoutId, ExperimentsHoldoutAnalysisPlanV2Request body) throws ApiException {
+    return updateHoldoutAnalysisPlanWithHttpInfo(holdoutId, body).getData();
+  }
+
+  /**
+   * Update holdout analysis plan.
+   *
+   * <p>See {@link #updateHoldoutAnalysisPlanWithHttpInfoAsync}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout analysis plan update payload. (required)
+   * @return CompletableFuture&lt;ExperimentsHoldoutAnalysisPlanV2MutationResponse&gt;
+   */
+  public CompletableFuture<ExperimentsHoldoutAnalysisPlanV2MutationResponse>
+      updateHoldoutAnalysisPlanAsync(UUID holdoutId, ExperimentsHoldoutAnalysisPlanV2Request body) {
+    return updateHoldoutAnalysisPlanWithHttpInfoAsync(holdoutId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update both phases in one transaction. Send at least one setting as <code>data.attributes
+   * </code> of an <code>analysis-plans</code> resource. Omitted settings do not change. The same
+   * settings are accepted in <code>analysis_plan</code> on holdout creation:
+   *
+   * <ul>
+   *   <li><code>confidence_interval_method</code>: <code>Sequential</code>, <code>FixedSample
+   *       </code>, <code>Bayesian</code>, or <code>SequentialFixedHybrid</code>.
+   *   <li><code>confidence_level</code>: greater than 0.5 and less than 1.
+   *   <li><code>is_cuped_enabled</code> and <code>is_multiple_testing_correction_enabled</code>:
+   *       set to <code>true</code> or <code>false</code>.
+   *   <li><code>preferential_bonferroni_primary_metric_weight</code>: greater than 0 and less than
+   *       1.
+   *   <li><code>bayesian_prior</code>: an object with positive <code>standard_deviation</code>.
+   *       Omit <code>degrees_of_freedom</code> or set it to null for a normal prior; supply a value
+   *       from 3 through 50 for a Student's t prior.
+   * </ul>
+   *
+   * <p>Neither <code>futility_config</code> nor <code>count_distinct_strategy</code> is exposed by
+   * the holdout plan. On <code>200</code>, <code>meta.needs_pipeline_refresh</code> indicates
+   * whether this edit needs a pipeline run. If true, POST to <code>meta.refresh_endpoint</code>
+   * after the edits. The operation does not start the run. A server error can mean the change was
+   * saved. Use GET before you retry the write.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout analysis plan update payload. (required)
+   * @return ApiResponse&lt;ExperimentsHoldoutAnalysisPlanV2MutationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Invalid setting, empty patch, or request body ID mismatch (&#x60;data.id&#x60; must match &#x60;holdout_id&#x60;). </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The caller lacks access to the holdout or its analysis phases. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No holdout with this ID exists for the organization. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> A required analysis phase is unavailable. </td><td>  -  </td></tr>
+   *       <tr><td> 415 </td><td> Request body sent with a media type other than &#x60;application/json&#x60; or &#x60;application/vnd.api+json&#x60;. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsHoldoutAnalysisPlanV2MutationResponse>
+      updateHoldoutAnalysisPlanWithHttpInfo(
+          UUID holdoutId, ExperimentsHoldoutAnalysisPlanV2Request body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'holdoutId' when calling updateHoldoutAnalysisPlan");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateHoldoutAnalysisPlan");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.updateHoldoutAnalysisPlan",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutAnalysisPlanV2MutationResponse>() {});
+  }
+
+  /**
+   * Update holdout analysis plan.
+   *
+   * <p>See {@link #updateHoldoutAnalysisPlanWithHttpInfo}.
+   *
+   * @param holdoutId The UUID of the holdout. (required)
+   * @param body Holdout analysis plan update payload. (required)
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;ExperimentsHoldoutAnalysisPlanV2MutationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsHoldoutAnalysisPlanV2MutationResponse>>
+      updateHoldoutAnalysisPlanWithHttpInfoAsync(
+          UUID holdoutId, ExperimentsHoldoutAnalysisPlanV2Request body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'holdoutId' is set
+    if (holdoutId == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutAnalysisPlanV2MutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'holdoutId' when calling updateHoldoutAnalysisPlan"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutAnalysisPlanV2MutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateHoldoutAnalysisPlan"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan"
+            .replaceAll("\\{" + "holdout_id" + "\\}", apiClient.escapeString(holdoutId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.updateHoldoutAnalysisPlan",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsHoldoutAnalysisPlanV2MutationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsHoldoutAnalysisPlanV2MutationResponse>() {});
   }
 
   /**

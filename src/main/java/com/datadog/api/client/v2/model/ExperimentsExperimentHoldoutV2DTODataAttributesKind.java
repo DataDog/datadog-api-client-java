@@ -19,8 +19,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record
- * what your own feature flagging system holds back, and Datadog does not serve them.
+ * Deprecated: use <code>uses_datadog_feature_flags</code> instead. Whether Datadog serves the
+ * holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging
+ * system holds back, and Datadog does not serve them.
  */
 @JsonSerialize(
     using =
