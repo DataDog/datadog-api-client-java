@@ -92,6 +92,10 @@ public class CsmThreatsApi {
   /**
    * Create a new Workload Protection policy with the given parameters.
    *
+   * <p>The policy name must be unique: a name already used by another policy returns a <code>400
+   * </code> error. A <code>409</code> error means the policies were changed by another request at
+   * the same time; retry the request.
+   *
    * @param body The definition of the new Agent policy (required)
    * @return ApiResponse&lt;CloudWorkloadSecurityAgentPolicyResponse&gt;
    * @throws ApiException if fails to make API call
@@ -102,7 +106,7 @@ public class CsmThreatsApi {
    *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
-   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -239,7 +243,19 @@ public class CsmThreatsApi {
    * <p>If <code>policy_id</code> is not set, the rule is added to the <code>CWS_CUSTOM-canary
    * </code> policy. This policy is created if it does not exist yet. To add the rule to another
    * policy, set <code>policy_id</code> to the ID of that policy, as returned by <code>
-   * ListCSMThreatsAgentPolicies</code>.
+   * ListCSMThreatsAgentPolicies</code>. An unknown <code>policy_id</code> returns a <code>404
+   * </code> error. Instead of <code>policy_id</code>, <code>monitoring</code> and <code>disabled
+   * </code> can list the policies where the rule is enabled or disabled; they cannot be combined
+   * with <code>policy_id</code>. Without <code>monitoring</code> or <code>disabled</code>, the rule
+   * is created disabled unless <code>enabled</code> is <code>true</code>, or <code>enabled</code>
+   * is not set and the rule has a <code>kill</code> or <code>network_filter</code> action that is
+   * not disabled. With them, the rule is enabled in the <code>monitoring</code> policies even when
+   * <code>enabled</code> is not set; set <code>enabled</code> to <code>false</code> to create the
+   * rule disabled in every listed policy.
+   *
+   * <p>The rule name must be unique: a name already used by another rule returns a <code>400</code>
+   * error. A <code>409</code> error means the policies were changed by another request at the same
+   * time; retry the request.
    *
    * <p>To add <code>kill</code> or <code>network_filter</code> actions, you need the <code>
    * security_monitoring_cws_agent_rules_actions</code> permission. Without it, a request that
@@ -255,7 +271,8 @@ public class CsmThreatsApi {
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
-   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -378,7 +395,9 @@ public class CsmThreatsApi {
   /**
    * Delete a specific Workload Protection policy.
    *
-   * <p>Datadog-managed policies cannot be deleted. This action cannot be undone.
+   * <p>Datadog-managed policies cannot be deleted: the request returns a <code>400</code> error.
+   * This action cannot be undone. While a deployment impacting the policy is ongoing, the request
+   * returns a <code>423</code> error.
    *
    * @param policyId The ID of the Agent policy (required)
    * @return ApiResponse&lt;Void&gt;
@@ -387,10 +406,11 @@ public class CsmThreatsApi {
    *     <table border="1">
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-   *       <tr><td> 202 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 204 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 423 </td><td> Locked </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -494,7 +514,8 @@ public class CsmThreatsApi {
     /**
      * Set policyId.
      *
-     * @param policyId The ID of the Agent policy (optional)
+     * @param policyId Deprecated and ignored. The rule is deleted from every policy that contains
+     *     it. (optional)
      * @return DeleteCSMThreatsAgentRuleOptionalParameters
      */
     public DeleteCSMThreatsAgentRuleOptionalParameters policyId(String policyId) {
@@ -570,7 +591,7 @@ public class CsmThreatsApi {
    * Delete a specific Workload Protection agent rule.
    *
    * <p>The rule is removed from every policy that contains it. Datadog-managed rules cannot be
-   * deleted. This action cannot be undone.
+   * deleted: the request returns a <code>400</code> error. This action cannot be undone.
    *
    * @param agentRuleId The ID of the Agent rule (required)
    * @param parameters Optional parameters for the request.
@@ -581,6 +602,7 @@ public class CsmThreatsApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 204 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -691,6 +713,25 @@ public class CsmThreatsApi {
         null);
   }
 
+  /** Manage optional parameters to downloadCSMThreatsPolicy. */
+  public static class DownloadCSMThreatsPolicyOptionalParameters {
+    private List<String> policyIds;
+
+    /**
+     * Set policyIds.
+     *
+     * @param policyIds The IDs of the policies to download. Repeat the parameter to download
+     *     several policies. Without it, the <code>CWS_CUSTOM-canary</code> policy (or, if it does
+     *     not exist, the legacy custom policy) and the Datadog-managed policies are downloaded. An
+     *     unknown policy ID returns a <code>404</code> error. (optional)
+     * @return DownloadCSMThreatsPolicyOptionalParameters
+     */
+    public DownloadCSMThreatsPolicyOptionalParameters policyIds(List<String> policyIds) {
+      this.policyIds = policyIds;
+      return this;
+    }
+  }
+
   /**
    * Download the Workload Protection policy.
    *
@@ -700,7 +741,8 @@ public class CsmThreatsApi {
    * @throws ApiException if fails to make API call
    */
   public File downloadCSMThreatsPolicy() throws ApiException {
-    return downloadCSMThreatsPolicyWithHttpInfo().getData();
+    return downloadCSMThreatsPolicyWithHttpInfo(new DownloadCSMThreatsPolicyOptionalParameters())
+        .getData();
   }
 
   /**
@@ -711,7 +753,8 @@ public class CsmThreatsApi {
    * @return CompletableFuture&lt;File&gt;
    */
   public CompletableFuture<File> downloadCSMThreatsPolicyAsync() {
-    return downloadCSMThreatsPolicyWithHttpInfoAsync()
+    return downloadCSMThreatsPolicyWithHttpInfoAsync(
+            new DownloadCSMThreatsPolicyOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -719,10 +762,45 @@ public class CsmThreatsApi {
   }
 
   /**
-   * The download endpoint generates a Workload Protection policy file from your currently active
-   * Workload Protection agent rules, and downloads them as a <code>.policy</code> file. This file
-   * can then be deployed to your agents to update the policy running in your environment.
+   * Download the Workload Protection policy.
    *
+   * <p>See {@link #downloadCSMThreatsPolicyWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return File
+   * @throws ApiException if fails to make API call
+   */
+  public File downloadCSMThreatsPolicy(DownloadCSMThreatsPolicyOptionalParameters parameters)
+      throws ApiException {
+    return downloadCSMThreatsPolicyWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * Download the Workload Protection policy.
+   *
+   * <p>See {@link #downloadCSMThreatsPolicyWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;File&gt;
+   */
+  public CompletableFuture<File> downloadCSMThreatsPolicyAsync(
+      DownloadCSMThreatsPolicyOptionalParameters parameters) {
+    return downloadCSMThreatsPolicyWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * The download endpoint generates Workload Protection policy files from your currently active
+   * Workload Protection agent rules, and downloads them as a ZIP archive of <code>.policy</code>
+   * files. These files can then be deployed to your agents to update the policy running in your
+   * environment.
+   *
+   * <p>Set <code>policy_ids</code> to choose the policies to download.
+   *
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;File&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -731,21 +809,27 @@ public class CsmThreatsApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<File> downloadCSMThreatsPolicyWithHttpInfo() throws ApiException {
+  public ApiResponse<File> downloadCSMThreatsPolicyWithHttpInfo(
+      DownloadCSMThreatsPolicyOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = null;
+    List<String> policyIds = parameters.policyIds;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/cws/policy/download";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "policy_ids", policyIds));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.CsmThreatsApi.downloadCSMThreatsPolicy",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/zip", "application/json"},
@@ -766,14 +850,20 @@ public class CsmThreatsApi {
    *
    * <p>See {@link #downloadCSMThreatsPolicyWithHttpInfo}.
    *
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;File&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<File>> downloadCSMThreatsPolicyWithHttpInfoAsync() {
+  public CompletableFuture<ApiResponse<File>> downloadCSMThreatsPolicyWithHttpInfoAsync(
+      DownloadCSMThreatsPolicyOptionalParameters parameters) {
     Object localVarPostBody = null;
+    List<String> policyIds = parameters.policyIds;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/cws/policy/download";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("multi", "policy_ids", policyIds));
 
     Invocation.Builder builder;
     try {
@@ -781,7 +871,7 @@ public class CsmThreatsApi {
           apiClient.createBuilder(
               "v2.CsmThreatsApi.downloadCSMThreatsPolicy",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/zip", "application/json"},
@@ -1147,6 +1237,27 @@ public class CsmThreatsApi {
         new GenericType<CloudWorkloadSecurityAgentRuleResponse>() {});
   }
 
+  /** Manage optional parameters to listCSMThreatsAgentPolicies. */
+  public static class ListCSMThreatsAgentPoliciesOptionalParameters {
+    private String query;
+
+    /**
+     * Set query.
+     *
+     * @param query A search query to filter the Agent policies: free text, <code>attribute:value
+     *     </code> terms such as <code>enabled:true</code> (negated with <code>-</code>, several
+     *     values with <code>attribute:(a OR b)</code>), or both. Supported attributes are <code>
+     *     enabled</code>, <code>datadogManaged</code>, <code>policyId</code>, <code>name</code>,
+     *     <code>creator</code>, <code>policyType</code>, and <code>automatedResponse</code>. An
+     *     unknown attribute or an invalid value returns a <code>400</code> error. (optional)
+     * @return ListCSMThreatsAgentPoliciesOptionalParameters
+     */
+    public ListCSMThreatsAgentPoliciesOptionalParameters query(String query) {
+      this.query = query;
+      return this;
+    }
+  }
+
   /**
    * Get all Workload Protection policies.
    *
@@ -1157,7 +1268,9 @@ public class CsmThreatsApi {
    */
   public CloudWorkloadSecurityAgentPoliciesListResponse listCSMThreatsAgentPolicies()
       throws ApiException {
-    return listCSMThreatsAgentPoliciesWithHttpInfo().getData();
+    return listCSMThreatsAgentPoliciesWithHttpInfo(
+            new ListCSMThreatsAgentPoliciesOptionalParameters())
+        .getData();
   }
 
   /**
@@ -1169,7 +1282,39 @@ public class CsmThreatsApi {
    */
   public CompletableFuture<CloudWorkloadSecurityAgentPoliciesListResponse>
       listCSMThreatsAgentPoliciesAsync() {
-    return listCSMThreatsAgentPoliciesWithHttpInfoAsync()
+    return listCSMThreatsAgentPoliciesWithHttpInfoAsync(
+            new ListCSMThreatsAgentPoliciesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get all Workload Protection policies.
+   *
+   * <p>See {@link #listCSMThreatsAgentPoliciesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CloudWorkloadSecurityAgentPoliciesListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public CloudWorkloadSecurityAgentPoliciesListResponse listCSMThreatsAgentPolicies(
+      ListCSMThreatsAgentPoliciesOptionalParameters parameters) throws ApiException {
+    return listCSMThreatsAgentPoliciesWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * Get all Workload Protection policies.
+   *
+   * <p>See {@link #listCSMThreatsAgentPoliciesWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;CloudWorkloadSecurityAgentPoliciesListResponse&gt;
+   */
+  public CompletableFuture<CloudWorkloadSecurityAgentPoliciesListResponse>
+      listCSMThreatsAgentPoliciesAsync(ListCSMThreatsAgentPoliciesOptionalParameters parameters) {
+    return listCSMThreatsAgentPoliciesWithHttpInfoAsync(parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -1179,6 +1324,9 @@ public class CsmThreatsApi {
   /**
    * Get the list of Workload Protection policies.
    *
+   * <p>Set <code>query</code> to only return the policies that match a search query.
+   *
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;CloudWorkloadSecurityAgentPoliciesListResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -1186,23 +1334,29 @@ public class CsmThreatsApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<CloudWorkloadSecurityAgentPoliciesListResponse>
-      listCSMThreatsAgentPoliciesWithHttpInfo() throws ApiException {
+      listCSMThreatsAgentPoliciesWithHttpInfo(
+          ListCSMThreatsAgentPoliciesOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = null;
+    String query = parameters.query;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/cws/policy";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "query", query));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.CsmThreatsApi.listCSMThreatsAgentPolicies",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -1223,16 +1377,22 @@ public class CsmThreatsApi {
    *
    * <p>See {@link #listCSMThreatsAgentPoliciesWithHttpInfo}.
    *
+   * @param parameters Optional parameters for the request.
    * @return
    *     CompletableFuture&lt;ApiResponse&lt;CloudWorkloadSecurityAgentPoliciesListResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<CloudWorkloadSecurityAgentPoliciesListResponse>>
-      listCSMThreatsAgentPoliciesWithHttpInfoAsync() {
+      listCSMThreatsAgentPoliciesWithHttpInfoAsync(
+          ListCSMThreatsAgentPoliciesOptionalParameters parameters) {
     Object localVarPostBody = null;
+    String query = parameters.query;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/cws/policy";
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "query", query));
 
     Invocation.Builder builder;
     try {
@@ -1240,7 +1400,7 @@ public class CsmThreatsApi {
           apiClient.createBuilder(
               "v2.CsmThreatsApi.listCSMThreatsAgentPolicies",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -1265,6 +1425,7 @@ public class CsmThreatsApi {
   /** Manage optional parameters to listCSMThreatsAgentRules. */
   public static class ListCSMThreatsAgentRulesOptionalParameters {
     private String policyId;
+    private String query;
 
     /**
      * Set policyId.
@@ -1274,6 +1435,24 @@ public class CsmThreatsApi {
      */
     public ListCSMThreatsAgentRulesOptionalParameters policyId(String policyId) {
       this.policyId = policyId;
+      return this;
+    }
+
+    /**
+     * Set query.
+     *
+     * @param query A search query to filter the Agent rules: free text, <code>attribute:value
+     *     </code> terms such as <code>name:my_agent_rule</code> (negated with <code>-</code>,
+     *     several values with <code>attribute:(a OR b)</code>), or both. Supported attributes are
+     *     <code>agentRuleId</code>, <code>name</code>, <code>description</code>, <code>category
+     *     </code>, <code>defaultRule</code>, <code>automatedResponse</code>, <code>agentPlatform
+     *     </code>, <code>policyName</code>, <code>policyId</code>, <code>creator</code>, <code>tag
+     *     </code>, <code>tactic</code>, and <code>technique</code>. An unknown attribute or an
+     *     invalid value returns a <code>400</code> error. (optional)
+     * @return ListCSMThreatsAgentRulesOptionalParameters
+     */
+    public ListCSMThreatsAgentRulesOptionalParameters query(String query) {
+      this.query = query;
       return this;
     }
   }
@@ -1344,7 +1523,8 @@ public class CsmThreatsApi {
    * Get the list of Workload Protection agent rules.
    *
    * <p>Set <code>policy_id</code> to only return the rules of one policy. Without it, the rules of
-   * all policies are returned.
+   * all policies are returned. An unknown <code>policy_id</code> returns a <code>404</code> error.
+   * Set <code>query</code> to only return the rules that match a search query.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;CloudWorkloadSecurityAgentRulesListResponse&gt;
@@ -1354,7 +1534,9 @@ public class CsmThreatsApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -1363,6 +1545,7 @@ public class CsmThreatsApi {
           throws ApiException {
     Object localVarPostBody = null;
     String policyId = parameters.policyId;
+    String query = parameters.query;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/cws/agent_rules";
 
@@ -1370,6 +1553,7 @@ public class CsmThreatsApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "policy_id", policyId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "query", query));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
@@ -1404,6 +1588,7 @@ public class CsmThreatsApi {
           ListCSMThreatsAgentRulesOptionalParameters parameters) {
     Object localVarPostBody = null;
     String policyId = parameters.policyId;
+    String query = parameters.query;
     // create path and map variables
     String localVarPath = "/api/v2/remote_config/products/cws/agent_rules";
 
@@ -1411,6 +1596,7 @@ public class CsmThreatsApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "policy_id", policyId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "query", query));
 
     Invocation.Builder builder;
     try {
@@ -1716,6 +1902,14 @@ public class CsmThreatsApi {
    * Update a specific Workload Protection policy. Returns the policy object when the request is
    * successful.
    *
+   * <p>Datadog-managed policies cannot be updated: the request returns a <code>400</code> error.
+   * The policy name must be unique: a name already used by another policy returns a <code>400
+   * </code> error. Use <code>rules</code> to change the status of rules in the policy. Making a
+   * rule <code>blocking</code> without the <code>security_monitoring_cws_agent_rules_actions</code>
+   * permission returns a <code>403</code> error. While a deployment impacting the policy is
+   * ongoing, the request returns a <code>423</code> error. A <code>409</code> error means the
+   * policies were changed by another request at the same time; retry the request.
+   *
    * @param policyId The ID of the Agent policy (required)
    * @param body New definition of the Agent policy (required)
    * @return ApiResponse&lt;CloudWorkloadSecurityAgentPolicyResponse&gt;
@@ -1729,6 +1923,7 @@ public class CsmThreatsApi {
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
+   *       <tr><td> 423 </td><td> Locked </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -1854,7 +2049,9 @@ public class CsmThreatsApi {
     /**
      * Set policyId.
      *
-     * @param policyId The ID of the Agent policy (optional)
+     * @param policyId Deprecated and ignored. To choose the policies to update, set the <code>
+     *     policy_id</code>, <code>monitoring</code>, or <code>disabled</code> attributes of the
+     *     request body instead. (optional)
      * @return UpdateCSMThreatsAgentRuleOptionalParameters
      */
     public UpdateCSMThreatsAgentRuleOptionalParameters policyId(String policyId) {
@@ -1952,6 +2149,13 @@ public class CsmThreatsApi {
    * security_monitoring_cws_agent_rules_actions</code> permission. Without it, a request that
    * contains these actions returns a <code>403</code> error, even if the actions are disabled.
    *
+   * <p>The request body <code>data.id</code> is required and must match the <code>agent_rule_id
+   * </code> path parameter, otherwise the request returns a <code>400</code> error. The <code>
+   * policy_id</code> attribute cannot be combined with <code>monitoring</code> or <code>disabled
+   * </code>. While a deployment impacting the rule's policies is ongoing, the request returns a
+   * <code>423</code> error. A <code>409</code> error means the policies were changed by another
+   * request at the same time; retry the request.
+   *
    * @param agentRuleId The ID of the Agent rule (required)
    * @param body New definition of the agent rule (required)
    * @param parameters Optional parameters for the request.
@@ -1966,6 +2170,7 @@ public class CsmThreatsApi {
    *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Concurrent Modification </td><td>  -  </td></tr>
+   *       <tr><td> 423 </td><td> Locked </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */

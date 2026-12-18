@@ -16,7 +16,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The log action applied when the rule is triggered. */
+/**
+ * The log action applied when the rule is triggered. It is not a valid action on its own: the
+ * action must also set <code>kill</code>, <code>set</code>, <code>hash</code>, <code>coredump
+ * </code>, or <code>network_filter</code>.
+ */
 @JsonPropertyOrder({
   CloudWorkloadSecurityAgentRuleActionLog.JSON_PROPERTY_LEVEL,
   CloudWorkloadSecurityAgentRuleActionLog.JSON_PROPERTY_MESSAGE
