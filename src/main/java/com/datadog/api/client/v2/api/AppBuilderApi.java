@@ -97,7 +97,14 @@ public class AppBuilderApi {
   }
 
   /**
-   * Create a new app, returning the app ID. This API requires a <a
+   * Create a low-code or classic App Builder app, returning the app ID. To build a new code-based
+   * app, use <a href="https://docs.datadoghq.com/actions/datadog_apps/">Datadog Apps</a> instead.
+   * Scaffold one with <code>npm create @datadog/apps@latest</code>. If you use an AI coding agent,
+   * install the <a
+   * href="https://github.com/datadog-labs/agent-skills/tree/main/dd-apps/datadog-app"><code>
+   * datadog-app</code> skill</a>.
+   *
+   * <p>This API requires a <a
    * href="https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key">registered
    * application key</a>. Alternatively, you can configure these permissions <a
    * href="https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access">in the
