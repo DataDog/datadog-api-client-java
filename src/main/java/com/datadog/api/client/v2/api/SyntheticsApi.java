@@ -3237,7 +3237,7 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get a presigned URL for downloading a test file.
+   * Get a download URL for an uploaded file.
    *
    * <p>See {@link #getTestFileDownloadUrlWithHttpInfo}.
    *
@@ -3252,7 +3252,7 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get a presigned URL for downloading a test file.
+   * Get a download URL for an uploaded file.
    *
    * <p>See {@link #getTestFileDownloadUrlWithHttpInfoAsync}.
    *
@@ -3270,8 +3270,17 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get a presigned URL to download a file attached to a Synthetic test. The returned URL is
-   * temporary and expires after a short period.
+   * Get a temporary presigned URL to download a file uploaded to a Synthetic test, such as a file
+   * sent in an API test request.
+   *
+   * <p>Copy the file's existing <code>bucketKey</code> unchanged from the test configuration. For
+   * API request files, use <code>config.request.files[].bucketKey</code> from <a
+   * href="https://docs.datadoghq.com/api/latest/synthetics/get-an-api-test/">Get an API test</a>.
+   *
+   * <p>This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a
+   * run. Do not pass keys from a run result's <code>bucket_keys</code>. To inspect a run's results,
+   * use <a href="https://docs.datadoghq.com/api/latest/synthetics/get-a-test-result/">Get a test
+   * result</a>.
    *
    * @param publicId The public ID of the Synthetic test. (required)
    * @param body (required)
@@ -3282,7 +3291,7 @@ public class SyntheticsApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-   *       <tr><td> 400 </td><td> API error response. </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Invalid request body or invalid or unauthorized bucket key. </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> API error response. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
@@ -3331,7 +3340,7 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get a presigned URL for downloading a test file.
+   * Get a download URL for an uploaded file.
    *
    * <p>See {@link #getTestFileDownloadUrlWithHttpInfo}.
    *

@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Response containing a presigned URL for downloading a test file. */
+/** Response containing a presigned URL for downloading a file uploaded to a Synthetic test. */
 @JsonPropertyOrder({SyntheticsTestFileDownloadResponse.JSON_PROPERTY_URL})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
