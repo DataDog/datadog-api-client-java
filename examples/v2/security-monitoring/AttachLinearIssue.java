@@ -7,6 +7,9 @@ import com.datadog.api.client.v2.model.AttachLinearIssueRequest;
 import com.datadog.api.client.v2.model.AttachLinearIssueRequestData;
 import com.datadog.api.client.v2.model.AttachLinearIssueRequestDataAttributes;
 import com.datadog.api.client.v2.model.AttachLinearIssueRequestDataRelationships;
+import com.datadog.api.client.v2.model.CaseManagementIntegrationTemplate;
+import com.datadog.api.client.v2.model.CaseManagementIntegrationTemplateData;
+import com.datadog.api.client.v2.model.CaseManagementIntegrationTemplateDataType;
 import com.datadog.api.client.v2.model.CaseManagementProject;
 import com.datadog.api.client.v2.model.CaseManagementProjectData;
 import com.datadog.api.client.v2.model.CaseManagementProjectDataType;
@@ -39,6 +42,14 @@ public class Example {
                                             new FindingData()
                                                 .id("ZGVmLTAwcC1pZXJ-aS0wZjhjNjMyZDNmMzRlZTgzNw==")
                                                 .type(FindingDataType.FINDINGS))))
+                            .integrationTemplate(
+                                new CaseManagementIntegrationTemplate()
+                                    .data(
+                                        new CaseManagementIntegrationTemplateData()
+                                            .id("3f2a1b0c-8d7e-4f6a-9b5c-2d1e0f9a8b7c")
+                                            .type(
+                                                CaseManagementIntegrationTemplateDataType
+                                                    .INTEGRATION_TEMPLATES)))
                             .project(
                                 new CaseManagementProject()
                                     .data(

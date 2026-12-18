@@ -17,15 +17,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /** Attributes of the Linear issue to create. */
 @JsonPropertyOrder({
   CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_ASSIGNEE_ID,
   CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_DESCRIPTION,
+  CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_DUE_DATE,
   CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_LABEL_IDS,
   CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_LINEAR_PROJECT_ID,
   CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_PRIORITY,
-  CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_TITLE
+  CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_TITLE,
+  CreateLinearIssueRequestDataAttributes.JSON_PROPERTY_TYPE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -36,6 +39,9 @@ public class CreateLinearIssueRequestDataAttributes {
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
+
+  public static final String JSON_PROPERTY_DUE_DATE = "due_date";
+  private String dueDate;
 
   public static final String JSON_PROPERTY_LABEL_IDS = "label_ids";
   private List<String> labelIds = null;
@@ -48,6 +54,9 @@ public class CreateLinearIssueRequestDataAttributes {
 
   public static final String JSON_PROPERTY_TITLE = "title";
   private String title;
+
+  public static final String JSON_PROPERTY_TYPE_ID = "type_id";
+  private UUID typeId;
 
   public CreateLinearIssueRequestDataAttributes assigneeId(String assigneeId) {
     this.assigneeId = assigneeId;
@@ -90,6 +99,29 @@ public class CreateLinearIssueRequestDataAttributes {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public CreateLinearIssueRequestDataAttributes dueDate(String dueDate) {
+    this.dueDate = dueDate;
+    return this;
+  }
+
+  /**
+   * Due date of the case backing the Linear issue, in <code>YYYY-MM-DD</code> format. If not
+   * provided, the earliest due date of the findings is used, and the case has no due date when none
+   * of the findings has one.
+   *
+   * @return dueDate
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DUE_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDueDate() {
+    return dueDate;
+  }
+
+  public void setDueDate(String dueDate) {
+    this.dueDate = dueDate;
   }
 
   public CreateLinearIssueRequestDataAttributes labelIds(List<String> labelIds) {
@@ -189,6 +221,29 @@ public class CreateLinearIssueRequestDataAttributes {
     this.title = title;
   }
 
+  public CreateLinearIssueRequestDataAttributes typeId(UUID typeId) {
+    this.typeId = typeId;
+    return this;
+  }
+
+  /**
+   * Unique identifier of the Work Management work item type of the case backing the Linear issue.
+   * If not provided, the work item type is Security case type (<code>
+   * 00000000-0000-0000-0000-000000000003</code>).
+   *
+   * @return typeId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TYPE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getTypeId() {
+    return typeId;
+  }
+
+  public void setTypeId(UUID typeId) {
+    this.typeId = typeId;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -248,11 +303,13 @@ public class CreateLinearIssueRequestDataAttributes {
         (CreateLinearIssueRequestDataAttributes) o;
     return Objects.equals(this.assigneeId, createLinearIssueRequestDataAttributes.assigneeId)
         && Objects.equals(this.description, createLinearIssueRequestDataAttributes.description)
+        && Objects.equals(this.dueDate, createLinearIssueRequestDataAttributes.dueDate)
         && Objects.equals(this.labelIds, createLinearIssueRequestDataAttributes.labelIds)
         && Objects.equals(
             this.linearProjectId, createLinearIssueRequestDataAttributes.linearProjectId)
         && Objects.equals(this.priority, createLinearIssueRequestDataAttributes.priority)
         && Objects.equals(this.title, createLinearIssueRequestDataAttributes.title)
+        && Objects.equals(this.typeId, createLinearIssueRequestDataAttributes.typeId)
         && Objects.equals(
             this.additionalProperties, createLinearIssueRequestDataAttributes.additionalProperties);
   }
@@ -260,7 +317,15 @@ public class CreateLinearIssueRequestDataAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
-        assigneeId, description, labelIds, linearProjectId, priority, title, additionalProperties);
+        assigneeId,
+        description,
+        dueDate,
+        labelIds,
+        linearProjectId,
+        priority,
+        title,
+        typeId,
+        additionalProperties);
   }
 
   @Override
@@ -269,10 +334,12 @@ public class CreateLinearIssueRequestDataAttributes {
     sb.append("class CreateLinearIssueRequestDataAttributes {\n");
     sb.append("    assigneeId: ").append(toIndentedString(assigneeId)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     sb.append("    labelIds: ").append(toIndentedString(labelIds)).append("\n");
     sb.append("    linearProjectId: ").append(toIndentedString(linearProjectId)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    typeId: ").append(toIndentedString(typeId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

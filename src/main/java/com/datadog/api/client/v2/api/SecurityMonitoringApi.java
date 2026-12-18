@@ -702,7 +702,7 @@ public class SecurityMonitoringApi {
   }
 
   /**
-   * Attach security findings to a case. Identify the existing Case Management case with the <code>
+   * Attach security findings to a case. Identify the existing Work Management case with the <code>
    * case_id</code> path parameter, using the case <code>id</code> or <code>key</code> that <code>
    * SearchCases</code> or <code>CreateCases</code> returns. To open a new case for security
    * findings, use <code>CreateCases</code> instead. You can attach up to 100 security findings per
@@ -864,7 +864,12 @@ public class SecurityMonitoringApi {
    * created case. To configure the Jira integration, see <a
    * href="https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira">Bidirectional
    * ticket syncing with Jira</a>. Security findings that are already attached to another Jira issue
-   * will be detached from their previous Jira issue and attached to the specified Jira issue.
+   * will be detached from their previous Jira issue and attached to the specified Jira issue. Set
+   * <code>relationships.integration_template</code>, <code>relationships.project</code>, or both. A
+   * request that sets neither fails with a <code>400</code> error. A template that doesn't exist or
+   * was deleted fails the request with a <code>404</code> error, and a template that is for another
+   * integration, isn't a case template, or whose Jira space doesn't hold the ticket fails it with a
+   * <code>400</code> error.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponse&gt;
@@ -1000,7 +1005,12 @@ public class SecurityMonitoringApi {
    * to 100 security findings per Linear issue. If the Linear issue is not linked to any case, this
    * operation will create a case for the security findings and link the Linear issue to the newly
    * created case. Security findings that are already attached to another Linear issue will be
-   * detached from their previous Linear issue and attached to the specified Linear issue.
+   * detached from their previous Linear issue and attached to the specified Linear issue. Set
+   * <code>relationships.integration_template</code>, <code>relationships.project</code>, or both. A
+   * request that sets neither fails with a <code>400</code> error. A template that doesn't exist or
+   * was deleted fails the request with a <code>404</code> error, and a template that is for another
+   * integration, isn't a case template, or whose Linear team doesn't hold the ticket fails it with
+   * a <code>400</code> error.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponse&gt;
@@ -1138,7 +1148,11 @@ public class SecurityMonitoringApi {
    * linked to any case, this operation will create a case for the security findings and link the
    * ServiceNow ticket to the newly created case. Security findings that are already attached to
    * another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached
-   * to the specified ServiceNow ticket.
+   * to the specified ServiceNow ticket. Set <code>relationships.integration_template</code>, <code>
+   * relationships.project</code>, or both. A request that sets neither fails with a <code>400
+   * </code> error. A template that doesn't exist or was deleted fails the request with a <code>404
+   * </code> error, and a template that is for another integration, isn't a case template, or whose
+   * ServiceNow instance doesn't hold the ticket fails it with a <code>400</code> error.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponse&gt;
@@ -3910,7 +3924,9 @@ public class SecurityMonitoringApi {
    * Create cases for security findings. To add security findings to a case that already exists, use
    * <code>AttachCase</code> instead. You can create up to 50 cases per request and associate up to
    * 100 security findings per case. Security findings that are already attached to another case
-   * will be detached from their previous case and attached to the newly created case.
+   * will be detached from their previous case and attached to the newly created case. An entry that
+   * doesn't set <code>relationships.project</code> creates its case in the Security Findings
+   * project (<code>SECFIND</code>), which Datadog creates on first use.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponseArray&gt;
@@ -4335,7 +4351,13 @@ public class SecurityMonitoringApi {
    * ticket syncing with Jira</a>. You can create up to 50 Jira issues per request and associate up
    * to 100 security findings per Jira issue. Security findings that are already attached to another
    * Jira issue will be detached from their previous Jira issue and attached to the newly created
-   * Jira issue.
+   * Jira issue. Each entry sets <code>relationships.integration_template</code>, <code>
+   * relationships.project</code>, or both. With a template, the Jira issue is created from the
+   * template, otherwise from the project's default Jira integration template. A request with an
+   * entry that sets neither fails with a <code>400</code> error. An entry whose template doesn't
+   * exist or was deleted fails with a <code>404</code> error, and an entry whose template is for
+   * another integration or isn't a case template fails with a <code>400</code> error. The request
+   * returns that error only when every entry fails.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponseArray&gt;
@@ -4472,7 +4494,14 @@ public class SecurityMonitoringApi {
    * Linear issue linked to that case for bidirectional sync between Datadog and Linear. You can
    * create up to 50 Linear issues per request and associate up to 100 security findings per Linear
    * issue. Security findings that are already attached to another Linear issue will be detached
-   * from their previous Linear issue and attached to the newly created Linear issue.
+   * from their previous Linear issue and attached to the newly created Linear issue. Each entry
+   * sets <code>relationships.integration_template</code>, <code>relationships.project</code>, or
+   * both. With a template, the Linear issue is created from the template, otherwise from the
+   * project's default Linear integration template. A request with an entry that sets neither fails
+   * with a <code>400</code> error. An entry whose template doesn't exist or was deleted fails with
+   * a <code>404</code> error, and an entry whose template is for another integration or isn't a
+   * case template fails with a <code>400</code> error. The request returns that error only when
+   * every entry fails.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponseArray&gt;
@@ -7009,7 +7038,13 @@ public class SecurityMonitoringApi {
    * You can create up to 50 ServiceNow tickets per request and associate up to 100 security
    * findings per ServiceNow ticket. Security findings that are already attached to another
    * ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the
-   * newly created ServiceNow ticket.
+   * newly created ServiceNow ticket. Each entry sets <code>relationships.integration_template
+   * </code>, <code>relationships.project</code>, or both. With a template, the ServiceNow ticket is
+   * created from the template, otherwise from the project's default ServiceNow integration
+   * template. A request with an entry that sets neither fails with a <code>400</code> error. An
+   * entry whose template doesn't exist or was deleted fails with a <code>404</code> error, and an
+   * entry whose template is for another integration or isn't a case template fails with a <code>400
+   * </code> error. The request returns that error only when every entry fails.
    *
    * @param body (required)
    * @return ApiResponse&lt;FindingCaseResponseArray&gt;
