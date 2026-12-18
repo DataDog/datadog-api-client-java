@@ -27,15 +27,15 @@ import org.openapitools.jackson.nullable.JsonNullable;
 public class APIKeyRelationships {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_CREATED_BY = "created_by";
-  private RelationshipToUser createdBy;
+  private JsonNullable<NullableRelationshipToUser> createdBy =
+      JsonNullable.<NullableRelationshipToUser>undefined();
 
   public static final String JSON_PROPERTY_MODIFIED_BY = "modified_by";
   private JsonNullable<NullableRelationshipToUser> modifiedBy =
       JsonNullable.<NullableRelationshipToUser>undefined();
 
-  public APIKeyRelationships createdBy(RelationshipToUser createdBy) {
-    this.createdBy = createdBy;
-    this.unparsed |= createdBy.unparsed;
+  public APIKeyRelationships createdBy(NullableRelationshipToUser createdBy) {
+    this.createdBy = JsonNullable.<NullableRelationshipToUser>of(createdBy);
     return this;
   }
 
@@ -45,17 +45,24 @@ public class APIKeyRelationships {
    * @return createdBy
    */
   @jakarta.annotation.Nullable
+  @JsonIgnore
+  public NullableRelationshipToUser getCreatedBy() {
+    return createdBy.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_CREATED_BY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public RelationshipToUser getCreatedBy() {
+  public JsonNullable<NullableRelationshipToUser> getCreatedBy_JsonNullable() {
     return createdBy;
   }
 
-  public void setCreatedBy(RelationshipToUser createdBy) {
+  @JsonProperty(JSON_PROPERTY_CREATED_BY)
+  public void setCreatedBy_JsonNullable(JsonNullable<NullableRelationshipToUser> createdBy) {
     this.createdBy = createdBy;
-    if (createdBy != null) {
-      this.unparsed |= createdBy.unparsed;
-    }
+  }
+
+  public void setCreatedBy(NullableRelationshipToUser createdBy) {
+    this.createdBy = JsonNullable.<NullableRelationshipToUser>of(createdBy);
   }
 
   public APIKeyRelationships modifiedBy(NullableRelationshipToUser modifiedBy) {
