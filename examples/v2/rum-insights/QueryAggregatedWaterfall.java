@@ -25,7 +25,7 @@ public class Example {
                 new AggregatedWaterfallRequestData()
                     .attributes(
                         new AggregatedWaterfallRequestAttributes()
-                            .applicationId(UUID.fromString("ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b"))
+                            .applicationId(UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"))
                             .criteria(
                                 new AggregatedWaterfallPerformanceCriteria()
                                     .max(5.0)

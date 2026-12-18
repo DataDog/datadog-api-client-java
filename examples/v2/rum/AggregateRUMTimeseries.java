@@ -18,8 +18,8 @@ public class Example {
     try {
       RUMTimeseriesAggregateResponse result =
           apiInstance.aggregateRUMTimeseries(
-              UUID.fromString("2e3e5d49-2833-4fdf-944d-dc73cd6676c8"),
-              UUID.fromString("134f6c05-7da5-42bf-93d6-5f8f17166b21"),
+              UUID.fromString("00000000-0000-0000-0000-000000000000"),
+              UUID.fromString("15941ba1-e256-4701-9443-96c824b13e88"),
               RUMTimeseriesName.CPU,
               1785924000000L,
               1785924001000L,
