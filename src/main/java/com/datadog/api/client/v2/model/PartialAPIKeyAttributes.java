@@ -49,7 +49,7 @@ public class PartialAPIKeyAttributes {
   private String modifiedAt;
 
   public static final String JSON_PROPERTY_NAME = "name";
-  private String name;
+  private JsonNullable<String> name = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_PRIVATE_ACTION_RUNNER_ENROLL_ENABLED =
       "private_action_runner_enroll_enabled";
@@ -143,7 +143,7 @@ public class PartialAPIKeyAttributes {
   }
 
   public PartialAPIKeyAttributes name(String name) {
-    this.name = name;
+    this.name = JsonNullable.<String>of(name);
     return this;
   }
 
@@ -153,14 +153,24 @@ public class PartialAPIKeyAttributes {
    * @return name
    */
   @jakarta.annotation.Nullable
+  @JsonIgnore
+  public String getName() {
+    return name.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getName() {
+  public JsonNullable<String> getName_JsonNullable() {
     return name;
   }
 
-  public void setName(String name) {
+  @JsonProperty(JSON_PROPERTY_NAME)
+  public void setName_JsonNullable(JsonNullable<String> name) {
     this.name = name;
+  }
+
+  public void setName(String name) {
+    this.name = JsonNullable.<String>of(name);
   }
 
   public PartialAPIKeyAttributes privateActionRunnerEnrollEnabled(
