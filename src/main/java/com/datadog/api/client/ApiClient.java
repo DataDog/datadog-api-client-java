@@ -1611,6 +1611,11 @@ public class ApiClient {
           put("v2.listJiraIssueTemplates", false);
           put("v2.updateJiraIssueTemplate", false);
           put("v2.getClusterAutoscalingPeriodicRecommendations", false);
+          put("v2.createLLMObsCustomPricingRule", false);
+          put("v2.deleteLLMObsCustomPricingRule", false);
+          put("v2.listLLMObsCustomPricingCatalog", false);
+          put("v2.listLLMObsCustomPricingRules", false);
+          put("v2.updateLLMObsCustomPricingRule", false);
           put("v2.cancelArchiveSearch", false);
           put("v2.createArchiveSearch", false);
           put("v2.getArchiveSearch", false);
