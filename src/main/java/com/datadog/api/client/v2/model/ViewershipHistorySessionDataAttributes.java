@@ -59,7 +59,8 @@ public class ViewershipHistorySessionDataAttributes {
   }
 
   /**
-   * Unique identifier of the RUM event associated with the watched session.
+   * Event ID sent when the watch was recorded. Sessions on the <code>replay</code> track are looked
+   * up by session ID, not by this event ID.
    *
    * @return eventId
    */
@@ -130,7 +131,8 @@ public class ViewershipHistorySessionDataAttributes {
   }
 
   /**
-   * Replay track identifier indicating which recording track the session belongs to.
+   * Track the session was recorded on: <code>replay</code>, <code>rum</code>, or <code>prodlytics
+   * </code>. Watches recorded without <code>data_source</code> are on <code>replay</code>.
    *
    * @return track
    */

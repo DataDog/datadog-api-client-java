@@ -23,6 +23,7 @@ public class Example {
                     .attributes(
                         new WatchDataAttributes()
                             .applicationId(UUID.fromString("abcd1234-0000-0000-abcd-1234abcd5678"))
+                            .dataSource("replay")
                             .eventId("11111111-2222-3333-4444-555555555555")
                             .timestamp(OffsetDateTime.parse("2026-01-13T17:15:53.208340Z")))
                     .type(WatchDataType.RUM_REPLAY_WATCH));
