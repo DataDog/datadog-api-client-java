@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Request body for getting a presigned download URL for a test file. */
+/** Request body for getting a presigned download URL for a file uploaded to a Synthetic test. */
 @JsonPropertyOrder({SyntheticsTestFileDownloadRequest.JSON_PROPERTY_BUCKET_KEY})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -40,7 +40,9 @@ public class SyntheticsTestFileDownloadRequest {
   }
 
   /**
-   * The bucket key referencing the file to download.
+   * The existing bucket key of a file uploaded to a Synthetic test. Copy it unchanged from the test
+   * configuration. The key must belong to the test identified by <code>public_id</code>. Filenames
+   * and browser-run screenshot keys are not valid.
    *
    * @return bucketKey
    */
