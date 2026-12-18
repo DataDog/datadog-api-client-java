@@ -4,6 +4,10 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.FleetAccessScopeCreateRequest;
+import com.datadog.api.client.v2.model.FleetAccessScopeResponse;
+import com.datadog.api.client.v2.model.FleetAccessScopeUpdateRequest;
+import com.datadog.api.client.v2.model.FleetAccessScopesResponse;
 import com.datadog.api.client.v2.model.FleetAgentDetailV2Response;
 import com.datadog.api.client.v2.model.FleetAgentVersionsV2Response;
 import com.datadog.api.client.v2.model.FleetAgentsV2Response;
@@ -32,6 +36,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -219,6 +224,164 @@ public class FleetAutomationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FleetDeploymentV2CancelResponse>() {});
+  }
+
+  /**
+   * Create an access scope.
+   *
+   * <p>See {@link #createFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param body (required)
+   * @return FleetAccessScopeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FleetAccessScopeResponse createFleetAccessScopeV2(FleetAccessScopeCreateRequest body)
+      throws ApiException {
+    return createFleetAccessScopeV2WithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create an access scope.
+   *
+   * <p>See {@link #createFleetAccessScopeV2WithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;FleetAccessScopeResponse&gt;
+   */
+  public CompletableFuture<FleetAccessScopeResponse> createFleetAccessScopeV2Async(
+      FleetAccessScopeCreateRequest body) {
+    return createFleetAccessScopeV2WithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create an access scope from a fleet query and the deployment types it governs. At least one of
+   * <code>features.upgrade</code> or <code>features.configure</code> must be <code>true</code>. An
+   * empty <code>query</code> matches every Agent. The server generates the scope ID.
+   *
+   * <p>This endpoint does not give anyone access to the scope. To grant access to users, roles, or
+   * teams, use <a
+   * href="https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy">Update
+   * a restriction policy</a> on <code>fleet-scope:&lt;id&gt;</code>.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;FleetAccessScopeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetAccessScopeResponse> createFleetAccessScopeV2WithHttpInfo(
+      FleetAccessScopeCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createFleetAccessScopeV2");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/access_scopes";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.createFleetAccessScopeV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopeResponse>() {});
+  }
+
+  /**
+   * Create an access scope.
+   *
+   * <p>See {@link #createFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetAccessScopeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetAccessScopeResponse>>
+      createFleetAccessScopeV2WithHttpInfoAsync(FleetAccessScopeCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createFleetAccessScopeV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/access_scopes";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.createFleetAccessScopeV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopeResponse>() {});
   }
 
   /**
@@ -854,6 +1017,157 @@ public class FleetAutomationApi {
   }
 
   /**
+   * Delete an access scope.
+   *
+   * <p>See {@link #deleteFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param id The access scope ID. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteFleetAccessScopeV2(UUID id) throws ApiException {
+    deleteFleetAccessScopeV2WithHttpInfo(id);
+  }
+
+  /**
+   * Delete an access scope.
+   *
+   * <p>See {@link #deleteFleetAccessScopeV2WithHttpInfoAsync}.
+   *
+   * @param id The access scope ID. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteFleetAccessScopeV2Async(UUID id) {
+    return deleteFleetAccessScopeV2WithHttpInfoAsync(id)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete an access scope. Its restriction policy on <code>fleet-scope:&lt;id&gt;</code>, which
+   * defines who has access to the scope, is deleted as well.
+   *
+   * @param id The access scope ID. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteFleetAccessScopeV2WithHttpInfo(UUID id) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling deleteFleetAccessScopeV2");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/access_scopes/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.deleteFleetAccessScopeV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete an access scope.
+   *
+   * <p>See {@link #deleteFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param id The access scope ID. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteFleetAccessScopeV2WithHttpInfoAsync(UUID id) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling deleteFleetAccessScopeV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/access_scopes/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.deleteFleetAccessScopeV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete a configuration policy.
    *
    * <p>See {@link #deleteFleetConfigPolicyV2WithHttpInfo}.
@@ -1162,6 +1476,162 @@ public class FleetAutomationApi {
         new HashMap<String, Object>(),
         false,
         null);
+  }
+
+  /**
+   * Get an access scope.
+   *
+   * <p>See {@link #getFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param id The access scope ID. (required)
+   * @return FleetAccessScopeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FleetAccessScopeResponse getFleetAccessScopeV2(UUID id) throws ApiException {
+    return getFleetAccessScopeV2WithHttpInfo(id).getData();
+  }
+
+  /**
+   * Get an access scope.
+   *
+   * <p>See {@link #getFleetAccessScopeV2WithHttpInfoAsync}.
+   *
+   * @param id The access scope ID. (required)
+   * @return CompletableFuture&lt;FleetAccessScopeResponse&gt;
+   */
+  public CompletableFuture<FleetAccessScopeResponse> getFleetAccessScopeV2Async(UUID id) {
+    return getFleetAccessScopeV2WithHttpInfoAsync(id)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Retrieve an access scope by its ID. The users, roles, and teams that have access to it are
+   * defined in its restriction policy. See <a
+   * href="https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy">Get
+   * a restriction policy</a> with <code>fleet-scope:&lt;id&gt;</code>.
+   *
+   * @param id The access scope ID. (required)
+   * @return ApiResponse&lt;FleetAccessScopeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetAccessScopeResponse> getFleetAccessScopeV2WithHttpInfo(UUID id)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling getFleetAccessScopeV2");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/access_scopes/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.getFleetAccessScopeV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopeResponse>() {});
+  }
+
+  /**
+   * Get an access scope.
+   *
+   * <p>See {@link #getFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param id The access scope ID. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetAccessScopeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetAccessScopeResponse>>
+      getFleetAccessScopeV2WithHttpInfoAsync(UUID id) {
+    // Check if unstable operation is enabled
+    String operationId = "getFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling getFleetAccessScopeV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/access_scopes/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.getFleetAccessScopeV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopeResponse>() {});
   }
 
   /** Manage optional parameters to getFleetAgentDetailV2. */
@@ -1817,6 +2287,220 @@ public class FleetAutomationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FleetScheduleV2Response>() {});
+  }
+
+  /** Manage optional parameters to listFleetAccessScopesV2. */
+  public static class ListFleetAccessScopesV2OptionalParameters {
+    private Long pageNumber;
+    private Long pageSize;
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber Page index, starting at 0. (optional, default to 0)
+     * @return ListFleetAccessScopesV2OptionalParameters
+     */
+    public ListFleetAccessScopesV2OptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Number of access scopes per page. (optional, default to 10)
+     * @return ListFleetAccessScopesV2OptionalParameters
+     */
+    public ListFleetAccessScopesV2OptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+  }
+
+  /**
+   * List access scopes.
+   *
+   * <p>See {@link #listFleetAccessScopesV2WithHttpInfo}.
+   *
+   * @return FleetAccessScopesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FleetAccessScopesResponse listFleetAccessScopesV2() throws ApiException {
+    return listFleetAccessScopesV2WithHttpInfo(new ListFleetAccessScopesV2OptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List access scopes.
+   *
+   * <p>See {@link #listFleetAccessScopesV2WithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;FleetAccessScopesResponse&gt;
+   */
+  public CompletableFuture<FleetAccessScopesResponse> listFleetAccessScopesV2Async() {
+    return listFleetAccessScopesV2WithHttpInfoAsync(new ListFleetAccessScopesV2OptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List access scopes.
+   *
+   * <p>See {@link #listFleetAccessScopesV2WithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return FleetAccessScopesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FleetAccessScopesResponse listFleetAccessScopesV2(
+      ListFleetAccessScopesV2OptionalParameters parameters) throws ApiException {
+    return listFleetAccessScopesV2WithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List access scopes.
+   *
+   * <p>See {@link #listFleetAccessScopesV2WithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;FleetAccessScopesResponse&gt;
+   */
+  public CompletableFuture<FleetAccessScopesResponse> listFleetAccessScopesV2Async(
+      ListFleetAccessScopesV2OptionalParameters parameters) {
+    return listFleetAccessScopesV2WithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Retrieve the access scopes of your organization. An access scope defines a group of Agents and
+   * collectors, matched by a fleet query, and the deployment types (upgrades, configurations) it
+   * governs.
+   *
+   * <p>This API only defines the scope. The users, roles, and teams that have access to a scope are
+   * defined in its restriction policy, on the resource <code>fleet-scope:&lt;id&gt;</code>. See <a
+   * href="https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy">Get
+   * a restriction policy</a>.
+   *
+   * <p>Use <code>page_number</code> and <code>page_size</code> to paginate.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;FleetAccessScopesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetAccessScopesResponse> listFleetAccessScopesV2WithHttpInfo(
+      ListFleetAccessScopesV2OptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listFleetAccessScopesV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/access_scopes";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page_number", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page_size", pageSize));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.listFleetAccessScopesV2",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopesResponse>() {});
+  }
+
+  /**
+   * List access scopes.
+   *
+   * <p>See {@link #listFleetAccessScopesV2WithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetAccessScopesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetAccessScopesResponse>>
+      listFleetAccessScopesV2WithHttpInfoAsync(
+          ListFleetAccessScopesV2OptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listFleetAccessScopesV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetAccessScopesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/fleet/access_scopes";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page_number", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page_size", pageSize));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.listFleetAccessScopesV2",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetAccessScopesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopesResponse>() {});
   }
 
   /** Manage optional parameters to listFleetAgentsV2. */
@@ -3380,6 +4064,187 @@ public class FleetAutomationApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<FleetDeploymentResponse>() {});
+  }
+
+  /**
+   * Update an access scope.
+   *
+   * <p>See {@link #updateFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param id The access scope ID. (required)
+   * @param body (required)
+   * @return FleetAccessScopeResponse
+   * @throws ApiException if fails to make API call
+   */
+  public FleetAccessScopeResponse updateFleetAccessScopeV2(
+      UUID id, FleetAccessScopeUpdateRequest body) throws ApiException {
+    return updateFleetAccessScopeV2WithHttpInfo(id, body).getData();
+  }
+
+  /**
+   * Update an access scope.
+   *
+   * <p>See {@link #updateFleetAccessScopeV2WithHttpInfoAsync}.
+   *
+   * @param id The access scope ID. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;FleetAccessScopeResponse&gt;
+   */
+  public CompletableFuture<FleetAccessScopeResponse> updateFleetAccessScopeV2Async(
+      UUID id, FleetAccessScopeUpdateRequest body) {
+    return updateFleetAccessScopeV2WithHttpInfoAsync(id, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Partially update an access scope. Only the attributes you send change, including each boolean
+   * in <code>features</code>. The rest keep their current value. If you include <code>data.id
+   * </code>, it must match the ID in the path. The scope must keep at least one feature enabled.
+   *
+   * <p>To change which users, roles, or teams have access to the scope, use <a
+   * href="https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy">Update
+   * a restriction policy</a> on <code>fleet-scope:&lt;id&gt;</code>.
+   *
+   * @param id The access scope ID. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;FleetAccessScopeResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<FleetAccessScopeResponse> updateFleetAccessScopeV2WithHttpInfo(
+      UUID id, FleetAccessScopeUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling updateFleetAccessScopeV2");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateFleetAccessScopeV2");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/access_scopes/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.FleetAutomationApi.updateFleetAccessScopeV2",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopeResponse>() {});
+  }
+
+  /**
+   * Update an access scope.
+   *
+   * <p>See {@link #updateFleetAccessScopeV2WithHttpInfo}.
+   *
+   * @param id The access scope ID. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;FleetAccessScopeResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<FleetAccessScopeResponse>>
+      updateFleetAccessScopeV2WithHttpInfoAsync(UUID id, FleetAccessScopeUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateFleetAccessScopeV2";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling updateFleetAccessScopeV2"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateFleetAccessScopeV2"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/fleet/access_scopes/{id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.FleetAutomationApi.updateFleetAccessScopeV2",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<FleetAccessScopeResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<FleetAccessScopeResponse>() {});
   }
 
   /**
