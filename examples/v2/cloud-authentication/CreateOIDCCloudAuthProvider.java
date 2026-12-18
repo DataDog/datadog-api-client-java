@@ -26,8 +26,9 @@ public class Example {
                     .attributes(
                         new OIDCCloudAuthProviderCreateAttributes()
                             .providerName("oidc-de20b7e944abfac3")
-                            .issuerUrl("https://oidc-de20b7e944abfac3.example.com")
-                            .discoveryType(OIDCCloudAuthDiscoveryType.OIDC_DISCOVERY)
+                            .issuerUrl("https://example.com/oidc-de20b7e944abfac3")
+                            .discoveryType(OIDCCloudAuthDiscoveryType.DIRECT_JWKS)
+                            .jwksUrl("https://www.googleapis.com/oauth2/v3/certs")
                             .audiences(Collections.singletonList("sdk-test"))));
 
     try {
