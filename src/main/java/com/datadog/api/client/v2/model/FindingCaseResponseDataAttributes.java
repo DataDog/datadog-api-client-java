@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /** Attributes of the case. */
 @JsonPropertyOrder({
@@ -40,7 +41,8 @@ import java.util.Objects;
   FindingCaseResponseDataAttributes.JSON_PROPERTY_STATUS_GROUP,
   FindingCaseResponseDataAttributes.JSON_PROPERTY_STATUS_NAME,
   FindingCaseResponseDataAttributes.JSON_PROPERTY_TITLE,
-  FindingCaseResponseDataAttributes.JSON_PROPERTY_TYPE
+  FindingCaseResponseDataAttributes.JSON_PROPERTY_TYPE,
+  FindingCaseResponseDataAttributes.JSON_PROPERTY_TYPE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -105,6 +107,9 @@ public class FindingCaseResponseDataAttributes {
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private String type;
+
+  public static final String JSON_PROPERTY_TYPE_ID = "type_id";
+  private UUID typeId;
 
   public FindingCaseResponseDataAttributes archivedAt(OffsetDateTime archivedAt) {
     this.archivedAt = archivedAt;
@@ -571,6 +576,27 @@ public class FindingCaseResponseDataAttributes {
     this.type = type;
   }
 
+  public FindingCaseResponseDataAttributes typeId(UUID typeId) {
+    this.typeId = typeId;
+    return this;
+  }
+
+  /**
+   * Unique identifier of the Work Management work item type.
+   *
+   * @return typeId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TYPE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getTypeId() {
+    return typeId;
+  }
+
+  public void setTypeId(UUID typeId) {
+    this.typeId = typeId;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -648,6 +674,7 @@ public class FindingCaseResponseDataAttributes {
         && Objects.equals(this.statusName, findingCaseResponseDataAttributes.statusName)
         && Objects.equals(this.title, findingCaseResponseDataAttributes.title)
         && Objects.equals(this.type, findingCaseResponseDataAttributes.type)
+        && Objects.equals(this.typeId, findingCaseResponseDataAttributes.typeId)
         && Objects.equals(
             this.additionalProperties, findingCaseResponseDataAttributes.additionalProperties);
   }
@@ -675,6 +702,7 @@ public class FindingCaseResponseDataAttributes {
         statusName,
         title,
         type,
+        typeId,
         additionalProperties);
   }
 
@@ -702,6 +730,7 @@ public class FindingCaseResponseDataAttributes {
     sb.append("    statusName: ").append(toIndentedString(statusName)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    typeId: ").append(toIndentedString(typeId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

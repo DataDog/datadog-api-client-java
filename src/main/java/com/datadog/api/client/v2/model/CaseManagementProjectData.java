@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Data object representing a case management project. */
+/** Data object representing a Work Management project. */
 @JsonPropertyOrder({
   CaseManagementProjectData.JSON_PROPERTY_ID,
   CaseManagementProjectData.JSON_PROPERTY_TYPE
@@ -50,7 +50,7 @@ public class CaseManagementProjectData {
   }
 
   /**
-   * Unique identifier of the case management project.
+   * Unique identifier of the Work Management project.
    *
    * @return id
    */
