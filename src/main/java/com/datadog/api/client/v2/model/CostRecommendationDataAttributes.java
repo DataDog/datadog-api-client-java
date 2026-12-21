@@ -313,7 +313,10 @@ public class CostRecommendationDataAttributes {
   }
 
   /**
-   * Resource type (for example, <code>aws_ec2_instance</code>).
+   * Resource type, the same value as the <code>@resource_type</code> attribute used in filters and
+   * groupings (for example, <code>EC2 Instance</code>). A resource type name isn't unique across
+   * cloud providers, so a resource is identified by <code>cloud_provider</code>, <code>
+   * resource_type</code>, and <code>resource_id</code> together.
    *
    * @return resourceType
    */
