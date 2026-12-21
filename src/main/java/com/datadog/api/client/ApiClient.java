@@ -1672,6 +1672,15 @@ public class ApiClient {
           put("v2.getScopesRestriction", false);
           put("v2.registerOAuthClient", false);
           put("v2.upsertScopesRestriction", false);
+          put("v2.createOnCallConfigurationPolicy", false);
+          put("v2.deleteOnCallConfigurationPolicy", false);
+          put("v2.getOnCallConfigurationPolicy", false);
+          put("v2.listOnCallConfigurationPolicies", false);
+          put("v2.listOnCallConfigurationPolicyViolations", false);
+          put("v2.listOnCallUserConfigurationPolicies", false);
+          put("v2.listOnCallUserConfigurationPolicyViolations", false);
+          put("v2.updateOnCallConfigurationPolicy", false);
+          put("v2.validateOnCallConfigurationPolicies", false);
           put("v2.disableCustomerOrg", false);
           put("v2.bulkUpdateOrgGroupMemberships", false);
           put("v2.createOrgGroup", false);

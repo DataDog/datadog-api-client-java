@@ -5,6 +5,14 @@ import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.PaginationIterable;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.ConfigurationPoliciesResponse;
+import com.datadog.api.client.v2.model.ConfigurationPolicyCreateRequest;
+import com.datadog.api.client.v2.model.ConfigurationPolicyResponse;
+import com.datadog.api.client.v2.model.ConfigurationPolicyUpdateRequest;
+import com.datadog.api.client.v2.model.ConfigurationPolicyValidationRequest;
+import com.datadog.api.client.v2.model.ConfigurationPolicyValidationResponse;
+import com.datadog.api.client.v2.model.ConfigurationPolicyViolationGroupBy;
+import com.datadog.api.client.v2.model.ConfigurationPolicyViolationGroupsResponse;
 import com.datadog.api.client.v2.model.CreateOnCallNotificationRuleRequest;
 import com.datadog.api.client.v2.model.CreateOnCallPageCommentRequest;
 import com.datadog.api.client.v2.model.CreateOverridesRequest;
@@ -38,6 +46,7 @@ import com.datadog.api.client.v2.model.TeamOnCallResponders;
 import com.datadog.api.client.v2.model.TeamRoutingRules;
 import com.datadog.api.client.v2.model.TeamRoutingRulesRequest;
 import com.datadog.api.client.v2.model.UpdateOnCallNotificationRuleRequest;
+import com.datadog.api.client.v2.model.UserConfigurationPoliciesResponse;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
 import java.time.OffsetDateTime;
@@ -77,6 +86,235 @@ public class OnCallApi {
    */
   public void setApiClient(ApiClient apiClient) {
     this.apiClient = apiClient;
+  }
+
+  /** Manage optional parameters to createOnCallConfigurationPolicy. */
+  public static class CreateOnCallConfigurationPolicyOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of included relationships to be returned. Allowed values:
+     *     <code>teams</code>. (optional)
+     * @return CreateOnCallConfigurationPolicyOptionalParameters
+     */
+    public CreateOnCallConfigurationPolicyOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Create an On-Call configuration policy.
+   *
+   * <p>See {@link #createOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return ConfigurationPolicyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyResponse createOnCallConfigurationPolicy(
+      ConfigurationPolicyCreateRequest body) throws ApiException {
+    return createOnCallConfigurationPolicyWithHttpInfo(
+            body, new CreateOnCallConfigurationPolicyOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Create an On-Call configuration policy.
+   *
+   * <p>See {@link #createOnCallConfigurationPolicyWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ConfigurationPolicyResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyResponse> createOnCallConfigurationPolicyAsync(
+      ConfigurationPolicyCreateRequest body) {
+    return createOnCallConfigurationPolicyWithHttpInfoAsync(
+            body, new CreateOnCallConfigurationPolicyOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create an On-Call configuration policy.
+   *
+   * <p>See {@link #createOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ConfigurationPolicyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyResponse createOnCallConfigurationPolicy(
+      ConfigurationPolicyCreateRequest body,
+      CreateOnCallConfigurationPolicyOptionalParameters parameters)
+      throws ApiException {
+    return createOnCallConfigurationPolicyWithHttpInfo(body, parameters).getData();
+  }
+
+  /**
+   * Create an On-Call configuration policy.
+   *
+   * <p>See {@link #createOnCallConfigurationPolicyWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ConfigurationPolicyResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyResponse> createOnCallConfigurationPolicyAsync(
+      ConfigurationPolicyCreateRequest body,
+      CreateOnCallConfigurationPolicyOptionalParameters parameters) {
+    return createOnCallConfigurationPolicyWithHttpInfoAsync(body, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a configuration policy. Responders on the policy's teams, or on every team with routing
+   * rules when no teams are set, must keep a notification rule that satisfies the policy's scope.
+   * Returns <code>400</code> when the organization has reached its configuration policy limit.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ConfigurationPolicyResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ConfigurationPolicyResponse> createOnCallConfigurationPolicyWithHttpInfo(
+      ConfigurationPolicyCreateRequest body,
+      CreateOnCallConfigurationPolicyOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling createOnCallConfigurationPolicy");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/configuration-policies";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.createOnCallConfigurationPolicy",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyResponse>() {});
+  }
+
+  /**
+   * Create an On-Call configuration policy.
+   *
+   * <p>See {@link #createOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ConfigurationPolicyResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ConfigurationPolicyResponse>>
+      createOnCallConfigurationPolicyWithHttpInfoAsync(
+          ConfigurationPolicyCreateRequest body,
+          CreateOnCallConfigurationPolicyOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "createOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " createOnCallConfigurationPolicy"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/configuration-policies";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.createOnCallConfigurationPolicy",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyResponse>() {});
   }
 
   /** Manage optional parameters to createOnCallEscalationPolicy. */
@@ -1199,6 +1437,162 @@ public class OnCallApi {
   }
 
   /**
+   * Delete an On-Call configuration policy.
+   *
+   * <p>See {@link #deleteOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteOnCallConfigurationPolicy(String policyId) throws ApiException {
+    deleteOnCallConfigurationPolicyWithHttpInfo(policyId);
+  }
+
+  /**
+   * Delete an On-Call configuration policy.
+   *
+   * <p>See {@link #deleteOnCallConfigurationPolicyWithHttpInfoAsync}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteOnCallConfigurationPolicyAsync(String policyId) {
+    return deleteOnCallConfigurationPolicyWithHttpInfoAsync(policyId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a configuration policy.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteOnCallConfigurationPolicyWithHttpInfo(String policyId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'policyId' when calling deleteOnCallConfigurationPolicy");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.deleteOnCallConfigurationPolicy",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete an On-Call configuration policy.
+   *
+   * <p>See {@link #deleteOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteOnCallConfigurationPolicyWithHttpInfoAsync(
+      String policyId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'policyId' when calling"
+                  + " deleteOnCallConfigurationPolicy"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.deleteOnCallConfigurationPolicy",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete On-Call escalation policy.
    *
    * <p>See {@link #deleteOnCallEscalationPolicyWithHttpInfo}.
@@ -1959,6 +2353,234 @@ public class OnCallApi {
         new HashMap<String, Object>(),
         false,
         null);
+  }
+
+  /** Manage optional parameters to getOnCallConfigurationPolicy. */
+  public static class GetOnCallConfigurationPolicyOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of included relationships to be returned. Allowed values:
+     *     <code>teams</code>. (optional)
+     * @return GetOnCallConfigurationPolicyOptionalParameters
+     */
+    public GetOnCallConfigurationPolicyOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Get an On-Call configuration policy.
+   *
+   * <p>See {@link #getOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @return ConfigurationPolicyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyResponse getOnCallConfigurationPolicy(String policyId)
+      throws ApiException {
+    return getOnCallConfigurationPolicyWithHttpInfo(
+            policyId, new GetOnCallConfigurationPolicyOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get an On-Call configuration policy.
+   *
+   * <p>See {@link #getOnCallConfigurationPolicyWithHttpInfoAsync}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @return CompletableFuture&lt;ConfigurationPolicyResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyResponse> getOnCallConfigurationPolicyAsync(
+      String policyId) {
+    return getOnCallConfigurationPolicyWithHttpInfoAsync(
+            policyId, new GetOnCallConfigurationPolicyOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get an On-Call configuration policy.
+   *
+   * <p>See {@link #getOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return ConfigurationPolicyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyResponse getOnCallConfigurationPolicy(
+      String policyId, GetOnCallConfigurationPolicyOptionalParameters parameters)
+      throws ApiException {
+    return getOnCallConfigurationPolicyWithHttpInfo(policyId, parameters).getData();
+  }
+
+  /**
+   * Get an On-Call configuration policy.
+   *
+   * <p>See {@link #getOnCallConfigurationPolicyWithHttpInfoAsync}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ConfigurationPolicyResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyResponse> getOnCallConfigurationPolicyAsync(
+      String policyId, GetOnCallConfigurationPolicyOptionalParameters parameters) {
+    return getOnCallConfigurationPolicyWithHttpInfoAsync(policyId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a configuration policy, with its compliance score as of its last evaluation.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ConfigurationPolicyResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ConfigurationPolicyResponse> getOnCallConfigurationPolicyWithHttpInfo(
+      String policyId, GetOnCallConfigurationPolicyOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'policyId' when calling getOnCallConfigurationPolicy");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.getOnCallConfigurationPolicy",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyResponse>() {});
+  }
+
+  /**
+   * Get an On-Call configuration policy.
+   *
+   * <p>See {@link #getOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ConfigurationPolicyResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ConfigurationPolicyResponse>>
+      getOnCallConfigurationPolicyWithHttpInfoAsync(
+          String policyId, GetOnCallConfigurationPolicyOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'policyId' when calling"
+                  + " getOnCallConfigurationPolicy"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.getOnCallConfigurationPolicy",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyResponse>() {});
   }
 
   /** Manage optional parameters to getOnCallEscalationPolicy. */
@@ -3915,6 +4537,485 @@ public class OnCallApi {
         new GenericType<OnCallNotificationRule>() {});
   }
 
+  /** Manage optional parameters to listOnCallConfigurationPolicies. */
+  public static class ListOnCallConfigurationPoliciesOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of included relationships to be returned. Allowed values:
+     *     <code>teams</code>. (optional)
+     * @return ListOnCallConfigurationPoliciesOptionalParameters
+     */
+    public ListOnCallConfigurationPoliciesOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * List On-Call configuration policies.
+   *
+   * <p>See {@link #listOnCallConfigurationPoliciesWithHttpInfo}.
+   *
+   * @return ConfigurationPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPoliciesResponse listOnCallConfigurationPolicies() throws ApiException {
+    return listOnCallConfigurationPoliciesWithHttpInfo(
+            new ListOnCallConfigurationPoliciesOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List On-Call configuration policies.
+   *
+   * <p>See {@link #listOnCallConfigurationPoliciesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;ConfigurationPoliciesResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPoliciesResponse> listOnCallConfigurationPoliciesAsync() {
+    return listOnCallConfigurationPoliciesWithHttpInfoAsync(
+            new ListOnCallConfigurationPoliciesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List On-Call configuration policies.
+   *
+   * <p>See {@link #listOnCallConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ConfigurationPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPoliciesResponse listOnCallConfigurationPolicies(
+      ListOnCallConfigurationPoliciesOptionalParameters parameters) throws ApiException {
+    return listOnCallConfigurationPoliciesWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List On-Call configuration policies.
+   *
+   * <p>See {@link #listOnCallConfigurationPoliciesWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ConfigurationPoliciesResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPoliciesResponse> listOnCallConfigurationPoliciesAsync(
+      ListOnCallConfigurationPoliciesOptionalParameters parameters) {
+    return listOnCallConfigurationPoliciesWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the configuration policies in the organization, with each policy's compliance score as of
+   * its last evaluation. Returns <code>403</code> until configuration policies are enabled for the
+   * organization.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ConfigurationPoliciesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ConfigurationPoliciesResponse> listOnCallConfigurationPoliciesWithHttpInfo(
+      ListOnCallConfigurationPoliciesOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallConfigurationPolicies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/configuration-policies";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.listOnCallConfigurationPolicies",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPoliciesResponse>() {});
+  }
+
+  /**
+   * List On-Call configuration policies.
+   *
+   * <p>See {@link #listOnCallConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ConfigurationPoliciesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ConfigurationPoliciesResponse>>
+      listOnCallConfigurationPoliciesWithHttpInfoAsync(
+          ListOnCallConfigurationPoliciesOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallConfigurationPolicies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/configuration-policies";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.listOnCallConfigurationPolicies",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPoliciesResponse>() {});
+  }
+
+  /** Manage optional parameters to listOnCallConfigurationPolicyViolations. */
+  public static class ListOnCallConfigurationPolicyViolationsOptionalParameters {
+    private ConfigurationPolicyViolationGroupBy groupBy;
+    private String filterTeamIds;
+    private Long pageSize;
+    private Long pageNumber;
+
+    /**
+     * Set groupBy.
+     *
+     * @param groupBy How to group violations. (optional, default to "user_id")
+     * @return ListOnCallConfigurationPolicyViolationsOptionalParameters
+     */
+    public ListOnCallConfigurationPolicyViolationsOptionalParameters groupBy(
+        ConfigurationPolicyViolationGroupBy groupBy) {
+      this.groupBy = groupBy;
+      return this;
+    }
+
+    /**
+     * Set filterTeamIds.
+     *
+     * @param filterTeamIds Comma-separated list of team IDs. Only violations for these teams are
+     *     returned. (optional)
+     * @return ListOnCallConfigurationPolicyViolationsOptionalParameters
+     */
+    public ListOnCallConfigurationPolicyViolationsOptionalParameters filterTeamIds(
+        String filterTeamIds) {
+      this.filterTeamIds = filterTeamIds;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Number of groups per page. Defaults to 50, maximum 200. (optional, default to
+     *     50)
+     * @return ListOnCallConfigurationPolicyViolationsOptionalParameters
+     */
+    public ListOnCallConfigurationPolicyViolationsOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber Page number, starting at 0. (optional, default to 0)
+     * @return ListOnCallConfigurationPolicyViolationsOptionalParameters
+     */
+    public ListOnCallConfigurationPolicyViolationsOptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+  }
+
+  /**
+   * List violations of an On-Call configuration policy.
+   *
+   * <p>See {@link #listOnCallConfigurationPolicyViolationsWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @return ConfigurationPolicyViolationGroupsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyViolationGroupsResponse listOnCallConfigurationPolicyViolations(
+      String policyId) throws ApiException {
+    return listOnCallConfigurationPolicyViolationsWithHttpInfo(
+            policyId, new ListOnCallConfigurationPolicyViolationsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List violations of an On-Call configuration policy.
+   *
+   * <p>See {@link #listOnCallConfigurationPolicyViolationsWithHttpInfoAsync}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @return CompletableFuture&lt;ConfigurationPolicyViolationGroupsResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyViolationGroupsResponse>
+      listOnCallConfigurationPolicyViolationsAsync(String policyId) {
+    return listOnCallConfigurationPolicyViolationsWithHttpInfoAsync(
+            policyId, new ListOnCallConfigurationPolicyViolationsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List violations of an On-Call configuration policy.
+   *
+   * <p>See {@link #listOnCallConfigurationPolicyViolationsWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return ConfigurationPolicyViolationGroupsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyViolationGroupsResponse listOnCallConfigurationPolicyViolations(
+      String policyId, ListOnCallConfigurationPolicyViolationsOptionalParameters parameters)
+      throws ApiException {
+    return listOnCallConfigurationPolicyViolationsWithHttpInfo(policyId, parameters).getData();
+  }
+
+  /**
+   * List violations of an On-Call configuration policy.
+   *
+   * <p>See {@link #listOnCallConfigurationPolicyViolationsWithHttpInfoAsync}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ConfigurationPolicyViolationGroupsResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyViolationGroupsResponse>
+      listOnCallConfigurationPolicyViolationsAsync(
+          String policyId, ListOnCallConfigurationPolicyViolationsOptionalParameters parameters) {
+    return listOnCallConfigurationPolicyViolationsWithHttpInfoAsync(policyId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the responders who don't comply with a configuration policy, grouped by user or by team,
+   * as of the policy's last evaluation.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ConfigurationPolicyViolationGroupsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ConfigurationPolicyViolationGroupsResponse>
+      listOnCallConfigurationPolicyViolationsWithHttpInfo(
+          String policyId, ListOnCallConfigurationPolicyViolationsOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallConfigurationPolicyViolations";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'policyId' when calling"
+              + " listOnCallConfigurationPolicyViolations");
+    }
+    ConfigurationPolicyViolationGroupBy groupBy = parameters.groupBy;
+    String filterTeamIds = parameters.filterTeamIds;
+    Long pageSize = parameters.pageSize;
+    Long pageNumber = parameters.pageNumber;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}/violations"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "group_by", groupBy));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[team_ids]", filterTeamIds));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.listOnCallConfigurationPolicyViolations",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyViolationGroupsResponse>() {});
+  }
+
+  /**
+   * List violations of an On-Call configuration policy.
+   *
+   * <p>See {@link #listOnCallConfigurationPolicyViolationsWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ConfigurationPolicyViolationGroupsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ConfigurationPolicyViolationGroupsResponse>>
+      listOnCallConfigurationPolicyViolationsWithHttpInfoAsync(
+          String policyId, ListOnCallConfigurationPolicyViolationsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallConfigurationPolicyViolations";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ConfigurationPolicyViolationGroupsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyViolationGroupsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'policyId' when calling"
+                  + " listOnCallConfigurationPolicyViolations"));
+      return result;
+    }
+    ConfigurationPolicyViolationGroupBy groupBy = parameters.groupBy;
+    String filterTeamIds = parameters.filterTeamIds;
+    Long pageSize = parameters.pageSize;
+    Long pageNumber = parameters.pageNumber;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}/violations"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "group_by", groupBy));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[team_ids]", filterTeamIds));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.listOnCallConfigurationPolicyViolations",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyViolationGroupsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyViolationGroupsResponse>() {});
+  }
+
   /** Manage optional parameters to listOnCallEscalationPolicies. */
   public static class ListOnCallEscalationPoliciesOptionalParameters {
     private Long pageSize;
@@ -4959,6 +6060,467 @@ public class OnCallApi {
         new GenericType<OnCallTeamsResponse>() {});
   }
 
+  /** Manage optional parameters to listOnCallUserConfigurationPolicies. */
+  public static class ListOnCallUserConfigurationPoliciesOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of included relationships to be returned. Allowed values:
+     *     <code>teams</code>. (optional)
+     * @return ListOnCallUserConfigurationPoliciesOptionalParameters
+     */
+    public ListOnCallUserConfigurationPoliciesOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * List On-Call configuration policies for a user.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param userId The user ID (required)
+   * @return UserConfigurationPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public UserConfigurationPoliciesResponse listOnCallUserConfigurationPolicies(String userId)
+      throws ApiException {
+    return listOnCallUserConfigurationPoliciesWithHttpInfo(
+            userId, new ListOnCallUserConfigurationPoliciesOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List On-Call configuration policies for a user.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPoliciesWithHttpInfoAsync}.
+   *
+   * @param userId The user ID (required)
+   * @return CompletableFuture&lt;UserConfigurationPoliciesResponse&gt;
+   */
+  public CompletableFuture<UserConfigurationPoliciesResponse>
+      listOnCallUserConfigurationPoliciesAsync(String userId) {
+    return listOnCallUserConfigurationPoliciesWithHttpInfoAsync(
+            userId, new ListOnCallUserConfigurationPoliciesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List On-Call configuration policies for a user.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return UserConfigurationPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public UserConfigurationPoliciesResponse listOnCallUserConfigurationPolicies(
+      String userId, ListOnCallUserConfigurationPoliciesOptionalParameters parameters)
+      throws ApiException {
+    return listOnCallUserConfigurationPoliciesWithHttpInfo(userId, parameters).getData();
+  }
+
+  /**
+   * List On-Call configuration policies for a user.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPoliciesWithHttpInfoAsync}.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;UserConfigurationPoliciesResponse&gt;
+   */
+  public CompletableFuture<UserConfigurationPoliciesResponse>
+      listOnCallUserConfigurationPoliciesAsync(
+          String userId, ListOnCallUserConfigurationPoliciesOptionalParameters parameters) {
+    return listOnCallUserConfigurationPoliciesWithHttpInfoAsync(userId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the configuration policies that apply to a user, with whether the user's current
+   * notification rules comply with each one.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;UserConfigurationPoliciesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<UserConfigurationPoliciesResponse>
+      listOnCallUserConfigurationPoliciesWithHttpInfo(
+          String userId, ListOnCallUserConfigurationPoliciesOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallUserConfigurationPolicies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'userId' is set
+    if (userId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'userId' when calling"
+              + " listOnCallUserConfigurationPolicies");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/users/{user_id}/configuration-policies"
+            .replaceAll("\\{" + "user_id" + "\\}", apiClient.escapeString(userId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.listOnCallUserConfigurationPolicies",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<UserConfigurationPoliciesResponse>() {});
+  }
+
+  /**
+   * List On-Call configuration policies for a user.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;UserConfigurationPoliciesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<UserConfigurationPoliciesResponse>>
+      listOnCallUserConfigurationPoliciesWithHttpInfoAsync(
+          String userId, ListOnCallUserConfigurationPoliciesOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallUserConfigurationPolicies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<UserConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'userId' is set
+    if (userId == null) {
+      CompletableFuture<ApiResponse<UserConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'userId' when calling"
+                  + " listOnCallUserConfigurationPolicies"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/users/{user_id}/configuration-policies"
+            .replaceAll("\\{" + "user_id" + "\\}", apiClient.escapeString(userId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.listOnCallUserConfigurationPolicies",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<UserConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<UserConfigurationPoliciesResponse>() {});
+  }
+
+  /** Manage optional parameters to listOnCallUserConfigurationPolicyViolations. */
+  public static class ListOnCallUserConfigurationPolicyViolationsOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of included relationships to be returned. Allowed values:
+     *     <code>teams</code>. (optional)
+     * @return ListOnCallUserConfigurationPolicyViolationsOptionalParameters
+     */
+    public ListOnCallUserConfigurationPolicyViolationsOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * List configuration policies a user violates.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPolicyViolationsWithHttpInfo}.
+   *
+   * @param userId The user ID (required)
+   * @return ConfigurationPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPoliciesResponse listOnCallUserConfigurationPolicyViolations(String userId)
+      throws ApiException {
+    return listOnCallUserConfigurationPolicyViolationsWithHttpInfo(
+            userId, new ListOnCallUserConfigurationPolicyViolationsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List configuration policies a user violates.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPolicyViolationsWithHttpInfoAsync}.
+   *
+   * @param userId The user ID (required)
+   * @return CompletableFuture&lt;ConfigurationPoliciesResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPoliciesResponse>
+      listOnCallUserConfigurationPolicyViolationsAsync(String userId) {
+    return listOnCallUserConfigurationPolicyViolationsWithHttpInfoAsync(
+            userId, new ListOnCallUserConfigurationPolicyViolationsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List configuration policies a user violates.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPolicyViolationsWithHttpInfo}.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return ConfigurationPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPoliciesResponse listOnCallUserConfigurationPolicyViolations(
+      String userId, ListOnCallUserConfigurationPolicyViolationsOptionalParameters parameters)
+      throws ApiException {
+    return listOnCallUserConfigurationPolicyViolationsWithHttpInfo(userId, parameters).getData();
+  }
+
+  /**
+   * List configuration policies a user violates.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPolicyViolationsWithHttpInfoAsync}.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ConfigurationPoliciesResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPoliciesResponse>
+      listOnCallUserConfigurationPolicyViolationsAsync(
+          String userId, ListOnCallUserConfigurationPolicyViolationsOptionalParameters parameters) {
+    return listOnCallUserConfigurationPolicyViolationsWithHttpInfoAsync(userId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the configuration policies a user violates as of each policy's last evaluation.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ConfigurationPoliciesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ConfigurationPoliciesResponse>
+      listOnCallUserConfigurationPolicyViolationsWithHttpInfo(
+          String userId, ListOnCallUserConfigurationPolicyViolationsOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallUserConfigurationPolicyViolations";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'userId' is set
+    if (userId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'userId' when calling"
+              + " listOnCallUserConfigurationPolicyViolations");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/users/{user_id}/configuration-policies/violations"
+            .replaceAll("\\{" + "user_id" + "\\}", apiClient.escapeString(userId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.listOnCallUserConfigurationPolicyViolations",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPoliciesResponse>() {});
+  }
+
+  /**
+   * List configuration policies a user violates.
+   *
+   * <p>See {@link #listOnCallUserConfigurationPolicyViolationsWithHttpInfo}.
+   *
+   * @param userId The user ID (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ConfigurationPoliciesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ConfigurationPoliciesResponse>>
+      listOnCallUserConfigurationPolicyViolationsWithHttpInfoAsync(
+          String userId, ListOnCallUserConfigurationPolicyViolationsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listOnCallUserConfigurationPolicyViolations";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'userId' is set
+    if (userId == null) {
+      CompletableFuture<ApiResponse<ConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'userId' when calling"
+                  + " listOnCallUserConfigurationPolicyViolations"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/users/{user_id}/configuration-policies/violations"
+            .replaceAll("\\{" + "user_id" + "\\}", apiClient.escapeString(userId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.listOnCallUserConfigurationPolicyViolations",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ConfigurationPoliciesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPoliciesResponse>() {});
+  }
+
   /** Manage optional parameters to listScheduleOverrides. */
   public static class ListScheduleOverridesOptionalParameters {
     private String include;
@@ -5959,6 +7521,268 @@ public class OnCallApi {
         new GenericType<TeamRoutingRules>() {});
   }
 
+  /** Manage optional parameters to updateOnCallConfigurationPolicy. */
+  public static class UpdateOnCallConfigurationPolicyOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of included relationships to be returned. Allowed values:
+     *     <code>teams</code>. (optional)
+     * @return UpdateOnCallConfigurationPolicyOptionalParameters
+     */
+    public UpdateOnCallConfigurationPolicyOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Update an On-Call configuration policy.
+   *
+   * <p>See {@link #updateOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param body (required)
+   * @return ConfigurationPolicyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyResponse updateOnCallConfigurationPolicy(
+      String policyId, ConfigurationPolicyUpdateRequest body) throws ApiException {
+    return updateOnCallConfigurationPolicyWithHttpInfo(
+            policyId, body, new UpdateOnCallConfigurationPolicyOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Update an On-Call configuration policy.
+   *
+   * <p>See {@link #updateOnCallConfigurationPolicyWithHttpInfoAsync}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ConfigurationPolicyResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyResponse> updateOnCallConfigurationPolicyAsync(
+      String policyId, ConfigurationPolicyUpdateRequest body) {
+    return updateOnCallConfigurationPolicyWithHttpInfoAsync(
+            policyId, body, new UpdateOnCallConfigurationPolicyOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update an On-Call configuration policy.
+   *
+   * <p>See {@link #updateOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ConfigurationPolicyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyResponse updateOnCallConfigurationPolicy(
+      String policyId,
+      ConfigurationPolicyUpdateRequest body,
+      UpdateOnCallConfigurationPolicyOptionalParameters parameters)
+      throws ApiException {
+    return updateOnCallConfigurationPolicyWithHttpInfo(policyId, body, parameters).getData();
+  }
+
+  /**
+   * Update an On-Call configuration policy.
+   *
+   * <p>See {@link #updateOnCallConfigurationPolicyWithHttpInfoAsync}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ConfigurationPolicyResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyResponse> updateOnCallConfigurationPolicyAsync(
+      String policyId,
+      ConfigurationPolicyUpdateRequest body,
+      UpdateOnCallConfigurationPolicyOptionalParameters parameters) {
+    return updateOnCallConfigurationPolicyWithHttpInfoAsync(policyId, body, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace a configuration policy. Every attribute must be sent. When <code>data.id</code> is set,
+   * it must match <code>policy_id</code>.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ConfigurationPolicyResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ConfigurationPolicyResponse> updateOnCallConfigurationPolicyWithHttpInfo(
+      String policyId,
+      ConfigurationPolicyUpdateRequest body,
+      UpdateOnCallConfigurationPolicyOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'policyId' when calling updateOnCallConfigurationPolicy");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling updateOnCallConfigurationPolicy");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.updateOnCallConfigurationPolicy",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyResponse>() {});
+  }
+
+  /**
+   * Update an On-Call configuration policy.
+   *
+   * <p>See {@link #updateOnCallConfigurationPolicyWithHttpInfo}.
+   *
+   * @param policyId The configuration policy ID (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ConfigurationPolicyResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ConfigurationPolicyResponse>>
+      updateOnCallConfigurationPolicyWithHttpInfoAsync(
+          String policyId,
+          ConfigurationPolicyUpdateRequest body,
+          UpdateOnCallConfigurationPolicyOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "updateOnCallConfigurationPolicy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'policyId' is set
+    if (policyId == null) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'policyId' when calling"
+                  + " updateOnCallConfigurationPolicy"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateOnCallConfigurationPolicy"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/on-call/configuration-policies/{policy_id}"
+            .replaceAll("\\{" + "policy_id" + "\\}", apiClient.escapeString(policyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.updateOnCallConfigurationPolicy",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyResponse>() {});
+  }
+
   /** Manage optional parameters to updateOnCallEscalationPolicy. */
   public static class UpdateOnCallEscalationPolicyOptionalParameters {
     private String include;
@@ -6697,5 +8521,238 @@ public class OnCallApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<OnCallNotificationRule>() {});
+  }
+
+  /** Manage optional parameters to validateOnCallConfigurationPolicies. */
+  public static class ValidateOnCallConfigurationPoliciesOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of included relationships to be returned. Allowed values:
+     *     <code>teams</code>. (optional)
+     * @return ValidateOnCallConfigurationPoliciesOptionalParameters
+     */
+    public ValidateOnCallConfigurationPoliciesOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Validate a notification rule change.
+   *
+   * <p>See {@link #validateOnCallConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return ConfigurationPolicyValidationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyValidationResponse validateOnCallConfigurationPolicies(
+      ConfigurationPolicyValidationRequest body) throws ApiException {
+    return validateOnCallConfigurationPoliciesWithHttpInfo(
+            body, new ValidateOnCallConfigurationPoliciesOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Validate a notification rule change.
+   *
+   * <p>See {@link #validateOnCallConfigurationPoliciesWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ConfigurationPolicyValidationResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyValidationResponse>
+      validateOnCallConfigurationPoliciesAsync(ConfigurationPolicyValidationRequest body) {
+    return validateOnCallConfigurationPoliciesWithHttpInfoAsync(
+            body, new ValidateOnCallConfigurationPoliciesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Validate a notification rule change.
+   *
+   * <p>See {@link #validateOnCallConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ConfigurationPolicyValidationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ConfigurationPolicyValidationResponse validateOnCallConfigurationPolicies(
+      ConfigurationPolicyValidationRequest body,
+      ValidateOnCallConfigurationPoliciesOptionalParameters parameters)
+      throws ApiException {
+    return validateOnCallConfigurationPoliciesWithHttpInfo(body, parameters).getData();
+  }
+
+  /**
+   * Validate a notification rule change.
+   *
+   * <p>See {@link #validateOnCallConfigurationPoliciesWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ConfigurationPolicyValidationResponse&gt;
+   */
+  public CompletableFuture<ConfigurationPolicyValidationResponse>
+      validateOnCallConfigurationPoliciesAsync(
+          ConfigurationPolicyValidationRequest body,
+          ValidateOnCallConfigurationPoliciesOptionalParameters parameters) {
+    return validateOnCallConfigurationPoliciesWithHttpInfoAsync(body, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Check a pending change to the caller's own notification rules against the configuration
+   * policies that apply to the caller, without saving it. This endpoint never blocks: it returns
+   * <code>200</code> with the enforced policies the change would break in <code>data</code> and the
+   * suggested ones in <code>meta.unenforced_policies</code>.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;ConfigurationPolicyValidationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ConfigurationPolicyValidationResponse>
+      validateOnCallConfigurationPoliciesWithHttpInfo(
+          ConfigurationPolicyValidationRequest body,
+          ValidateOnCallConfigurationPoliciesOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "validateOnCallConfigurationPolicies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling validateOnCallConfigurationPolicies");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/configuration-policies/validate";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.OnCallApi.validateOnCallConfigurationPolicies",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyValidationResponse>() {});
+  }
+
+  /**
+   * Validate a notification rule change.
+   *
+   * <p>See {@link #validateOnCallConfigurationPoliciesWithHttpInfo}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;ConfigurationPolicyValidationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ConfigurationPolicyValidationResponse>>
+      validateOnCallConfigurationPoliciesWithHttpInfoAsync(
+          ConfigurationPolicyValidationRequest body,
+          ValidateOnCallConfigurationPoliciesOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "validateOnCallConfigurationPolicies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<ConfigurationPolicyValidationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyValidationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " validateOnCallConfigurationPolicies"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/on-call/configuration-policies/validate";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.OnCallApi.validateOnCallConfigurationPolicies",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ConfigurationPolicyValidationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ConfigurationPolicyValidationResponse>() {});
   }
 }
