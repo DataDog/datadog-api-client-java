@@ -24,6 +24,7 @@ import java.util.Objects;
   GpuBenchmarkRunSummary.JSON_PROPERTY_OUTPUT_TOKEN_THROUGHPUT,
   GpuBenchmarkRunSummary.JSON_PROPERTY_REQUEST_THROUGHPUT,
   GpuBenchmarkRunSummary.JSON_PROPERTY_SESSIONS,
+  GpuBenchmarkRunSummary.JSON_PROPERTY_SUCCESSFUL_REQUEST_COUNT,
   GpuBenchmarkRunSummary.JSON_PROPERTY_TOTAL_TOKEN_THROUGHPUT,
   GpuBenchmarkRunSummary.JSON_PROPERTY_TTFT_MS
 })
@@ -45,6 +46,9 @@ public class GpuBenchmarkRunSummary {
 
   public static final String JSON_PROPERTY_SESSIONS = "sessions";
   private GpuBenchmarkSessionSummary sessions;
+
+  public static final String JSON_PROPERTY_SUCCESSFUL_REQUEST_COUNT = "successful_request_count";
+  private Long successfulRequestCount;
 
   public static final String JSON_PROPERTY_TOTAL_TOKEN_THROUGHPUT = "total_token_throughput";
   private Double totalTokenThroughput;
@@ -102,7 +106,8 @@ public class GpuBenchmarkRunSummary {
   }
 
   /**
-   * Percentiles of a latency, in milliseconds.
+   * Percentiles, mean and standard deviation of a latency over the successful requests, in
+   * milliseconds.
    *
    * @return itlMs
    */
@@ -187,6 +192,28 @@ public class GpuBenchmarkRunSummary {
     }
   }
 
+  public GpuBenchmarkRunSummary successfulRequestCount(Long successfulRequestCount) {
+    this.successfulRequestCount = successfulRequestCount;
+    return this;
+  }
+
+  /**
+   * Number of requests that succeeded, the samples behind the latency means and standard
+   * deviations.
+   *
+   * @return successfulRequestCount
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SUCCESSFUL_REQUEST_COUNT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getSuccessfulRequestCount() {
+    return successfulRequestCount;
+  }
+
+  public void setSuccessfulRequestCount(Long successfulRequestCount) {
+    this.successfulRequestCount = successfulRequestCount;
+  }
+
   public GpuBenchmarkRunSummary totalTokenThroughput(Double totalTokenThroughput) {
     this.totalTokenThroughput = totalTokenThroughput;
     return this;
@@ -214,7 +241,8 @@ public class GpuBenchmarkRunSummary {
   }
 
   /**
-   * Percentiles of a latency, in milliseconds.
+   * Percentiles, mean and standard deviation of a latency over the successful requests, in
+   * milliseconds.
    *
    * @return ttftMs
    */
@@ -292,6 +320,8 @@ public class GpuBenchmarkRunSummary {
         && Objects.equals(this.outputTokenThroughput, gpuBenchmarkRunSummary.outputTokenThroughput)
         && Objects.equals(this.requestThroughput, gpuBenchmarkRunSummary.requestThroughput)
         && Objects.equals(this.sessions, gpuBenchmarkRunSummary.sessions)
+        && Objects.equals(
+            this.successfulRequestCount, gpuBenchmarkRunSummary.successfulRequestCount)
         && Objects.equals(this.totalTokenThroughput, gpuBenchmarkRunSummary.totalTokenThroughput)
         && Objects.equals(this.ttftMs, gpuBenchmarkRunSummary.ttftMs)
         && Objects.equals(this.additionalProperties, gpuBenchmarkRunSummary.additionalProperties);
@@ -305,6 +335,7 @@ public class GpuBenchmarkRunSummary {
         outputTokenThroughput,
         requestThroughput,
         sessions,
+        successfulRequestCount,
         totalTokenThroughput,
         ttftMs,
         additionalProperties);
@@ -323,6 +354,9 @@ public class GpuBenchmarkRunSummary {
         .append("\n");
     sb.append("    requestThroughput: ").append(toIndentedString(requestThroughput)).append("\n");
     sb.append("    sessions: ").append(toIndentedString(sessions)).append("\n");
+    sb.append("    successfulRequestCount: ")
+        .append(toIndentedString(successfulRequestCount))
+        .append("\n");
     sb.append("    totalTokenThroughput: ")
         .append(toIndentedString(totalTokenThroughput))
         .append("\n");

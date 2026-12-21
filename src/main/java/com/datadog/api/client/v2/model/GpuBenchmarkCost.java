@@ -23,8 +23,8 @@ import java.util.Objects;
  * Estimated cost of the GPUs serving the run, at the run's load: every GPU of the deployment as the
  * run started (or else the benchmark's declared GPUs) counts for the whole time, and input tokens,
  * CPU, networking, storage and idle time are left out. Set only when every GPU has a price: the
- * benchmark's <code>gpu.hour_price_usd</code>, or a list price. Computed when the run is read, so
- * list price updates apply to past runs.
+ * benchmark's <code>gpu.hour_price_usd</code>, a Cloud Cost Management catalog price, or a list
+ * price. Computed when the run is read, so price updates apply to past runs.
  */
 @JsonPropertyOrder({
   GpuBenchmarkCost.JSON_PROPERTY_GPUS,
@@ -112,7 +112,9 @@ public class GpuBenchmarkCost {
 
   /**
    * Where the price comes from. <code>benchmark</code> is the benchmark's <code>gpu.hour_price_usd
-   * </code>; <code>list_price</code> is an on-demand cloud list price for the GPU model.
+   * </code>; <code>cloud_cost_management</code> is Cloud Cost Management's on-demand catalog price
+   * of each GPU's instance; <code>list_price</code> is an on-demand cloud list price for the GPU
+   * model, used for at least one GPU.
    *
    * @return source
    */
