@@ -92,7 +92,7 @@ public class FindingCaseResponseDataRelationships {
   }
 
   /**
-   * Case management project.
+   * Work Management project.
    *
    * @return project
    */

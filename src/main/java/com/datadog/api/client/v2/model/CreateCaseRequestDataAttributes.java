@@ -15,13 +15,16 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 /** Attributes of the case to create. */
 @JsonPropertyOrder({
   CreateCaseRequestDataAttributes.JSON_PROPERTY_ASSIGNEE_ID,
   CreateCaseRequestDataAttributes.JSON_PROPERTY_DESCRIPTION,
+  CreateCaseRequestDataAttributes.JSON_PROPERTY_DUE_DATE,
   CreateCaseRequestDataAttributes.JSON_PROPERTY_PRIORITY,
-  CreateCaseRequestDataAttributes.JSON_PROPERTY_TITLE
+  CreateCaseRequestDataAttributes.JSON_PROPERTY_TITLE,
+  CreateCaseRequestDataAttributes.JSON_PROPERTY_TYPE_ID
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -33,11 +36,17 @@ public class CreateCaseRequestDataAttributes {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
 
+  public static final String JSON_PROPERTY_DUE_DATE = "due_date";
+  private String dueDate;
+
   public static final String JSON_PROPERTY_PRIORITY = "priority";
   private CasePriority priority = CasePriority.NOT_DEFINED;
 
   public static final String JSON_PROPERTY_TITLE = "title";
   private String title;
+
+  public static final String JSON_PROPERTY_TYPE_ID = "type_id";
+  private UUID typeId;
 
   public CreateCaseRequestDataAttributes assigneeId(String assigneeId) {
     this.assigneeId = assigneeId;
@@ -79,6 +88,28 @@ public class CreateCaseRequestDataAttributes {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public CreateCaseRequestDataAttributes dueDate(String dueDate) {
+    this.dueDate = dueDate;
+    return this;
+  }
+
+  /**
+   * Due date of the case, in <code>YYYY-MM-DD</code> format. If not provided, the earliest due date
+   * of the findings is used, and the case has no due date when none of the findings has one.
+   *
+   * @return dueDate
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DUE_DATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDueDate() {
+    return dueDate;
+  }
+
+  public void setDueDate(String dueDate) {
+    this.dueDate = dueDate;
   }
 
   public CreateCaseRequestDataAttributes priority(CasePriority priority) {
@@ -125,6 +156,28 @@ public class CreateCaseRequestDataAttributes {
 
   public void setTitle(String title) {
     this.title = title;
+  }
+
+  public CreateCaseRequestDataAttributes typeId(UUID typeId) {
+    this.typeId = typeId;
+    return this;
+  }
+
+  /**
+   * Unique identifier of the Work Management work item type. If not provided, the work item type is
+   * Security case type (<code>00000000-0000-0000-0000-000000000003</code>).
+   *
+   * @return typeId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_TYPE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getTypeId() {
+    return typeId;
+  }
+
+  public void setTypeId(UUID typeId) {
+    this.typeId = typeId;
   }
 
   /**
@@ -186,15 +239,18 @@ public class CreateCaseRequestDataAttributes {
         (CreateCaseRequestDataAttributes) o;
     return Objects.equals(this.assigneeId, createCaseRequestDataAttributes.assigneeId)
         && Objects.equals(this.description, createCaseRequestDataAttributes.description)
+        && Objects.equals(this.dueDate, createCaseRequestDataAttributes.dueDate)
         && Objects.equals(this.priority, createCaseRequestDataAttributes.priority)
         && Objects.equals(this.title, createCaseRequestDataAttributes.title)
+        && Objects.equals(this.typeId, createCaseRequestDataAttributes.typeId)
         && Objects.equals(
             this.additionalProperties, createCaseRequestDataAttributes.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(assigneeId, description, priority, title, additionalProperties);
+    return Objects.hash(
+        assigneeId, description, dueDate, priority, title, typeId, additionalProperties);
   }
 
   @Override
@@ -203,8 +259,10 @@ public class CreateCaseRequestDataAttributes {
     sb.append("class CreateCaseRequestDataAttributes {\n");
     sb.append("    assigneeId: ").append(toIndentedString(assigneeId)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
+    sb.append("    typeId: ").append(toIndentedString(typeId)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

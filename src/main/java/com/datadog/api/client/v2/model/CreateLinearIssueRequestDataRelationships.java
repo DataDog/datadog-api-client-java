@@ -20,6 +20,7 @@ import java.util.Objects;
 /** Relationships of the Linear issue to create. */
 @JsonPropertyOrder({
   CreateLinearIssueRequestDataRelationships.JSON_PROPERTY_FINDINGS,
+  CreateLinearIssueRequestDataRelationships.JSON_PROPERTY_INTEGRATION_TEMPLATE,
   CreateLinearIssueRequestDataRelationships.JSON_PROPERTY_PROJECT
 })
 @jakarta.annotation.Generated(
@@ -29,6 +30,9 @@ public class CreateLinearIssueRequestDataRelationships {
   public static final String JSON_PROPERTY_FINDINGS = "findings";
   private Findings findings;
 
+  public static final String JSON_PROPERTY_INTEGRATION_TEMPLATE = "integration_template";
+  private CaseManagementIntegrationTemplate integrationTemplate;
+
   public static final String JSON_PROPERTY_PROJECT = "project";
   private CaseManagementProject project;
 
@@ -36,12 +40,9 @@ public class CreateLinearIssueRequestDataRelationships {
 
   @JsonCreator
   public CreateLinearIssueRequestDataRelationships(
-      @JsonProperty(required = true, value = JSON_PROPERTY_FINDINGS) Findings findings,
-      @JsonProperty(required = true, value = JSON_PROPERTY_PROJECT) CaseManagementProject project) {
+      @JsonProperty(required = true, value = JSON_PROPERTY_FINDINGS) Findings findings) {
     this.findings = findings;
     this.unparsed |= findings.unparsed;
-    this.project = project;
-    this.unparsed |= project.unparsed;
   }
 
   public CreateLinearIssueRequestDataRelationships findings(Findings findings) {
@@ -68,6 +69,32 @@ public class CreateLinearIssueRequestDataRelationships {
     }
   }
 
+  public CreateLinearIssueRequestDataRelationships integrationTemplate(
+      CaseManagementIntegrationTemplate integrationTemplate) {
+    this.integrationTemplate = integrationTemplate;
+    this.unparsed |= integrationTemplate.unparsed;
+    return this;
+  }
+
+  /**
+   * Work Management integration template.
+   *
+   * @return integrationTemplate
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INTEGRATION_TEMPLATE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public CaseManagementIntegrationTemplate getIntegrationTemplate() {
+    return integrationTemplate;
+  }
+
+  public void setIntegrationTemplate(CaseManagementIntegrationTemplate integrationTemplate) {
+    this.integrationTemplate = integrationTemplate;
+    if (integrationTemplate != null) {
+      this.unparsed |= integrationTemplate.unparsed;
+    }
+  }
+
   public CreateLinearIssueRequestDataRelationships project(CaseManagementProject project) {
     this.project = project;
     this.unparsed |= project.unparsed;
@@ -75,12 +102,13 @@ public class CreateLinearIssueRequestDataRelationships {
   }
 
   /**
-   * Case management project.
+   * Work Management project.
    *
    * @return project
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_PROJECT)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public CaseManagementProject getProject() {
     return project;
   }
@@ -150,6 +178,8 @@ public class CreateLinearIssueRequestDataRelationships {
     CreateLinearIssueRequestDataRelationships createLinearIssueRequestDataRelationships =
         (CreateLinearIssueRequestDataRelationships) o;
     return Objects.equals(this.findings, createLinearIssueRequestDataRelationships.findings)
+        && Objects.equals(
+            this.integrationTemplate, createLinearIssueRequestDataRelationships.integrationTemplate)
         && Objects.equals(this.project, createLinearIssueRequestDataRelationships.project)
         && Objects.equals(
             this.additionalProperties,
@@ -158,7 +188,7 @@ public class CreateLinearIssueRequestDataRelationships {
 
   @Override
   public int hashCode() {
-    return Objects.hash(findings, project, additionalProperties);
+    return Objects.hash(findings, integrationTemplate, project, additionalProperties);
   }
 
   @Override
@@ -166,6 +196,9 @@ public class CreateLinearIssueRequestDataRelationships {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateLinearIssueRequestDataRelationships {\n");
     sb.append("    findings: ").append(toIndentedString(findings)).append("\n");
+    sb.append("    integrationTemplate: ")
+        .append(toIndentedString(integrationTemplate))
+        .append("\n");
     sb.append("    project: ").append(toIndentedString(project)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
