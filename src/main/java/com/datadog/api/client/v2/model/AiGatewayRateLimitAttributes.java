@@ -24,6 +24,8 @@ import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Attributes of an AI Gateway rate limit. */
 @JsonPropertyOrder({
+  AiGatewayRateLimitAttributes.JSON_PROPERTY_CAN_QUERY_MATCHING_TRAFFIC,
+  AiGatewayRateLimitAttributes.JSON_PROPERTY_CAN_QUERY_WINDOW_USAGE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_COST_MICROCENTS_PER_MINUTE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_CREATED_AT,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_CREATED_BY,
@@ -50,6 +52,13 @@ import org.openapitools.jackson.nullable.JsonNullable;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class AiGatewayRateLimitAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CAN_QUERY_MATCHING_TRAFFIC =
+      "can_query_matching_traffic";
+  private Boolean canQueryMatchingTraffic;
+
+  public static final String JSON_PROPERTY_CAN_QUERY_WINDOW_USAGE = "can_query_window_usage";
+  private Boolean canQueryWindowUsage;
+
   public static final String JSON_PROPERTY_COST_MICROCENTS_PER_MINUTE =
       "cost_microcents_per_minute";
   private JsonNullable<Long> costMicrocentsPerMinute = JsonNullable.<Long>undefined();
@@ -146,6 +155,50 @@ public class AiGatewayRateLimitAttributes {
     this.templateSplitDims = templateSplitDims;
     this.updatedAt = updatedAt;
     this.updatedBy = updatedBy;
+  }
+
+  public AiGatewayRateLimitAttributes canQueryMatchingTraffic(Boolean canQueryMatchingTraffic) {
+    this.canQueryMatchingTraffic = canQueryMatchingTraffic;
+    return this;
+  }
+
+  /**
+   * Whether the caller can explore matching traffic without exposing protected provider or model
+   * references.
+   *
+   * @return canQueryMatchingTraffic
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CAN_QUERY_MATCHING_TRAFFIC)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getCanQueryMatchingTraffic() {
+    return canQueryMatchingTraffic;
+  }
+
+  public void setCanQueryMatchingTraffic(Boolean canQueryMatchingTraffic) {
+    this.canQueryMatchingTraffic = canQueryMatchingTraffic;
+  }
+
+  public AiGatewayRateLimitAttributes canQueryWindowUsage(Boolean canQueryWindowUsage) {
+    this.canQueryWindowUsage = canQueryWindowUsage;
+    return this;
+  }
+
+  /**
+   * Whether the caller can query usage time series for this rate limit's rolling window, including
+   * values split by dimension.
+   *
+   * @return canQueryWindowUsage
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CAN_QUERY_WINDOW_USAGE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getCanQueryWindowUsage() {
+    return canQueryWindowUsage;
+  }
+
+  public void setCanQueryWindowUsage(Boolean canQueryWindowUsage) {
+    this.canQueryWindowUsage = canQueryWindowUsage;
   }
 
   public AiGatewayRateLimitAttributes costMicrocentsPerMinute(Long costMicrocentsPerMinute) {
@@ -779,6 +832,10 @@ public class AiGatewayRateLimitAttributes {
     }
     AiGatewayRateLimitAttributes aiGatewayRateLimitAttributes = (AiGatewayRateLimitAttributes) o;
     return Objects.equals(
+            this.canQueryMatchingTraffic, aiGatewayRateLimitAttributes.canQueryMatchingTraffic)
+        && Objects.equals(
+            this.canQueryWindowUsage, aiGatewayRateLimitAttributes.canQueryWindowUsage)
+        && Objects.equals(
             this.costMicrocentsPerMinute, aiGatewayRateLimitAttributes.costMicrocentsPerMinute)
         && Objects.equals(this.createdAt, aiGatewayRateLimitAttributes.createdAt)
         && Objects.equals(this.createdBy, aiGatewayRateLimitAttributes.createdBy)
@@ -809,6 +866,8 @@ public class AiGatewayRateLimitAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
+        canQueryMatchingTraffic,
+        canQueryWindowUsage,
         costMicrocentsPerMinute,
         createdAt,
         createdBy,
@@ -837,6 +896,12 @@ public class AiGatewayRateLimitAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AiGatewayRateLimitAttributes {\n");
+    sb.append("    canQueryMatchingTraffic: ")
+        .append(toIndentedString(canQueryMatchingTraffic))
+        .append("\n");
+    sb.append("    canQueryWindowUsage: ")
+        .append(toIndentedString(canQueryWindowUsage))
+        .append("\n");
     sb.append("    costMicrocentsPerMinute: ")
         .append(toIndentedString(costMicrocentsPerMinute))
         .append("\n");

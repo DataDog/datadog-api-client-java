@@ -19,6 +19,7 @@ import java.util.Objects;
 
 /** Live consumption of one AI Gateway rate limit. */
 @JsonPropertyOrder({
+  AiGatewayRateLimitUsageAttributes.JSON_PROPERTY_CAN_PREVIEW_MATCHING_TRAFFIC,
   AiGatewayRateLimitUsageAttributes.JSON_PROPERTY_COST_MICROCENTS,
   AiGatewayRateLimitUsageAttributes.JSON_PROPERTY_INPUT_TOKENS,
   AiGatewayRateLimitUsageAttributes.JSON_PROPERTY_LIMITED_REQUESTS,
@@ -30,6 +31,10 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class AiGatewayRateLimitUsageAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CAN_PREVIEW_MATCHING_TRAFFIC =
+      "can_preview_matching_traffic";
+  private Boolean canPreviewMatchingTraffic;
+
   public static final String JSON_PROPERTY_COST_MICROCENTS = "cost_microcents";
   private Long costMicrocents;
 
@@ -63,6 +68,29 @@ public class AiGatewayRateLimitUsageAttributes {
     this.outputTokens = outputTokens;
     this.requests = requests;
     this.wouldLimitRequests = wouldLimitRequests;
+  }
+
+  public AiGatewayRateLimitUsageAttributes canPreviewMatchingTraffic(
+      Boolean canPreviewMatchingTraffic) {
+    this.canPreviewMatchingTraffic = canPreviewMatchingTraffic;
+    return this;
+  }
+
+  /**
+   * Whether the caller can preview matching traffic for a new rate limit. Present only on the
+   * <code>total</code> entry when the caller has this access.
+   *
+   * @return canPreviewMatchingTraffic
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CAN_PREVIEW_MATCHING_TRAFFIC)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getCanPreviewMatchingTraffic() {
+    return canPreviewMatchingTraffic;
+  }
+
+  public void setCanPreviewMatchingTraffic(Boolean canPreviewMatchingTraffic) {
+    this.canPreviewMatchingTraffic = canPreviewMatchingTraffic;
   }
 
   public AiGatewayRateLimitUsageAttributes costMicrocents(Long costMicrocents) {
@@ -245,7 +273,10 @@ public class AiGatewayRateLimitUsageAttributes {
     }
     AiGatewayRateLimitUsageAttributes aiGatewayRateLimitUsageAttributes =
         (AiGatewayRateLimitUsageAttributes) o;
-    return Objects.equals(this.costMicrocents, aiGatewayRateLimitUsageAttributes.costMicrocents)
+    return Objects.equals(
+            this.canPreviewMatchingTraffic,
+            aiGatewayRateLimitUsageAttributes.canPreviewMatchingTraffic)
+        && Objects.equals(this.costMicrocents, aiGatewayRateLimitUsageAttributes.costMicrocents)
         && Objects.equals(this.inputTokens, aiGatewayRateLimitUsageAttributes.inputTokens)
         && Objects.equals(this.limitedRequests, aiGatewayRateLimitUsageAttributes.limitedRequests)
         && Objects.equals(this.outputTokens, aiGatewayRateLimitUsageAttributes.outputTokens)
@@ -259,6 +290,7 @@ public class AiGatewayRateLimitUsageAttributes {
   @Override
   public int hashCode() {
     return Objects.hash(
+        canPreviewMatchingTraffic,
         costMicrocents,
         inputTokens,
         limitedRequests,
@@ -272,6 +304,9 @@ public class AiGatewayRateLimitUsageAttributes {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AiGatewayRateLimitUsageAttributes {\n");
+    sb.append("    canPreviewMatchingTraffic: ")
+        .append(toIndentedString(canPreviewMatchingTraffic))
+        .append("\n");
     sb.append("    costMicrocents: ").append(toIndentedString(costMicrocents)).append("\n");
     sb.append("    inputTokens: ").append(toIndentedString(inputTokens)).append("\n");
     sb.append("    limitedRequests: ").append(toIndentedString(limitedRequests)).append("\n");

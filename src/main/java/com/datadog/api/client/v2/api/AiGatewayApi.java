@@ -1138,7 +1138,13 @@ public class AiGatewayApi {
    * makes it a template, which gives each matched user, Team, or value its own allowance. Every
    * matching rate limit applies. Returns 409 when another active rate limit has the same user,
    * Team, tags, and selector, or when the organization already has the maximum number of rate
-   * limits.
+   * limits. To restrict sharing, use the UUID from the 201 response in a separate POST to <code>
+   * /api/v2/restriction_policy/ai-gateway-rate-limit:{uuid}</code>. Until a restriction policy is
+   * applied, the rate limit has default unrestricted access. If the policy request fails, check the
+   * current policy and retry with the same UUID. For alert-mode rate limits, returns 400 (<code>
+   * monitor_rejected</code>) when the alert monitor violates a monitor tag policy. Fix the tag
+   * policy violation before retrying. If alert monitor provisioning is temporarily unavailable,
+   * retry later.
    *
    * @param body (required)
    * @return ApiResponse&lt;AiGatewayRateLimitResponse&gt;
@@ -1149,6 +1155,7 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -3137,7 +3144,8 @@ public class AiGatewayApi {
 
   /**
    * Archive a rate limit by ID. An archived rate limit no longer appears in lists or lookups, and
-   * its alert monitor is deleted.
+   * its alert monitor is deleted. Requires Edit. Returns 404 when the caller can't view the rate
+   * limit. Archiving retains the restriction policy.
    *
    * @param id Rate limit UUID. (required)
    * @return ApiResponse&lt;Void&gt;
@@ -3147,6 +3155,7 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -5270,7 +5279,8 @@ public class AiGatewayApi {
 
   /**
    * Get a rate limit by ID, including its scope, per-minute request and token limits, and whether
-   * it is enabled.
+   * it is enabled. Requires View on the rate limit. Returns 404 when the caller can't view the rate
+   * limit.
    *
    * @param id Rate limit UUID. (required)
    * @return ApiResponse&lt;AiGatewayRateLimitResponse&gt;
@@ -5280,6 +5290,7 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -5488,7 +5499,8 @@ public class AiGatewayApi {
    * 80% or more of a limit, or that limited or would have limited a request, in the last hour. Use
    * split_dim to aggregate only counters that match every given dimension value. When the caller
    * can't see the template's selector, every count is zero and scope_restricted is true. Summaries
-   * are cached for up to 15 seconds. Returns 503 when counter usage can't be read.
+   * are cached for up to 15 seconds. Returns 503 when counter usage can't be read. Requires View on
+   * the template rate limit. Returns 404 when the caller can't view the rate limit.
    *
    * @param id Rate limit UUID. (required)
    * @param parameters Optional parameters for the request.
@@ -5500,6 +5512,7 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -5657,10 +5670,12 @@ public class AiGatewayApi {
   }
 
   /**
-   * Get live usage for the organization's rate limits. Returns requests and tokens counted in the
-   * rolling one-minute window and requests limited in the last 15 minutes for each enabled rate
-   * limit, plus <code>untracked</code> (traffic no enforced rate limit covers) and <code>total
-   * </code> (all gateway traffic).
+   * Get live usage for the rate limits the caller can view. Returns requests and tokens counted in
+   * the rolling one-minute window, and requests that exceeded the limit in the last 15 minutes, for
+   * each enabled rate limit. When the caller can view all rate limits and their scopes, the
+   * response also includes <code>total</code> (all gateway traffic) and <code>untracked</code>
+   * (traffic that no enforced rate limit covers). Otherwise, both entries are omitted. Rate limits
+   * can overlap, so adding their counters together doesn't give a count of distinct traffic.
    *
    * @return ApiResponse&lt;AiGatewayRateLimitUsageListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -5669,6 +5684,7 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -7881,7 +7897,8 @@ public class AiGatewayApi {
    * usage_known false. Counters for a provider or model the caller can't see are left out, and when
    * the caller can't see the template's selector, the list is empty. A rate limit with one shared
    * allowance, including one whose selector has no per_value entry, returns an empty list. Returns
-   * 503 when counter usage can't be read.
+   * 503 when counter usage can't be read. Requires View on the template rate limit. Returns 404
+   * when the caller can't view the rate limit.
    *
    * @param id Rate limit UUID. (required)
    * @param parameters Optional parameters for the request.
@@ -7893,6 +7910,7 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
@@ -8062,7 +8080,7 @@ public class AiGatewayApi {
   }
 
   /**
-   * Aggregate the counters of every template rate limit in the organization in one call. The
+   * In one call, aggregate the counters of each template rate limit the caller can view. The
    * response has one summary per template, in the same order as the rate limit list. Each summary
    * matches the response of the single-template counter summary endpoint without split_dim,
    * including scope_restricted and truncated. Rate limits with one shared allowance aren't
@@ -8075,6 +8093,7 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -8196,7 +8215,8 @@ public class AiGatewayApi {
   }
 
   /**
-   * List the organization's AI Gateway rate limits.
+   * List the AI Gateway rate limits the caller can view. Protected provider and model references
+   * and their monitor links are redacted.
    *
    * @return ApiResponse&lt;AiGatewayRateLimitListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -8205,6 +8225,7 @@ public class AiGatewayApi {
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -10640,7 +10661,9 @@ public class AiGatewayApi {
    * Update a rate limit. Only the attributes sent are changed, and changes never reset current
    * usage. Scope stays editable, except on a template rate limit, whose user_id, team_id, and tags
    * are rejected with 400. Returns 409 when the rule was changed concurrently or the new scope
-   * duplicates another rule.
+   * duplicates another rule. Requires Edit. Omit all scope fields to preserve a restricted scope.
+   * Attempting to replace a restricted scope returns 403. Returns 404 when the caller can't view
+   * the rate limit.
    *
    * @param id Rate limit UUID. (required)
    * @param body (required)
@@ -10652,6 +10675,7 @@ public class AiGatewayApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
