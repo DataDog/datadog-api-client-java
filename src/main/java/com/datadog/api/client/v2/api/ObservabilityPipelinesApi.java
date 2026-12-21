@@ -671,7 +671,9 @@ public class ObservabilityPipelinesApi {
   }
 
   /**
-   * Update a pipeline.
+   * Update a pipeline. The submitted configuration replaces the existing configuration. To retain a
+   * destination's Archive Search settings, include its existing <code>archive_search</code> values.
+   * Omitting <code>archive_search</code> removes those settings from that destination.
    *
    * @param pipelineId The ID of the pipeline to update. (required)
    * @param body (required)

@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * The <code>azure_storage</code> destination forwards logs to an Azure Blob Storage container.
@@ -25,6 +26,7 @@ import java.util.Objects;
  * <p><strong>Supported pipeline types:</strong> logs
  */
 @JsonPropertyOrder({
+  AzureStorageDestination.JSON_PROPERTY_ARCHIVE_SEARCH,
   AzureStorageDestination.JSON_PROPERTY_BLOB_PREFIX,
   AzureStorageDestination.JSON_PROPERTY_BUFFER,
   AzureStorageDestination.JSON_PROPERTY_COMPRESSION,
@@ -38,6 +40,10 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class AzureStorageDestination {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ARCHIVE_SEARCH = "archive_search";
+  private JsonNullable<AzureStorageDestinationArchiveSearch> archiveSearch =
+      JsonNullable.<AzureStorageDestinationArchiveSearch>undefined();
+
   public static final String JSON_PROPERTY_BLOB_PREFIX = "blob_prefix";
   private String blobPrefix;
 
@@ -75,6 +81,40 @@ public class AzureStorageDestination {
     this.inputs = inputs;
     this.type = type;
     this.unparsed |= !type.isValid();
+  }
+
+  public AzureStorageDestination archiveSearch(AzureStorageDestinationArchiveSearch archiveSearch) {
+    this.archiveSearch = JsonNullable.<AzureStorageDestinationArchiveSearch>of(archiveSearch);
+    return this;
+  }
+
+  /**
+   * Archive Search settings for this Azure Blob Storage destination. The object and its fields are
+   * optional and accept null. The API matches field names case-insensitively and can return the
+   * names as submitted. Use the documented spelling with generated clients.
+   *
+   * @return archiveSearch
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public AzureStorageDestinationArchiveSearch getArchiveSearch() {
+    return archiveSearch.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_ARCHIVE_SEARCH)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<AzureStorageDestinationArchiveSearch> getArchiveSearch_JsonNullable() {
+    return archiveSearch;
+  }
+
+  @JsonProperty(JSON_PROPERTY_ARCHIVE_SEARCH)
+  public void setArchiveSearch_JsonNullable(
+      JsonNullable<AzureStorageDestinationArchiveSearch> archiveSearch) {
+    this.archiveSearch = archiveSearch;
+  }
+
+  public void setArchiveSearch(AzureStorageDestinationArchiveSearch archiveSearch) {
+    this.archiveSearch = JsonNullable.<AzureStorageDestinationArchiveSearch>of(archiveSearch);
   }
 
   public AzureStorageDestination blobPrefix(String blobPrefix) {
@@ -316,7 +356,8 @@ public class AzureStorageDestination {
       return false;
     }
     AzureStorageDestination azureStorageDestination = (AzureStorageDestination) o;
-    return Objects.equals(this.blobPrefix, azureStorageDestination.blobPrefix)
+    return Objects.equals(this.archiveSearch, azureStorageDestination.archiveSearch)
+        && Objects.equals(this.blobPrefix, azureStorageDestination.blobPrefix)
         && Objects.equals(this.buffer, azureStorageDestination.buffer)
         && Objects.equals(this.compression, azureStorageDestination.compression)
         && Objects.equals(this.connectionStringKey, azureStorageDestination.connectionStringKey)
@@ -330,6 +371,7 @@ public class AzureStorageDestination {
   @Override
   public int hashCode() {
     return Objects.hash(
+        archiveSearch,
         blobPrefix,
         buffer,
         compression,
@@ -345,6 +387,7 @@ public class AzureStorageDestination {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AzureStorageDestination {\n");
+    sb.append("    archiveSearch: ").append(toIndentedString(archiveSearch)).append("\n");
     sb.append("    blobPrefix: ").append(toIndentedString(blobPrefix)).append("\n");
     sb.append("    buffer: ").append(toIndentedString(buffer)).append("\n");
     sb.append("    compression: ").append(toIndentedString(compression)).append("\n");

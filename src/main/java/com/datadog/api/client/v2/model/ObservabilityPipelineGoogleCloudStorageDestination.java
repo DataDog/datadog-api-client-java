@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * The <code>google_cloud_storage</code> destination stores logs in a Google Cloud Storage (GCS)
@@ -27,6 +28,7 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   ObservabilityPipelineGoogleCloudStorageDestination.JSON_PROPERTY_ACL,
+  ObservabilityPipelineGoogleCloudStorageDestination.JSON_PROPERTY_ARCHIVE_SEARCH,
   ObservabilityPipelineGoogleCloudStorageDestination.JSON_PROPERTY_AUTH,
   ObservabilityPipelineGoogleCloudStorageDestination.JSON_PROPERTY_BUCKET,
   ObservabilityPipelineGoogleCloudStorageDestination.JSON_PROPERTY_BUFFER,
@@ -44,6 +46,11 @@ public class ObservabilityPipelineGoogleCloudStorageDestination {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_ACL = "acl";
   private ObservabilityPipelineGoogleCloudStorageDestinationAcl acl;
+
+  public static final String JSON_PROPERTY_ARCHIVE_SEARCH = "archive_search";
+  private JsonNullable<ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>
+      archiveSearch =
+          JsonNullable.<ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>undefined();
 
   public static final String JSON_PROPERTY_AUTH = "auth";
   private ObservabilityPipelineGcpAuth auth;
@@ -120,6 +127,47 @@ public class ObservabilityPipelineGoogleCloudStorageDestination {
       this.unparsed = true;
     }
     this.acl = acl;
+  }
+
+  public ObservabilityPipelineGoogleCloudStorageDestination archiveSearch(
+      ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch archiveSearch) {
+    this.archiveSearch =
+        JsonNullable.<ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>of(
+            archiveSearch);
+    return this;
+  }
+
+  /**
+   * Archive Search settings for this Google Cloud Storage destination. The object and its fields
+   * are optional and accept null. The API matches field names case-insensitively and can return the
+   * names as submitted. Use the documented spelling with generated clients.
+   *
+   * @return archiveSearch
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch getArchiveSearch() {
+    return archiveSearch.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_ARCHIVE_SEARCH)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>
+      getArchiveSearch_JsonNullable() {
+    return archiveSearch;
+  }
+
+  @JsonProperty(JSON_PROPERTY_ARCHIVE_SEARCH)
+  public void setArchiveSearch_JsonNullable(
+      JsonNullable<ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch> archiveSearch) {
+    this.archiveSearch = archiveSearch;
+  }
+
+  public void setArchiveSearch(
+      ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch archiveSearch) {
+    this.archiveSearch =
+        JsonNullable.<ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>of(
+            archiveSearch);
   }
 
   public ObservabilityPipelineGoogleCloudStorageDestination auth(
@@ -443,6 +491,8 @@ public class ObservabilityPipelineGoogleCloudStorageDestination {
         observabilityPipelineGoogleCloudStorageDestination =
             (ObservabilityPipelineGoogleCloudStorageDestination) o;
     return Objects.equals(this.acl, observabilityPipelineGoogleCloudStorageDestination.acl)
+        && Objects.equals(
+            this.archiveSearch, observabilityPipelineGoogleCloudStorageDestination.archiveSearch)
         && Objects.equals(this.auth, observabilityPipelineGoogleCloudStorageDestination.auth)
         && Objects.equals(this.bucket, observabilityPipelineGoogleCloudStorageDestination.bucket)
         && Objects.equals(this.buffer, observabilityPipelineGoogleCloudStorageDestination.buffer)
@@ -466,6 +516,7 @@ public class ObservabilityPipelineGoogleCloudStorageDestination {
   public int hashCode() {
     return Objects.hash(
         acl,
+        archiveSearch,
         auth,
         bucket,
         buffer,
@@ -484,6 +535,7 @@ public class ObservabilityPipelineGoogleCloudStorageDestination {
     StringBuilder sb = new StringBuilder();
     sb.append("class ObservabilityPipelineGoogleCloudStorageDestination {\n");
     sb.append("    acl: ").append(toIndentedString(acl)).append("\n");
+    sb.append("    archiveSearch: ").append(toIndentedString(archiveSearch)).append("\n");
     sb.append("    auth: ").append(toIndentedString(auth)).append("\n");
     sb.append("    bucket: ").append(toIndentedString(bucket)).append("\n");
     sb.append("    buffer: ").append(toIndentedString(buffer)).append("\n");

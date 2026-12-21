@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * The <code>amazon_s3</code> destination sends your logs in Datadog-rehydratable format to an
@@ -26,6 +27,7 @@ import java.util.Objects;
  * <p><strong>Supported pipeline types:</strong> logs
  */
 @JsonPropertyOrder({
+  ObservabilityPipelineAmazonS3Destination.JSON_PROPERTY_ARCHIVE_SEARCH,
   ObservabilityPipelineAmazonS3Destination.JSON_PROPERTY_AUTH,
   ObservabilityPipelineAmazonS3Destination.JSON_PROPERTY_BUCKET,
   ObservabilityPipelineAmazonS3Destination.JSON_PROPERTY_BUFFER,
@@ -44,6 +46,10 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class ObservabilityPipelineAmazonS3Destination {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ARCHIVE_SEARCH = "archive_search";
+  private JsonNullable<ObservabilityPipelineAmazonS3DestinationArchiveSearch> archiveSearch =
+      JsonNullable.<ObservabilityPipelineAmazonS3DestinationArchiveSearch>undefined();
+
   public static final String JSON_PROPERTY_AUTH = "auth";
   private ObservabilityPipelineAwsAuth auth;
 
@@ -104,6 +110,45 @@ public class ObservabilityPipelineAmazonS3Destination {
     this.unparsed |= !storageClass.isValid();
     this.type = type;
     this.unparsed |= !type.isValid();
+  }
+
+  public ObservabilityPipelineAmazonS3Destination archiveSearch(
+      ObservabilityPipelineAmazonS3DestinationArchiveSearch archiveSearch) {
+    this.archiveSearch =
+        JsonNullable.<ObservabilityPipelineAmazonS3DestinationArchiveSearch>of(archiveSearch);
+    return this;
+  }
+
+  /**
+   * Archive Search settings for this Amazon S3 destination. The object and its fields are optional
+   * and accept null. The API matches field names case-insensitively and can return the names as
+   * submitted. Use the documented spelling with generated clients.
+   *
+   * @return archiveSearch
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public ObservabilityPipelineAmazonS3DestinationArchiveSearch getArchiveSearch() {
+    return archiveSearch.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_ARCHIVE_SEARCH)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<ObservabilityPipelineAmazonS3DestinationArchiveSearch>
+      getArchiveSearch_JsonNullable() {
+    return archiveSearch;
+  }
+
+  @JsonProperty(JSON_PROPERTY_ARCHIVE_SEARCH)
+  public void setArchiveSearch_JsonNullable(
+      JsonNullable<ObservabilityPipelineAmazonS3DestinationArchiveSearch> archiveSearch) {
+    this.archiveSearch = archiveSearch;
+  }
+
+  public void setArchiveSearch(
+      ObservabilityPipelineAmazonS3DestinationArchiveSearch archiveSearch) {
+    this.archiveSearch =
+        JsonNullable.<ObservabilityPipelineAmazonS3DestinationArchiveSearch>of(archiveSearch);
   }
 
   public ObservabilityPipelineAmazonS3Destination auth(ObservabilityPipelineAwsAuth auth) {
@@ -472,7 +517,9 @@ public class ObservabilityPipelineAmazonS3Destination {
     }
     ObservabilityPipelineAmazonS3Destination observabilityPipelineAmazonS3Destination =
         (ObservabilityPipelineAmazonS3Destination) o;
-    return Objects.equals(this.auth, observabilityPipelineAmazonS3Destination.auth)
+    return Objects.equals(
+            this.archiveSearch, observabilityPipelineAmazonS3Destination.archiveSearch)
+        && Objects.equals(this.auth, observabilityPipelineAmazonS3Destination.auth)
         && Objects.equals(this.bucket, observabilityPipelineAmazonS3Destination.bucket)
         && Objects.equals(this.buffer, observabilityPipelineAmazonS3Destination.buffer)
         && Objects.equals(this.compression, observabilityPipelineAmazonS3Destination.compression)
@@ -495,6 +542,7 @@ public class ObservabilityPipelineAmazonS3Destination {
   @Override
   public int hashCode() {
     return Objects.hash(
+        archiveSearch,
         auth,
         bucket,
         buffer,
@@ -515,6 +563,7 @@ public class ObservabilityPipelineAmazonS3Destination {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ObservabilityPipelineAmazonS3Destination {\n");
+    sb.append("    archiveSearch: ").append(toIndentedString(archiveSearch)).append("\n");
     sb.append("    auth: ").append(toIndentedString(auth)).append("\n");
     sb.append("    bucket: ").append(toIndentedString(bucket)).append("\n");
     sb.append("    buffer: ").append(toIndentedString(buffer)).append("\n");
