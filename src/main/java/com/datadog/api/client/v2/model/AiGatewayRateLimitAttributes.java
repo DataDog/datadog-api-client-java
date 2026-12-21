@@ -32,6 +32,10 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayRateLimitAttributes.JSON_PROPERTY_IS_TEMPLATE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_MODE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_MONITOR_ID,
+  AiGatewayRateLimitAttributes.JSON_PROPERTY_MONITOR_STATUS,
+  AiGatewayRateLimitAttributes.JSON_PROPERTY_MONITOR_STATUS_CHECKED_AT,
+  AiGatewayRateLimitAttributes.JSON_PROPERTY_MONITOR_STATUS_REASON,
+  AiGatewayRateLimitAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_NAME,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_OUTPUT_TOKENS_PER_MINUTE,
   AiGatewayRateLimitAttributes.JSON_PROPERTY_REQUESTS_PER_MINUTE,
@@ -74,6 +78,18 @@ public class AiGatewayRateLimitAttributes {
 
   public static final String JSON_PROPERTY_MONITOR_ID = "monitor_id";
   private JsonNullable<Long> monitorId = JsonNullable.<Long>undefined();
+
+  public static final String JSON_PROPERTY_MONITOR_STATUS = "monitor_status";
+  private AiGatewayMonitorStatus monitorStatus;
+
+  public static final String JSON_PROPERTY_MONITOR_STATUS_CHECKED_AT = "monitor_status_checked_at";
+  private OffsetDateTime monitorStatusCheckedAt;
+
+  public static final String JSON_PROPERTY_MONITOR_STATUS_REASON = "monitor_status_reason";
+  private String monitorStatusReason;
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private List<String> monitorTags = null;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -348,6 +364,108 @@ public class AiGatewayRateLimitAttributes {
 
   public void setMonitorId(Long monitorId) {
     this.monitorId = JsonNullable.<Long>of(monitorId);
+  }
+
+  public AiGatewayRateLimitAttributes monitorStatus(AiGatewayMonitorStatus monitorStatus) {
+    this.monitorStatus = monitorStatus;
+    this.unparsed |= !monitorStatus.isValid();
+    return this;
+  }
+
+  /**
+   * Result of the last attempt to sync the Datadog monitor with this rule. <code>rejected</code>
+   * means Datadog refused the change, for example because of the organization's monitor tag policy,
+   * so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync.
+   * Absent until the first attempt is recorded.
+   *
+   * @return monitorStatus
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AiGatewayMonitorStatus getMonitorStatus() {
+    return monitorStatus;
+  }
+
+  public void setMonitorStatus(AiGatewayMonitorStatus monitorStatus) {
+    if (!monitorStatus.isValid()) {
+      this.unparsed = true;
+    }
+    this.monitorStatus = monitorStatus;
+  }
+
+  public AiGatewayRateLimitAttributes monitorStatusCheckedAt(
+      OffsetDateTime monitorStatusCheckedAt) {
+    this.monitorStatusCheckedAt = monitorStatusCheckedAt;
+    return this;
+  }
+
+  /**
+   * When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is
+   * recorded.
+   *
+   * @return monitorStatusCheckedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_STATUS_CHECKED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OffsetDateTime getMonitorStatusCheckedAt() {
+    return monitorStatusCheckedAt;
+  }
+
+  public void setMonitorStatusCheckedAt(OffsetDateTime monitorStatusCheckedAt) {
+    this.monitorStatusCheckedAt = monitorStatusCheckedAt;
+  }
+
+  public AiGatewayRateLimitAttributes monitorStatusReason(String monitorStatusReason) {
+    this.monitorStatusReason = monitorStatusReason;
+    return this;
+  }
+
+  /**
+   * Why Datadog rejected the monitor change. Set only when <code>monitor_status</code> is <code>
+   * rejected</code>.
+   *
+   * @return monitorStatusReason
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_STATUS_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getMonitorStatusReason() {
+    return monitorStatusReason;
+  }
+
+  public void setMonitorStatusReason(String monitorStatusReason) {
+    this.monitorStatusReason = monitorStatusReason;
+  }
+
+  public AiGatewayRateLimitAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
+    return this;
+  }
+
+  public AiGatewayRateLimitAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null) {
+      this.monitorTags = new ArrayList<>();
+    }
+    this.monitorTags.add(monitorTagsItem);
+    return this;
+  }
+
+  /**
+   * Tags added to the rate limit's Datadog monitor. Empty when there are none.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getMonitorTags() {
+    return monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
   }
 
   public AiGatewayRateLimitAttributes name(String name) {
@@ -788,6 +906,12 @@ public class AiGatewayRateLimitAttributes {
         && Objects.equals(this.isTemplate, aiGatewayRateLimitAttributes.isTemplate)
         && Objects.equals(this.mode, aiGatewayRateLimitAttributes.mode)
         && Objects.equals(this.monitorId, aiGatewayRateLimitAttributes.monitorId)
+        && Objects.equals(this.monitorStatus, aiGatewayRateLimitAttributes.monitorStatus)
+        && Objects.equals(
+            this.monitorStatusCheckedAt, aiGatewayRateLimitAttributes.monitorStatusCheckedAt)
+        && Objects.equals(
+            this.monitorStatusReason, aiGatewayRateLimitAttributes.monitorStatusReason)
+        && Objects.equals(this.monitorTags, aiGatewayRateLimitAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayRateLimitAttributes.name)
         && Objects.equals(
             this.outputTokensPerMinute, aiGatewayRateLimitAttributes.outputTokensPerMinute)
@@ -817,6 +941,10 @@ public class AiGatewayRateLimitAttributes {
         isTemplate,
         mode,
         monitorId,
+        monitorStatus,
+        monitorStatusCheckedAt,
+        monitorStatusReason,
+        monitorTags,
         name,
         outputTokensPerMinute,
         requestsPerMinute,
@@ -849,6 +977,14 @@ public class AiGatewayRateLimitAttributes {
     sb.append("    isTemplate: ").append(toIndentedString(isTemplate)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    monitorId: ").append(toIndentedString(monitorId)).append("\n");
+    sb.append("    monitorStatus: ").append(toIndentedString(monitorStatus)).append("\n");
+    sb.append("    monitorStatusCheckedAt: ")
+        .append(toIndentedString(monitorStatusCheckedAt))
+        .append("\n");
+    sb.append("    monitorStatusReason: ")
+        .append(toIndentedString(monitorStatusReason))
+        .append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    outputTokensPerMinute: ")
         .append(toIndentedString(outputTokensPerMinute))
