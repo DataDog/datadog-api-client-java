@@ -20,7 +20,9 @@ import java.util.Objects;
 /** One role's GPUs and their price. */
 @JsonPropertyOrder({
   GpuBenchmarkCostGpus.JSON_PROPERTY_COUNT,
+  GpuBenchmarkCostGpus.JSON_PROPERTY_INSTANCE_TYPE,
   GpuBenchmarkCostGpus.JSON_PROPERTY_MODEL,
+  GpuBenchmarkCostGpus.JSON_PROPERTY_REGION,
   GpuBenchmarkCostGpus.JSON_PROPERTY_ROLE,
   GpuBenchmarkCostGpus.JSON_PROPERTY_USD_PER_GPU_HOUR
 })
@@ -31,8 +33,14 @@ public class GpuBenchmarkCostGpus {
   public static final String JSON_PROPERTY_COUNT = "count";
   private Long count;
 
+  public static final String JSON_PROPERTY_INSTANCE_TYPE = "instance_type";
+  private String instanceType;
+
   public static final String JSON_PROPERTY_MODEL = "model";
   private String model;
+
+  public static final String JSON_PROPERTY_REGION = "region";
+  private String region;
 
   public static final String JSON_PROPERTY_ROLE = "role";
   private String role;
@@ -70,6 +78,27 @@ public class GpuBenchmarkCostGpus {
     this.count = count;
   }
 
+  public GpuBenchmarkCostGpus instanceType(String instanceType) {
+    this.instanceType = instanceType;
+    return this;
+  }
+
+  /**
+   * Cloud instance type that Cloud Cost Management's catalog priced. Unset for other prices.
+   *
+   * @return instanceType
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INSTANCE_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getInstanceType() {
+    return instanceType;
+  }
+
+  public void setInstanceType(String instanceType) {
+    this.instanceType = instanceType;
+  }
+
   public GpuBenchmarkCostGpus model(String model) {
     this.model = model;
     return this;
@@ -89,6 +118,28 @@ public class GpuBenchmarkCostGpus {
 
   public void setModel(String model) {
     this.model = model;
+  }
+
+  public GpuBenchmarkCostGpus region(String region) {
+    this.region = region;
+    return this;
+  }
+
+  /**
+   * Cloud region that Cloud Cost Management's catalog priced the instance in. Unset for other
+   * prices.
+   *
+   * @return region
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_REGION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRegion() {
+    return region;
+  }
+
+  public void setRegion(String region) {
+    this.region = region;
   }
 
   public GpuBenchmarkCostGpus role(String role) {
@@ -189,7 +240,9 @@ public class GpuBenchmarkCostGpus {
     }
     GpuBenchmarkCostGpus gpuBenchmarkCostGpus = (GpuBenchmarkCostGpus) o;
     return Objects.equals(this.count, gpuBenchmarkCostGpus.count)
+        && Objects.equals(this.instanceType, gpuBenchmarkCostGpus.instanceType)
         && Objects.equals(this.model, gpuBenchmarkCostGpus.model)
+        && Objects.equals(this.region, gpuBenchmarkCostGpus.region)
         && Objects.equals(this.role, gpuBenchmarkCostGpus.role)
         && Objects.equals(this.usdPerGpuHour, gpuBenchmarkCostGpus.usdPerGpuHour)
         && Objects.equals(this.additionalProperties, gpuBenchmarkCostGpus.additionalProperties);
@@ -197,7 +250,8 @@ public class GpuBenchmarkCostGpus {
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, model, role, usdPerGpuHour, additionalProperties);
+    return Objects.hash(
+        count, instanceType, model, region, role, usdPerGpuHour, additionalProperties);
   }
 
   @Override
@@ -205,7 +259,9 @@ public class GpuBenchmarkCostGpus {
     StringBuilder sb = new StringBuilder();
     sb.append("class GpuBenchmarkCostGpus {\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
+    sb.append("    instanceType: ").append(toIndentedString(instanceType)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    region: ").append(toIndentedString(region)).append("\n");
     sb.append("    role: ").append(toIndentedString(role)).append("\n");
     sb.append("    usdPerGpuHour: ").append(toIndentedString(usdPerGpuHour)).append("\n");
     sb.append("    additionalProperties: ")

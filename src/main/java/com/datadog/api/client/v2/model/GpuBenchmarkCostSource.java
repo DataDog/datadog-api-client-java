@@ -20,15 +20,19 @@ import java.util.Set;
 
 /**
  * Where the price comes from. <code>benchmark</code> is the benchmark's <code>gpu.hour_price_usd
- * </code>; <code>list_price</code> is an on-demand cloud list price for the GPU model.
+ * </code>; <code>cloud_cost_management</code> is Cloud Cost Management's on-demand catalog price of
+ * each GPU's instance; <code>list_price</code> is an on-demand cloud list price for the GPU model,
+ * used for at least one GPU.
  */
 @JsonSerialize(using = GpuBenchmarkCostSource.GpuBenchmarkCostSourceSerializer.class)
 public class GpuBenchmarkCostSource extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("benchmark", "list_price"));
+      new HashSet<String>(Arrays.asList("benchmark", "cloud_cost_management", "list_price"));
 
   public static final GpuBenchmarkCostSource BENCHMARK = new GpuBenchmarkCostSource("benchmark");
+  public static final GpuBenchmarkCostSource CLOUD_COST_MANAGEMENT =
+      new GpuBenchmarkCostSource("cloud_cost_management");
   public static final GpuBenchmarkCostSource LIST_PRICE = new GpuBenchmarkCostSource("list_price");
 
   GpuBenchmarkCostSource(String value) {

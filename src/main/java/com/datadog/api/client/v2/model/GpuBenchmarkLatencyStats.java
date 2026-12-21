@@ -16,16 +16,24 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Percentiles of a latency, in milliseconds. */
+/**
+ * Percentiles, mean and standard deviation of a latency over the successful requests, in
+ * milliseconds.
+ */
 @JsonPropertyOrder({
+  GpuBenchmarkLatencyStats.JSON_PROPERTY_MEAN,
   GpuBenchmarkLatencyStats.JSON_PROPERTY_P50,
   GpuBenchmarkLatencyStats.JSON_PROPERTY_P90,
-  GpuBenchmarkLatencyStats.JSON_PROPERTY_P99
+  GpuBenchmarkLatencyStats.JSON_PROPERTY_P99,
+  GpuBenchmarkLatencyStats.JSON_PROPERTY_STD
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class GpuBenchmarkLatencyStats {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_MEAN = "mean";
+  private Double mean;
+
   public static final String JSON_PROPERTY_P50 = "p50";
   private Double p50;
 
@@ -34,6 +42,30 @@ public class GpuBenchmarkLatencyStats {
 
   public static final String JSON_PROPERTY_P99 = "p99";
   private Double p99;
+
+  public static final String JSON_PROPERTY_STD = "std";
+  private Double std;
+
+  public GpuBenchmarkLatencyStats mean(Double mean) {
+    this.mean = mean;
+    return this;
+  }
+
+  /**
+   * Mean.
+   *
+   * @return mean
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MEAN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Double getMean() {
+    return mean;
+  }
+
+  public void setMean(Double mean) {
+    this.mean = mean;
+  }
 
   public GpuBenchmarkLatencyStats p50(Double p50) {
     this.p50 = p50;
@@ -98,6 +130,27 @@ public class GpuBenchmarkLatencyStats {
     this.p99 = p99;
   }
 
+  public GpuBenchmarkLatencyStats std(Double std) {
+    this.std = std;
+    return this;
+  }
+
+  /**
+   * Standard deviation.
+   *
+   * @return std
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_STD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Double getStd() {
+    return std;
+  }
+
+  public void setStd(Double std) {
+    this.std = std;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -154,24 +207,28 @@ public class GpuBenchmarkLatencyStats {
       return false;
     }
     GpuBenchmarkLatencyStats gpuBenchmarkLatencyStats = (GpuBenchmarkLatencyStats) o;
-    return Objects.equals(this.p50, gpuBenchmarkLatencyStats.p50)
+    return Objects.equals(this.mean, gpuBenchmarkLatencyStats.mean)
+        && Objects.equals(this.p50, gpuBenchmarkLatencyStats.p50)
         && Objects.equals(this.p90, gpuBenchmarkLatencyStats.p90)
         && Objects.equals(this.p99, gpuBenchmarkLatencyStats.p99)
+        && Objects.equals(this.std, gpuBenchmarkLatencyStats.std)
         && Objects.equals(this.additionalProperties, gpuBenchmarkLatencyStats.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(p50, p90, p99, additionalProperties);
+    return Objects.hash(mean, p50, p90, p99, std, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GpuBenchmarkLatencyStats {\n");
+    sb.append("    mean: ").append(toIndentedString(mean)).append("\n");
     sb.append("    p50: ").append(toIndentedString(p50)).append("\n");
     sb.append("    p90: ").append(toIndentedString(p90)).append("\n");
     sb.append("    p99: ").append(toIndentedString(p99)).append("\n");
+    sb.append("    std: ").append(toIndentedString(std)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
