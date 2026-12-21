@@ -14820,7 +14820,7 @@ public class SecurityMonitoringApi {
    *
    * <ul>
    *   <li>The group's case is always added to <code>included</code>.
-   *   <li>Its owner lists list up to 100 owners instead of 5.
+   *   <li>Its owner lists include up to 100 owners instead of 5.
    *   <li>When the group has no open findings left, its counts and its details object cover its
    *       auto-closed findings.
    *   <li>When the group has no findings left, open or auto-closed, but has a case, it is returned
