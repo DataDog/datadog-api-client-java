@@ -4345,10 +4345,11 @@ public class IncidentsApi {
    *
    * <p>See {@link #deleteGlobalIncidentHandleWithHttpInfo}.
    *
+   * @param incidentHandleId The ID of the incident handle. (required)
    * @throws ApiException if fails to make API call
    */
-  public void deleteGlobalIncidentHandle() throws ApiException {
-    deleteGlobalIncidentHandleWithHttpInfo();
+  public void deleteGlobalIncidentHandle(UUID incidentHandleId) throws ApiException {
+    deleteGlobalIncidentHandleWithHttpInfo(incidentHandleId);
   }
 
   /**
@@ -4356,10 +4357,11 @@ public class IncidentsApi {
    *
    * <p>See {@link #deleteGlobalIncidentHandleWithHttpInfoAsync}.
    *
+   * @param incidentHandleId The ID of the incident handle. (required)
    * @return CompletableFuture
    */
-  public CompletableFuture<Void> deleteGlobalIncidentHandleAsync() {
-    return deleteGlobalIncidentHandleWithHttpInfoAsync()
+  public CompletableFuture<Void> deleteGlobalIncidentHandleAsync(UUID incidentHandleId) {
+    return deleteGlobalIncidentHandleWithHttpInfoAsync(incidentHandleId)
         .thenApply(
             response -> {
               return response.getData();
@@ -4369,6 +4371,7 @@ public class IncidentsApi {
   /**
    * Delete a global incident handle.
    *
+   * @param incidentHandleId The ID of the incident handle. (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -4377,10 +4380,12 @@ public class IncidentsApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
-  public ApiResponse<Void> deleteGlobalIncidentHandleWithHttpInfo() throws ApiException {
+  public ApiResponse<Void> deleteGlobalIncidentHandleWithHttpInfo(UUID incidentHandleId)
+      throws ApiException {
     // Check if unstable operation is enabled
     String operationId = "deleteGlobalIncidentHandle";
     if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
@@ -4389,8 +4394,20 @@ public class IncidentsApi {
       throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
     }
     Object localVarPostBody = null;
+
+    // verify the required parameter 'incidentHandleId' is set
+    if (incidentHandleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'incidentHandleId' when calling"
+              + " deleteGlobalIncidentHandle");
+    }
     // create path and map variables
-    String localVarPath = "/api/v2/incidents/config/global/incident-handles";
+    String localVarPath =
+        "/api/v2/incidents/config/global/incident-handles/{incident_handle_id}"
+            .replaceAll(
+                "\\{" + "incident_handle_id" + "\\}",
+                apiClient.escapeString(incidentHandleId.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
@@ -4419,9 +4436,11 @@ public class IncidentsApi {
    *
    * <p>See {@link #deleteGlobalIncidentHandleWithHttpInfo}.
    *
+   * @param incidentHandleId The ID of the incident handle. (required)
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
-  public CompletableFuture<ApiResponse<Void>> deleteGlobalIncidentHandleWithHttpInfoAsync() {
+  public CompletableFuture<ApiResponse<Void>> deleteGlobalIncidentHandleWithHttpInfoAsync(
+      UUID incidentHandleId) {
     // Check if unstable operation is enabled
     String operationId = "deleteGlobalIncidentHandle";
     if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
@@ -4433,8 +4452,23 @@ public class IncidentsApi {
       return result;
     }
     Object localVarPostBody = null;
+
+    // verify the required parameter 'incidentHandleId' is set
+    if (incidentHandleId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'incidentHandleId' when calling"
+                  + " deleteGlobalIncidentHandle"));
+      return result;
+    }
     // create path and map variables
-    String localVarPath = "/api/v2/incidents/config/global/incident-handles";
+    String localVarPath =
+        "/api/v2/incidents/config/global/incident-handles/{incident_handle_id}"
+            .replaceAll(
+                "\\{" + "incident_handle_id" + "\\}",
+                apiClient.escapeString(incidentHandleId.toString()));
 
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
