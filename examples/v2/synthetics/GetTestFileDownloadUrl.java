@@ -1,4 +1,4 @@
-// Get a presigned URL for downloading a test file returns "OK" response
+// Get a download URL for an uploaded file returns "OK" response
 
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
