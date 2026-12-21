@@ -1071,7 +1071,6 @@ public class ApiClient {
           put("v2.triggerFleetSchedule", false);
           put("v2.updateFleetConfigPolicyV2", false);
           put("v2.updateFleetSchedule", false);
-          put("v2.evaluateAIGuardRequest", false);
           put("v2.createAnnotation", false);
           put("v2.deleteAnnotation", false);
           put("v2.getPageAnnotations", false);
