@@ -15,6 +15,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Host Metrics collected. */
 @JsonPropertyOrder({
@@ -27,16 +28,16 @@ import java.util.Objects;
 public class HostMetrics {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_CPU = "cpu";
-  private Double cpu;
+  private JsonNullable<Double> cpu = JsonNullable.<Double>undefined();
 
   public static final String JSON_PROPERTY_IOWAIT = "iowait";
-  private Double iowait;
+  private JsonNullable<Double> iowait = JsonNullable.<Double>undefined();
 
   public static final String JSON_PROPERTY_LOAD = "load";
-  private Double load;
+  private JsonNullable<Double> load = JsonNullable.<Double>undefined();
 
   public HostMetrics cpu(Double cpu) {
-    this.cpu = cpu;
+    this.cpu = JsonNullable.<Double>of(cpu);
     return this;
   }
 
@@ -46,18 +47,28 @@ public class HostMetrics {
    * @return cpu
    */
   @jakarta.annotation.Nullable
+  @JsonIgnore
+  public Double getCpu() {
+    return cpu.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_CPU)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Double getCpu() {
+  public JsonNullable<Double> getCpu_JsonNullable() {
     return cpu;
   }
 
-  public void setCpu(Double cpu) {
+  @JsonProperty(JSON_PROPERTY_CPU)
+  public void setCpu_JsonNullable(JsonNullable<Double> cpu) {
     this.cpu = cpu;
   }
 
+  public void setCpu(Double cpu) {
+    this.cpu = JsonNullable.<Double>of(cpu);
+  }
+
   public HostMetrics iowait(Double iowait) {
-    this.iowait = iowait;
+    this.iowait = JsonNullable.<Double>of(iowait);
     return this;
   }
 
@@ -67,18 +78,28 @@ public class HostMetrics {
    * @return iowait
    */
   @jakarta.annotation.Nullable
+  @JsonIgnore
+  public Double getIowait() {
+    return iowait.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_IOWAIT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Double getIowait() {
+  public JsonNullable<Double> getIowait_JsonNullable() {
     return iowait;
   }
 
-  public void setIowait(Double iowait) {
+  @JsonProperty(JSON_PROPERTY_IOWAIT)
+  public void setIowait_JsonNullable(JsonNullable<Double> iowait) {
     this.iowait = iowait;
   }
 
+  public void setIowait(Double iowait) {
+    this.iowait = JsonNullable.<Double>of(iowait);
+  }
+
   public HostMetrics load(Double load) {
-    this.load = load;
+    this.load = JsonNullable.<Double>of(load);
     return this;
   }
 
@@ -88,14 +109,24 @@ public class HostMetrics {
    * @return load
    */
   @jakarta.annotation.Nullable
+  @JsonIgnore
+  public Double getLoad() {
+    return load.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_LOAD)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Double getLoad() {
+  public JsonNullable<Double> getLoad_JsonNullable() {
     return load;
   }
 
-  public void setLoad(Double load) {
+  @JsonProperty(JSON_PROPERTY_LOAD)
+  public void setLoad_JsonNullable(JsonNullable<Double> load) {
     this.load = load;
+  }
+
+  public void setLoad(Double load) {
+    this.load = JsonNullable.<Double>of(load);
   }
 
   /**
