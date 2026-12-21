@@ -1363,6 +1363,17 @@ public class ApiClient {
           put("v2.resumeBandit", false);
           put("v2.startBandit", false);
           put("v2.stopBandit", false);
+          put("v2.addFolderItemParent", false);
+          put("v2.addFolderItems", false);
+          put("v2.createFolder", false);
+          put("v2.deleteFolder", false);
+          put("v2.getFolder", false);
+          put("v2.listFolderItems", false);
+          put("v2.listFolders", false);
+          put("v2.removeFolderItemParent", false);
+          put("v2.removeFolderItems", false);
+          put("v2.updateFolder", false);
+          put("v2.updateFolderItemParent", false);
           put("v2.cloneForm", false);
           put("v2.createAndPublishForm", false);
           put("v2.createForm", false);
