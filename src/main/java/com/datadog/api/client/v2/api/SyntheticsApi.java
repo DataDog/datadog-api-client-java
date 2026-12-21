@@ -3084,6 +3084,16 @@ public class SyntheticsApi {
   /**
    * Get a specific version of a Synthetic test by its version number.
    *
+   * <p>To compare saved configurations, fetch each version you want to compare. Use the version
+   * recorded on the run or the <code>version_number</code> returned by <strong>Get version history
+   * of a test</strong> (<code>ListSyntheticsTestVersions</code>) for the same <code>public_id
+   * </code>. If history does not identify the version you need, stop rather than guessing. If a
+   * known version returns <code>404</code>, its configuration may no longer be available. Do not
+   * retry the same lookup or substitute another version.
+   *
+   * <p>If you only need current settings, use <strong>Get a test configuration</strong> (<code>
+   * GetTest</code>) instead.
+   *
    * @param publicId The public ID of the Synthetic test. (required)
    * @param versionNumber The version number to retrieve. (required)
    * @param parameters Optional parameters for the request.
@@ -4620,7 +4630,15 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get the paginated version history for a Synthetic test.
+   * List retained configuration versions for a Synthetic test, newest first. Each item's <code>
+   * attributes</code> contains <code>version_number</code> and <code>version_payload_created_at
+   * </code>. To fetch a listed configuration, pass its <code>version_number</code> to <strong>Get a
+   * specific version of a test</strong> (<code>GetSyntheticsTestVersion</code>) for the same test.
+   *
+   * <p>For older entries, pass <code>meta.next_last_version_number</code> as <code>
+   * last_version_number</code>. Stop paging when the response contains no entries or the cursor is
+   * absent or <code>null</code>. For the current configuration, use <strong>Get a test
+   * configuration</strong> (<code>GetTest</code>).
    *
    * @param publicId The public ID of the Synthetic test. (required)
    * @param parameters Optional parameters for the request.
