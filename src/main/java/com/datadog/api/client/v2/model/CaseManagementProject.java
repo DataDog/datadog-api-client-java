@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Case management project. */
+/** Work Management project. */
 @JsonPropertyOrder({CaseManagementProject.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -42,7 +42,7 @@ public class CaseManagementProject {
   }
 
   /**
-   * Data object representing a case management project.
+   * Data object representing a Work Management project.
    *
    * @return data
    */

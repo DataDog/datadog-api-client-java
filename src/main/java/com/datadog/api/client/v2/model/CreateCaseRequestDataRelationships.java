@@ -36,12 +36,9 @@ public class CreateCaseRequestDataRelationships {
 
   @JsonCreator
   public CreateCaseRequestDataRelationships(
-      @JsonProperty(required = true, value = JSON_PROPERTY_FINDINGS) Findings findings,
-      @JsonProperty(required = true, value = JSON_PROPERTY_PROJECT) CaseManagementProject project) {
+      @JsonProperty(required = true, value = JSON_PROPERTY_FINDINGS) Findings findings) {
     this.findings = findings;
     this.unparsed |= findings.unparsed;
-    this.project = project;
-    this.unparsed |= project.unparsed;
   }
 
   public CreateCaseRequestDataRelationships findings(Findings findings) {
@@ -75,12 +72,13 @@ public class CreateCaseRequestDataRelationships {
   }
 
   /**
-   * Case management project.
+   * Work Management project.
    *
    * @return project
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_PROJECT)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public CaseManagementProject getProject() {
     return project;
   }
