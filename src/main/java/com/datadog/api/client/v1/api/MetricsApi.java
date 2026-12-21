@@ -435,7 +435,8 @@ public class MetricsApi {
   }
 
   /**
-   * <strong>Note</strong>: This endpoint is deprecated. Use <code>/api/v2/metrics</code> instead.
+   * <strong>Note</strong>: This endpoint is deprecated. Use <code>/api/v2/metrics</code> with
+   * <code>filter[metrics.id]</code> instead.
    *
    * <p>Search for metrics from the last 24 hours in Datadog.
    *
