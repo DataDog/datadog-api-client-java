@@ -34,6 +34,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   RUMOperationResponseAttributes.JSON_PROPERTY_JOURNEY_RUM,
   RUMOperationResponseAttributes.JSON_PROPERTY_NAME,
   RUMOperationResponseAttributes.JSON_PROPERTY_ORG_ID,
+  RUMOperationResponseAttributes.JSON_PROPERTY_PAUSED,
   RUMOperationResponseAttributes.JSON_PROPERTY_TAGS,
   RUMOperationResponseAttributes.JSON_PROPERTY_UPDATED_AT,
   RUMOperationResponseAttributes.JSON_PROPERTY_UPDATED_BY
@@ -71,6 +72,9 @@ public class RUMOperationResponseAttributes {
 
   public static final String JSON_PROPERTY_ORG_ID = "org_id";
   private Long orgId;
+
+  public static final String JSON_PROPERTY_PAUSED = "paused";
+  private Boolean paused;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = new ArrayList<>();
@@ -353,6 +357,27 @@ public class RUMOperationResponseAttributes {
     return orgId;
   }
 
+  public RUMOperationResponseAttributes paused(Boolean paused) {
+    this.paused = paused;
+    return this;
+  }
+
+  /**
+   * When true, the operation's configuration is kept but no operation steps are produced.
+   *
+   * @return paused
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PAUSED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getPaused() {
+    return paused;
+  }
+
+  public void setPaused(Boolean paused) {
+    this.paused = paused;
+  }
+
   public RUMOperationResponseAttributes tags(List<String> tags) {
     this.tags = tags;
     return this;
@@ -504,6 +529,7 @@ public class RUMOperationResponseAttributes {
         && Objects.equals(this.journeyRum, rumOperationResponseAttributes.journeyRum)
         && Objects.equals(this.name, rumOperationResponseAttributes.name)
         && Objects.equals(this.orgId, rumOperationResponseAttributes.orgId)
+        && Objects.equals(this.paused, rumOperationResponseAttributes.paused)
         && Objects.equals(this.tags, rumOperationResponseAttributes.tags)
         && Objects.equals(this.updatedAt, rumOperationResponseAttributes.updatedAt)
         && Objects.equals(this.updatedBy, rumOperationResponseAttributes.updatedBy)
@@ -524,6 +550,7 @@ public class RUMOperationResponseAttributes {
         journeyRum,
         name,
         orgId,
+        paused,
         tags,
         updatedAt,
         updatedBy,
@@ -544,6 +571,7 @@ public class RUMOperationResponseAttributes {
     sb.append("    journeyRum: ").append(toIndentedString(journeyRum)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    orgId: ").append(toIndentedString(orgId)).append("\n");
+    sb.append("    paused: ").append(toIndentedString(paused)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    updatedBy: ").append(toIndentedString(updatedBy)).append("\n");
