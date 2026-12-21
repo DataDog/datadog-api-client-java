@@ -30,6 +30,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   RUMOperationRequestAttributes.JSON_PROPERTY_FEATURE_IDS,
   RUMOperationRequestAttributes.JSON_PROPERTY_JOURNEY_RUM,
   RUMOperationRequestAttributes.JSON_PROPERTY_NAME,
+  RUMOperationRequestAttributes.JSON_PROPERTY_PAUSED,
   RUMOperationRequestAttributes.JSON_PROPERTY_TAGS
 })
 @jakarta.annotation.Generated(
@@ -56,6 +57,9 @@ public class RUMOperationRequestAttributes {
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
+
+  public static final String JSON_PROPERTY_PAUSED = "paused";
+  private Boolean paused;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = new ArrayList<>();
@@ -251,6 +255,28 @@ public class RUMOperationRequestAttributes {
     this.name = name;
   }
 
+  public RUMOperationRequestAttributes paused(Boolean paused) {
+    this.paused = paused;
+    return this;
+  }
+
+  /**
+   * When true, the operation's configuration is kept but no operation steps are produced. On
+   * update, omitting this field keeps the current value.
+   *
+   * @return paused
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PAUSED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getPaused() {
+    return paused;
+  }
+
+  public void setPaused(Boolean paused) {
+    this.paused = paused;
+  }
+
   public RUMOperationRequestAttributes tags(List<String> tags) {
     this.tags = tags;
     return this;
@@ -339,6 +365,7 @@ public class RUMOperationRequestAttributes {
         && Objects.equals(this.featureIds, rumOperationRequestAttributes.featureIds)
         && Objects.equals(this.journeyRum, rumOperationRequestAttributes.journeyRum)
         && Objects.equals(this.name, rumOperationRequestAttributes.name)
+        && Objects.equals(this.paused, rumOperationRequestAttributes.paused)
         && Objects.equals(this.tags, rumOperationRequestAttributes.tags)
         && Objects.equals(
             this.additionalProperties, rumOperationRequestAttributes.additionalProperties);
@@ -354,6 +381,7 @@ public class RUMOperationRequestAttributes {
         featureIds,
         journeyRum,
         name,
+        paused,
         tags,
         additionalProperties);
   }
@@ -369,6 +397,7 @@ public class RUMOperationRequestAttributes {
     sb.append("    featureIds: ").append(toIndentedString(featureIds)).append("\n");
     sb.append("    journeyRum: ").append(toIndentedString(journeyRum)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    paused: ").append(toIndentedString(paused)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
