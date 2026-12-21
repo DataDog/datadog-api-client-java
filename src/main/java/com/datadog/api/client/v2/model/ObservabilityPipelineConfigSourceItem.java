@@ -342,6 +342,54 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
             e);
       }
 
+      // deserialize ObservabilityPipelineDatabaseSource
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (ObservabilityPipelineDatabaseSource.class.equals(Integer.class)
+            || ObservabilityPipelineDatabaseSource.class.equals(Long.class)
+            || ObservabilityPipelineDatabaseSource.class.equals(Float.class)
+            || ObservabilityPipelineDatabaseSource.class.equals(Double.class)
+            || ObservabilityPipelineDatabaseSource.class.equals(Boolean.class)
+            || ObservabilityPipelineDatabaseSource.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((ObservabilityPipelineDatabaseSource.class.equals(Integer.class)
+                        || ObservabilityPipelineDatabaseSource.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((ObservabilityPipelineDatabaseSource.class.equals(Float.class)
+                        || ObservabilityPipelineDatabaseSource.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (ObservabilityPipelineDatabaseSource.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (ObservabilityPipelineDatabaseSource.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp = tree.traverse(jp.getCodec()).readValueAs(ObservabilityPipelineDatabaseSource.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((ObservabilityPipelineDatabaseSource) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(Level.FINER, "Input data matches schema 'ObservabilityPipelineDatabaseSource'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(
+            Level.FINER,
+            "Input data does not match schema 'ObservabilityPipelineDatabaseSource'",
+            e);
+      }
+
       // deserialize ObservabilityPipelineFluentBitSource
       try {
         boolean attemptParsing = true;
@@ -1129,6 +1177,11 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
     setActualInstance(o);
   }
 
+  public ObservabilityPipelineConfigSourceItem(ObservabilityPipelineDatabaseSource o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   public ObservabilityPipelineConfigSourceItem(ObservabilityPipelineFluentBitSource o) {
     super("oneOf", Boolean.FALSE);
     setActualInstance(o);
@@ -1221,6 +1274,9 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
         "ObservabilityPipelineCrowdStrikeFdrSource",
         new GenericType<ObservabilityPipelineCrowdStrikeFdrSource>() {});
     schemas.put(
+        "ObservabilityPipelineDatabaseSource",
+        new GenericType<ObservabilityPipelineDatabaseSource>() {});
+    schemas.put(
         "ObservabilityPipelineFluentBitSource",
         new GenericType<ObservabilityPipelineFluentBitSource>() {});
     schemas.put(
@@ -1278,14 +1334,14 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
    * against the oneOf child schemas: ObservabilityPipelineDatadogAgentSource,
    * ObservabilityPipelineOpentelemetrySource, ObservabilityPipelineAmazonDataFirehoseSource,
    * ObservabilityPipelineAmazonS3Source, ObservabilityPipelineCrowdStrikeFdrSource,
-   * ObservabilityPipelineFluentBitSource, ObservabilityPipelineFluentdSource,
-   * ObservabilityPipelineGooglePubSubSource, ObservabilityPipelineHttpClientSource,
-   * ObservabilityPipelineHttpServerSource, ObservabilityPipelineKafkaSource,
-   * ObservabilityPipelineLogstashSource, ObservabilityPipelineRsyslogSource,
-   * ObservabilityPipelineSocketSource, ObservabilityPipelineSplunkHecSource,
-   * ObservabilityPipelineSplunkTcpSource, ObservabilityPipelineSumoLogicSource,
-   * ObservabilityPipelineSyslogNgSource, ObservabilityPipelineWebsocketSource,
-   * ObservabilityPipelinePrometheusRemoteWriteSource
+   * ObservabilityPipelineDatabaseSource, ObservabilityPipelineFluentBitSource,
+   * ObservabilityPipelineFluentdSource, ObservabilityPipelineGooglePubSubSource,
+   * ObservabilityPipelineHttpClientSource, ObservabilityPipelineHttpServerSource,
+   * ObservabilityPipelineKafkaSource, ObservabilityPipelineLogstashSource,
+   * ObservabilityPipelineRsyslogSource, ObservabilityPipelineSocketSource,
+   * ObservabilityPipelineSplunkHecSource, ObservabilityPipelineSplunkTcpSource,
+   * ObservabilityPipelineSumoLogicSource, ObservabilityPipelineSyslogNgSource,
+   * ObservabilityPipelineWebsocketSource, ObservabilityPipelinePrometheusRemoteWriteSource
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -1314,6 +1370,11 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
     }
     if (JSON.isInstanceOf(
         ObservabilityPipelineCrowdStrikeFdrSource.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
+    if (JSON.isInstanceOf(
+        ObservabilityPipelineDatabaseSource.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
       return;
     }
@@ -1403,14 +1464,14 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
         "Invalid instance type. Must be ObservabilityPipelineDatadogAgentSource,"
             + " ObservabilityPipelineOpentelemetrySource,"
             + " ObservabilityPipelineAmazonDataFirehoseSource, ObservabilityPipelineAmazonS3Source,"
-            + " ObservabilityPipelineCrowdStrikeFdrSource, ObservabilityPipelineFluentBitSource,"
-            + " ObservabilityPipelineFluentdSource, ObservabilityPipelineGooglePubSubSource,"
-            + " ObservabilityPipelineHttpClientSource, ObservabilityPipelineHttpServerSource,"
-            + " ObservabilityPipelineKafkaSource, ObservabilityPipelineLogstashSource,"
-            + " ObservabilityPipelineRsyslogSource, ObservabilityPipelineSocketSource,"
-            + " ObservabilityPipelineSplunkHecSource, ObservabilityPipelineSplunkTcpSource,"
-            + " ObservabilityPipelineSumoLogicSource, ObservabilityPipelineSyslogNgSource,"
-            + " ObservabilityPipelineWebsocketSource,"
+            + " ObservabilityPipelineCrowdStrikeFdrSource, ObservabilityPipelineDatabaseSource,"
+            + " ObservabilityPipelineFluentBitSource, ObservabilityPipelineFluentdSource,"
+            + " ObservabilityPipelineGooglePubSubSource, ObservabilityPipelineHttpClientSource,"
+            + " ObservabilityPipelineHttpServerSource, ObservabilityPipelineKafkaSource,"
+            + " ObservabilityPipelineLogstashSource, ObservabilityPipelineRsyslogSource,"
+            + " ObservabilityPipelineSocketSource, ObservabilityPipelineSplunkHecSource,"
+            + " ObservabilityPipelineSplunkTcpSource, ObservabilityPipelineSumoLogicSource,"
+            + " ObservabilityPipelineSyslogNgSource, ObservabilityPipelineWebsocketSource,"
             + " ObservabilityPipelinePrometheusRemoteWriteSource");
   }
 
@@ -1418,26 +1479,26 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
    * Get the actual instance, which can be the following: ObservabilityPipelineDatadogAgentSource,
    * ObservabilityPipelineOpentelemetrySource, ObservabilityPipelineAmazonDataFirehoseSource,
    * ObservabilityPipelineAmazonS3Source, ObservabilityPipelineCrowdStrikeFdrSource,
-   * ObservabilityPipelineFluentBitSource, ObservabilityPipelineFluentdSource,
-   * ObservabilityPipelineGooglePubSubSource, ObservabilityPipelineHttpClientSource,
-   * ObservabilityPipelineHttpServerSource, ObservabilityPipelineKafkaSource,
-   * ObservabilityPipelineLogstashSource, ObservabilityPipelineRsyslogSource,
-   * ObservabilityPipelineSocketSource, ObservabilityPipelineSplunkHecSource,
-   * ObservabilityPipelineSplunkTcpSource, ObservabilityPipelineSumoLogicSource,
-   * ObservabilityPipelineSyslogNgSource, ObservabilityPipelineWebsocketSource,
-   * ObservabilityPipelinePrometheusRemoteWriteSource
+   * ObservabilityPipelineDatabaseSource, ObservabilityPipelineFluentBitSource,
+   * ObservabilityPipelineFluentdSource, ObservabilityPipelineGooglePubSubSource,
+   * ObservabilityPipelineHttpClientSource, ObservabilityPipelineHttpServerSource,
+   * ObservabilityPipelineKafkaSource, ObservabilityPipelineLogstashSource,
+   * ObservabilityPipelineRsyslogSource, ObservabilityPipelineSocketSource,
+   * ObservabilityPipelineSplunkHecSource, ObservabilityPipelineSplunkTcpSource,
+   * ObservabilityPipelineSumoLogicSource, ObservabilityPipelineSyslogNgSource,
+   * ObservabilityPipelineWebsocketSource, ObservabilityPipelinePrometheusRemoteWriteSource
    *
    * @return The actual instance (ObservabilityPipelineDatadogAgentSource,
    *     ObservabilityPipelineOpentelemetrySource, ObservabilityPipelineAmazonDataFirehoseSource,
    *     ObservabilityPipelineAmazonS3Source, ObservabilityPipelineCrowdStrikeFdrSource,
-   *     ObservabilityPipelineFluentBitSource, ObservabilityPipelineFluentdSource,
-   *     ObservabilityPipelineGooglePubSubSource, ObservabilityPipelineHttpClientSource,
-   *     ObservabilityPipelineHttpServerSource, ObservabilityPipelineKafkaSource,
-   *     ObservabilityPipelineLogstashSource, ObservabilityPipelineRsyslogSource,
-   *     ObservabilityPipelineSocketSource, ObservabilityPipelineSplunkHecSource,
-   *     ObservabilityPipelineSplunkTcpSource, ObservabilityPipelineSumoLogicSource,
-   *     ObservabilityPipelineSyslogNgSource, ObservabilityPipelineWebsocketSource,
-   *     ObservabilityPipelinePrometheusRemoteWriteSource)
+   *     ObservabilityPipelineDatabaseSource, ObservabilityPipelineFluentBitSource,
+   *     ObservabilityPipelineFluentdSource, ObservabilityPipelineGooglePubSubSource,
+   *     ObservabilityPipelineHttpClientSource, ObservabilityPipelineHttpServerSource,
+   *     ObservabilityPipelineKafkaSource, ObservabilityPipelineLogstashSource,
+   *     ObservabilityPipelineRsyslogSource, ObservabilityPipelineSocketSource,
+   *     ObservabilityPipelineSplunkHecSource, ObservabilityPipelineSplunkTcpSource,
+   *     ObservabilityPipelineSumoLogicSource, ObservabilityPipelineSyslogNgSource,
+   *     ObservabilityPipelineWebsocketSource, ObservabilityPipelinePrometheusRemoteWriteSource)
    */
   @Override
   public Object getActualInstance() {
@@ -1504,6 +1565,18 @@ public class ObservabilityPipelineConfigSourceItem extends AbstractOpenApiSchema
   public ObservabilityPipelineCrowdStrikeFdrSource getObservabilityPipelineCrowdStrikeFdrSource()
       throws ClassCastException {
     return (ObservabilityPipelineCrowdStrikeFdrSource) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `ObservabilityPipelineDatabaseSource`. If the actual instance is not
+   * `ObservabilityPipelineDatabaseSource`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `ObservabilityPipelineDatabaseSource`
+   * @throws ClassCastException if the instance is not `ObservabilityPipelineDatabaseSource`
+   */
+  public ObservabilityPipelineDatabaseSource getObservabilityPipelineDatabaseSource()
+      throws ClassCastException {
+    return (ObservabilityPipelineDatabaseSource) super.getActualInstance();
   }
 
   /**
