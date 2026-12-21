@@ -472,13 +472,6 @@ public class BitsSecurityAnalystApi {
           SecurityAgentInvestigationCountField field,
           CountSecurityAgentInvestigationsOptionalParameters parameters)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "countSecurityAgentInvestigations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'field' is set
@@ -550,17 +543,6 @@ public class BitsSecurityAnalystApi {
       countSecurityAgentInvestigationsWithHttpInfoAsync(
           SecurityAgentInvestigationCountField field,
           CountSecurityAgentInvestigationsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "countSecurityAgentInvestigations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentInvestigationCountsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'field' is set
@@ -694,7 +676,7 @@ public class BitsSecurityAnalystApi {
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
    *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request  &#x60;signal_id&#x60; is missing or empty (&#x60;invalid_parameter&#x60;, with &#x60;source.pointer&#x60; set to &#x60;/data/attributes/signal_id&#x60;), or the body isn&#39;t a valid request. </td><td>  -  </td></tr>
-   *       <tr><td> 403 </td><td> Forbidden  - &#x60;org_not_activated&#x60;: The organization hasn&#39;t activated Bits Security Analyst, or is a demo organization,   where investigations can&#39;t be started. - &#x60;preview_not_enabled&#x60;: The organization doesn&#39;t have access to this API in preview. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden  - &#x60;org_not_activated&#x60;: The organization hasn&#39;t activated Bits Security Analyst, or is a demo organization,   where investigations can&#39;t be started. </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found  The ID isn&#39;t a signal ID, or no signal with this ID exists in the organization (&#x60;signal_not_found&#x60;). </td><td>  -  </td></tr>
    *       <tr><td> 409 </td><td> Conflict  The signal already has an investigation that this endpoint can&#39;t return, or another investigation of the signal is still starting (&#x60;already_investigated&#x60;). </td><td>  -  </td></tr>
    *       <tr><td> 422 </td><td> Unprocessable Entity  Bits Security Analyst doesn&#39;t investigate signals from this source (&#x60;signal_not_supported&#x60;). </td><td>  -  </td></tr>
@@ -704,13 +686,6 @@ public class BitsSecurityAnalystApi {
   public ApiResponse<SecurityAgentInvestigationResponse>
       createSecurityAgentInvestigationWithHttpInfo(SecurityAgentInvestigationCreateRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityAgentInvestigation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -755,17 +730,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentInvestigationResponse>>
       createSecurityAgentInvestigationWithHttpInfoAsync(
           SecurityAgentInvestigationCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityAgentInvestigation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentInvestigationResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -1688,13 +1652,6 @@ public class BitsSecurityAnalystApi {
   public ApiResponse<SecurityAgentInvestigationResponse> getSecurityAgentInvestigationWithHttpInfo(
       String investigationId, GetSecurityAgentInvestigationOptionalParameters parameters)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentInvestigation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'investigationId' is set
@@ -1750,17 +1707,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentInvestigationResponse>>
       getSecurityAgentInvestigationWithHttpInfoAsync(
           String investigationId, GetSecurityAgentInvestigationOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentInvestigation";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentInvestigationResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'investigationId' is set
@@ -2574,13 +2520,6 @@ public class BitsSecurityAnalystApi {
   public ApiResponse<SecurityAgentInvestigationsListResponse>
       listSecurityAgentInvestigationsWithHttpInfo(
           ListSecurityAgentInvestigationsOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityAgentInvestigations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     String filterSignalId = parameters.filterSignalId;
     String filterTitle = parameters.filterTitle;
@@ -2652,17 +2591,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentInvestigationsListResponse>>
       listSecurityAgentInvestigationsWithHttpInfoAsync(
           ListSecurityAgentInvestigationsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityAgentInvestigations";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentInvestigationsListResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     String filterSignalId = parameters.filterSignalId;
     String filterTitle = parameters.filterTitle;

@@ -1750,18 +1750,14 @@ public class ApiClient {
           put("v2.validateSecurityIaCCustomRule", false);
           put("v2.addSTIXThreatIntel", false);
           put("v2.addSecurityAgentOutreachPolicyDomain", false);
-          put("v2.countSecurityAgentInvestigations", false);
-          put("v2.createSecurityAgentInvestigation", false);
           put("v2.createSecurityAgentSituationalKnowledge", false);
           put("v2.createSecurityAgentSkill", false);
           put("v2.deleteSecurityAgentSituationalKnowledge", false);
           put("v2.deleteSecurityAgentSkill", false);
           put("v2.getSecurityAgentGlobalKnowledge", false);
-          put("v2.getSecurityAgentInvestigation", false);
           put("v2.getSecurityAgentOutreachPolicy", false);
           put("v2.getSecurityAgentSituationalKnowledge", false);
           put("v2.getSecurityAgentSkill", false);
-          put("v2.listSecurityAgentInvestigations", false);
           put("v2.listSecurityAgentSituationalKnowledge", false);
           put("v2.listSecurityAgentSkills", false);
           put("v2.removeSecurityAgentOutreachPolicyDomain", false);
