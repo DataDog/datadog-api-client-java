@@ -26,7 +26,8 @@ import java.util.Set;
  * </code> adds every message with its role and no text; <code>input_size_by_role</code> adds
  * estimated input tokens per role; <code>available_tools</code> adds the names of the tools the
  * request offered; <code>generation_settings</code> adds numeric and enumerated settings such as
- * temperature and the finish reason.
+ * temperature and the finish reason; <code>turn_classification</code> enables coding-agent turn
+ * classification and adds nothing to spans.
  */
 @JsonSerialize(using = AiGatewayMetadataCaptureItem.AiGatewayMetadataCaptureItemSerializer.class)
 public class AiGatewayMetadataCaptureItem extends ModelEnum<String> {
@@ -40,7 +41,8 @@ public class AiGatewayMetadataCaptureItem extends ModelEnum<String> {
               "conversation_shape",
               "input_size_by_role",
               "available_tools",
-              "generation_settings"));
+              "generation_settings",
+              "turn_classification"));
 
   public static final AiGatewayMetadataCaptureItem TOOL_USAGE =
       new AiGatewayMetadataCaptureItem("tool_usage");
@@ -56,6 +58,8 @@ public class AiGatewayMetadataCaptureItem extends ModelEnum<String> {
       new AiGatewayMetadataCaptureItem("available_tools");
   public static final AiGatewayMetadataCaptureItem GENERATION_SETTINGS =
       new AiGatewayMetadataCaptureItem("generation_settings");
+  public static final AiGatewayMetadataCaptureItem TURN_CLASSIFICATION =
+      new AiGatewayMetadataCaptureItem("turn_classification");
 
   AiGatewayMetadataCaptureItem(String value) {
     super(value, allowedValues);
