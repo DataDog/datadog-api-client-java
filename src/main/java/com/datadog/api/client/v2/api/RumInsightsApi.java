@@ -88,21 +88,15 @@ public class RumInsightsApi {
    *     <table border="1">
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-   *       <tr><td> 201 </td><td> Successful response </td><td>  -  </td></tr>
+   *       <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AggregatedLongTasksResponse> queryAggregatedLongTasksWithHttpInfo(
       AggregatedLongTasksRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "queryAggregatedLongTasks";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -145,17 +139,6 @@ public class RumInsightsApi {
    */
   public CompletableFuture<ApiResponse<AggregatedLongTasksResponse>>
       queryAggregatedLongTasksWithHttpInfoAsync(AggregatedLongTasksRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "queryAggregatedLongTasks";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<AggregatedLongTasksResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -242,21 +225,15 @@ public class RumInsightsApi {
    *     <table border="1">
    *    <caption>Response details</caption>
    *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-   *       <tr><td> 201 </td><td> Successful response </td><td>  -  </td></tr>
+   *       <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<AggregatedWaterfallResponse> queryAggregatedWaterfallWithHttpInfo(
       AggregatedWaterfallRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "queryAggregatedWaterfall";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -299,17 +276,6 @@ public class RumInsightsApi {
    */
   public CompletableFuture<ApiResponse<AggregatedWaterfallResponse>>
       queryAggregatedWaterfallWithHttpInfoAsync(AggregatedWaterfallRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "queryAggregatedWaterfall";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<AggregatedWaterfallResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set

@@ -251,7 +251,8 @@ public class AggregatedWaterfallResponseAttributes {
   }
 
   /**
-   * Overall cache hit rate across all sampled views, as a ratio between 0 and 1.
+   * Overall cache hit rate percentage (0 to 100) across all sampled views. Returns 0 when no
+   * request reported cache status.
    *
    * @return totalCacheHitRatePct
    */
