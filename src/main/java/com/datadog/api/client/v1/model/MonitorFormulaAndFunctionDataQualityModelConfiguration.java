@@ -23,7 +23,8 @@ import java.util.Objects;
   MonitorFormulaAndFunctionDataQualityModelConfiguration.JSON_PROPERTY_FUNCTION,
   MonitorFormulaAndFunctionDataQualityModelConfiguration.JSON_PROPERTY_MIN_LOWER_BOUND_SIZE,
   MonitorFormulaAndFunctionDataQualityModelConfiguration.JSON_PROPERTY_MIN_UPPER_BOUND_SIZE,
-  MonitorFormulaAndFunctionDataQualityModelConfiguration.JSON_PROPERTY_MODEL_BOUNDS_OVERRIDE
+  MonitorFormulaAndFunctionDataQualityModelConfiguration.JSON_PROPERTY_MODEL_BOUNDS_OVERRIDE,
+  MonitorFormulaAndFunctionDataQualityModelConfiguration.JSON_PROPERTY_MODEL_INSTRUCTIONS
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -46,6 +47,9 @@ public class MonitorFormulaAndFunctionDataQualityModelConfiguration {
 
   public static final String JSON_PROPERTY_MODEL_BOUNDS_OVERRIDE = "model_bounds_override";
   private MonitorFormulaAndFunctionDataQualityModelBoundsOverride modelBoundsOverride;
+
+  public static final String JSON_PROPERTY_MODEL_INSTRUCTIONS = "model_instructions";
+  private String modelInstructions;
 
   public MonitorFormulaAndFunctionDataQualityModelConfiguration autoResolveDays(
       Integer autoResolveDays) {
@@ -195,6 +199,30 @@ public class MonitorFormulaAndFunctionDataQualityModelConfiguration {
     this.modelBoundsOverride = modelBoundsOverride;
   }
 
+  public MonitorFormulaAndFunctionDataQualityModelConfiguration modelInstructions(
+      String modelInstructions) {
+    this.modelInstructions = modelInstructions;
+    return this;
+  }
+
+  /**
+   * Monitor-specific context and instructions that tell the anomaly alert judge which patterns or
+   * conditions should not trigger alerts. Values longer than 2,000 bytes are truncated on a UTF-8
+   * character boundary.
+   *
+   * @return modelInstructions
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MODEL_INSTRUCTIONS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getModelInstructions() {
+    return modelInstructions;
+  }
+
+  public void setModelInstructions(String modelInstructions) {
+    this.modelInstructions = modelInstructions;
+  }
+
   /**
    * A container for additional, undeclared properties. This is a holder for any undeclared
    * properties as specified with the 'additionalProperties' keyword in the OAS document.
@@ -275,6 +303,9 @@ public class MonitorFormulaAndFunctionDataQualityModelConfiguration {
             this.modelBoundsOverride,
             monitorFormulaAndFunctionDataQualityModelConfiguration.modelBoundsOverride)
         && Objects.equals(
+            this.modelInstructions,
+            monitorFormulaAndFunctionDataQualityModelConfiguration.modelInstructions)
+        && Objects.equals(
             this.additionalProperties,
             monitorFormulaAndFunctionDataQualityModelConfiguration.additionalProperties);
   }
@@ -288,6 +319,7 @@ public class MonitorFormulaAndFunctionDataQualityModelConfiguration {
         minLowerBoundSize,
         minUpperBoundSize,
         modelBoundsOverride,
+        modelInstructions,
         additionalProperties);
   }
 
@@ -305,6 +337,7 @@ public class MonitorFormulaAndFunctionDataQualityModelConfiguration {
     sb.append("    modelBoundsOverride: ")
         .append(toIndentedString(modelBoundsOverride))
         .append("\n");
+    sb.append("    modelInstructions: ").append(toIndentedString(modelInstructions)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
