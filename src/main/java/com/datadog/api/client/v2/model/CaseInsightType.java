@@ -19,11 +19,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The type of Datadog resource linked to the work item as contextual evidence. Each type
- * corresponds to a different Datadog product signal (for example, a security finding, a monitor
- * alert, or an incident). Use <code>DD_DEFAULT</code> for general Datadog resource links. <code>
- * SCM_URL</code> and <code>RUM_RECOMMENDATION</code> are deprecated and retained for compatibility
- * with existing work items.
+ * The type of resource linked to the work item as contextual evidence. Each type corresponds to a
+ * Datadog product signal (for example, a security finding, a monitor alert, or an incident) or an
+ * external link. Use <code>EXTERNAL_URL</code> for GitHub pull requests and other external links,
+ * and <code>DD_DEFAULT</code> for general Datadog resource links. <code>SCM_URL</code> and <code>
+ * RUM_RECOMMENDATION</code> are deprecated and retained for compatibility with existing work items.
  */
 @JsonSerialize(using = CaseInsightType.CaseInsightTypeSerializer.class)
 public class CaseInsightType extends ModelEnum<String> {
