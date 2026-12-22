@@ -11,8 +11,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
-    defaultClient.setUnstableOperationEnabled("v2.createSecurityAgentSkill", true);
-    defaultClient.setUnstableOperationEnabled("v2.listSecurityAgentSkills", true);
     BitsSecurityAnalystApi apiInstance = new BitsSecurityAnalystApi(defaultClient);
 
     try {

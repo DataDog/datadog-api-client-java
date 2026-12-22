@@ -8,8 +8,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
-    defaultClient.setUnstableOperationEnabled("v2.createSecurityAgentSkill", true);
-    defaultClient.setUnstableOperationEnabled("v2.deleteSecurityAgentSkill", true);
     BitsSecurityAnalystApi apiInstance = new BitsSecurityAnalystApi(defaultClient);
 
     // there is a valid "skill" in the system
