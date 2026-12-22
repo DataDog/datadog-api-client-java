@@ -125,7 +125,9 @@ public class LogsListRequest {
   }
 
   /**
-   * Sort parameters when querying logs.
+   * Sort parameters when querying logs. The default is <code>-timestamp</code> (newest first). With
+   * <code>timestamp</code>, results start at <code>filter.from</code>, so one page may not reach
+   * the end of the time range.
    *
    * @return sort
    */
