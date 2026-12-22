@@ -25,27 +25,28 @@ public class Example {
         new AiGatewayBudgetUpdateRequest()
             .data(
                 new AiGatewayBudgetUpdateData()
-                    .type(AiGatewayBudgetType.BUDGETS)
-                    .id(UUID.fromString("11111111-1111-1111-1111-111111111111"))
                     .attributes(
                         new AiGatewayBudgetUpdateAttributes()
+                            .applyToCurrentPeriod(false)
+                            .capacityMicrocents(120000000L)
+                            .enabled(true)
+                            .enforcement(AiGatewayBudgetEnforcement.BLOCK)
+                            .monitorTags(Arrays.asList("team:ml-platform", "env:prod"))
                             .name("Coding agents")
+                            .reason("Temporary capacity increase approved for an incident")
                             .selector(
                                 Collections.singletonList(
                                     new AiGatewayBudgetSelectorEntry()
                                         .dim("user_id")
+                                        .perValue(true)
                                         .values(
                                             Arrays.asList(
                                                 "11111111-1111-1111-1111-111111111111",
-                                                "33333333-3333-3333-3333-333333333333"))
-                                        .perValue(true)))
-                            .capacityMicrocents(120000000L)
-                            .warningThreshold(0.8)
-                            .enforcement(AiGatewayBudgetEnforcement.BLOCK)
-                            .enabled(true)
-                            .applyToCurrentPeriod(false)
-                            .reason("Temporary capacity increase approved for an incident")
-                            .trackExisting(false)));
+                                                "33333333-3333-3333-3333-333333333333"))))
+                            .trackExisting(false)
+                            .warningThreshold(0.8))
+                    .id(UUID.fromString("11111111-1111-1111-1111-111111111111"))
+                    .type(AiGatewayBudgetType.BUDGETS));
 
     try {
       AiGatewayBudgetResponse result =

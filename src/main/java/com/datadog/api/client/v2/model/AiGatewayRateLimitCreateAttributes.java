@@ -26,6 +26,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayRateLimitCreateAttributes.JSON_PROPERTY_COST_MICROCENTS_PER_MINUTE,
   AiGatewayRateLimitCreateAttributes.JSON_PROPERTY_INPUT_TOKENS_PER_MINUTE,
   AiGatewayRateLimitCreateAttributes.JSON_PROPERTY_MODE,
+  AiGatewayRateLimitCreateAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayRateLimitCreateAttributes.JSON_PROPERTY_NAME,
   AiGatewayRateLimitCreateAttributes.JSON_PROPERTY_OUTPUT_TOKENS_PER_MINUTE,
   AiGatewayRateLimitCreateAttributes.JSON_PROPERTY_REQUESTS_PER_MINUTE,
@@ -48,6 +49,9 @@ public class AiGatewayRateLimitCreateAttributes {
 
   public static final String JSON_PROPERTY_MODE = "mode";
   private AiGatewayRateLimitMode mode;
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private List<String> monitorTags = null;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -169,6 +173,38 @@ public class AiGatewayRateLimitCreateAttributes {
       this.unparsed = true;
     }
     this.mode = mode;
+  }
+
+  public AiGatewayRateLimitCreateAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
+    return this;
+  }
+
+  public AiGatewayRateLimitCreateAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null) {
+      this.monitorTags = new ArrayList<>();
+    }
+    this.monitorTags.add(monitorTagsItem);
+    return this;
+  }
+
+  /**
+   * Tags added to the Datadog monitor that alerts on this rate limit as <code>key:value</code>
+   * strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and
+   * deduplicated. The keys <code>managed_by</code>, <code>rate_limit_id</code>, <code>budget_id
+   * </code>, <code>aigw_rl_revision</code> and <code>aigw_rl_msg</code> are reserved.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getMonitorTags() {
+    return monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
   }
 
   public AiGatewayRateLimitCreateAttributes name(String name) {
@@ -491,6 +527,7 @@ public class AiGatewayRateLimitCreateAttributes {
         && Objects.equals(
             this.inputTokensPerMinute, aiGatewayRateLimitCreateAttributes.inputTokensPerMinute)
         && Objects.equals(this.mode, aiGatewayRateLimitCreateAttributes.mode)
+        && Objects.equals(this.monitorTags, aiGatewayRateLimitCreateAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayRateLimitCreateAttributes.name)
         && Objects.equals(
             this.outputTokensPerMinute, aiGatewayRateLimitCreateAttributes.outputTokensPerMinute)
@@ -511,6 +548,7 @@ public class AiGatewayRateLimitCreateAttributes {
         costMicrocentsPerMinute,
         inputTokensPerMinute,
         mode,
+        monitorTags,
         name,
         outputTokensPerMinute,
         requestsPerMinute,
@@ -533,6 +571,7 @@ public class AiGatewayRateLimitCreateAttributes {
         .append(toIndentedString(inputTokensPerMinute))
         .append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    outputTokensPerMinute: ")
         .append(toIndentedString(outputTokensPerMinute))
