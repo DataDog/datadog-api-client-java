@@ -217,6 +217,14 @@ import com.datadog.api.client.v2.model.SeverityModifierRulesResponse;
 import com.datadog.api.client.v2.model.SeverityOverrideRequest;
 import com.datadog.api.client.v2.model.SeverityOverrideResponse;
 import com.datadog.api.client.v2.model.SignalEntitiesResponse;
+import com.datadog.api.client.v2.model.SignalGroupingStrategyConfigurationResponse;
+import com.datadog.api.client.v2.model.SignalGroupingStrategyConfigurationUpdateRequest;
+import com.datadog.api.client.v2.model.SignalGroupingStrategyCreateRequest;
+import com.datadog.api.client.v2.model.SignalGroupingStrategyListResponse;
+import com.datadog.api.client.v2.model.SignalGroupingStrategyResponse;
+import com.datadog.api.client.v2.model.SignalGroupingStrategySort;
+import com.datadog.api.client.v2.model.SignalGroupingStrategyType;
+import com.datadog.api.client.v2.model.SignalGroupingStrategyUpdateRequest;
 import com.datadog.api.client.v2.model.SingleEntityContextResponse;
 import com.datadog.api.client.v2.model.TicketCreationRuleCreateRequest;
 import com.datadog.api.client.v2.model.TicketCreationRuleReorderRequest;
@@ -7077,6 +7085,166 @@ public class SecurityMonitoringApi {
   }
 
   /**
+   * Create a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #createSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return SignalGroupingStrategyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SignalGroupingStrategyResponse createSignalGroupingStrategy(
+      SignalGroupingStrategyCreateRequest body) throws ApiException {
+    return createSignalGroupingStrategyWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #createSignalGroupingStrategyWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;SignalGroupingStrategyResponse&gt;
+   */
+  public CompletableFuture<SignalGroupingStrategyResponse> createSignalGroupingStrategyAsync(
+      SignalGroupingStrategyCreateRequest body) {
+    return createSignalGroupingStrategyWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a user-defined signal grouping strategy. An organization can have up to 50 user-defined
+   * strategies. Returns a 400 <code>strategy_limit_reached</code> error above this limit, and a 403
+   * <code>feature_not_enabled</code> error when user-defined strategies are not enabled for the
+   * organization. The API generates the strategy ID, and sending <code>data.id</code> returns a 403
+   * error.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;SignalGroupingStrategyResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SignalGroupingStrategyResponse> createSignalGroupingStrategyWithHttpInfo(
+      SignalGroupingStrategyCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createSignalGroupingStrategy");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/signal_grouping/strategies";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.createSignalGroupingStrategy",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyResponse>() {});
+  }
+
+  /**
+   * Create a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #createSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SignalGroupingStrategyResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>>
+      createSignalGroupingStrategyWithHttpInfoAsync(SignalGroupingStrategyCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling createSignalGroupingStrategy"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/signal_grouping/strategies";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.createSignalGroupingStrategy",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyResponse>() {});
+  }
+
+  /**
    * Create a new signal-based notification rule.
    *
    * <p>See {@link #createSignalNotificationRuleWithHttpInfo}.
@@ -10648,6 +10816,389 @@ public class SecurityMonitoringApi {
               "v2.SecurityMonitoringApi.deleteSecurityMonitoringSuppression",
               localVarPath,
               new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #deleteSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored strategy version. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSignalGroupingStrategy(String strategyId, Long version) throws ApiException {
+    deleteSignalGroupingStrategyWithHttpInfo(strategyId, version);
+  }
+
+  /**
+   * Delete a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #deleteSignalGroupingStrategyWithHttpInfoAsync}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored strategy version. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteSignalGroupingStrategyAsync(
+      String strategyId, Long version) {
+    return deleteSignalGroupingStrategyWithHttpInfoAsync(strategyId, version)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a user-defined signal grouping strategy. Returns a 400 <code>operation_not_supported
+   * </code> error for a system-defined strategy.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored strategy version. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteSignalGroupingStrategyWithHttpInfo(String strategyId, Long version)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'strategyId' when calling deleteSignalGroupingStrategy");
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'version' when calling deleteSignalGroupingStrategy");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.deleteSignalGroupingStrategy",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #deleteSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored strategy version. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteSignalGroupingStrategyWithHttpInfoAsync(
+      String strategyId, Long version) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'strategyId' when calling"
+                  + " deleteSignalGroupingStrategy"));
+      return result;
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'version' when calling"
+                  + " deleteSignalGroupingStrategy"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.deleteSignalGroupingStrategy",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Reset a signal grouping strategy configuration.
+   *
+   * <p>See {@link #deleteSignalGroupingStrategyConfigurationWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored configuration version. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSignalGroupingStrategyConfiguration(String strategyId, Long version)
+      throws ApiException {
+    deleteSignalGroupingStrategyConfigurationWithHttpInfo(strategyId, version);
+  }
+
+  /**
+   * Reset a signal grouping strategy configuration.
+   *
+   * <p>See {@link #deleteSignalGroupingStrategyConfigurationWithHttpInfoAsync}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored configuration version. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteSignalGroupingStrategyConfigurationAsync(
+      String strategyId, Long version) {
+    return deleteSignalGroupingStrategyConfigurationWithHttpInfoAsync(strategyId, version)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete the stored configuration of a signal grouping strategy, so it uses the default values
+   * again. Returns a 204 response when no configuration is stored. Only system-defined strategies
+   * have a configuration. For a user-defined strategy, set <code>spec.related.lookback</code> on
+   * the strategy instead.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored configuration version. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteSignalGroupingStrategyConfigurationWithHttpInfo(
+      String strategyId, Long version) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSignalGroupingStrategyConfiguration";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'strategyId' when calling"
+              + " deleteSignalGroupingStrategyConfiguration");
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'version' when calling"
+              + " deleteSignalGroupingStrategyConfiguration");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.deleteSignalGroupingStrategyConfiguration",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Reset a signal grouping strategy configuration.
+   *
+   * <p>See {@link #deleteSignalGroupingStrategyConfigurationWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param version The current stored configuration version. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>>
+      deleteSignalGroupingStrategyConfigurationWithHttpInfoAsync(String strategyId, Long version) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteSignalGroupingStrategyConfiguration";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'strategyId' when calling"
+                  + " deleteSignalGroupingStrategyConfiguration"));
+      return result;
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'version' when calling"
+                  + " deleteSignalGroupingStrategyConfiguration"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.deleteSignalGroupingStrategyConfiguration",
+              localVarPath,
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"*/*"},
@@ -19400,6 +19951,338 @@ public class SecurityMonitoringApi {
   }
 
   /**
+   * Get a signal grouping strategy.
+   *
+   * <p>See {@link #getSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return SignalGroupingStrategyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SignalGroupingStrategyResponse getSignalGroupingStrategy(String strategyId)
+      throws ApiException {
+    return getSignalGroupingStrategyWithHttpInfo(strategyId).getData();
+  }
+
+  /**
+   * Get a signal grouping strategy.
+   *
+   * <p>See {@link #getSignalGroupingStrategyWithHttpInfoAsync}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return CompletableFuture&lt;SignalGroupingStrategyResponse&gt;
+   */
+  public CompletableFuture<SignalGroupingStrategyResponse> getSignalGroupingStrategyAsync(
+      String strategyId) {
+    return getSignalGroupingStrategyWithHttpInfoAsync(strategyId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a signal grouping strategy by its ID. Works for both system and user-defined strategies.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return ApiResponse&lt;SignalGroupingStrategyResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SignalGroupingStrategyResponse> getSignalGroupingStrategyWithHttpInfo(
+      String strategyId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'strategyId' when calling getSignalGroupingStrategy");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.getSignalGroupingStrategy",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyResponse>() {});
+  }
+
+  /**
+   * Get a signal grouping strategy.
+   *
+   * <p>See {@link #getSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SignalGroupingStrategyResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>>
+      getSignalGroupingStrategyWithHttpInfoAsync(String strategyId) {
+    // Check if unstable operation is enabled
+    String operationId = "getSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'strategyId' when calling"
+                  + " getSignalGroupingStrategy"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.getSignalGroupingStrategy",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyResponse>() {});
+  }
+
+  /**
+   * Get a signal grouping strategy configuration.
+   *
+   * <p>See {@link #getSignalGroupingStrategyConfigurationWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return SignalGroupingStrategyConfigurationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SignalGroupingStrategyConfigurationResponse getSignalGroupingStrategyConfiguration(
+      String strategyId) throws ApiException {
+    return getSignalGroupingStrategyConfigurationWithHttpInfo(strategyId).getData();
+  }
+
+  /**
+   * Get a signal grouping strategy configuration.
+   *
+   * <p>See {@link #getSignalGroupingStrategyConfigurationWithHttpInfoAsync}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return CompletableFuture&lt;SignalGroupingStrategyConfigurationResponse&gt;
+   */
+  public CompletableFuture<SignalGroupingStrategyConfigurationResponse>
+      getSignalGroupingStrategyConfigurationAsync(String strategyId) {
+    return getSignalGroupingStrategyConfigurationWithHttpInfoAsync(strategyId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the configuration of a signal grouping strategy. When no configuration is stored, returns
+   * the default values with <code>default</code> set to <code>true</code> and no <code>version
+   * </code>. Only system-defined strategies have a configuration. For a user-defined strategy, set
+   * <code>spec.related.lookback</code> on the strategy instead.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return ApiResponse&lt;SignalGroupingStrategyConfigurationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SignalGroupingStrategyConfigurationResponse>
+      getSignalGroupingStrategyConfigurationWithHttpInfo(String strategyId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getSignalGroupingStrategyConfiguration";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'strategyId' when calling"
+              + " getSignalGroupingStrategyConfiguration");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.getSignalGroupingStrategyConfiguration",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyConfigurationResponse>() {});
+  }
+
+  /**
+   * Get a signal grouping strategy configuration.
+   *
+   * <p>See {@link #getSignalGroupingStrategyConfigurationWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SignalGroupingStrategyConfigurationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>>
+      getSignalGroupingStrategyConfigurationWithHttpInfoAsync(String strategyId) {
+    // Check if unstable operation is enabled
+    String operationId = "getSignalGroupingStrategyConfiguration";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'strategyId' when calling"
+                  + " getSignalGroupingStrategyConfiguration"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.getSignalGroupingStrategyConfiguration",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyConfigurationResponse>() {});
+  }
+
+  /**
    * Get details of a signal-based notification rule.
    *
    * <p>See {@link #getSignalNotificationRuleWithHttpInfo}.
@@ -28068,6 +28951,344 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityMonitoringPaginatedSuppressionsResponse>() {});
+  }
+
+  /** Manage optional parameters to listSignalGroupingStrategies. */
+  public static class ListSignalGroupingStrategiesOptionalParameters {
+    private Long pageNumber;
+    private Long pageSize;
+    private String filterName;
+    private SignalGroupingStrategyType filterStrategyType;
+    private String filterQuery;
+    private String filterId;
+    private OffsetDateTime filterUpdatedAtFrom;
+    private OffsetDateTime filterUpdatedAtTo;
+    private SignalGroupingStrategySort sort;
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber Zero-indexed page to return. Defaults to 0. (optional, default to 0)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Strategies per page. Defaults to 25 and cannot exceed 100. (optional, default
+     *     to 25)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+
+    /**
+     * Set filterName.
+     *
+     * @param filterName Case-insensitive substring to match against the strategy name. (optional)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters filterName(String filterName) {
+      this.filterName = filterName;
+      return this;
+    }
+
+    /**
+     * Set filterStrategyType.
+     *
+     * @param filterStrategyType Return only strategies of this type. (optional)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters filterStrategyType(
+        SignalGroupingStrategyType filterStrategyType) {
+      this.filterStrategyType = filterStrategyType;
+      return this;
+    }
+
+    /**
+     * Set filterQuery.
+     *
+     * @param filterQuery Case-insensitive substring to match against the strategy name or
+     *     description. (optional)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters filterQuery(String filterQuery) {
+      this.filterQuery = filterQuery;
+      return this;
+    }
+
+    /**
+     * Set filterId.
+     *
+     * @param filterId Comma-separated strategy identifiers, up to 100. Sending more than 100
+     *     identifiers returns a 400 <code>invalid_field</code> error. (optional)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters filterId(String filterId) {
+      this.filterId = filterId;
+      return this;
+    }
+
+    /**
+     * Set filterUpdatedAtFrom.
+     *
+     * @param filterUpdatedAtFrom Return only strategies updated at or after this time, in RFC 3339
+     *     format. (optional)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters filterUpdatedAtFrom(
+        OffsetDateTime filterUpdatedAtFrom) {
+      this.filterUpdatedAtFrom = filterUpdatedAtFrom;
+      return this;
+    }
+
+    /**
+     * Set filterUpdatedAtTo.
+     *
+     * @param filterUpdatedAtTo Return only strategies updated at or before this time, in RFC 3339
+     *     format. This time must not be earlier than <code>filter[updated_at][from]</code>.
+     *     (optional)
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters filterUpdatedAtTo(
+        OffsetDateTime filterUpdatedAtTo) {
+      this.filterUpdatedAtTo = filterUpdatedAtTo;
+      return this;
+    }
+
+    /**
+     * Set sort.
+     *
+     * @param sort Field and direction used to sort strategies. A leading hyphen sorts in descending
+     *     order. (optional, default to "name")
+     * @return ListSignalGroupingStrategiesOptionalParameters
+     */
+    public ListSignalGroupingStrategiesOptionalParameters sort(SignalGroupingStrategySort sort) {
+      this.sort = sort;
+      return this;
+    }
+  }
+
+  /**
+   * List signal grouping strategies.
+   *
+   * <p>See {@link #listSignalGroupingStrategiesWithHttpInfo}.
+   *
+   * @return SignalGroupingStrategyListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SignalGroupingStrategyListResponse listSignalGroupingStrategies() throws ApiException {
+    return listSignalGroupingStrategiesWithHttpInfo(
+            new ListSignalGroupingStrategiesOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List signal grouping strategies.
+   *
+   * <p>See {@link #listSignalGroupingStrategiesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SignalGroupingStrategyListResponse&gt;
+   */
+  public CompletableFuture<SignalGroupingStrategyListResponse> listSignalGroupingStrategiesAsync() {
+    return listSignalGroupingStrategiesWithHttpInfoAsync(
+            new ListSignalGroupingStrategiesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List signal grouping strategies.
+   *
+   * <p>See {@link #listSignalGroupingStrategiesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return SignalGroupingStrategyListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SignalGroupingStrategyListResponse listSignalGroupingStrategies(
+      ListSignalGroupingStrategiesOptionalParameters parameters) throws ApiException {
+    return listSignalGroupingStrategiesWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List signal grouping strategies.
+   *
+   * <p>See {@link #listSignalGroupingStrategiesWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SignalGroupingStrategyListResponse&gt;
+   */
+  public CompletableFuture<SignalGroupingStrategyListResponse> listSignalGroupingStrategiesAsync(
+      ListSignalGroupingStrategiesOptionalParameters parameters) {
+    return listSignalGroupingStrategiesWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the signal grouping strategies of the organization, both system and user-defined. Results
+   * are paginated and can be filtered and sorted.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SignalGroupingStrategyListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SignalGroupingStrategyListResponse> listSignalGroupingStrategiesWithHttpInfo(
+      ListSignalGroupingStrategiesOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listSignalGroupingStrategies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    String filterName = parameters.filterName;
+    SignalGroupingStrategyType filterStrategyType = parameters.filterStrategyType;
+    String filterQuery = parameters.filterQuery;
+    String filterId = parameters.filterId;
+    OffsetDateTime filterUpdatedAtFrom = parameters.filterUpdatedAtFrom;
+    OffsetDateTime filterUpdatedAtTo = parameters.filterUpdatedAtTo;
+    SignalGroupingStrategySort sort = parameters.sort;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/signal_grouping/strategies";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[name]", filterName));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[strategy_type]", filterStrategyType));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[id]", filterId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[updated_at][from]", filterUpdatedAtFrom));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[updated_at][to]", filterUpdatedAtTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.listSignalGroupingStrategies",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyListResponse>() {});
+  }
+
+  /**
+   * List signal grouping strategies.
+   *
+   * <p>See {@link #listSignalGroupingStrategiesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;SignalGroupingStrategyListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SignalGroupingStrategyListResponse>>
+      listSignalGroupingStrategiesWithHttpInfoAsync(
+          ListSignalGroupingStrategiesOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listSignalGroupingStrategies";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    String filterName = parameters.filterName;
+    SignalGroupingStrategyType filterStrategyType = parameters.filterStrategyType;
+    String filterQuery = parameters.filterQuery;
+    String filterId = parameters.filterId;
+    OffsetDateTime filterUpdatedAtFrom = parameters.filterUpdatedAtFrom;
+    OffsetDateTime filterUpdatedAtTo = parameters.filterUpdatedAtTo;
+    SignalGroupingStrategySort sort = parameters.sort;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/signal_grouping/strategies";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[name]", filterName));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[strategy_type]", filterStrategyType));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[query]", filterQuery));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[id]", filterId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[updated_at][from]", filterUpdatedAtFrom));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[updated_at][to]", filterUpdatedAtTo));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.listSignalGroupingStrategies",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyListResponse>() {});
   }
 
   /**
@@ -37070,6 +38291,394 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityMonitoringSuppressionResponse>() {});
+  }
+
+  /**
+   * Update a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #updateSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return SignalGroupingStrategyResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SignalGroupingStrategyResponse updateSignalGroupingStrategy(
+      String strategyId, SignalGroupingStrategyUpdateRequest body) throws ApiException {
+    return updateSignalGroupingStrategyWithHttpInfo(strategyId, body).getData();
+  }
+
+  /**
+   * Update a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #updateSignalGroupingStrategyWithHttpInfoAsync}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;SignalGroupingStrategyResponse&gt;
+   */
+  public CompletableFuture<SignalGroupingStrategyResponse> updateSignalGroupingStrategyAsync(
+      String strategyId, SignalGroupingStrategyUpdateRequest body) {
+    return updateSignalGroupingStrategyWithHttpInfoAsync(strategyId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update a user-defined signal grouping strategy. Returns a 409 <code>version_conflict</code>
+   * error when <code>version</code> is not the stored version, a 400 <code>operation_not_supported
+   * </code> error for a system-defined strategy, and a 403 <code>feature_not_enabled</code> error
+   * when user-defined strategies are not enabled for the organization.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;SignalGroupingStrategyResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SignalGroupingStrategyResponse> updateSignalGroupingStrategyWithHttpInfo(
+      String strategyId, SignalGroupingStrategyUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'strategyId' when calling updateSignalGroupingStrategy");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateSignalGroupingStrategy");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.updateSignalGroupingStrategy",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyResponse>() {});
+  }
+
+  /**
+   * Update a user-defined signal grouping strategy.
+   *
+   * <p>See {@link #updateSignalGroupingStrategyWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SignalGroupingStrategyResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>>
+      updateSignalGroupingStrategyWithHttpInfoAsync(
+          String strategyId, SignalGroupingStrategyUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateSignalGroupingStrategy";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'strategyId' when calling"
+                  + " updateSignalGroupingStrategy"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling updateSignalGroupingStrategy"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.updateSignalGroupingStrategy",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyResponse>() {});
+  }
+
+  /**
+   * Update a signal grouping strategy configuration.
+   *
+   * <p>See {@link #updateSignalGroupingStrategyConfigurationWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return SignalGroupingStrategyConfigurationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SignalGroupingStrategyConfigurationResponse updateSignalGroupingStrategyConfiguration(
+      String strategyId, SignalGroupingStrategyConfigurationUpdateRequest body)
+      throws ApiException {
+    return updateSignalGroupingStrategyConfigurationWithHttpInfo(strategyId, body).getData();
+  }
+
+  /**
+   * Update a signal grouping strategy configuration.
+   *
+   * <p>See {@link #updateSignalGroupingStrategyConfigurationWithHttpInfoAsync}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;SignalGroupingStrategyConfigurationResponse&gt;
+   */
+  public CompletableFuture<SignalGroupingStrategyConfigurationResponse>
+      updateSignalGroupingStrategyConfigurationAsync(
+          String strategyId, SignalGroupingStrategyConfigurationUpdateRequest body) {
+    return updateSignalGroupingStrategyConfigurationWithHttpInfoAsync(strategyId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create or update the configuration of a signal grouping strategy. <code>values</code> must
+   * match the <code>configuration_schema</code> of the strategy. Only system-defined strategies
+   * have a configuration. For a user-defined strategy, set <code>spec.related.lookback</code> on
+   * the strategy instead.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;SignalGroupingStrategyConfigurationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SignalGroupingStrategyConfigurationResponse>
+      updateSignalGroupingStrategyConfigurationWithHttpInfo(
+          String strategyId, SignalGroupingStrategyConfigurationUpdateRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateSignalGroupingStrategyConfiguration";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'strategyId' when calling"
+              + " updateSignalGroupingStrategyConfiguration");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " updateSignalGroupingStrategyConfiguration");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.updateSignalGroupingStrategyConfiguration",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyConfigurationResponse>() {});
+  }
+
+  /**
+   * Update a signal grouping strategy configuration.
+   *
+   * <p>See {@link #updateSignalGroupingStrategyConfigurationWithHttpInfo}.
+   *
+   * @param strategyId The identifier of the signal grouping strategy. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SignalGroupingStrategyConfigurationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>>
+      updateSignalGroupingStrategyConfigurationWithHttpInfoAsync(
+          String strategyId, SignalGroupingStrategyConfigurationUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateSignalGroupingStrategyConfiguration";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'strategyId' is set
+    if (strategyId == null) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'strategyId' when calling"
+                  + " updateSignalGroupingStrategyConfiguration"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateSignalGroupingStrategyConfiguration"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration"
+            .replaceAll(
+                "\\{" + "strategy_id" + "\\}", apiClient.escapeString(strategyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.updateSignalGroupingStrategyConfiguration",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SignalGroupingStrategyConfigurationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SignalGroupingStrategyConfigurationResponse>() {});
   }
 
   /**
