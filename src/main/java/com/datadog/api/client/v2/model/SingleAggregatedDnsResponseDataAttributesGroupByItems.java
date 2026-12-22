@@ -12,7 +12,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -29,7 +31,7 @@ public class SingleAggregatedDnsResponseDataAttributesGroupByItems {
   private String key;
 
   public static final String JSON_PROPERTY_VALUE = "value";
-  private String value;
+  private List<String> value = null;
 
   public SingleAggregatedDnsResponseDataAttributesGroupByItems key(String key) {
     this.key = key;
@@ -52,24 +54,32 @@ public class SingleAggregatedDnsResponseDataAttributesGroupByItems {
     this.key = key;
   }
 
-  public SingleAggregatedDnsResponseDataAttributesGroupByItems value(String value) {
+  public SingleAggregatedDnsResponseDataAttributesGroupByItems value(List<String> value) {
     this.value = value;
     return this;
   }
 
+  public SingleAggregatedDnsResponseDataAttributesGroupByItems addValueItem(String valueItem) {
+    if (this.value == null) {
+      this.value = new ArrayList<>();
+    }
+    this.value.add(valueItem);
+    return this;
+  }
+
   /**
-   * The group by value.
+   * The values for the group by key.
    *
    * @return value
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_VALUE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getValue() {
+  public List<String> getValue() {
     return value;
   }
 
-  public void setValue(String value) {
+  public void setValue(List<String> value) {
     this.value = value;
   }
 
