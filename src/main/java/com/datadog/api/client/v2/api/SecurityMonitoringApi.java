@@ -5602,13 +5602,17 @@ public class SecurityMonitoringApi {
   /**
    * Create a ticket creation rule for the current organization. The rule automatically creates
    * tickets for new findings that match <code>rule.finding_types</code> and <code>rule.query</code>
-   * , in the project set by <code>action.target</code> and <code>action.project_id</code>. It
-   * doesn't create tickets for findings that existed before the rule. Use a rule to create tickets
-   * for findings continuously as Datadog detects them. To create tickets for specific existing
-   * findings, use <code>CreateJiraIssues</code> or <code>CreateCases</code> instead. Datadog adds
-   * the new rule to the end of the evaluation order. To move it, use <code>
-   * ReorderSecurityFindingsAutomationTicketCreationRules</code>. An organization can have at most
-   * 1,000 ticket creation rules; creating more fails with a <code>422</code> error.
+   * , in the ticketing system set by <code>action.target</code>. For Jira, Linear, and ServiceNow,
+   * the tickets are created from the integration template set by <code>
+   * action.integration_template_id</code>, otherwise from the default integration template of the
+   * project set by <code>action.project_id</code>. It doesn't create tickets for findings that
+   * existed before the rule. Use a rule to create tickets for findings continuously as Datadog
+   * detects them. To create tickets for specific existing findings, use <code>CreateJiraIssues
+   * </code>, <code>CreateServiceNowTickets</code>, <code>CreateLinearIssues</code>, or <code>
+   * CreateCases</code> instead. Datadog adds the new rule to the end of the evaluation order. To
+   * move it, use <code>ReorderSecurityFindingsAutomationTicketCreationRules</code>. An organization
+   * can have at most 1,000 ticket creation rules; creating more fails with a <code>422</code>
+   * error.
    *
    * @param body (required)
    * @return ApiResponse&lt;TicketCreationRuleResponse&gt;
@@ -25796,13 +25800,13 @@ public class SecurityMonitoringApi {
   /**
    * Get all ticket creation rules for the current organization. A ticket creation rule
    * automatically creates tickets for new findings that match its <code>rule</code>, in Jira,
-   * Linear, or Datadog Work Management (<code>action.target</code>; formerly Case Management), up
-   * to <code>action.max_tickets_per_day</code>. Each returned rule includes its scope (<code>rule
-   * </code>), its target project, assignee, and ticket fields (<code>action</code>), and <code>
-   * action.auto_disabled_reason</code> when Datadog disabled the rule after a ticketing integration
-   * error. The response lists rules in evaluation order: Datadog checks each finding against the
-   * ticket creation rules in this order and applies the first one that matches. To change the
-   * order, use <code>ReorderSecurityFindingsAutomationTicketCreationRules</code>.
+   * Linear, ServiceNow, or Datadog Work Management (<code>action.target</code>; formerly Case
+   * Management), up to <code>action.max_tickets_per_day</code>. Each returned rule includes its
+   * scope (<code>rule</code>), its target project, assignee, and ticket fields (<code>action</code>
+   * ), and <code>action.auto_disabled_reason</code> when Datadog disabled the rule after a
+   * ticketing integration error. The response lists rules in evaluation order: Datadog checks each
+   * finding against the ticket creation rules in this order and applies the first one that matches.
+   * To change the order, use <code>ReorderSecurityFindingsAutomationTicketCreationRules</code>.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;TicketCreationRulesResponse&gt;

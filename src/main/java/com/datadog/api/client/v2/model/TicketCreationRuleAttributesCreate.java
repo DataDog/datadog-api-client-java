@@ -61,7 +61,8 @@ public class TicketCreationRuleAttributesCreate {
   }
 
   /**
-   * The action to take when the ticket creation rule matches a finding.
+   * The action to take when the ticket creation rule matches a finding. The action needs a <code>
+   * project_id</code>, an <code>integration_template_id</code>, or both.
    *
    * @return action
    */
