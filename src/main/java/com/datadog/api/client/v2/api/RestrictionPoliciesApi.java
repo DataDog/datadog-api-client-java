@@ -53,14 +53,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -79,14 +79,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -103,22 +103,22 @@ public class RestrictionPoliciesApi {
 
   /**
    * Deletes the restriction policy associated with a specified resource. For AI Gateway provider,
-   * route, capture override, budget, and rate limit policies, requires <code>
+   * route, capture override, budget, rate limit, and guardrail binding policies, requires <code>
    * ai_gateway_config_write</code> and standard restriction-policy authorization. Deleting a
-   * provider, route, capture override, budget, or rate limit policy restores normal unrestricted
-   * defaults.
+   * provider, route, capture override, budget, rate limit, or guardrail binding policy restores
+   * normal unrestricted defaults.
    *
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -180,14 +180,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -250,14 +250,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -277,14 +277,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -301,20 +301,20 @@ public class RestrictionPoliciesApi {
 
   /**
    * Retrieves the restriction policy associated with a specified resource. For AI Gateway provider,
-   * route, capture override, budget, and rate limit policies, requires <code>ai_gateway_config_read
-   * </code>.
+   * route, capture override, budget, rate limit, and guardrail binding policies, requires <code>
+   * ai_gateway_config_read</code>.
    *
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -376,14 +376,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -465,14 +465,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -496,14 +496,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -529,14 +529,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -562,14 +562,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -598,13 +598,14 @@ public class RestrictionPoliciesApi {
    * <code>ai-gateway-provider</code> - AI Gateway Routes: <code>ai-gateway-route</code> - AI
    * Gateway Capture Overrides: <code>ai-gateway-capture-override</code> - AI Gateway Budgets:
    * <code>ai-gateway-budget</code> - AI Gateway Rate Limits: <code>ai-gateway-rate-limit</code> -
-   * Dashboards: <code>dashboard</code> - Integration Services: <code>integration-service</code> -
-   * Integration Webhooks: <code>integration-webhook</code> - Notebooks: <code>notebook</code> -
-   * Powerpacks: <code>powerpack</code> - Reference Tables: <code>reference-table</code> - Security
-   * Rules: <code>security-rule</code> - Service Level Objectives: <code>slo</code> - Synthetic
-   * Global Variables: <code>synthetics-global-variable</code> - Synthetic Tests: <code>
-   * synthetics-test</code> - Synthetic Private Locations: <code>synthetics-private-location</code>
-   * - Monitors: <code>monitor</code> - Workflows: <code>workflow</code> - App Builder Apps: <code>
+   * AI Gateway Guardrail Bindings: <code>ai-gateway-guardrail-binding</code> - Dashboards: <code>
+   * dashboard</code> - Integration Services: <code>integration-service</code> - Integration
+   * Webhooks: <code>integration-webhook</code> - Notebooks: <code>notebook</code> - Powerpacks:
+   * <code>powerpack</code> - Reference Tables: <code>reference-table</code> - Security Rules:
+   * <code>security-rule</code> - Service Level Objectives: <code>slo</code> - Synthetic Global
+   * Variables: <code>synthetics-global-variable</code> - Synthetic Tests: <code>synthetics-test
+   * </code> - Synthetic Private Locations: <code>synthetics-private-location</code> - Monitors:
+   * <code>monitor</code> - Workflows: <code>workflow</code> - App Builder Apps: <code>
    * app-builder-app</code> - Connections: <code>connection</code> - Connection Groups: <code>
    * connection-group</code> - RUM Applications: <code>rum-application</code> - Cross Org
    * Connections: <code>cross-org-connection</code> - Spreadsheets: <code>spreadsheet</code> -
@@ -620,17 +621,21 @@ public class RestrictionPoliciesApi {
    * visibility. Route policies control route configuration and identifying nested references. Rate
    * limit policies use the rate limit UUID as the resource ID. Viewers can read the rate limit and
    * its counters. Editors can also update or archive it. Rate limits apply to matching inference
-   * traffic regardless of management access. Capture override policies control who can view and
-   * edit override configuration. Hidden overrides remain effective for traffic. Budget policies
-   * control management visibility and mutations, including inherited current-period and instance
-   * actions. Hidden budgets still limit requests and contribute to complete organization spend.
-   * Archiving retains their restriction policies. The editor relation includes View. Providers,
-   * routes, capture overrides, budgets, and rate limits have no Run relation; restriction policies
-   * don't affect inference. Reading provider, route, capture override, budget, or rate limit
-   * policies requires <code>ai_gateway_config_read</code>. Updating or deleting them requires
-   * <code>ai_gateway_config_write</code> and follows standard restriction-policy authorization,
-   * including administrator recovery and self-lockout checks. Providers, routes, capture overrides,
-   * budgets, and rate limits without a restriction policy retain the normal unrestricted defaults.
+   * traffic regardless of management access. Guardrail binding policies use the stable binding ID
+   * as the resource ID and control access to individual bindings. Binding editors can change
+   * enforcement settings even if the attached route or AI Guard policy is restricted. Capture
+   * override policies control who can view and edit override configuration. Hidden overrides remain
+   * effective for traffic. Budget policies control management visibility and mutations, including
+   * inherited current-period and instance actions. Hidden budgets still limit requests and
+   * contribute to complete organization spend. Archiving retains their restriction policies. The
+   * editor relation includes View. Providers, routes, capture overrides, budgets, rate limits, and
+   * guardrail bindings have no Run relation; restriction policies don't affect inference. Reading
+   * provider, route, capture override, budget, rate limit, or guardrail binding policies requires
+   * <code>ai_gateway_config_read</code>. Updating or deleting them requires <code>
+   * ai_gateway_config_write</code> and follows standard restriction-policy authorization, including
+   * administrator recovery and self-lockout checks. Providers, routes, capture overrides, budgets,
+   * rate limits, and guardrail bindings without a restriction policy retain the normal unrestricted
+   * defaults.
    *
    * <h3>Supported relations for resources</h3>
    *
@@ -638,40 +643,41 @@ public class RestrictionPoliciesApi {
    * AI Gateway Providers | <code>viewer</code>, <code>editor</code> AI Gateway Routes | <code>
    * viewer</code>, <code>editor</code> AI Gateway Capture Overrides | <code>viewer</code>, <code>
    * editor</code> AI Gateway Budgets | <code>viewer</code>, <code>editor</code> AI Gateway Rate
-   * Limits | <code>viewer</code>, <code>editor</code> Dashboards | <code>viewer</code>, <code>
-   * editor</code> Integration Services | <code>viewer</code>, <code>editor</code> Integration
-   * Webhooks | <code>viewer</code>, <code>editor</code> Notebooks | <code>viewer</code>, <code>
-   * editor</code> Powerpacks | <code>viewer</code>, <code>editor</code> Security Rules | <code>
-   * viewer</code>, <code>editor</code> Service Level Objectives | <code>viewer</code>, <code>editor
-   * </code> Synthetic Global Variables | <code>viewer</code>, <code>editor</code> Synthetic Tests |
-   * <code>viewer</code>, <code>editor</code> Synthetic Private Locations | <code>viewer</code>,
-   * <code>editor</code> Monitors | <code>viewer</code>, <code>editor</code> Reference Tables |
-   * <code>viewer</code>, <code>editor</code> Workflows | <code>viewer</code>, <code>runner</code>,
-   * <code>editor</code> App Builder Apps | <code>viewer</code>, <code>editor</code> Connections |
-   * <code>viewer</code>, <code>resolver</code>, <code>editor</code> Connection Groups | <code>
-   * viewer</code>, <code>editor</code> RUM Application | <code>viewer</code>, <code>editor</code>
-   * Cross Org Connections | <code>viewer</code>, <code>editor</code> Spreadsheets | <code>viewer
-   * </code>, <code>editor</code> On-Call Schedules | <code>viewer</code>, <code>overrider</code>,
-   * <code>editor</code> On-Call Escalation Policies | <code>viewer</code>, <code>editor</code>
-   * On-Call Team Routing Rules | <code>viewer</code>, <code>editor</code> Logs Pipelines | <code>
-   * viewer</code>, <code>processors_editor</code>, <code>editor</code> Case Management Projects |
-   * <code>viewer</code>, <code>contributor</code>, <code>manager</code> Monitor Notification Rules
-   * | <code>viewer</code>, <code>editor</code> Status Pages | <code>viewer</code>, <code>responder
-   * </code>, <code>manager</code> Feature Flags | <code>viewer</code>, <code>contributor</code>,
-   * <code>editor</code> Feature Flag Environments | <code>viewer</code>, <code>contributor</code>,
-   * <code>editor</code> Network Path Configs | <code>viewer</code>, <code>editor</code>
+   * Limits | <code>viewer</code>, <code>editor</code> AI Gateway Guardrail Bindings | <code>viewer
+   * </code>, <code>editor</code> Dashboards | <code>viewer</code>, <code>editor</code> Integration
+   * Services | <code>viewer</code>, <code>editor</code> Integration Webhooks | <code>viewer</code>,
+   * <code>editor</code> Notebooks | <code>viewer</code>, <code>editor</code> Powerpacks | <code>
+   * viewer</code>, <code>editor</code> Security Rules | <code>viewer</code>, <code>editor</code>
+   * Service Level Objectives | <code>viewer</code>, <code>editor</code> Synthetic Global Variables
+   * | <code>viewer</code>, <code>editor</code> Synthetic Tests | <code>viewer</code>, <code>editor
+   * </code> Synthetic Private Locations | <code>viewer</code>, <code>editor</code> Monitors |
+   * <code>viewer</code>, <code>editor</code> Reference Tables | <code>viewer</code>, <code>editor
+   * </code> Workflows | <code>viewer</code>, <code>runner</code>, <code>editor</code> App Builder
+   * Apps | <code>viewer</code>, <code>editor</code> Connections | <code>viewer</code>, <code>
+   * resolver</code>, <code>editor</code> Connection Groups | <code>viewer</code>, <code>editor
+   * </code> RUM Application | <code>viewer</code>, <code>editor</code> Cross Org Connections |
+   * <code>viewer</code>, <code>editor</code> Spreadsheets | <code>viewer</code>, <code>editor
+   * </code> On-Call Schedules | <code>viewer</code>, <code>overrider</code>, <code>editor</code>
+   * On-Call Escalation Policies | <code>viewer</code>, <code>editor</code> On-Call Team Routing
+   * Rules | <code>viewer</code>, <code>editor</code> Logs Pipelines | <code>viewer</code>, <code>
+   * processors_editor</code>, <code>editor</code> Case Management Projects | <code>viewer</code>,
+   * <code>contributor</code>, <code>manager</code> Monitor Notification Rules | <code>viewer</code>
+   * , <code>editor</code> Status Pages | <code>viewer</code>, <code>responder</code>, <code>manager
+   * </code> Feature Flags | <code>viewer</code>, <code>contributor</code>, <code>editor</code>
+   * Feature Flag Environments | <code>viewer</code>, <code>contributor</code>, <code>editor</code>
+   * Network Path Configs | <code>viewer</code>, <code>editor</code>
    *
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
@@ -749,14 +755,14 @@ public class RestrictionPoliciesApi {
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
    *     ai-gateway-capture-override</code>, <code>ai-gateway-budget</code>, <code>
-   *     ai-gateway-rate-limit</code>, <code>dashboard</code>, <code>integration-service</code>,
-   *     <code>integration-webhook</code>, <code>notebook</code>, <code>powerpack</code>, <code>
-   *     reference-table</code>, <code>security-rule</code>, <code>slo</code>, <code>
-   *     synthetics-global-variable</code>, <code>synthetics-test</code>, <code>
-   *     synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>, <code>
-   *     app-builder-app</code>, <code>connection</code>, <code>connection-group</code>, <code>
-   *     rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>, <code>
-   *     on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
+   *     ai-gateway-rate-limit</code>, <code>ai-gateway-guardrail-binding</code>, <code>dashboard
+   *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
+   *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
+   *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
+   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
+   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
+   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
+   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
    *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
    *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
    *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
