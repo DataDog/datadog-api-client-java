@@ -27,6 +27,7 @@ import java.util.Objects;
   SpansAttributes.JSON_PROPERTY_ENV,
   SpansAttributes.JSON_PROPERTY_HOST,
   SpansAttributes.JSON_PROPERTY_INGESTION_REASON,
+  SpansAttributes.JSON_PROPERTY_OPERATION_NAME,
   SpansAttributes.JSON_PROPERTY_PARENT_ID,
   SpansAttributes.JSON_PROPERTY_RESOURCE_HASH,
   SpansAttributes.JSON_PROPERTY_RESOURCE_NAME,
@@ -35,6 +36,7 @@ import java.util.Objects;
   SpansAttributes.JSON_PROPERTY_SINGLE_SPAN,
   SpansAttributes.JSON_PROPERTY_SPAN_ID,
   SpansAttributes.JSON_PROPERTY_START_TIMESTAMP,
+  SpansAttributes.JSON_PROPERTY_STATUS,
   SpansAttributes.JSON_PROPERTY_TAGS,
   SpansAttributes.JSON_PROPERTY_TRACE_ID,
   SpansAttributes.JSON_PROPERTY_TYPE
@@ -61,6 +63,9 @@ public class SpansAttributes {
   public static final String JSON_PROPERTY_INGESTION_REASON = "ingestion_reason";
   private String ingestionReason;
 
+  public static final String JSON_PROPERTY_OPERATION_NAME = "operation_name";
+  private String operationName;
+
   public static final String JSON_PROPERTY_PARENT_ID = "parent_id";
   private String parentId;
 
@@ -84,6 +89,9 @@ public class SpansAttributes {
 
   public static final String JSON_PROPERTY_START_TIMESTAMP = "start_timestamp";
   private OffsetDateTime startTimestamp;
+
+  public static final String JSON_PROPERTY_STATUS = "status";
+  private String status;
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private List<String> tags = null;
@@ -236,6 +244,27 @@ public class SpansAttributes {
 
   public void setIngestionReason(String ingestionReason) {
     this.ingestionReason = ingestionReason;
+  }
+
+  public SpansAttributes operationName(String operationName) {
+    this.operationName = operationName;
+    return this;
+  }
+
+  /**
+   * The operation name of the span.
+   *
+   * @return operationName
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_OPERATION_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getOperationName() {
+    return operationName;
+  }
+
+  public void setOperationName(String operationName) {
+    this.operationName = operationName;
   }
 
   public SpansAttributes parentId(String parentId) {
@@ -408,6 +437,27 @@ public class SpansAttributes {
     this.startTimestamp = startTimestamp;
   }
 
+  public SpansAttributes status(String status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * The status of the span (<code>ok</code> or <code>error</code>).
+   *
+   * @return status
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
   public SpansAttributes tags(List<String> tags) {
     this.tags = tags;
     return this;
@@ -542,6 +592,7 @@ public class SpansAttributes {
         && Objects.equals(this.env, spansAttributes.env)
         && Objects.equals(this.host, spansAttributes.host)
         && Objects.equals(this.ingestionReason, spansAttributes.ingestionReason)
+        && Objects.equals(this.operationName, spansAttributes.operationName)
         && Objects.equals(this.parentId, spansAttributes.parentId)
         && Objects.equals(this.resourceHash, spansAttributes.resourceHash)
         && Objects.equals(this.resourceName, spansAttributes.resourceName)
@@ -550,6 +601,7 @@ public class SpansAttributes {
         && Objects.equals(this.singleSpan, spansAttributes.singleSpan)
         && Objects.equals(this.spanId, spansAttributes.spanId)
         && Objects.equals(this.startTimestamp, spansAttributes.startTimestamp)
+        && Objects.equals(this.status, spansAttributes.status)
         && Objects.equals(this.tags, spansAttributes.tags)
         && Objects.equals(this.traceId, spansAttributes.traceId)
         && Objects.equals(this.type, spansAttributes.type)
@@ -565,6 +617,7 @@ public class SpansAttributes {
         env,
         host,
         ingestionReason,
+        operationName,
         parentId,
         resourceHash,
         resourceName,
@@ -573,6 +626,7 @@ public class SpansAttributes {
         singleSpan,
         spanId,
         startTimestamp,
+        status,
         tags,
         traceId,
         type,
@@ -589,6 +643,7 @@ public class SpansAttributes {
     sb.append("    env: ").append(toIndentedString(env)).append("\n");
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
     sb.append("    ingestionReason: ").append(toIndentedString(ingestionReason)).append("\n");
+    sb.append("    operationName: ").append(toIndentedString(operationName)).append("\n");
     sb.append("    parentId: ").append(toIndentedString(parentId)).append("\n");
     sb.append("    resourceHash: ").append(toIndentedString(resourceHash)).append("\n");
     sb.append("    resourceName: ").append(toIndentedString(resourceName)).append("\n");
@@ -597,6 +652,7 @@ public class SpansAttributes {
     sb.append("    singleSpan: ").append(toIndentedString(singleSpan)).append("\n");
     sb.append("    spanId: ").append(toIndentedString(spanId)).append("\n");
     sb.append("    startTimestamp: ").append(toIndentedString(startTimestamp)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    traceId: ").append(toIndentedString(traceId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
