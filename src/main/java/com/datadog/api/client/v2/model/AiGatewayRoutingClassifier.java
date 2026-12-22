@@ -25,6 +25,7 @@ import java.util.Objects;
   AiGatewayRoutingClassifier.JSON_PROPERTY_CONFIDENCE_THRESHOLD,
   AiGatewayRoutingClassifier.JSON_PROPERTY_CONTEXT,
   AiGatewayRoutingClassifier.JSON_PROPERTY_MODEL,
+  AiGatewayRoutingClassifier.JSON_PROPERTY_NEEDS_PROVIDER,
   AiGatewayRoutingClassifier.JSON_PROPERTY_PROVIDER
 })
 @jakarta.annotation.Generated(
@@ -39,6 +40,9 @@ public class AiGatewayRoutingClassifier {
 
   public static final String JSON_PROPERTY_MODEL = "model";
   private String model;
+
+  public static final String JSON_PROPERTY_NEEDS_PROVIDER = "needs_provider";
+  private Boolean needsProvider;
 
   public static final String JSON_PROPERTY_PROVIDER = "provider";
   private String provider;
@@ -115,6 +119,27 @@ public class AiGatewayRoutingClassifier {
 
   public void setModel(String model) {
     this.model = model;
+  }
+
+  public AiGatewayRoutingClassifier needsProvider(Boolean needsProvider) {
+    this.needsProvider = needsProvider;
+    return this;
+  }
+
+  /**
+   * The decision provider was deleted. An editor must select a replacement to resume this route.
+   *
+   * @return needsProvider
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_NEEDS_PROVIDER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getNeedsProvider() {
+    return needsProvider;
+  }
+
+  public void setNeedsProvider(Boolean needsProvider) {
+    this.needsProvider = needsProvider;
   }
 
   public AiGatewayRoutingClassifier provider(String provider) {
@@ -196,6 +221,7 @@ public class AiGatewayRoutingClassifier {
     return Objects.equals(this.confidenceThreshold, aiGatewayRoutingClassifier.confidenceThreshold)
         && Objects.equals(this.context, aiGatewayRoutingClassifier.context)
         && Objects.equals(this.model, aiGatewayRoutingClassifier.model)
+        && Objects.equals(this.needsProvider, aiGatewayRoutingClassifier.needsProvider)
         && Objects.equals(this.provider, aiGatewayRoutingClassifier.provider)
         && Objects.equals(
             this.additionalProperties, aiGatewayRoutingClassifier.additionalProperties);
@@ -203,7 +229,8 @@ public class AiGatewayRoutingClassifier {
 
   @Override
   public int hashCode() {
-    return Objects.hash(confidenceThreshold, context, model, provider, additionalProperties);
+    return Objects.hash(
+        confidenceThreshold, context, model, needsProvider, provider, additionalProperties);
   }
 
   @Override
@@ -215,6 +242,7 @@ public class AiGatewayRoutingClassifier {
         .append("\n");
     sb.append("    context: ").append(toIndentedString(context)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    needsProvider: ").append(toIndentedString(needsProvider)).append("\n");
     sb.append("    provider: ").append(toIndentedString(provider)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

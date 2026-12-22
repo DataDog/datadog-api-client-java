@@ -26,6 +26,7 @@ import java.util.Objects;
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_DESCRIPTION,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_DISPLAY_NAME,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_FALLBACK_STATUS_CODES,
+  AiGatewayRoutingRuleAttributes.JSON_PROPERTY_REPAIR_REASON,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_ROUTE_ID,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_TIERS,
   AiGatewayRoutingRuleAttributes.JSON_PROPERTY_UPDATED_AT
@@ -45,6 +46,9 @@ public class AiGatewayRoutingRuleAttributes {
 
   public static final String JSON_PROPERTY_FALLBACK_STATUS_CODES = "fallback_status_codes";
   private List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes = null;
+
+  public static final String JSON_PROPERTY_REPAIR_REASON = "repair_reason";
+  private AiGatewayRoutingRepairReason repairReason;
 
   public static final String JSON_PROPERTY_ROUTE_ID = "route_id";
   private Long routeId;
@@ -168,6 +172,33 @@ public class AiGatewayRoutingRuleAttributes {
   public void setFallbackStatusCodes(
       List<AiGatewayRoutingRuleFallbackStatusCode> fallbackStatusCodes) {
     this.fallbackStatusCodes = fallbackStatusCodes;
+  }
+
+  public AiGatewayRoutingRuleAttributes repairReason(AiGatewayRoutingRepairReason repairReason) {
+    this.repairReason = repairReason;
+    this.unparsed |= !repairReason.isValid();
+    return this;
+  }
+
+  /**
+   * A route paused with <code>decision_provider_removed</code> needs a replacement decision
+   * provider. A route paused with <code>unsupported_ordering</code> needs a supported routing
+   * order. Saving a valid routing configuration resumes the route.
+   *
+   * @return repairReason
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_REPAIR_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AiGatewayRoutingRepairReason getRepairReason() {
+    return repairReason;
+  }
+
+  public void setRepairReason(AiGatewayRoutingRepairReason repairReason) {
+    if (!repairReason.isValid()) {
+      this.unparsed = true;
+    }
+    this.repairReason = repairReason;
   }
 
   public AiGatewayRoutingRuleAttributes routeId(Long routeId) {
@@ -307,6 +338,7 @@ public class AiGatewayRoutingRuleAttributes {
         && Objects.equals(this.displayName, aiGatewayRoutingRuleAttributes.displayName)
         && Objects.equals(
             this.fallbackStatusCodes, aiGatewayRoutingRuleAttributes.fallbackStatusCodes)
+        && Objects.equals(this.repairReason, aiGatewayRoutingRuleAttributes.repairReason)
         && Objects.equals(this.routeId, aiGatewayRoutingRuleAttributes.routeId)
         && Objects.equals(this.tiers, aiGatewayRoutingRuleAttributes.tiers)
         && Objects.equals(this.updatedAt, aiGatewayRoutingRuleAttributes.updatedAt)
@@ -321,6 +353,7 @@ public class AiGatewayRoutingRuleAttributes {
         description,
         displayName,
         fallbackStatusCodes,
+        repairReason,
         routeId,
         tiers,
         updatedAt,
@@ -337,6 +370,7 @@ public class AiGatewayRoutingRuleAttributes {
     sb.append("    fallbackStatusCodes: ")
         .append(toIndentedString(fallbackStatusCodes))
         .append("\n");
+    sb.append("    repairReason: ").append(toIndentedString(repairReason)).append("\n");
     sb.append("    routeId: ").append(toIndentedString(routeId)).append("\n");
     sb.append("    tiers: ").append(toIndentedString(tiers)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
