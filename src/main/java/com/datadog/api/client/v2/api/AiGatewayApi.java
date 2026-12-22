@@ -21,6 +21,7 @@ import com.datadog.api.client.v2.model.AiGatewayCaptureCreateRequest;
 import com.datadog.api.client.v2.model.AiGatewayCaptureDeleteRequest;
 import com.datadog.api.client.v2.model.AiGatewayCaptureOverrideResponse;
 import com.datadog.api.client.v2.model.AiGatewayCaptureUpdateRequest;
+import com.datadog.api.client.v2.model.AiGatewayDeletionReviewResponse;
 import com.datadog.api.client.v2.model.AiGatewayDiscoveredModelListResponse;
 import com.datadog.api.client.v2.model.AiGatewayGovernanceReplaceRequest;
 import com.datadog.api.client.v2.model.AiGatewayGovernanceResponse;
@@ -279,6 +280,388 @@ public class AiGatewayApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<AiGatewayModelCatalogEntryListResponse>() {});
+  }
+
+  /**
+   * Confirm deletion of an AI Gateway provider.
+   *
+   * <p>See {@link #confirmAIGatewayProviderDeletionWithHttpInfo}.
+   *
+   * @param id Provider ID. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void confirmAIGatewayProviderDeletion(Long id, String version) throws ApiException {
+    confirmAIGatewayProviderDeletionWithHttpInfo(id, version);
+  }
+
+  /**
+   * Confirm deletion of an AI Gateway provider.
+   *
+   * <p>See {@link #confirmAIGatewayProviderDeletionWithHttpInfoAsync}.
+   *
+   * @param id Provider ID. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> confirmAIGatewayProviderDeletionAsync(Long id, String version) {
+    return confirmAIGatewayProviderDeletionWithHttpInfoAsync(id, version)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Recheck access and delete the selected resource only if the visible impact matches the reviewed
+   * version. If HTTP 409 returns <code>deletion_review_changed</code>, fetch the latest preview,
+   * show the changes and ask for confirmation again. Other conflicts may require changing the
+   * configuration. If HTTP 500 includes <code>meta.configuration_deleted=true</code>, the deletion
+   * succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+   *
+   * @param id Provider ID. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The selected resource cannot be edited. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The selected resource was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Deletion conflict. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> confirmAIGatewayProviderDeletionWithHttpInfo(Long id, String version)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "confirmAIGatewayProviderDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling confirmAIGatewayProviderDeletion");
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'version' when calling confirmAIGatewayProviderDeletion");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/providers/{id}/deletion"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AiGatewayApi.confirmAIGatewayProviderDeletion",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Confirm deletion of an AI Gateway provider.
+   *
+   * <p>See {@link #confirmAIGatewayProviderDeletionWithHttpInfo}.
+   *
+   * @param id Provider ID. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> confirmAIGatewayProviderDeletionWithHttpInfoAsync(
+      Long id, String version) {
+    // Check if unstable operation is enabled
+    String operationId = "confirmAIGatewayProviderDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'id' when calling confirmAIGatewayProviderDeletion"));
+      return result;
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'version' when calling"
+                  + " confirmAIGatewayProviderDeletion"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/providers/{id}/deletion"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AiGatewayApi.confirmAIGatewayProviderDeletion",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Confirm deletion of an AI Gateway routing rule.
+   *
+   * <p>See {@link #confirmAIGatewayRoutingRuleDeletionWithHttpInfo}.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void confirmAIGatewayRoutingRuleDeletion(String slug, String version) throws ApiException {
+    confirmAIGatewayRoutingRuleDeletionWithHttpInfo(slug, version);
+  }
+
+  /**
+   * Confirm deletion of an AI Gateway routing rule.
+   *
+   * <p>See {@link #confirmAIGatewayRoutingRuleDeletionWithHttpInfoAsync}.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> confirmAIGatewayRoutingRuleDeletionAsync(
+      String slug, String version) {
+    return confirmAIGatewayRoutingRuleDeletionWithHttpInfoAsync(slug, version)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Recheck access and delete the selected resource only if the visible impact matches the reviewed
+   * version. If HTTP 409 returns <code>deletion_review_changed</code>, fetch the latest preview,
+   * show the changes and ask for confirmation again. Other conflicts may require changing the
+   * configuration. If HTTP 500 includes <code>meta.configuration_deleted=true</code>, the deletion
+   * succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The selected resource cannot be edited. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The selected resource was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Deletion conflict. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> confirmAIGatewayRoutingRuleDeletionWithHttpInfo(
+      String slug, String version) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "confirmAIGatewayRoutingRuleDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'slug' is set
+    if (slug == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'slug' when calling confirmAIGatewayRoutingRuleDeletion");
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'version' when calling"
+              + " confirmAIGatewayRoutingRuleDeletion");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/routing-rules/deletion";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "slug", slug));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AiGatewayApi.confirmAIGatewayRoutingRuleDeletion",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Confirm deletion of an AI Gateway routing rule.
+   *
+   * <p>See {@link #confirmAIGatewayRoutingRuleDeletionWithHttpInfo}.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @param version Opaque review version returned by the preview operation. An unrecognized version
+   *     returns HTTP 409. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> confirmAIGatewayRoutingRuleDeletionWithHttpInfoAsync(
+      String slug, String version) {
+    // Check if unstable operation is enabled
+    String operationId = "confirmAIGatewayRoutingRuleDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'slug' is set
+    if (slug == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'slug' when calling"
+                  + " confirmAIGatewayRoutingRuleDeletion"));
+      return result;
+    }
+
+    // verify the required parameter 'version' is set
+    if (version == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'version' when calling"
+                  + " confirmAIGatewayRoutingRuleDeletion"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/routing-rules/deletion";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "slug", slug));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "version", version));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AiGatewayApi.confirmAIGatewayRoutingRuleDeletion",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
   }
 
   /**
@@ -2969,19 +3352,13 @@ public class AiGatewayApi {
   }
 
   /**
-   * Requires <code>ai_gateway_config_write</code> and provider View/Edit. Models and pricing
-   * inherit provider access. Every affected route and policy membership requires the corresponding
-   * Edit permission; force=true never bypasses authorization. Providers used by routing rules
-   * return provider_in_use with HTTP 409. Each JSON:API error item's <code>meta</code> contains
-   * blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible
-   * policy entries contain id, name, and editable; visible route entries contain id, slug, and
-   * editable. Hidden dependencies are omitted from every collection and reported only by
-   * restricted_dependencies. A blocked response changes no configuration; an authorized editor must
-   * first remove the blocking references. Retry with force=true to confirm an authorized cascade
-   * that removes provider targets and deletes rules left without targets. Surviving tiers keep
-   * their ordering and weights. A deletion that would rewrite a surviving tier with an unknown
-   * ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is
-   * replaced or deleted.
+   * Requires configuration write permission and View and Edit on the selected resource. Use
+   * force=true only when you can view and edit every affected resource. If a 409 response has
+   * <code>meta.blocked=true</code>, use the reviewed deletion operation to confirm the changes. The
+   * server removes lost selections, deletes routes without destinations, and preserves policies. A
+   * Smart route that loses its decision provider pauses for repair. Use the deletion review
+   * endpoints to confirm a specific set of visible changes. If a 500 response has <code>
+   * meta.configuration_deleted=true</code>, refresh the configuration without retrying deletion.
    *
    * @param id Provider ID. (required)
    * @param parameters Optional parameters for the request.
@@ -3345,24 +3722,13 @@ public class AiGatewayApi {
   }
 
   /**
-   * Delete a route with <code>ai_gateway_config_write</code> and route View/Edit. Every affected
-   * route and policy membership requires the corresponding Edit permission. The force=true
-   * parameter confirms impact and never bypasses authorization. A denied or unavailable check
-   * changes no configuration. Visible dependencies include editable; hidden dependencies are
-   * omitted and reported only by restricted_dependencies. A blocked response means an authorized
-   * editor must first remove blocking references. Each JSON:API error item's <code>meta</code>
-   * contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update.
-   * Visible policy entries contain id, name, and editable. Route deletion entries contain rule,
-   * reason, and editable; update entries contain rule, removed_tiers, and editable. Each rule
-   * contains route_id, slug, tiers, created_at, and updated_at with hidden nested selections
-   * redacted. The removed_tiers array identifies original tier numbers removed entirely by the
-   * cascade. Already-authorized in-flight operations may finish. Referenced rules require
-   * force=true. Surviving tiers keep their ordering and weights. A deletion that would rewrite a
-   * surviving tier with an unknown ordering_issue fails with HTTP 409 and code
-   * routing_rule_unknown_ordering until that rule is replaced or deleted. Restriction cleanup
-   * occurs only after confirmed deletion. Cleanup failure returns 500 with
-   * configuration_deleted=true and permissions_cleanup_failed=true; refresh instead of assuming the
-   * route still exists.
+   * Requires configuration write permission and View and Edit on the selected resource. Use
+   * force=true only when you can view and edit every affected resource. If a 409 response has
+   * <code>meta.blocked=true</code>, use the reviewed deletion operation to confirm the changes. The
+   * server removes lost selections, deletes routes without destinations, and preserves policies. A
+   * Smart route that loses its decision provider pauses for repair. Use the deletion review
+   * endpoints to confirm a specific set of visible changes. If a 500 response has <code>
+   * meta.configuration_deleted=true</code>, refresh the configuration without retrying deletion.
    *
    * @param slug Organization-unique routing rule slug. (required)
    * @param parameters Optional parameters for the request.
@@ -8641,6 +9007,330 @@ public class AiGatewayApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<AiGatewayBudgetInstanceResponse>() {});
+  }
+
+  /**
+   * Preview deletion of an AI Gateway provider.
+   *
+   * <p>See {@link #previewAIGatewayProviderDeletionWithHttpInfo}.
+   *
+   * @param id Provider ID. (required)
+   * @return AiGatewayDeletionReviewResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AiGatewayDeletionReviewResponse previewAIGatewayProviderDeletion(Long id)
+      throws ApiException {
+    return previewAIGatewayProviderDeletionWithHttpInfo(id).getData();
+  }
+
+  /**
+   * Preview deletion of an AI Gateway provider.
+   *
+   * <p>See {@link #previewAIGatewayProviderDeletionWithHttpInfoAsync}.
+   *
+   * @param id Provider ID. (required)
+   * @return CompletableFuture&lt;AiGatewayDeletionReviewResponse&gt;
+   */
+  public CompletableFuture<AiGatewayDeletionReviewResponse> previewAIGatewayProviderDeletionAsync(
+      Long id) {
+    return previewAIGatewayProviderDeletionWithHttpInfoAsync(id)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Read the complete visible impact and its review version. This operation makes no changes.
+   *
+   * @param id Provider ID. (required)
+   * @return ApiResponse&lt;AiGatewayDeletionReviewResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The selected resource cannot be edited. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The selected resource was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Deletion conflict. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<AiGatewayDeletionReviewResponse> previewAIGatewayProviderDeletionWithHttpInfo(
+      Long id) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "previewAIGatewayProviderDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling previewAIGatewayProviderDeletion");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/providers/{id}/deletion"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AiGatewayApi.previewAIGatewayProviderDeletion",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<AiGatewayDeletionReviewResponse>() {});
+  }
+
+  /**
+   * Preview deletion of an AI Gateway provider.
+   *
+   * <p>See {@link #previewAIGatewayProviderDeletionWithHttpInfo}.
+   *
+   * @param id Provider ID. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;AiGatewayDeletionReviewResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>>
+      previewAIGatewayProviderDeletionWithHttpInfoAsync(Long id) {
+    // Check if unstable operation is enabled
+    String operationId = "previewAIGatewayProviderDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'id' when calling previewAIGatewayProviderDeletion"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/providers/{id}/deletion"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AiGatewayApi.previewAIGatewayProviderDeletion",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<AiGatewayDeletionReviewResponse>() {});
+  }
+
+  /**
+   * Preview deletion of an AI Gateway routing rule.
+   *
+   * <p>See {@link #previewAIGatewayRoutingRuleDeletionWithHttpInfo}.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @return AiGatewayDeletionReviewResponse
+   * @throws ApiException if fails to make API call
+   */
+  public AiGatewayDeletionReviewResponse previewAIGatewayRoutingRuleDeletion(String slug)
+      throws ApiException {
+    return previewAIGatewayRoutingRuleDeletionWithHttpInfo(slug).getData();
+  }
+
+  /**
+   * Preview deletion of an AI Gateway routing rule.
+   *
+   * <p>See {@link #previewAIGatewayRoutingRuleDeletionWithHttpInfoAsync}.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @return CompletableFuture&lt;AiGatewayDeletionReviewResponse&gt;
+   */
+  public CompletableFuture<AiGatewayDeletionReviewResponse>
+      previewAIGatewayRoutingRuleDeletionAsync(String slug) {
+    return previewAIGatewayRoutingRuleDeletionWithHttpInfoAsync(slug)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Read the complete visible impact and its review version. This operation makes no changes.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @return ApiResponse&lt;AiGatewayDeletionReviewResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad request. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> The selected resource cannot be edited. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> The selected resource was not found. </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Deletion conflict. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<AiGatewayDeletionReviewResponse>
+      previewAIGatewayRoutingRuleDeletionWithHttpInfo(String slug) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "previewAIGatewayRoutingRuleDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'slug' is set
+    if (slug == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'slug' when calling previewAIGatewayRoutingRuleDeletion");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/routing-rules/deletion";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "slug", slug));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AiGatewayApi.previewAIGatewayRoutingRuleDeletion",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<AiGatewayDeletionReviewResponse>() {});
+  }
+
+  /**
+   * Preview deletion of an AI Gateway routing rule.
+   *
+   * <p>See {@link #previewAIGatewayRoutingRuleDeletionWithHttpInfo}.
+   *
+   * @param slug Organization-unique routing rule slug. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;AiGatewayDeletionReviewResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>>
+      previewAIGatewayRoutingRuleDeletionWithHttpInfoAsync(String slug) {
+    // Check if unstable operation is enabled
+    String operationId = "previewAIGatewayRoutingRuleDeletion";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'slug' is set
+    if (slug == null) {
+      CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'slug' when calling"
+                  + " previewAIGatewayRoutingRuleDeletion"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/routing-rules/deletion";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "slug", slug));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AiGatewayApi.previewAIGatewayRoutingRuleDeletion",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<AiGatewayDeletionReviewResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<AiGatewayDeletionReviewResponse>() {});
   }
 
   /**

@@ -1089,6 +1089,8 @@ public class ApiClient {
           put("v2.listAPIs", false);
           put("v2.updateOpenAPI", false);
           put("v2.bulkCreateAiGatewayModels", false);
+          put("v2.confirmAIGatewayProviderDeletion", false);
+          put("v2.confirmAIGatewayRoutingRuleDeletion", false);
           put("v2.createAiGatewayBudget", false);
           put("v2.createAiGatewayDataCaptureOverride", false);
           put("v2.createAiGatewayModel", false);
@@ -1135,6 +1137,8 @@ public class ApiClient {
           put("v2.listAiGatewayRateLimits", false);
           put("v2.listAiGatewayRoutingRules", false);
           put("v2.overrideAiGatewayBudgetInstanceCapacity", false);
+          put("v2.previewAIGatewayProviderDeletion", false);
+          put("v2.previewAIGatewayRoutingRuleDeletion", false);
           put("v2.resetAiGatewayBudgetInstanceSpend", false);
           put("v2.updateAiGatewayBudget", false);
           put("v2.updateAiGatewayDataCaptureOverride", false);
