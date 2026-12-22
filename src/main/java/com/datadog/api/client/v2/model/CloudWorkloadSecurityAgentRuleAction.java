@@ -177,14 +177,9 @@ public class CloudWorkloadSecurityAgentRuleAction {
     }
   }
 
-  public CloudWorkloadSecurityAgentRuleAction log(CloudWorkloadSecurityAgentRuleActionLog log) {
-    this.log = log;
-    this.unparsed |= log.unparsed;
-    return this;
-  }
-
   /**
-   * The log action applied when the rule is triggered.
+   * The log action applied when the rule is triggered. Read-only: responses can contain it, but
+   * create and update requests do not support it.
    *
    * @return log
    */
@@ -193,13 +188,6 @@ public class CloudWorkloadSecurityAgentRuleAction {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public CloudWorkloadSecurityAgentRuleActionLog getLog() {
     return log;
-  }
-
-  public void setLog(CloudWorkloadSecurityAgentRuleActionLog log) {
-    this.log = log;
-    if (log != null) {
-      this.unparsed |= log.unparsed;
-    }
   }
 
   public CloudWorkloadSecurityAgentRuleAction metadata(

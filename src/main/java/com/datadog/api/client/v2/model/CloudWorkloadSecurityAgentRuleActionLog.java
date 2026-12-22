@@ -16,7 +16,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The log action applied when the rule is triggered. */
+/**
+ * The log action applied when the rule is triggered. Read-only: responses can contain it, but
+ * create and update requests do not support it.
+ */
 @JsonPropertyOrder({
   CloudWorkloadSecurityAgentRuleActionLog.JSON_PROPERTY_LEVEL,
   CloudWorkloadSecurityAgentRuleActionLog.JSON_PROPERTY_MESSAGE
