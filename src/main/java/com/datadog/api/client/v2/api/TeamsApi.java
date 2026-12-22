@@ -30,6 +30,11 @@ import com.datadog.api.client.v2.model.TeamNotificationRulesResponse;
 import com.datadog.api.client.v2.model.TeamPermissionSettingResponse;
 import com.datadog.api.client.v2.model.TeamPermissionSettingUpdateRequest;
 import com.datadog.api.client.v2.model.TeamPermissionSettingsResponse;
+import com.datadog.api.client.v2.model.TeamRemapping;
+import com.datadog.api.client.v2.model.TeamRemappingEndResponse;
+import com.datadog.api.client.v2.model.TeamRemappingResponse;
+import com.datadog.api.client.v2.model.TeamRemappingStatusFilter;
+import com.datadog.api.client.v2.model.TeamRemappingsResponse;
 import com.datadog.api.client.v2.model.TeamResponse;
 import com.datadog.api.client.v2.model.TeamSyncAttributesSource;
 import com.datadog.api.client.v2.model.TeamSyncRequest;
@@ -49,6 +54,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -1878,6 +1884,174 @@ public class TeamsApi {
   }
 
   /**
+   * End a team remapping.
+   *
+   * <p>See {@link #endTeamRemappingWithHttpInfo}.
+   *
+   * @param remappingId UUID of the team remapping to end. (required)
+   * @return TeamRemappingEndResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TeamRemappingEndResponse endTeamRemapping(UUID remappingId) throws ApiException {
+    return endTeamRemappingWithHttpInfo(remappingId).getData();
+  }
+
+  /**
+   * End a team remapping.
+   *
+   * <p>See {@link #endTeamRemappingWithHttpInfoAsync}.
+   *
+   * @param remappingId UUID of the team remapping to end. (required)
+   * @return CompletableFuture&lt;TeamRemappingEndResponse&gt;
+   */
+  public CompletableFuture<TeamRemappingEndResponse> endTeamRemappingAsync(UUID remappingId) {
+    return endTeamRemappingWithHttpInfoAsync(remappingId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * End an active team handle remapping early, transitioning its status to <code>ended</code> with
+   * <code>ended_via</code> set to <code>manual</code>.
+   *
+   * <p>This operation is idempotent: calling it on a remapping that has already ended (whether via
+   * <code>expired</code>, <code>reverted</code>, <code>dest_deleted</code>, or <code>manual</code>)
+   * returns status 200 with the existing ended remapping unchanged. Returns status 404 if the
+   * remapping does not exist or is in an internal <code>pending</code> state.
+   *
+   * <p>In addition to <code>teams_read</code> at the route level, the caller must have edit
+   * permission on the destination team; otherwise the request returns status 403.
+   *
+   * <p>The <code>created_via</code> and <code>ended_via</code> attributes are open-ended strings;
+   * new values may be introduced over time and clients must accept unknown values.
+   *
+   * @param remappingId UUID of the team remapping to end. (required)
+   * @return ApiResponse&lt;TeamRemappingEndResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<TeamRemappingEndResponse> endTeamRemappingWithHttpInfo(UUID remappingId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "endTeamRemapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'remappingId' is set
+    if (remappingId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'remappingId' when calling endTeamRemapping");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/team/remappings/{remapping_id}/end"
+            .replaceAll(
+                "\\{" + "remapping_id" + "\\}", apiClient.escapeString(remappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.TeamsApi.endTeamRemapping",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TeamRemappingEndResponse>() {});
+  }
+
+  /**
+   * End a team remapping.
+   *
+   * <p>See {@link #endTeamRemappingWithHttpInfo}.
+   *
+   * @param remappingId UUID of the team remapping to end. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;TeamRemappingEndResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<TeamRemappingEndResponse>> endTeamRemappingWithHttpInfoAsync(
+      UUID remappingId) {
+    // Check if unstable operation is enabled
+    String operationId = "endTeamRemapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<TeamRemappingEndResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'remappingId' is set
+    if (remappingId == null) {
+      CompletableFuture<ApiResponse<TeamRemappingEndResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'remappingId' when calling endTeamRemapping"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/team/remappings/{remapping_id}/end"
+            .replaceAll(
+                "\\{" + "remapping_id" + "\\}", apiClient.escapeString(remappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.TeamsApi.endTeamRemapping",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<TeamRemappingEndResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TeamRemappingEndResponse>() {});
+  }
+
+  /**
    * Get a team.
    *
    * <p>See {@link #getTeamWithHttpInfo}.
@@ -3170,6 +3344,171 @@ public class TeamsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<TeamPermissionSettingsResponse>() {});
+  }
+
+  /**
+   * Get a team remapping.
+   *
+   * <p>See {@link #getTeamRemappingWithHttpInfo}.
+   *
+   * @param remappingId UUID of the team remapping. (required)
+   * @return TeamRemappingResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TeamRemappingResponse getTeamRemapping(UUID remappingId) throws ApiException {
+    return getTeamRemappingWithHttpInfo(remappingId).getData();
+  }
+
+  /**
+   * Get a team remapping.
+   *
+   * <p>See {@link #getTeamRemappingWithHttpInfoAsync}.
+   *
+   * @param remappingId UUID of the team remapping. (required)
+   * @return CompletableFuture&lt;TeamRemappingResponse&gt;
+   */
+  public CompletableFuture<TeamRemappingResponse> getTeamRemappingAsync(UUID remappingId) {
+    return getTeamRemappingWithHttpInfoAsync(remappingId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a single team handle remapping by UUID.
+   *
+   * <p>Returns both <code>active</code> and <code>ended</code> remappings. Internal <code>pending
+   * </code> remappings are never exposed and return status 404.
+   *
+   * <p>Remappings can end automatically (<code>expired</code>), when the destination team reverts
+   * to the source handle (<code>reverted</code>), when the destination team is deleted (<code>
+   * dest_deleted</code>), or when ended early (<code>manual</code>). The <code>created_via</code>
+   * and <code>ended_via</code> attributes are open-ended strings; clients must accept unknown
+   * values.
+   *
+   * @param remappingId UUID of the team remapping. (required)
+   * @return ApiResponse&lt;TeamRemappingResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<TeamRemappingResponse> getTeamRemappingWithHttpInfo(UUID remappingId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getTeamRemapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'remappingId' is set
+    if (remappingId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'remappingId' when calling getTeamRemapping");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/team/remappings/{remapping_id}"
+            .replaceAll(
+                "\\{" + "remapping_id" + "\\}", apiClient.escapeString(remappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.TeamsApi.getTeamRemapping",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TeamRemappingResponse>() {});
+  }
+
+  /**
+   * Get a team remapping.
+   *
+   * <p>See {@link #getTeamRemappingWithHttpInfo}.
+   *
+   * @param remappingId UUID of the team remapping. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;TeamRemappingResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<TeamRemappingResponse>> getTeamRemappingWithHttpInfoAsync(
+      UUID remappingId) {
+    // Check if unstable operation is enabled
+    String operationId = "getTeamRemapping";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<TeamRemappingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'remappingId' is set
+    if (remappingId == null) {
+      CompletableFuture<ApiResponse<TeamRemappingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'remappingId' when calling getTeamRemapping"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/team/remappings/{remapping_id}"
+            .replaceAll(
+                "\\{" + "remapping_id" + "\\}", apiClient.escapeString(remappingId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.TeamsApi.getTeamRemapping",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<TeamRemappingResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TeamRemappingResponse>() {});
   }
 
   /**
@@ -4744,6 +5083,322 @@ public class TeamsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<TeamHierarchyMembersResponse>() {});
+  }
+
+  /** Manage optional parameters to listTeamRemappings. */
+  public static class ListTeamRemappingsOptionalParameters {
+    private UUID filterTeamId;
+    private TeamRemappingStatusFilter filterStatus;
+    private Long pageLimit;
+    private Long pageOffset;
+
+    /**
+     * Set filterTeamId.
+     *
+     * @param filterTeamId Filter remappings by destination team UUID (<code>dest_team_id</code>).
+     *     Must be a canonical 36-character UUID and specified at most once. (optional)
+     * @return ListTeamRemappingsOptionalParameters
+     */
+    public ListTeamRemappingsOptionalParameters filterTeamId(UUID filterTeamId) {
+      this.filterTeamId = filterTeamId;
+      return this;
+    }
+
+    /**
+     * Set filterStatus.
+     *
+     * @param filterStatus Filter remappings by status (<code>active</code>, <code>ended</code>, or
+     *     <code>all</code>). Defaults to <code>active</code>. Must be specified at most once.
+     *     (optional, default to "active")
+     * @return ListTeamRemappingsOptionalParameters
+     */
+    public ListTeamRemappingsOptionalParameters filterStatus(
+        TeamRemappingStatusFilter filterStatus) {
+      this.filterStatus = filterStatus;
+      return this;
+    }
+
+    /**
+     * Set pageLimit.
+     *
+     * @param pageLimit Maximum number of team remappings to return per page. Defaults to 100 and
+     *     maxes out at 100; values less than 1 or greater than 100 fall back to the default of 100.
+     *     (optional, default to 100)
+     * @return ListTeamRemappingsOptionalParameters
+     */
+    public ListTeamRemappingsOptionalParameters pageLimit(Long pageLimit) {
+      this.pageLimit = pageLimit;
+      return this;
+    }
+
+    /**
+     * Set pageOffset.
+     *
+     * @param pageOffset Zero-based offset of the first team remapping to return. Negative values
+     *     become 0. Defaults to 0. (optional, default to 0)
+     * @return ListTeamRemappingsOptionalParameters
+     */
+    public ListTeamRemappingsOptionalParameters pageOffset(Long pageOffset) {
+      this.pageOffset = pageOffset;
+      return this;
+    }
+  }
+
+  /**
+   * List team remappings.
+   *
+   * <p>See {@link #listTeamRemappingsWithHttpInfo}.
+   *
+   * @return TeamRemappingsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TeamRemappingsResponse listTeamRemappings() throws ApiException {
+    return listTeamRemappingsWithHttpInfo(new ListTeamRemappingsOptionalParameters()).getData();
+  }
+
+  /**
+   * List team remappings.
+   *
+   * <p>See {@link #listTeamRemappingsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;TeamRemappingsResponse&gt;
+   */
+  public CompletableFuture<TeamRemappingsResponse> listTeamRemappingsAsync() {
+    return listTeamRemappingsWithHttpInfoAsync(new ListTeamRemappingsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List team remappings.
+   *
+   * <p>See {@link #listTeamRemappingsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return TeamRemappingsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public TeamRemappingsResponse listTeamRemappings(ListTeamRemappingsOptionalParameters parameters)
+      throws ApiException {
+    return listTeamRemappingsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List team remappings.
+   *
+   * <p>See {@link #listTeamRemappingsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;TeamRemappingsResponse&gt;
+   */
+  public CompletableFuture<TeamRemappingsResponse> listTeamRemappingsAsync(
+      ListTeamRemappingsOptionalParameters parameters) {
+    return listTeamRemappingsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List team remappings.
+   *
+   * <p>See {@link #listTeamRemappingsWithHttpInfo}.
+   *
+   * @return PaginationIterable&lt;TeamRemapping&gt;
+   */
+  public PaginationIterable<TeamRemapping> listTeamRemappingsWithPagination() {
+    ListTeamRemappingsOptionalParameters parameters = new ListTeamRemappingsOptionalParameters();
+    return listTeamRemappingsWithPagination(parameters);
+  }
+
+  /**
+   * List team remappings.
+   *
+   * <p>See {@link #listTeamRemappingsWithHttpInfo}.
+   *
+   * @return TeamRemappingsResponse
+   */
+  public PaginationIterable<TeamRemapping> listTeamRemappingsWithPagination(
+      ListTeamRemappingsOptionalParameters parameters) {
+    String resultsPath = "getData";
+    String valueGetterPath = "";
+    String valueSetterPath = "pageOffset";
+    Boolean valueSetterParamOptional = true;
+    Long limit;
+
+    if (parameters.pageLimit == null) {
+      limit = 100l;
+      parameters.pageLimit(limit);
+    } else {
+      limit = parameters.pageLimit;
+    }
+
+    LinkedHashMap<String, Object> args = new LinkedHashMap<String, Object>();
+    args.put("optionalParams", parameters);
+
+    PaginationIterable iterator =
+        new PaginationIterable(
+            this,
+            "listTeamRemappings",
+            resultsPath,
+            valueGetterPath,
+            valueSetterPath,
+            valueSetterParamOptional,
+            true,
+            false,
+            limit,
+            args,
+            0);
+
+    return iterator;
+  }
+
+  /**
+   * List team handle remappings in the organization.
+   *
+   * <p>Use <code>filter[status]</code> to return <code>active</code> (default), <code>ended</code>,
+   * or <code>all</code> remappings. Internal <code>pending</code> remappings are never exposed;
+   * specifying <code>filter[status]=pending</code>, an unknown value, an empty value, or repeated
+   * <code>filter[status]</code> parameters returns status 400. Use <code>filter[team_id]</code> to
+   * filter by destination team UUID (<code>dest_team_id</code>).
+   *
+   * <p>Remappings can end in several ways (recorded in <code>ended_via</code>): - <code>expired
+   * </code>: Ended automatically when <code>expires_at</code> was reached. - <code>reverted</code>:
+   * The destination team changed its handle back to <code>source_team_handle</code>. - <code>
+   * dest_deleted</code>: The destination team was deleted. - <code>manual</code>: Ended early via
+   * <code>POST /api/v2/team/remappings/{remapping_id}/end</code>.
+   *
+   * <p>The <code>created_via</code> and <code>ended_via</code> attributes are open-ended strings;
+   * new values may be introduced over time and clients must accept unknown values.
+   *
+   * <p>Use <code>page[limit]</code> and <code>page[offset]</code> for offset-limit pagination.
+   * Passing <code>page[number]</code> or <code>page[size]</code> (even alongside valid <code>
+   * page[limit]</code> or <code>page[offset]</code> parameters) returns status 400. The total count
+   * of matching remappings is returned in <code>meta.page.total</code>.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;TeamRemappingsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<TeamRemappingsResponse> listTeamRemappingsWithHttpInfo(
+      ListTeamRemappingsOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listTeamRemappings";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    UUID filterTeamId = parameters.filterTeamId;
+    TeamRemappingStatusFilter filterStatus = parameters.filterStatus;
+    Long pageLimit = parameters.pageLimit;
+    Long pageOffset = parameters.pageOffset;
+    // create path and map variables
+    String localVarPath = "/api/v2/team/remappings";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[team_id]", filterTeamId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.TeamsApi.listTeamRemappings",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TeamRemappingsResponse>() {});
+  }
+
+  /**
+   * List team remappings.
+   *
+   * <p>See {@link #listTeamRemappingsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;TeamRemappingsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<TeamRemappingsResponse>> listTeamRemappingsWithHttpInfoAsync(
+      ListTeamRemappingsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listTeamRemappings";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<TeamRemappingsResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    UUID filterTeamId = parameters.filterTeamId;
+    TeamRemappingStatusFilter filterStatus = parameters.filterStatus;
+    Long pageLimit = parameters.pageLimit;
+    Long pageOffset = parameters.pageOffset;
+    // create path and map variables
+    String localVarPath = "/api/v2/team/remappings";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[team_id]", filterTeamId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[status]", filterStatus));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.TeamsApi.listTeamRemappings",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<TeamRemappingsResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<TeamRemappingsResponse>() {});
   }
 
   /** Manage optional parameters to listTeams. */
