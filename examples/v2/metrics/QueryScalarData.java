@@ -15,6 +15,7 @@ import com.datadog.api.client.v2.model.ScalarFormulaRequest;
 import com.datadog.api.client.v2.model.ScalarFormulaRequestAttributes;
 import com.datadog.api.client.v2.model.ScalarFormulaRequestType;
 import com.datadog.api.client.v2.model.ScalarQuery;
+import java.util.Arrays;
 import java.util.Collections;
 
 public class Example {
@@ -39,12 +40,19 @@ public class Example {
                                                 .order(QuerySortOrder.DESC))))
                             .from(1568899800000L)
                             .queries(
-                                Collections.singletonList(
+                                Arrays.asList(
                                     new ScalarQuery(
                                         new MetricsScalarQuery()
                                             .aggregator(MetricsAggregator.AVG)
                                             .dataSource(MetricsDataSource.METRICS)
-                                            .query("avg:system.cpu.user{*} by {env}"))))
+                                            .name("a")
+                                            .query("avg:system.cpu.user{*} by {env}")),
+                                    new ScalarQuery(
+                                        new MetricsScalarQuery()
+                                            .aggregator(MetricsAggregator.AVG)
+                                            .dataSource(MetricsDataSource.METRICS)
+                                            .name("b")
+                                            .query("avg:system.cpu.system{*} by {env}"))))
                             .to(1568923200000L))
                     .type(ScalarFormulaRequestType.SCALAR_REQUEST));
 
