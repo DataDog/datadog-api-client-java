@@ -120,7 +120,9 @@ public class CIAppAggregateSort {
   }
 
   /**
-   * The type of sorting algorithm.
+   * The type of sorting algorithm. <code>alphabetical</code> sorts buckets by the facet value,
+   * while <code>measure</code> sorts them by a computed aggregation. A sort that sets <code>
+   * aggregation</code> or <code>metric</code> must use <code>measure</code>.
    *
    * @return type
    */
