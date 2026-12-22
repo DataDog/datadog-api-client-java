@@ -20,18 +20,20 @@ import java.util.Set;
 
 /**
  * The ticketing system to create tickets in. <code>case_management</code> is Datadog Work
- * Management, formerly called Case Management.
+ * Management, formerly called Case Management. <code>linear</code> is not available on the
+ * Government sites (US1-FED and US2-FED).
  */
 @JsonSerialize(using = TicketCreationTarget.TicketCreationTargetSerializer.class)
 public class TicketCreationTarget extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("jira", "case_management", "linear"));
+      new HashSet<String>(Arrays.asList("jira", "case_management", "linear", "servicenow"));
 
   public static final TicketCreationTarget JIRA = new TicketCreationTarget("jira");
   public static final TicketCreationTarget CASE_MANAGEMENT =
       new TicketCreationTarget("case_management");
   public static final TicketCreationTarget LINEAR = new TicketCreationTarget("linear");
+  public static final TicketCreationTarget SERVICENOW = new TicketCreationTarget("servicenow");
 
   TicketCreationTarget(String value) {
     super(value, allowedValues);
