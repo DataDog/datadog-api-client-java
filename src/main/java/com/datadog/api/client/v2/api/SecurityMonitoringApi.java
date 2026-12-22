@@ -6756,7 +6756,24 @@ public class SecurityMonitoringApi {
   }
 
   /**
-   * Create a detection rule.
+   * Create a custom detection rule. A detection rule runs its <code>queries</code> over a data
+   * source and generates a security signal when one of its <code>cases</code> matches. <code>type
+   * </code> picks the rule family: <code>log_detection</code> or <code>signal_correlation</code>
+   * for Cloud SIEM, <code>application_security</code> for App and API Protection and AI Guard,
+   * <code>workload_security</code> for Workload Protection, and <code>cloud_configuration</code>
+   * for Cloud Security misconfigurations.
+   *
+   * <p><code>queries[].query</code> uses the search syntax of the query's data source: log search
+   * syntax for <code>logs</code>, and span search syntax for <code>spans</code> (<code>
+   * app_sec_spans</code> is deprecated). For example, an AI Guard rule can count <code>
+   * @_dd.ai_guard.enabled:1 @ai_guard.action:(DENY OR ABORT)</code> on <code>spans</code>, as the
+   * default AI Guard rule does, with the tag <code>ai_guard_rule:true</code>. Each case sets a
+   * <code>condition</code> over the query names (for example <code>a &gt; 3</code>), a <code>status
+   * </code> (severity), and <code>notifications</code>. Write notifications as handles such as
+   * <code>@slack-security-alerts</code>, <code>@team-handle</code>, or <code>@user@example.com
+   * </code>. <code>regoRule</code> applies only to custom <code>cloud_configuration</code> rules.
+   * Blocking actions in <code>cases[].actions</code> need the App and API Protection write
+   * permission.
    *
    * @param body (required)
    * @return ApiResponse&lt;SecurityMonitoringRuleResponse&gt;
@@ -18520,7 +18537,9 @@ public class SecurityMonitoringApi {
   }
 
   /**
-   * Get a rule's details.
+   * Get a detection rule's full definition, including its queries, cases, options, and tags. Take
+   * <code>rule_id</code> from <code>ListSecurityMonitoringRules</code>, or from the <code>
+   * workflow.rule.id</code> attribute of a security signal.
    *
    * @param ruleId The ID of the rule. (required)
    * @return ApiResponse&lt;SecurityMonitoringRuleResponse&gt;
@@ -27707,8 +27726,11 @@ public class SecurityMonitoringApi {
     /**
      * Set query.
      *
-     * @param query A search query to filter security rules. You can filter by attributes such as
-     *     <code>type</code>, <code>source</code>, <code>tags</code>. (optional)
+     * @param query A search query to filter security rules. Free text matches the rule name. <code>
+     *     key:value</code> terms filter on attributes such as <code>type</code>, <code>source
+     *     </code>, <code>severity</code>, <code>enabled</code>, and <code>defaultRule</code>, or on
+     *     a rule tag written as is, such as <code>ai_guard_rule:true</code>. Combine terms with
+     *     spaces. (optional)
      * @return ListSecurityMonitoringRulesOptionalParameters
      */
     public ListSecurityMonitoringRulesOptionalParameters query(String query) {
@@ -27791,7 +27813,23 @@ public class SecurityMonitoringApi {
   }
 
   /**
-   * List rules.
+   * List the organization's detection rules, default and custom, for the rule types of the security
+   * products enabled in the organization:
+   *
+   * <ul>
+   *   <li>Cloud SIEM: <code>log_detection</code> and <code>signal_correlation</code>
+   *   <li>Cloud Security: <code>cloud_configuration</code> and <code>infrastructure_configuration
+   *       </code>
+   *   <li>Workload Protection: <code>workload_security</code>
+   *   <li>App and API Protection, which includes AI Guard rules: <code>application_security</code>
+   *       and <code>api_security</code>
+   * </ul>
+   *
+   * <p>Filter with <code>query</code>, for example <code>
+   * type:application_security ai_guard_rule:true</code> for AI Guard detection rules, <code>
+   * source:cloudtrail enabled:true</code>, or <code>defaultRule:false</code> for custom rules. Use
+   * a rule's <code>id</code> with <code>GetSecurityMonitoringRule</code> for its full definition.
+   * Results are paged with <code>page[size]</code> and <code>page[number]</code>.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SecurityMonitoringListRulesResponse&gt;
@@ -33219,6 +33257,23 @@ public class SecurityMonitoringApi {
    * Returns security signals that match a search query. Both this endpoint and the GET endpoint can
    * be used interchangeably for listing security signals.
    *
+   * <p><code>filter.query</code> uses the same search syntax as the Signals Explorer: free text,
+   * <code>key:value</code> terms (for example <code>source:cloudtrail</code>, <code>env:prod</code>
+   * , or <code>status:high</code>), and <code>@</code>-prefixed attributes such as <code>
+   * @workflow.rule.type:log_detection</code> or <code>@workflow.triage.state:open</code>. Combine
+   * terms with <code>AND</code>, <code>OR</code>, and <code>-</code>. Rule tags are copied to the
+   * signals a rule generates, so signals from AI Guard detection rules match <code>
+   * ai_guard_rule:true</code>.
+   *
+   * <p><code>filter.from</code> and <code>filter.to</code> are ISO 8601 timestamps (date-time
+   * values in the SDKs). Over raw HTTP, the API also accepts a Unix timestamp in milliseconds or a
+   * relative time such as <code>now-15m</code>. SDK callers convert those to a date-time first.
+   * Without them, the search covers the last 15 minutes. With the default <code>sort</code> (<code>
+   * timestamp</code>), the newest signals come first. <code>-timestamp</code> returns the oldest
+   * first. To read past the first page, pass <code>meta.page.after</code> from the response as
+   * <code>page.cursor</code>. Use a signal's <code>id</code> with <code>GetSecurityMonitoringSignal
+   * </code> for its full details.
+   *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SecurityMonitoringSignalsListResponse&gt;
    * @throws ApiException if fails to make API call
@@ -37294,7 +37349,10 @@ public class SecurityMonitoringApi {
   /**
    * Update an existing rule. When updating <code>cases</code>, <code>queries</code> or <code>
    * options</code>, the whole field must be included. For example, when modifying a query all
-   * queries must be included. Default rules can only be updated to be enabled, to change
+   * queries must be included. Get the current definition with <code>GetSecurityMonitoringRule
+   * </code> first, change it, and send the full field back. <code>queries[].query</code>, <code>
+   * cases</code>, and <code>notifications</code> follow the same syntax as in <code>
+   * CreateSecurityMonitoringRule</code>. Default rules can only be updated to be enabled, to change
    * notifications, or to update the tags (default tags cannot be removed).
    *
    * @param ruleId The ID of the rule. (required)
