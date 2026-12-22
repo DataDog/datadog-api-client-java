@@ -15,8 +15,6 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = ApiClient.getDefaultApiClient();
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
-    defaultClient.setUnstableOperationEnabled("v2.createSecurityAgentSituationalKnowledge", true);
-    defaultClient.setUnstableOperationEnabled("v2.updateSecurityAgentSituationalKnowledge", true);
     BitsSecurityAnalystApi apiInstance = new BitsSecurityAnalystApi(defaultClient);
 
     // there is a valid "situational_knowledge" in the system

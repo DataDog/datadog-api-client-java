@@ -829,13 +829,6 @@ public class BitsSecurityAnalystApi {
   public ApiResponse<SecurityAgentSituationalKnowledgeResponse>
       createSecurityAgentSituationalKnowledgeWithHttpInfo(
           SecurityAgentSituationalKnowledgeCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -881,17 +874,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>>
       createSecurityAgentSituationalKnowledgeWithHttpInfoAsync(
           SecurityAgentSituationalKnowledgeCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -988,13 +970,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<SecurityAgentSkillResponse> createSecurityAgentSkillWithHttpInfo(
       SecurityAgentSkillCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -1037,16 +1012,6 @@ public class BitsSecurityAnalystApi {
    */
   public CompletableFuture<ApiResponse<SecurityAgentSkillResponse>>
       createSecurityAgentSkillWithHttpInfoAsync(SecurityAgentSkillCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -1137,13 +1102,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<Void> deleteSecurityAgentSituationalKnowledgeWithHttpInfo(String knowledgeId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -1191,16 +1149,6 @@ public class BitsSecurityAnalystApi {
    */
   public CompletableFuture<ApiResponse<Void>>
       deleteSecurityAgentSituationalKnowledgeWithHttpInfoAsync(String knowledgeId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -1295,13 +1243,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<Void> deleteSecurityAgentSkillWithHttpInfo(String knowledgeId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -1348,16 +1289,6 @@ public class BitsSecurityAnalystApi {
    */
   public CompletableFuture<ApiResponse<Void>> deleteSecurityAgentSkillWithHttpInfoAsync(
       String knowledgeId) {
-    // Check if unstable operation is enabled
-    String operationId = "deleteSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -1451,13 +1382,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<SecurityAgentGlobalKnowledgeResponse>
       getSecurityAgentGlobalKnowledgeWithHttpInfo() throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentGlobalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/security_monitoring/security_agent/global_knowledge";
@@ -1493,17 +1417,6 @@ public class BitsSecurityAnalystApi {
    */
   public CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>>
       getSecurityAgentGlobalKnowledgeWithHttpInfoAsync() {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentGlobalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/security_monitoring/security_agent/global_knowledge";
@@ -1947,13 +1860,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<SecurityAgentSituationalKnowledgeResponse>
       getSecurityAgentSituationalKnowledgeWithHttpInfo(String knowledgeId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -2001,17 +1907,6 @@ public class BitsSecurityAnalystApi {
    */
   public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>>
       getSecurityAgentSituationalKnowledgeWithHttpInfoAsync(String knowledgeId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -2110,13 +2005,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<SecurityAgentSkillResponse> getSecurityAgentSkillWithHttpInfo(
       String knowledgeId) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -2162,16 +2050,6 @@ public class BitsSecurityAnalystApi {
    */
   public CompletableFuture<ApiResponse<SecurityAgentSkillResponse>>
       getSecurityAgentSkillWithHttpInfoAsync(String knowledgeId) {
-    // Check if unstable operation is enabled
-    String operationId = "getSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'knowledgeId' is set
@@ -2870,13 +2748,6 @@ public class BitsSecurityAnalystApi {
   public ApiResponse<SecurityAgentSituationalKnowledgeListResponse>
       listSecurityAgentSituationalKnowledgeWithHttpInfo(
           ListSecurityAgentSituationalKnowledgeOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     String filterQuery = parameters.filterQuery;
     SecurityAgentSituationalKnowledgeStatus filterStatus = parameters.filterStatus;
@@ -2938,17 +2809,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeListResponse>>
       listSecurityAgentSituationalKnowledgeWithHttpInfoAsync(
           ListSecurityAgentSituationalKnowledgeOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeListResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     String filterQuery = parameters.filterQuery;
     SecurityAgentSituationalKnowledgeStatus filterStatus = parameters.filterStatus;
@@ -3126,13 +2986,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<SecurityAgentSkillListResponse> listSecurityAgentSkillsWithHttpInfo(
       ListSecurityAgentSkillsOptionalParameters parameters) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityAgentSkills";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     SecurityAgentSkillStatus filterStatus = parameters.filterStatus;
     Long pageNumber = parameters.pageNumber;
@@ -3178,17 +3031,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentSkillListResponse>>
       listSecurityAgentSkillsWithHttpInfoAsync(
           ListSecurityAgentSkillsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "listSecurityAgentSkills";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSkillListResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     SecurityAgentSkillStatus filterStatus = parameters.filterStatus;
     Long pageNumber = parameters.pageNumber;
@@ -3450,13 +3292,6 @@ public class BitsSecurityAnalystApi {
   public ApiResponse<SecurityAgentGlobalKnowledgeResponse>
       updateSecurityAgentGlobalKnowledgeWithHttpInfo(SecurityAgentGlobalKnowledgeUpdateRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityAgentGlobalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -3501,17 +3336,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>>
       updateSecurityAgentGlobalKnowledgeWithHttpInfoAsync(
           SecurityAgentGlobalKnowledgeUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityAgentGlobalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentGlobalKnowledgeResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -3942,13 +3766,6 @@ public class BitsSecurityAnalystApi {
       updateSecurityAgentSituationalKnowledgeWithHttpInfo(
           String knowledgeId, SecurityAgentSituationalKnowledgeUpdateRequest body)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'knowledgeId' is set
@@ -4006,17 +3823,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>>
       updateSecurityAgentSituationalKnowledgeWithHttpInfoAsync(
           String knowledgeId, SecurityAgentSituationalKnowledgeUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityAgentSituationalKnowledge";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSituationalKnowledgeResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'knowledgeId' is set
@@ -4135,13 +3941,6 @@ public class BitsSecurityAnalystApi {
    */
   public ApiResponse<SecurityAgentSkillResponse> updateSecurityAgentSkillWithHttpInfo(
       String knowledgeId, SecurityAgentSkillUpdateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'knowledgeId' is set
@@ -4196,16 +3995,6 @@ public class BitsSecurityAnalystApi {
   public CompletableFuture<ApiResponse<SecurityAgentSkillResponse>>
       updateSecurityAgentSkillWithHttpInfoAsync(
           String knowledgeId, SecurityAgentSkillUpdateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "updateSecurityAgentSkill";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<SecurityAgentSkillResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'knowledgeId' is set
