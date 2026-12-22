@@ -1170,6 +1170,7 @@ public class ApiClient {
           put("v2.createSecurityMonitoringBatchMigrationResources", false);
           put("v2.createSecurityMonitoringDataset", false);
           put("v2.createSecurityMonitoringIntegrationConfig", false);
+          put("v2.createSignalGroupingStrategy", false);
           put("v2.createStaticAnalysisAst", false);
           put("v2.createStaticAnalysisServerAnalysis", false);
           put("v2.deactivateContentPack", false);
@@ -1181,6 +1182,8 @@ public class ApiClient {
           put("v2.deleteSecurityMonitoringBatchMigrationResources", false);
           put("v2.deleteSecurityMonitoringDataset", false);
           put("v2.deleteSecurityMonitoringIntegrationConfig", false);
+          put("v2.deleteSignalGroupingStrategy", false);
+          put("v2.deleteSignalGroupingStrategyConfiguration", false);
           put("v2.exportSecurityMonitoringTerraformResource", false);
           put("v2.getAWSIdentityCenterAWSAccounts", false);
           put("v2.getContentPacksStates", false);
@@ -1202,6 +1205,8 @@ public class ApiClient {
           put("v2.getSecurityMonitoringIntegrationConfig", false);
           put("v2.getSecurityMonitoringRuleProposal", false);
           put("v2.getSignalEntities", false);
+          put("v2.getSignalGroupingStrategy", false);
+          put("v2.getSignalGroupingStrategyConfiguration", false);
           put("v2.getSingleEntityContext", false);
           put("v2.getStaticAnalysisDefaultRulesets", false);
           put("v2.getStaticAnalysisNodeTypes", false);
@@ -1220,6 +1225,7 @@ public class ApiClient {
           put("v2.listSecurityMonitoringDatasets", false);
           put("v2.listSecurityMonitoringHistsignals", false);
           put("v2.listSecurityMonitoringIntegrationConfigs", false);
+          put("v2.listSignalGroupingStrategies", false);
           put("v2.listStaticAnalysisCodegenRulesets", false);
           put("v2.listVulnerabilities", false);
           put("v2.listVulnerableAssets", false);
@@ -1235,6 +1241,8 @@ public class ApiClient {
           put("v2.updateSecurityMonitoringBatchMigrationResource", false);
           put("v2.updateSecurityMonitoringDataset", false);
           put("v2.updateSecurityMonitoringIntegrationConfig", false);
+          put("v2.updateSignalGroupingStrategy", false);
+          put("v2.updateSignalGroupingStrategyConfiguration", false);
           put("v2.validateSecurityMonitoringIntegrationConfig", false);
           put("v2.validateSecurityMonitoringIntegrationCredentials", false);
           put("v2.getRuleBasedView", false);
