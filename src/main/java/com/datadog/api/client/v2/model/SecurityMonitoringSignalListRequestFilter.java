@@ -42,7 +42,9 @@ public class SecurityMonitoringSignalListRequestFilter {
   }
 
   /**
-   * The minimum timestamp for requested security signals.
+   * The minimum timestamp for requested security signals, as an ISO 8601 timestamp. Over raw HTTP,
+   * a Unix timestamp in milliseconds or a relative time such as <code>now-1h</code> is also
+   * accepted. Defaults to 15 minutes ago.
    *
    * @return from
    */
@@ -63,7 +65,9 @@ public class SecurityMonitoringSignalListRequestFilter {
   }
 
   /**
-   * Search query for listing security signals.
+   * Search query for listing security signals, in the Signals Explorer search syntax. For example,
+   * <code>status:high @workflow.triage.state:open</code>, or <code>ai_guard_rule:true</code> for
+   * signals from AI Guard detection rules. Defaults to <code>*</code>.
    *
    * @return query
    */
@@ -84,7 +88,8 @@ public class SecurityMonitoringSignalListRequestFilter {
   }
 
   /**
-   * The maximum timestamp for requested security signals.
+   * The maximum timestamp for requested security signals, in the same format as <code>from</code>.
+   * Defaults to the current time.
    *
    * @return to
    */
