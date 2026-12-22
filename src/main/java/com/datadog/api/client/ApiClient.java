@@ -1689,7 +1689,6 @@ public class ApiClient {
           put("v2.queryProductAnalyticsJourneyList", false);
           put("v2.queryProductAnalyticsJourneyScalar", false);
           put("v2.queryProductAnalyticsJourneyTimeseries", false);
-          put("v2.queryProductAnalyticsList", false);
           put("v2.queryProductAnalyticsRetentionGrid", false);
           put("v2.queryProductAnalyticsRetentionList", false);
           put("v2.queryProductAnalyticsRetentionScalar", false);
