@@ -4176,6 +4176,7 @@ public class MetricsApi {
   public static class ListTagConfigurationsOptionalParameters {
     private Boolean filterConfigured;
     private Boolean filterIsConfigurable;
+    private Boolean filterIsCustom;
     private String filterTagsConfigured;
     private MetricTagConfigurationMetricTypeCategory filterMetricType;
     private Boolean filterIncludePercentiles;
@@ -4213,6 +4214,18 @@ public class MetricsApi {
     public ListTagConfigurationsOptionalParameters filterIsConfigurable(
         Boolean filterIsConfigurable) {
       this.filterIsConfigurable = filterIsConfigurable;
+      return this;
+    }
+
+    /**
+     * Set filterIsCustom.
+     *
+     * @param filterIsCustom Only return custom metrics (<code>true</code>) or standard metrics (
+     *     <code>false</code>). (optional)
+     * @return ListTagConfigurationsOptionalParameters
+     */
+    public ListTagConfigurationsOptionalParameters filterIsCustom(Boolean filterIsCustom) {
+      this.filterIsCustom = filterIsCustom;
       return this;
     }
 
@@ -4626,6 +4639,7 @@ public class MetricsApi {
     Object localVarPostBody = null;
     Boolean filterConfigured = parameters.filterConfigured;
     Boolean filterIsConfigurable = parameters.filterIsConfigurable;
+    Boolean filterIsCustom = parameters.filterIsCustom;
     String filterTagsConfigured = parameters.filterTagsConfigured;
     MetricTagConfigurationMetricTypeCategory filterMetricType = parameters.filterMetricType;
     Boolean filterIncludePercentiles = parameters.filterIncludePercentiles;
@@ -4650,6 +4664,7 @@ public class MetricsApi {
         apiClient.parameterToPairs("", "filter[configured]", filterConfigured));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[is_configurable]", filterIsConfigurable));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[is_custom]", filterIsCustom));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[tags_configured]", filterTagsConfigured));
     localVarQueryParams.addAll(
@@ -4706,6 +4721,7 @@ public class MetricsApi {
     Object localVarPostBody = null;
     Boolean filterConfigured = parameters.filterConfigured;
     Boolean filterIsConfigurable = parameters.filterIsConfigurable;
+    Boolean filterIsCustom = parameters.filterIsCustom;
     String filterTagsConfigured = parameters.filterTagsConfigured;
     MetricTagConfigurationMetricTypeCategory filterMetricType = parameters.filterMetricType;
     Boolean filterIncludePercentiles = parameters.filterIncludePercentiles;
@@ -4730,6 +4746,7 @@ public class MetricsApi {
         apiClient.parameterToPairs("", "filter[configured]", filterConfigured));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[is_configurable]", filterIsConfigurable));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[is_custom]", filterIsCustom));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[tags_configured]", filterTagsConfigured));
     localVarQueryParams.addAll(
