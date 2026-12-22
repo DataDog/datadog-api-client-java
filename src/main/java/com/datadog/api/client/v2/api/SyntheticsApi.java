@@ -4375,21 +4375,22 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get the latest run summaries for a Synthetic test, including API and browser tests. If you know
-   * the test public ID and result ID, fetch that run directly with <code>GetSyntheticsTestResult
-   * </code>.
+   * Get the latest run summaries for a Synthetic test, including API and browser tests. To find the
+   * latest completed run, omit the <code>status</code> filter and use the completed result with the
+   * most recent <code>started_at</code>. Completed fast retries are included. To inspect a failed
+   * assertion, pass that result's <code>id</code> to the Get a test result endpoint.
    *
    * <p>The response includes up to 150 of the most recent matching result summaries. If it contains
    * 150 summaries, more runs may match even when you specify <code>from_ts</code> and <code>to_ts
    * </code>. This endpoint doesn't support pagination. To retrieve all matching summaries, query
-   * smaller, non-overlapping time windows.
+   * smaller, non-overlapping time windows. The response can include a retry without its initial
+   * attempt, even when it returns fewer than 150 summaries.
    *
    * <p>To find a failed run without a result ID, use <code>status=failed</code> with bounded <code>
    * from_ts</code> and <code>to_ts</code> values in Unix milliseconds. For an unresolved alert,
    * treat nearby failures as candidates only. Pass the selected summary's <code>id</code> as <code>
-   * result_id</code> to <code>GetSyntheticsTestResult</code>. To filter tests across your
-   * organization by monitor status, state, or tags, use the Search Synthetic tests with filters
-   * endpoint.
+   * result_id</code> to the Get a test result endpoint. To filter tests across your organization by
+   * monitor status, state, or tags, use the Search Synthetic tests with filters endpoint.
    *
    * @param publicId The public ID of the Synthetic test for which to search results. (required)
    * @param parameters Optional parameters for the request.

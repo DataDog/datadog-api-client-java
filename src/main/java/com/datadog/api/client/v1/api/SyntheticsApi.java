@@ -3684,8 +3684,12 @@ public class SyntheticsApi {
   }
 
   /**
-   * Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use
-   * the Search Synthetic tests with filters endpoint.
+   * Get the list of all Synthetic tests. Set <code>page_size</code> and <code>page_number</code> to
+   * request a bounded page. To filter tests or retrieve monitor status, use the Search Synthetic
+   * tests with filters endpoint. <code>total</code> counts matches before pagination and per-test
+   * access filtering. The length of <code>tests</code> is the number of entries returned on the
+   * requested page. Access filtering can leave a page short or empty even when later pages contain
+   * tests.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SyntheticsListTestsResponse&gt;
@@ -3977,9 +3981,10 @@ public class SyntheticsApi {
      *     &lt;key&gt;:&lt;value&gt;</code>, or <code>tag:&lt;key&gt;:&lt;value&gt;</code>: tags,
      *     for example <code>team:dashboards env:prod</code>. - <code>
      *     test_criticality:(high OR very_high)</code>: tests with high or very high criticality. -
-     *     Free text, for example <code>checkout</code>: test names. <code>status:Alert state:live
-     *     </code> matches running tests with alerting monitors. Paused tests can remain alerting.
-     *     (optional)
+     *     <code>domain:&lt;hostname&gt;</code>, for example <code>domain:example.com</code>: test
+     *     domain. - Free text, for example <code>checkout</code>: test names. <code>
+     *     status:Alert state:live</code> matches running tests with alerting monitors. Paused tests
+     *     can remain alerting. (optional)
      * @return SearchTestsOptionalParameters
      */
     public SearchTestsOptionalParameters text(String text) {
@@ -4116,12 +4121,14 @@ public class SyntheticsApi {
 
   /**
    * Search for Synthetic tests that match the <code>text</code> query. The response includes
-   * monitor health, facet counts, and pagination metadata. <code>total</code> can report 10,000
-   * even when more tests match. Do not treat that value as an exact total. Access restrictions can
-   * return fewer tests than <code>count</code>, or none. Increase <code>start</code> by <code>count
-   * </code> for each page. In TypeScript, response-level <code>total</code> and <code>facets</code>
-   * , and test-level <code>monitor_status</code> (known values: <code>OK</code>, <code>Alert</code>
-   * , <code>No Data</code>), are available through <code>additionalProperties</code>.
+   * monitor health, facet counts, and pagination metadata. <code>total</code> is calculated before
+   * access filtering and is capped at 10,000. To page through results, increase <code>start</code>
+   * by <code>count</code> for each request, even when a page is empty, until <code>start</code>
+   * reaches <code>total</code>. When <code>total</code> is 10,000, more tests might match than
+   * <code>total</code> reports. Results can change between requests. In TypeScript, response-level
+   * <code>total</code> and <code>facets</code>, and test-level <code>monitor_status</code> (known
+   * values: <code>OK</code>, <code>Alert</code>, <code>No Data</code>), are available through
+   * <code>additionalProperties</code>.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SyntheticsListTestsResponse&gt;
