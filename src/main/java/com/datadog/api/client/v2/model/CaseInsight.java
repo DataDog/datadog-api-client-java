@@ -62,7 +62,8 @@ public class CaseInsight {
    * The path of the resource in Datadog (for example, <code>
    * /security/signals?event=&lt;signal_id&gt;</code>, <code>/error-tracking/issue/&lt;issue_id&gt;
    * </code>, or <code>/monitors/&lt;monitor_id&gt;</code>), or an absolute URL for <code>
-   * EXTERNAL_URL</code> insights.
+   * EXTERNAL_URL</code> insights (for example, <code>
+   * https://github.com/&lt;owner&gt;/&lt;repo&gt;/pull/&lt;number&gt;</code>).
    *
    * @return ref
    */
@@ -85,10 +86,13 @@ public class CaseInsight {
    * The ID of the resource in its own product, for example a security signal ID, an Error Tracking
    * issue UUID (required to be a UUID for <code>ERROR_TRACKING</code>), or a monitor ID. For <code>
    * EXTERNAL_URL</code> or <code>DD_DEFAULT</code> insights without a separate product ID, pass the
-   * URL or path from <code>ref</code>. When removing an insight, use its stored <code>resource_id
-   * </code>. Products that link their resources back to the work item find it through this ID, and
-   * <code>type</code> + <code>resource_id</code> identify the insight for deduplication and
-   * removal.
+   * URL or path from <code>ref</code>. For GitHub pull requests (<code>EXTERNAL_URL</code>), use
+   * the canonical PR URL (<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/pull/&lt;number&gt;
+   * </code>, without trailing slashes, <code>/files</code>, query parameters, or fragments) so PR
+   * enrichment and status sync match the work item. When removing an insight, use its stored <code>
+   * resource_id</code>. Products that link their resources back to the work item find it through
+   * this ID, and <code>type</code> + <code>resource_id</code> identify the insight for
+   * deduplication and removal.
    *
    * @return resourceId
    */
@@ -109,11 +113,12 @@ public class CaseInsight {
   }
 
   /**
-   * The type of Datadog resource linked to the work item as contextual evidence. Each type
-   * corresponds to a different Datadog product signal (for example, a security finding, a monitor
-   * alert, or an incident). Use <code>DD_DEFAULT</code> for general Datadog resource links. <code>
-   * SCM_URL</code> and <code>RUM_RECOMMENDATION</code> are deprecated and retained for
-   * compatibility with existing work items.
+   * The type of resource linked to the work item as contextual evidence. Each type corresponds to a
+   * Datadog product signal (for example, a security finding, a monitor alert, or an incident) or an
+   * external link. Use <code>EXTERNAL_URL</code> for GitHub pull requests and other external links,
+   * and <code>DD_DEFAULT</code> for general Datadog resource links. <code>SCM_URL</code> and <code>
+   * RUM_RECOMMENDATION</code> are deprecated and retained for compatibility with existing work
+   * items.
    *
    * @return type
    */

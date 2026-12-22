@@ -132,9 +132,17 @@ public class CaseManagementApi {
   }
 
   /**
-   * Adds insights to a work item. If the work item already has an insight with the same <code>type
-   * </code> and <code>resource_id</code>, that insight stays unchanged. Each request can include up
-   * to 100 insights, and each work item can hold up to 500.
+   * Adds insights to a work item, including Datadog resources (<code>MONITOR</code>, <code>
+   * SECURITY_SIGNAL</code>, <code>ERROR_TRACKING</code>, <code>DD_DEFAULT</code>) and external
+   * links such as GitHub pull requests (<code>EXTERNAL_URL</code>). Linking a GitHub pull request
+   * as an <code>EXTERNAL_URL</code> insight (with the canonical PR URL in <code>ref</code> and
+   * <code>resource_id</code>) enables PR card enrichment, automatic status sync, and PR-based
+   * automation rules when enabled in project settings. PR metadata and status updates also require
+   * the GitHub integration with access to the repository.
+   *
+   * <p>If the work item already has an insight with the same <code>type</code> and <code>
+   * resource_id</code>, that insight stays unchanged. Each request can include up to 100 insights,
+   * and each work item can hold up to 500.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item insights request. (required)
@@ -4433,7 +4441,9 @@ public class CaseManagementApi {
   }
 
   /**
-   * Get the details of a work item by <code>case_id</code>.
+   * Get the details of a work item by <code>case_id</code>, including its linked insights (<code>
+   * attributes.insights</code>) such as GitHub pull requests (<code>EXTERNAL_URL</code>), Datadog
+   * resources (<code>DD_DEFAULT</code>), monitors, and security signals.
    *
    * @param caseId Work item's UUID or key (required)
    * @return ApiResponse&lt;CaseResponse&gt;
@@ -5772,8 +5782,11 @@ public class CaseManagementApi {
   }
 
   /**
-   * Returns all links associated with a work item. Links define relationships (for example, BLOCKS)
-   * between work items. Requires entity_type and entity_id query parameters.
+   * Returns entity-to-entity links associated with a work item (such as <code>BLOCKS</code> or
+   * <code>RELATES_TO</code> relationships between work items). Requires <code>entity_type</code>
+   * and <code>entity_id</code> query parameters. For linked GitHub pull requests, external URLs (
+   * <code>EXTERNAL_URL</code>), or Datadog resources (<code>DD_DEFAULT</code>), read <code>
+   * attributes.insights</code> from the "Get the details of a work item" endpoint.
    *
    * @param entityType The entity type to look up links for. Use <code>CASE</code> to find links for
    *     a specific work item. (required)
@@ -6860,8 +6873,9 @@ public class CaseManagementApi {
   }
 
   /**
-   * Removes insights from a work item. Each insight in the request matches on its <code>type</code>
-   * and <code>resource_id</code>, and the server ignores <code>ref</code>.
+   * Removes insights (including Datadog resources and external links such as GitHub pull requests)
+   * from a work item. Each insight in the request matches on its <code>type</code> and <code>
+   * resource_id</code>, and the server ignores <code>ref</code>.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item insights request. (required)
@@ -8765,7 +8779,9 @@ public class CaseManagementApi {
   /**
    * Replace the description of a work item. To add text, get the current description with the "Get
    * the details of a work item" endpoint and send the old and new text together. To post running
-   * updates, use the "Add a comment to a work item" endpoint.
+   * updates, use the "Add a comment to a work item" endpoint. To attach GitHub pull requests or
+   * other external links, use the "Add insights to a work item" endpoint (<code>type: EXTERNAL_URL
+   * </code>) instead of appending link-only updates to the description.
    *
    * @param caseId Work item's UUID or key (required)
    * @param body Work item description update payload (required)
