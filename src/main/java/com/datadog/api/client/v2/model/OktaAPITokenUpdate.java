@@ -52,7 +52,8 @@ public class OktaAPITokenUpdate {
   }
 
   /**
-   * The <code>OktaAPITokenUpdate</code> <code>api_token</code>.
+   * Your <a href="https://developer.okta.com/docs/guides/create-an-api-token/main/">Okta API
+   * token</a>. Note: don't provide the <code>SSWS</code> prefix.
    *
    * @return apiToken
    */
@@ -77,7 +78,8 @@ public class OktaAPITokenUpdate {
   }
 
   /**
-   * The <code>OktaAPITokenUpdate</code> <code>domain</code>.
+   * <a href="https://developer.okta.com/docs/guides/find-your-domain/main/">Locate the domain</a>
+   * associated with your Okta organization (e.g., <code>example.okta.com</code>)
    *
    * @return domain
    */
