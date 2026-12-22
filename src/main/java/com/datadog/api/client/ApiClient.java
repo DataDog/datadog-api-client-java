@@ -1582,6 +1582,11 @@ public class ApiClient {
           put("v2.getOpenAICodexIntegrationAccount", false);
           put("v2.listOpenAICodexIntegrationAccounts", false);
           put("v2.updateOpenAICodexIntegrationAccount", false);
+          put("v2.createOpenAIComplianceIntegrationAccount", false);
+          put("v2.deleteOpenAIComplianceIntegrationAccount", false);
+          put("v2.getOpenAIComplianceIntegrationAccount", false);
+          put("v2.listOpenAIComplianceIntegrationAccounts", false);
+          put("v2.updateOpenAIComplianceIntegrationAccount", false);
           put("v2.createOpenAIModelInferenceIntegrationAccount", false);
           put("v2.deleteOpenAIModelInferenceIntegrationAccount", false);
           put("v2.getOpenAIModelInferenceIntegrationAccount", false);
