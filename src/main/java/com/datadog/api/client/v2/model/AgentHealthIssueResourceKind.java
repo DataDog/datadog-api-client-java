@@ -22,13 +22,17 @@ import java.util.Set;
  * The kind of affected resource. The meaning of <code>resource_id</code> depends on this: hostname
  * for <code>host</code>, DaemonSet UID for <code>deployment</code> (node Agent), cluster UUID for
  * <code>cluster</code>, hostname of the host running the Cluster Agent for <code>cluster_agent
- * </code>, or OpenTelemetry collector ID for <code>otel</code>.
+ * </code>, cluster UUID for <code>ccr</code> (a Cluster Checks Runner issue reported by the Datadog
+ * Operator), cluster UUID for <code>operator</code> (an issue on the Datadog Operator itself), or
+ * OpenTelemetry collector ID for <code>otel</code>.
  */
 @JsonSerialize(using = AgentHealthIssueResourceKind.AgentHealthIssueResourceKindSerializer.class)
 public class AgentHealthIssueResourceKind extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
-      new HashSet<String>(Arrays.asList("host", "deployment", "cluster", "cluster_agent", "otel"));
+      new HashSet<String>(
+          Arrays.asList(
+              "host", "deployment", "cluster", "cluster_agent", "ccr", "operator", "otel"));
 
   public static final AgentHealthIssueResourceKind HOST = new AgentHealthIssueResourceKind("host");
   public static final AgentHealthIssueResourceKind DEPLOYMENT =
@@ -37,6 +41,9 @@ public class AgentHealthIssueResourceKind extends ModelEnum<String> {
       new AgentHealthIssueResourceKind("cluster");
   public static final AgentHealthIssueResourceKind CLUSTER_AGENT =
       new AgentHealthIssueResourceKind("cluster_agent");
+  public static final AgentHealthIssueResourceKind CCR = new AgentHealthIssueResourceKind("ccr");
+  public static final AgentHealthIssueResourceKind OPERATOR =
+      new AgentHealthIssueResourceKind("operator");
   public static final AgentHealthIssueResourceKind OTEL = new AgentHealthIssueResourceKind("otel");
 
   AgentHealthIssueResourceKind(String value) {

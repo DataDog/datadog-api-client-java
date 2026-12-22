@@ -276,7 +276,9 @@ public class AgentHealthIssueAttributes {
    * The identifier of the affected resource, interpreted according to <code>resource_kind</code>:
    * hostname for <code>host</code>, DaemonSet UID for <code>deployment</code> (node Agent), cluster
    * UUID for <code>cluster</code>, hostname of the host running the Cluster Agent for <code>
-   * cluster_agent</code>, or OpenTelemetry collector ID for <code>otel</code>.
+   * cluster_agent</code>, cluster UUID for <code>ccr</code> (a Cluster Checks Runner issue reported
+   * by the Datadog Operator), cluster UUID for <code>operator</code> (an issue on the Datadog
+   * Operator itself), or OpenTelemetry collector ID for <code>otel</code>.
    *
    * @return resourceId
    */
@@ -300,7 +302,9 @@ public class AgentHealthIssueAttributes {
    * The kind of affected resource. The meaning of <code>resource_id</code> depends on this:
    * hostname for <code>host</code>, DaemonSet UID for <code>deployment</code> (node Agent), cluster
    * UUID for <code>cluster</code>, hostname of the host running the Cluster Agent for <code>
-   * cluster_agent</code>, or OpenTelemetry collector ID for <code>otel</code>.
+   * cluster_agent</code>, cluster UUID for <code>ccr</code> (a Cluster Checks Runner issue reported
+   * by the Datadog Operator), cluster UUID for <code>operator</code> (an issue on the Datadog
+   * Operator itself), or OpenTelemetry collector ID for <code>otel</code>.
    *
    * @return resourceKind
    */
