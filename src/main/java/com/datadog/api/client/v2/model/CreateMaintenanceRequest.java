@@ -17,13 +17,19 @@ import java.util.Map;
 import java.util.Objects;
 
 /** Request object for creating a maintenance. */
-@JsonPropertyOrder({CreateMaintenanceRequest.JSON_PROPERTY_DATA})
+@JsonPropertyOrder({
+  CreateMaintenanceRequest.JSON_PROPERTY_DATA,
+  CreateMaintenanceRequest.JSON_PROPERTY_META
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CreateMaintenanceRequest {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_DATA = "data";
   private CreateMaintenanceRequestData data;
+
+  public static final String JSON_PROPERTY_META = "meta";
+  private MaintenanceRequestMeta meta;
 
   public CreateMaintenanceRequest data(CreateMaintenanceRequestData data) {
     this.data = data;
@@ -47,6 +53,31 @@ public class CreateMaintenanceRequest {
     this.data = data;
     if (data != null) {
       this.unparsed |= data.unparsed;
+    }
+  }
+
+  public CreateMaintenanceRequest meta(MaintenanceRequestMeta meta) {
+    this.meta = meta;
+    this.unparsed |= meta.unparsed;
+    return this;
+  }
+
+  /**
+   * The supported metadata for a maintenance request.
+   *
+   * @return meta
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_META)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public MaintenanceRequestMeta getMeta() {
+    return meta;
+  }
+
+  public void setMeta(MaintenanceRequestMeta meta) {
+    this.meta = meta;
+    if (meta != null) {
+      this.unparsed |= meta.unparsed;
     }
   }
 
@@ -107,12 +138,13 @@ public class CreateMaintenanceRequest {
     }
     CreateMaintenanceRequest createMaintenanceRequest = (CreateMaintenanceRequest) o;
     return Objects.equals(this.data, createMaintenanceRequest.data)
+        && Objects.equals(this.meta, createMaintenanceRequest.meta)
         && Objects.equals(this.additionalProperties, createMaintenanceRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, additionalProperties);
+    return Objects.hash(data, meta, additionalProperties);
   }
 
   @Override
@@ -120,6 +152,7 @@ public class CreateMaintenanceRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateMaintenanceRequest {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
