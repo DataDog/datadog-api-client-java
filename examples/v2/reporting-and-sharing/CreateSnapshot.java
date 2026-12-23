@@ -27,8 +27,19 @@ public class Example {
         new CreateSnapshotRequest()
             .data(
                 new CreateSnapshotDataRequest()
+                    .type(CreateSnapshotType.CREATE_SNAPSHOT)
                     .attributes(
                         new CreateSnapshotDataAttributesRequest()
+                            .widgetDefinition(
+                                Map.ofEntries(
+                                    Map.entry("type", "timeseries"),
+                                    Map.entry("requests", "[{'q': 'avg:system.cpu.user{*}'}]")))
+                            .start(1692464000000L)
+                            .end(1692464800000L)
+                            .isAuthenticated(false)
+                            .ttl(CreateSnapshotTTL.SIXTY_DAYS)
+                            .height(185L)
+                            .width(300L)
                             .additionalConfig(
                                 new CreateSnapshotAdditionalConfig()
                                     .templateVariables(
@@ -40,18 +51,7 @@ public class Example {
                                                     Arrays.asList("web-server-1", "web-server-2"))))
                                     .timeseriesLegendType(
                                         CreateSnapshotTimeseriesLegendType.EXPANDED)
-                                    .timezoneOffsetMinutes(300L))
-                            .end(1692464800000L)
-                            .height(185L)
-                            .isAuthenticated(false)
-                            .start(1692464000000L)
-                            .ttl(CreateSnapshotTTL.SIXTY_DAYS)
-                            .widgetDefinition(
-                                Map.ofEntries(
-                                    Map.entry("requests", "[{'q': 'avg:system.cpu.user{*}'}]"),
-                                    Map.entry("type", "timeseries")))
-                            .width(300L))
-                    .type(CreateSnapshotType.CREATE_SNAPSHOT));
+                                    .timezoneOffsetMinutes(300L))));
 
     try {
       CreateSnapshotResponse result = apiInstance.createSnapshot(body);

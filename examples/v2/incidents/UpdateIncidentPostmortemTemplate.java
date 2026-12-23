@@ -28,13 +28,11 @@ public class Example {
         new PostmortemTemplateRequest()
             .data(
                 new PostmortemTemplateDataRequest()
+                    .id("00000000-0000-0000-0000-000000000000")
+                    .type(PostmortemTemplateType.POSTMORTEM_TEMPLATES)
                     .attributes(
                         new PostmortemTemplateAttributesRequest()
-                            .confluencePostmortemSettings(
-                                new ConfluencePostmortemSettings()
-                                    .accountId("123456")
-                                    .parentId("345678")
-                                    .spaceId("789012"))
+                            .name("Standard Postmortem Template")
                             .content(
                                 """
 # Overview
@@ -45,14 +43,17 @@ public class Example {
 
 # Action Items
 """)
+                            .isDefault(OffsetDateTime.parse("2024-01-01T00:00:00+00:00"))
+                            .location(PostmortemTemplateLocation.DATADOG_NOTEBOOKS)
+                            .confluencePostmortemSettings(
+                                new ConfluencePostmortemSettings()
+                                    .accountId("123456")
+                                    .spaceId("789012")
+                                    .parentId("345678"))
                             .googleDocsPostmortemSettings(
                                 new GoogleDocsPostmortemSettings()
                                     .accountId("123456")
-                                    .parentFolderId("789012"))
-                            .isDefault(OffsetDateTime.parse("2024-01-01T00:00:00+00:00"))
-                            .location(PostmortemTemplateLocation.DATADOG_NOTEBOOKS)
-                            .name("Standard Postmortem Template"))
-                    .id("00000000-0000-0000-0000-000000000000")
+                                    .parentFolderId("789012")))
                     .relationships(
                         new PostmortemTemplateCreateRelationships()
                             .incidentType(
@@ -62,8 +63,7 @@ public class Example {
                                             .id(
                                                 UUID.fromString(
                                                     "00000000-0000-0000-0000-000000000009"))
-                                            .type("incident_types"))))
-                    .type(PostmortemTemplateType.POSTMORTEM_TEMPLATES));
+                                            .type("incident_types")))));
 
     try {
       PostmortemTemplateResponse result =

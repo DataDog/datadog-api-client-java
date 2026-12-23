@@ -20,11 +20,11 @@ public class Example {
         new CustomerOrgDisableRequest()
             .data(
                 new CustomerOrgDisableRequestData()
+                    .type(CustomerOrgDisableType.CUSTOMER_ORG_DISABLE)
+                    .id("1")
                     .attributes(
                         new CustomerOrgDisableRequestAttributes()
-                            .orgUuid("abcdef01-2345-6789-abcd-ef0123456789"))
-                    .id("1")
-                    .type(CustomerOrgDisableType.CUSTOMER_ORG_DISABLE));
+                            .orgUuid("abcdef01-2345-6789-abcd-ef0123456789")));
 
     try {
       CustomerOrgDisableResponse result = apiInstance.disableCustomerOrg(body);

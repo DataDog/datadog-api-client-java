@@ -23,18 +23,20 @@ public class Example {
         new LLMObsCreatePromptRequest()
             .data(
                 new LLMObsCreatePromptData()
+                    .type(LLMObsPromptType.PROMPT_TEMPLATES)
                     .attributes(
                         new LLMObsCreatePromptDataAttributes()
+                            .promptId("customer-support-assistant")
+                            .template(
+                                new LLMObsPromptTemplate(
+                                    "You are a helpful assistant for {{audience}}."))
                             .config(
                                 Map.ofEntries(
                                     Map.entry("model", "provider-model"),
-                                    Map.entry("response_format", "{'type': 'json_object'}"),
-                                    Map.entry("temperature", "0.2")))
-                            .labels(Collections.singletonList(LLMObsPromptVersionLabel.PRODUCTION))
-                            .promptId("customer-support-assistant")
-                            .template(
-                                new LLMObsPromptTemplate("You are a helpful assistant for .")))
-                    .type(LLMObsPromptType.PROMPT_TEMPLATES));
+                                    Map.entry("temperature", "0.2"),
+                                    Map.entry("response_format", "{'type': 'json_object'}")))
+                            .labels(
+                                Collections.singletonList(LLMObsPromptVersionLabel.PRODUCTION))));
 
     try {
       LLMObsCreatePromptResponse result = apiInstance.createLLMObsPrompt(body);

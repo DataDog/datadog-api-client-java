@@ -25,32 +25,32 @@ public class Example {
         new SecurityMonitoringIntegrationConfigUpdateRequest()
             .data(
                 new SecurityMonitoringIntegrationConfigUpdateData()
+                    .type(SecurityMonitoringIntegrationConfigResourceType.INTEGRATION_CONFIG)
                     .attributes(
                         new SecurityMonitoringIntegrationConfigUpdateAttributes(
                             new SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes()
-                                .domain("siem-test.com")
-                                .enabled(true)
                                 .integrationType(
                                     SecurityMonitoringIntegrationTypeGoogleWorkspace
                                         .GOOGLE_WORKSPACE)
+                                .domain("siem-test.com")
+                                .enabled(true)
                                 .name("My GWS Integration (renamed)")
                                 .secrets(
                                     new SecurityMonitoringIntegrationConfigGoogleWorkspaceSecrets()
-                                        .adminEmail("admin@example.com")
                                         .serviceAccountJson(
                                             new SecurityMonitoringIntegrationConfigGoogleWorkspaceServiceAccount()
-                                                .clientEmail(
-                                                    "svc@my-project.iam.gserviceaccount.com")
+                                                .type("service_account")
+                                                .projectId("my-project")
                                                 .privateKey(
                                                     """
 -----BEGIN PRIVATE KEY-----
 ...
 -----END PRIVATE KEY-----
 """)
-                                                .projectId("my-project")
-                                                .type("service_account")))
-                                .settings(Map.ofEntries(Map.entry("setting1", "value1")))))
-                    .type(SecurityMonitoringIntegrationConfigResourceType.INTEGRATION_CONFIG));
+                                                .clientEmail(
+                                                    "svc@my-project.iam.gserviceaccount.com"))
+                                        .adminEmail("admin@example.com"))
+                                .settings(Map.ofEntries(Map.entry("setting1", "value1"))))));
 
     try {
       SecurityMonitoringIntegrationConfigResponse result =

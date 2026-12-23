@@ -26,30 +26,29 @@ public class Example {
         new PostmortemAttachmentRequest()
             .data(
                 new PostmortemAttachmentRequestData()
+                    .type(IncidentAttachmentType.INCIDENT_ATTACHMENTS)
                     .attributes(
                         new PostmortemAttachmentRequestAttributes()
-                            .cells(
-                                Collections.singletonList(
-                                    new PostmortemCell()
-                                        .attributes(
-                                            new PostmortemCellAttributes()
-                                                .definition(
-                                                    new PostmortemCellDefinition()
-                                                        .text(
-                                                            """
-## Incident Summary
-This incident was caused by...
-""")
-                                                        .type(
-                                                            PostmortemCellDefinitionType.MARKDOWN)))
-                                        .type(PostmortemCellType.NOTEBOOK_CELLS)))
+                            .postmortemTemplateId("93645509-874e-45c4-adfa-623bfeaead89-123")
+                            .title("Postmortem-IR-123")
                             .content("""
 # Incident Report - IR-123
 [...]
 """)
-                            .postmortemTemplateId("93645509-874e-45c4-adfa-623bfeaead89-123")
-                            .title("Postmortem-IR-123"))
-                    .type(IncidentAttachmentType.INCIDENT_ATTACHMENTS));
+                            .cells(
+                                Collections.singletonList(
+                                    new PostmortemCell()
+                                        .type(PostmortemCellType.NOTEBOOK_CELLS)
+                                        .attributes(
+                                            new PostmortemCellAttributes()
+                                                .definition(
+                                                    new PostmortemCellDefinition()
+                                                        .type(PostmortemCellDefinitionType.MARKDOWN)
+                                                        .text(
+                                                            """
+## Incident Summary
+This incident was caused by...
+""")))))));
 
     try {
       Attachment result =

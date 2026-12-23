@@ -23,17 +23,19 @@ public class Example {
         new LLMObsCreatePromptVersionRequest()
             .data(
                 new LLMObsCreatePromptVersionData()
+                    .type(LLMObsPromptVersionType.PROMPT_TEMPLATE_VERSIONS)
                     .attributes(
                         new LLMObsCreatePromptVersionDataAttributes()
+                            .template(
+                                new LLMObsPromptTemplate(
+                                    "You are a helpful assistant for {{audience}}."))
                             .config(
                                 Map.ofEntries(
                                     Map.entry("model", "provider-model"),
-                                    Map.entry("response_format", "{'type': 'json_object'}"),
-                                    Map.entry("temperature", "0.2")))
-                            .labels(Collections.singletonList(LLMObsPromptVersionLabel.PRODUCTION))
-                            .template(
-                                new LLMObsPromptTemplate("You are a helpful assistant for .")))
-                    .type(LLMObsPromptVersionType.PROMPT_TEMPLATE_VERSIONS));
+                                    Map.entry("temperature", "0.2"),
+                                    Map.entry("response_format", "{'type': 'json_object'}")))
+                            .labels(
+                                Collections.singletonList(LLMObsPromptVersionLabel.PRODUCTION))));
 
     try {
       LLMObsPromptVersionResponse result =
