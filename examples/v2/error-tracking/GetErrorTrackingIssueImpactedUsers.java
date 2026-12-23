@@ -3,9 +3,7 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.ErrorTrackingApi;
-import com.datadog.api.client.v2.api.ErrorTrackingApi.GetErrorTrackingIssueImpactedUsersOptionalParameters;
 import com.datadog.api.client.v2.model.IssueImpactedUsersResponse;
-import java.util.Collections;
 
 public class Example {
   public static void main(String[] args) {
@@ -19,13 +17,7 @@ public class Example {
 
     try {
       IssueImpactedUsersResponse result =
-          apiInstance.getErrorTrackingIssueImpactedUsers(
-              ISSUE_ID,
-              1635333071000L,
-              1636629071000L,
-              new GetErrorTrackingIssueImpactedUsersOptionalParameters()
-                  .filterSegmentNames(Collections.singletonList("Power Users"))
-                  .filterSegmentOnly(true));
+          apiInstance.getErrorTrackingIssueImpactedUsers(ISSUE_ID, 1635333071000L, 1636629071000L);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println(
