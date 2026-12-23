@@ -4,6 +4,9 @@ import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.SecurityAgentDetectionRuleListResponse;
+import com.datadog.api.client.v2.model.SecurityAgentDetectionRuleResponse;
+import com.datadog.api.client.v2.model.SecurityAgentDetectionRuleUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentGlobalKnowledgeResponse;
 import com.datadog.api.client.v2.model.SecurityAgentGlobalKnowledgeUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentInvestigationCountField;
@@ -1337,6 +1340,158 @@ public class BitsSecurityAnalystApi {
   }
 
   /**
+   * Get a Bits Security Analyst detection rule.
+   *
+   * <p>See {@link #getSecurityAgentDetectionRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @return SecurityAgentDetectionRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentDetectionRuleResponse getSecurityAgentDetectionRule(String ruleId)
+      throws ApiException {
+    return getSecurityAgentDetectionRuleWithHttpInfo(ruleId).getData();
+  }
+
+  /**
+   * Get a Bits Security Analyst detection rule.
+   *
+   * <p>See {@link #getSecurityAgentDetectionRuleWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @return CompletableFuture&lt;SecurityAgentDetectionRuleResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentDetectionRuleResponse> getSecurityAgentDetectionRuleAsync(
+      String ruleId) {
+    return getSecurityAgentDetectionRuleWithHttpInfoAsync(ruleId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get whether Bits Security Analyst is turned on for a detection rule, and whether the rule is
+   * eligible.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @return ApiResponse&lt;SecurityAgentDetectionRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentDetectionRuleResponse> getSecurityAgentDetectionRuleWithHttpInfo(
+      String ruleId) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling getSecurityAgentDetectionRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.getSecurityAgentDetectionRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentDetectionRuleResponse>() {});
+  }
+
+  /**
+   * Get a Bits Security Analyst detection rule.
+   *
+   * <p>See {@link #getSecurityAgentDetectionRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentDetectionRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentDetectionRuleResponse>>
+      getSecurityAgentDetectionRuleWithHttpInfoAsync(String ruleId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentDetectionRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " getSecurityAgentDetectionRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.getSecurityAgentDetectionRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentDetectionRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentDetectionRuleResponse>() {});
+  }
+
+  /**
    * Get the global knowledge.
    *
    * <p>See {@link #getSecurityAgentGlobalKnowledgeWithHttpInfo}.
@@ -2094,6 +2249,204 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentSkillResponse>() {});
+  }
+
+  /** Manage optional parameters to listSecurityAgentDetectionRules. */
+  public static class ListSecurityAgentDetectionRulesOptionalParameters {
+    private Long pageNumber;
+    private Long pageSize;
+
+    /**
+     * Set pageNumber.
+     *
+     * @param pageNumber Page number, starting at 1. (optional, default to 1)
+     * @return ListSecurityAgentDetectionRulesOptionalParameters
+     */
+    public ListSecurityAgentDetectionRulesOptionalParameters pageNumber(Long pageNumber) {
+      this.pageNumber = pageNumber;
+      return this;
+    }
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Number of rules per page, at most 100. Larger values return <code>400</code>.
+     *     (optional, default to 100)
+     * @return ListSecurityAgentDetectionRulesOptionalParameters
+     */
+    public ListSecurityAgentDetectionRulesOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+  }
+
+  /**
+   * List Bits Security Analyst detection rules.
+   *
+   * <p>See {@link #listSecurityAgentDetectionRulesWithHttpInfo}.
+   *
+   * @return SecurityAgentDetectionRuleListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentDetectionRuleListResponse listSecurityAgentDetectionRules()
+      throws ApiException {
+    return listSecurityAgentDetectionRulesWithHttpInfo(
+            new ListSecurityAgentDetectionRulesOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List Bits Security Analyst detection rules.
+   *
+   * <p>See {@link #listSecurityAgentDetectionRulesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityAgentDetectionRuleListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentDetectionRuleListResponse>
+      listSecurityAgentDetectionRulesAsync() {
+    return listSecurityAgentDetectionRulesWithHttpInfoAsync(
+            new ListSecurityAgentDetectionRulesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List Bits Security Analyst detection rules.
+   *
+   * <p>See {@link #listSecurityAgentDetectionRulesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return SecurityAgentDetectionRuleListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentDetectionRuleListResponse listSecurityAgentDetectionRules(
+      ListSecurityAgentDetectionRulesOptionalParameters parameters) throws ApiException {
+    return listSecurityAgentDetectionRulesWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List Bits Security Analyst detection rules.
+   *
+   * <p>See {@link #listSecurityAgentDetectionRulesWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;SecurityAgentDetectionRuleListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentDetectionRuleListResponse>
+      listSecurityAgentDetectionRulesAsync(
+          ListSecurityAgentDetectionRulesOptionalParameters parameters) {
+    return listSecurityAgentDetectionRulesWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the detection rules shown in the Rules section of the Bits Security Analyst settings, with
+   * whether each rule is eligible and whether Bits Security Analyst is turned on for it. The list
+   * holds the organization's Cloud SIEM detection rules, and its Workload Protection rules where
+   * Bits Security Analyst covers Workload Protection.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;SecurityAgentDetectionRuleListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentDetectionRuleListResponse>
+      listSecurityAgentDetectionRulesWithHttpInfo(
+          ListSecurityAgentDetectionRulesOptionalParameters parameters) throws ApiException {
+    Object localVarPostBody = null;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/detection_rules";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.listSecurityAgentDetectionRules",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentDetectionRuleListResponse>() {});
+  }
+
+  /**
+   * List Bits Security Analyst detection rules.
+   *
+   * <p>See {@link #listSecurityAgentDetectionRulesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentDetectionRuleListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentDetectionRuleListResponse>>
+      listSecurityAgentDetectionRulesWithHttpInfoAsync(
+          ListSecurityAgentDetectionRulesOptionalParameters parameters) {
+    Object localVarPostBody = null;
+    Long pageNumber = parameters.pageNumber;
+    Long pageSize = parameters.pageSize;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/detection_rules";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.listSecurityAgentDetectionRules",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentDetectionRuleListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentDetectionRuleListResponse>() {});
   }
 
   /** Manage optional parameters to listSecurityAgentInvestigations. */
@@ -3238,6 +3591,185 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Update a Bits Security Analyst detection rule.
+   *
+   * <p>See {@link #updateSecurityAgentDetectionRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @param body The new setting. (required)
+   * @return SecurityAgentDetectionRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentDetectionRuleResponse updateSecurityAgentDetectionRule(
+      String ruleId, SecurityAgentDetectionRuleUpdateRequest body) throws ApiException {
+    return updateSecurityAgentDetectionRuleWithHttpInfo(ruleId, body).getData();
+  }
+
+  /**
+   * Update a Bits Security Analyst detection rule.
+   *
+   * <p>See {@link #updateSecurityAgentDetectionRuleWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @param body The new setting. (required)
+   * @return CompletableFuture&lt;SecurityAgentDetectionRuleResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentDetectionRuleResponse>
+      updateSecurityAgentDetectionRuleAsync(
+          String ruleId, SecurityAgentDetectionRuleUpdateRequest body) {
+    return updateSecurityAgentDetectionRuleWithHttpInfoAsync(ruleId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Turn Bits Security Analyst on or off for a detection rule, like the rule's toggle in the Rules
+   * section of the Bits Security Analyst settings. The value sent is stored as the rule's toggle.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @param body The new setting. (required)
+   * @return ApiResponse&lt;SecurityAgentDetectionRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentDetectionRuleResponse>
+      updateSecurityAgentDetectionRuleWithHttpInfo(
+          String ruleId, SecurityAgentDetectionRuleUpdateRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling updateSecurityAgentDetectionRule");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling updateSecurityAgentDetectionRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.updateSecurityAgentDetectionRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentDetectionRuleResponse>() {});
+  }
+
+  /**
+   * Update a Bits Security Analyst detection rule.
+   *
+   * <p>See {@link #updateSecurityAgentDetectionRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the detection rule, as the Detection Rules API returns it. A default
+   *     rule's <code>defaultRuleId</code>, when it differs from the rule's ID, returns <code>400
+   *     </code>. An ID that matches no rule in the list returns <code>404</code>. (required)
+   * @param body The new setting. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentDetectionRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentDetectionRuleResponse>>
+      updateSecurityAgentDetectionRuleWithHttpInfoAsync(
+          String ruleId, SecurityAgentDetectionRuleUpdateRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<SecurityAgentDetectionRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " updateSecurityAgentDetectionRule"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentDetectionRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateSecurityAgentDetectionRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.updateSecurityAgentDetectionRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentDetectionRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentDetectionRuleResponse>() {});
   }
 
   /**
