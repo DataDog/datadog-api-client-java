@@ -24,29 +24,29 @@ public class Example {
         new SecurityMonitoringIntegrationCredentialsValidateRequest()
             .data(
                 new SecurityMonitoringIntegrationCredentialsValidateData()
+                    .type(SecurityMonitoringIntegrationConfigResourceType.INTEGRATION_CONFIG)
                     .attributes(
                         new SecurityMonitoringIntegrationCredentialsValidateAttributes(
                             new SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes()
-                                .domain("siem-test.com")
                                 .integrationType(
                                     SecurityMonitoringIntegrationTypeGoogleWorkspace
                                         .GOOGLE_WORKSPACE)
+                                .domain("siem-test.com")
                                 .secrets(
                                     new SecurityMonitoringIntegrationConfigGoogleWorkspaceSecrets()
-                                        .adminEmail("admin@example.com")
                                         .serviceAccountJson(
                                             new SecurityMonitoringIntegrationConfigGoogleWorkspaceServiceAccount()
-                                                .clientEmail(
-                                                    "svc@my-project.iam.gserviceaccount.com")
+                                                .type("service_account")
+                                                .projectId("my-project")
                                                 .privateKey(
                                                     """
 -----BEGIN PRIVATE KEY-----
 ...
 -----END PRIVATE KEY-----
 """)
-                                                .projectId("my-project")
-                                                .type("service_account")))))
-                    .type(SecurityMonitoringIntegrationConfigResourceType.INTEGRATION_CONFIG));
+                                                .clientEmail(
+                                                    "svc@my-project.iam.gserviceaccount.com"))
+                                        .adminEmail("admin@example.com")))));
 
     try {
       apiInstance.validateSecurityMonitoringIntegrationCredentials(body);

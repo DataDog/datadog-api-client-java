@@ -26,6 +26,7 @@ public class Example {
         new TimeseriesAnomalyInvestigationRequest()
             .data(
                 new TimeseriesAnomalyInvestigationRequestData()
+                    .type(TimeseriesAnomalyInvestigationType.TIMESERIES_ANOMALY_INVESTIGATION)
                     .attributes(
                         new TimeseriesAnomalyInvestigationRequestAttributes()
                             .requests(
@@ -36,6 +37,7 @@ public class Example {
                                                 new TimeseriesAnomalyInvestigationFormula()
                                                     .formula("query1")))
                                         .from(1754406000000L)
+                                        .to(1754423940000L)
                                         .queries(
                                             Collections.singletonList(
                                                 new TimeseriesAnomalyInvestigationMetricQuery()
@@ -45,9 +47,7 @@ public class Example {
                                                     .name("query1")
                                                     .query(
                                                         "avg:system.cpu.user{env:prod} by"
-                                                            + " {service}")))
-                                        .to(1754423940000L))))
-                    .type(TimeseriesAnomalyInvestigationType.TIMESERIES_ANOMALY_INVESTIGATION));
+                                                            + " {service}")))))));
 
     try {
       TimeseriesAnomalyInvestigationResponse result =
