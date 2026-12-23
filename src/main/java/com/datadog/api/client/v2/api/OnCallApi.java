@@ -1969,7 +1969,8 @@ public class OnCallApi {
      * Set include.
      *
      * @param include Comma-separated list of included relationships to be returned. Allowed values:
-     *     <code>teams</code>, <code>steps</code>, <code>steps.targets</code>. (optional)
+     *     <code>teams</code>, <code>steps</code>, <code>steps.targets</code>, <code>
+     *     steps.targets.schedule</code>. (optional)
      * @return GetOnCallEscalationPolicyOptionalParameters
      */
     public GetOnCallEscalationPolicyOptionalParameters include(String include) {
@@ -2044,7 +2045,31 @@ public class OnCallApi {
   }
 
   /**
-   * Get an On-Call escalation policy
+   * Get an On-Call escalation policy, including its name.
+   *
+   * <p>Use <code>include=steps,steps.targets,steps.targets.schedule</code> to read schedule names
+   * and the ordered steps with their schedule, user, or team targets. Match policy and schedule
+   * names to the requested rotation; a team's selected policy can serve a different rotation.
+   *
+   * <p>Read schedule targets as follows:
+   *
+   * <ul>
+   *   <li><code>schedules</code>: The target's <code>id</code> is the schedule ID, with the current
+   *       shift as the default.
+   *   <li><code>schedule_target</code>: The target's own ID can be composite. Use <code>
+   *       relationships.schedule.data.id</code> as the schedule ID and <code>attributes.position
+   *       </code> as <code>filter[position]</code> when calling <code>
+   *       Get on-call responders for a schedule</code>.
+   * </ul>
+   *
+   * <p>To identify the holder, call <code>Get on-call responders for a schedule</code> with <code>
+   * include=responders,responders.shifts,responders.shifts.user</code> and follow the shift-to-user
+   * relationship. <code>escalate_after_seconds</code> is the wait before the next step.
+   *
+   * <p>A policy has no support-hours configuration of its own. For a team Page, the <code>
+   * support_hours</code> of the routing rule's escalation-policy action control when execution of
+   * the policy can begin. Use <code>Get On-Call team routing rules</code> to inspect those hours
+   * and their <code>time_zone</code>.
    *
    * @param policyId The ID of the escalation policy (required)
    * @param parameters Optional parameters for the request.
@@ -2193,7 +2218,21 @@ public class OnCallApi {
   }
 
   /**
-   * Get the details of an On-Call Page.
+   * Get the details of an On-Call Page, including its routing and scheduled release state.
+   *
+   * <p>Read <code>attributes.release_at</code> together with <code>attributes.release_origin</code>
+   * . <code>team_rules_active_hours</code> indicates that execution of the routing rule's policy is
+   * held until the support-hours window opens unless a user releases it earlier. Other routing
+   * actions can run immediately. <code>manual_snooze</code> indicates that a user snoozed the Page.
+   * <code>ack_timeout</code> is an acknowledgment re-trigger timer, not evidence of an initial
+   * support-hours hold or notification delivery.
+   *
+   * <p><code>relationships.responders</code> contains assigned users. Assignment, an acknowledged
+   * status, or the absence of <code>release_at</code> does not by itself confirm that a
+   * notification was delivered. <code>attributes.escalation_policy_uuid</code> and <code>
+   * relationships.team_routing_rule</code> identify the policy and routing rule used by the Page.
+   * <code>Get On-Call team routing rules</code> returns the rule's current configuration, which can
+   * change after routing; use the Page's recorded release fields to explain its pending hold.
    *
    * @param pageId The ID of the Page, or its key. (required)
    * @return ApiResponse&lt;OnCallPageResponse&gt;
@@ -2381,7 +2420,14 @@ public class OnCallApi {
   }
 
   /**
-   * Get an On-Call schedule
+   * Get an On-Call schedule, including its name and configured layers.
+   *
+   * <p>A schedule describes shift coverage, not whether a team Page reaches its shift users
+   * immediately. <code>List On-Call escalation policies</code> with <code>filter[schedule_id]
+   * </code> finds policies that target the schedule; <code>Get On-Call team routing rules</code>
+   * identifies the policy that each routing rule selects and the <code>support_hours</code> of the
+   * rule's escalation-policy action. Those hours are expressed in the <code>time_zone</code> set in
+   * <code>support_hours</code>.
    *
    * @param scheduleId The ID of the schedule (required)
    * @param parameters Optional parameters for the request.
@@ -2720,7 +2766,23 @@ public class OnCallApi {
   }
 
   /**
-   * Get a team's On-Call routing rules
+   * Get a team's On-Call routing rules. Pass <code>include=rules</code> to read the rule
+   * attributes. Without it, rules are returned as references; configured team-level <code>
+   * transformations</code> are still included.
+   *
+   * <p>Rules are evaluated in order, and the last rule has no query. An escalation-policy action's
+   * <code>policy_id</code> identifies the policy whose steps supply the schedule, user, or team
+   * targets. <code>Get On-Call escalation policy</code> returns that policy's name and targets. A
+   * reroute action instead sends the Page through another team's routing rules. A rule can run
+   * other actions without invoking a policy.
+   *
+   * <p>Action-level <code>support_hours</code> and rule-level <code>time_restriction</code> have
+   * different effects. Outside <code>support_hours</code>, execution of the selected policy is
+   * scheduled for the next window unless a user releases it earlier. Other routing actions, such as
+   * sending a Slack message, can run immediately. Outside <code>time_restriction</code>, the rule
+   * does not match and routing continues to subsequent rules. The day and time windows are local to
+   * the configured <code>time_zone</code>; convert the timestamp to that zone before comparing it
+   * with the windows.
    *
    * @param teamId The team ID (required)
    * @param parameters Optional parameters for the request.
@@ -2953,7 +3015,17 @@ public class OnCallApi {
   /**
    * Retrieves the on-call responders for the specified schedule, grouped by position (previous,
    * current, next), at a given time. Supports schedules with multiple concurrent on-call responders
-   * at a position, by returning a list of shifts per position.
+   * at a position by returning a list of shifts per position. Pass <code>
+   * include=responders,responders.shifts,responders.shifts.user</code> and follow the relationships
+   * from responders to shifts to users. Without <code>include</code>, only responder-group IDs are
+   * returned.
+   *
+   * <p>Shift coverage does not establish whether a team Page notifies these users immediately.
+   * <code>List On-Call escalation policies</code> with <code>filter[schedule_id]</code> finds
+   * policies that target the schedule; <code>Get On-Call team routing rules</code> identifies the
+   * policy that each routing rule selects and the <code>support_hours</code> of the rule's
+   * escalation-policy action. Compare any support-hours window using its configured <code>time_zone
+   * </code>.
    *
    * @param scheduleId The ID of the schedule. (required)
    * @param parameters Optional parameters for the request.
@@ -3195,6 +3267,12 @@ public class OnCallApi {
    * does not support schedules with multiple concurrent on-call responders at a position.
    * Deprecated. Use <code>Get on-call responders for a schedule</code> instead.
    *
+   * <p>Shift coverage does not establish whether a team Page notifies that user immediately. <code>
+   * List On-Call escalation policies</code> with <code>filter[schedule_id]</code> finds policies
+   * that target the schedule; <code>Get On-Call team routing rules</code> identifies the policy
+   * that each routing rule selects and the <code>support_hours</code> of the rule's
+   * escalation-policy action.
+   *
    * @param scheduleId The ID of the schedule. (required)
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;Shift&gt;
@@ -3404,7 +3482,22 @@ public class OnCallApi {
   }
 
   /**
-   * Get a team's on-call users at a given time
+   * Get a preview of a team's on-call users, based on a simulated high-urgency manual event. The
+   * request has no Page context, so the result cannot predict which routing rule a specific Page
+   * matches.
+   *
+   * <p>The returned user references do not identify the escalation policy, schedule, or support
+   * hours. Use <code>Get On-Call team routing rules</code> with <code>include=rules</code> to
+   * identify the policy selected by the team's rules, and <code>Get On-Call escalation policy
+   * </code> to read its name and schedule targets. A team's name does not establish which rotation
+   * its rules select.
+   *
+   * <p>During the preview rule's support hours, <code>responders</code> contains candidates from
+   * the first nonempty policy step. Outside those hours, <code>responders</code> is empty. With
+   * <code>include=responders,escalations,escalations.responders</code>, <code>escalations</code>
+   * contains later nonempty steps during support hours and all nonempty steps outside them.
+   * Round-robin targets are selected when the Page runs. These candidates do not confirm
+   * notification delivery. Time windows use their configured <code>time_zone</code>, not UTC.
    *
    * @param teamId The team ID (required)
    * @param parameters Optional parameters for the request.
@@ -4161,6 +4254,21 @@ public class OnCallApi {
 
   /**
    * Retrieve a paginated list of On-Call escalation policies, sorted by name.
+   *
+   * <p>Use <code>filter[query]</code> to find a named policy, for example <code>primary</code>; a
+   * bare word matches policy names case-insensitively. A different team's routing rules might
+   * select a policy named for a team's Primary rotation, so a matching team name alone does not
+   * confirm which team uses the policy.
+   *
+   * <p>Each request returns 20 results by default. Follow pagination to retrieve all matches. When
+   * <code>filter[query]</code> is set, <code>filter[team_id]</code>, <code>filter[user_id]</code>,
+   * and <code>filter[schedule_id]</code> are ignored. To use one of these filters, omit <code>
+   * filter[query]</code> and compare policy names in the results.
+   *
+   * <p>Use <code>include=steps,steps.targets,steps.targets.schedule</code> to inspect the policy's
+   * targets. <code>filter[team_id]</code> returns policies that belong to the team or target it in
+   * a step; it does not identify which policy the team's routing rules select. <code>
+   * Get On-Call team routing rules</code> provides that relationship.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;EscalationPolicies&gt;
