@@ -71,6 +71,7 @@ import com.datadog.api.client.v2.model.IncidentTimestampOverrideRequest;
 import com.datadog.api.client.v2.model.IncidentTimestampOverrideResponse;
 import com.datadog.api.client.v2.model.IncidentTimestampOverridesResponse;
 import com.datadog.api.client.v2.model.IncidentTodoCreateRequest;
+import com.datadog.api.client.v2.model.IncidentTodoExpectedFollowUpMode;
 import com.datadog.api.client.v2.model.IncidentTodoListResponse;
 import com.datadog.api.client.v2.model.IncidentTodoPatchRequest;
 import com.datadog.api.client.v2.model.IncidentTodoResponse;
@@ -3004,6 +3005,25 @@ public class IncidentsApi {
         new GenericType<IncidentIntegrationMetadataResponse>() {});
   }
 
+  /** Manage optional parameters to createIncidentTodo. */
+  public static class CreateIncidentTodoOptionalParameters {
+    private IncidentTodoExpectedFollowUpMode expectedFollowUpMode;
+
+    /**
+     * Set expectedFollowUpMode.
+     *
+     * @param expectedFollowUpMode Set to <code>legacy</code> to write the todo only if the
+     *     incident's organization still uses legacy follow-ups. If the organization uses external
+     *     follow-ups, the request returns a <code>409</code> error. (optional)
+     * @return CreateIncidentTodoOptionalParameters
+     */
+    public CreateIncidentTodoOptionalParameters expectedFollowUpMode(
+        IncidentTodoExpectedFollowUpMode expectedFollowUpMode) {
+      this.expectedFollowUpMode = expectedFollowUpMode;
+      return this;
+    }
+  }
+
   /**
    * Create an incident todo.
    *
@@ -3016,7 +3036,9 @@ public class IncidentsApi {
    */
   public IncidentTodoResponse createIncidentTodo(String incidentId, IncidentTodoCreateRequest body)
       throws ApiException {
-    return createIncidentTodoWithHttpInfo(incidentId, body).getData();
+    return createIncidentTodoWithHttpInfo(
+            incidentId, body, new CreateIncidentTodoOptionalParameters())
+        .getData();
   }
 
   /**
@@ -3030,7 +3052,48 @@ public class IncidentsApi {
    */
   public CompletableFuture<IncidentTodoResponse> createIncidentTodoAsync(
       String incidentId, IncidentTodoCreateRequest body) {
-    return createIncidentTodoWithHttpInfoAsync(incidentId, body)
+    return createIncidentTodoWithHttpInfoAsync(
+            incidentId, body, new CreateIncidentTodoOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create an incident todo.
+   *
+   * <p>See {@link #createIncidentTodoWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentTodoResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentTodoResponse createIncidentTodo(
+      String incidentId,
+      IncidentTodoCreateRequest body,
+      CreateIncidentTodoOptionalParameters parameters)
+      throws ApiException {
+    return createIncidentTodoWithHttpInfo(incidentId, body, parameters).getData();
+  }
+
+  /**
+   * Create an incident todo.
+   *
+   * <p>See {@link #createIncidentTodoWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentTodoResponse&gt;
+   */
+  public CompletableFuture<IncidentTodoResponse> createIncidentTodoAsync(
+      String incidentId,
+      IncidentTodoCreateRequest body,
+      CreateIncidentTodoOptionalParameters parameters) {
+    return createIncidentTodoWithHttpInfoAsync(incidentId, body, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -3042,6 +3105,7 @@ public class IncidentsApi {
    *
    * @param incidentId The UUID of the incident. (required)
    * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;IncidentTodoResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -3053,11 +3117,15 @@ public class IncidentsApi {
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The organization no longer uses the expected follow-up mode. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<IncidentTodoResponse> createIncidentTodoWithHttpInfo(
-      String incidentId, IncidentTodoCreateRequest body) throws ApiException {
+      String incidentId,
+      IncidentTodoCreateRequest body,
+      CreateIncidentTodoOptionalParameters parameters)
+      throws ApiException {
     // Check if unstable operation is enabled
     String operationId = "createIncidentTodo";
     if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
@@ -3078,19 +3146,24 @@ public class IncidentsApi {
       throw new ApiException(
           400, "Missing the required parameter 'body' when calling createIncidentTodo");
     }
+    IncidentTodoExpectedFollowUpMode expectedFollowUpMode = parameters.expectedFollowUpMode;
     // create path and map variables
     String localVarPath =
         "/api/v2/incidents/{incident_id}/relationships/todos"
             .replaceAll(
                 "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "expected_follow_up_mode", expectedFollowUpMode));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.IncidentsApi.createIncidentTodo",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -3113,10 +3186,13 @@ public class IncidentsApi {
    *
    * @param incidentId The UUID of the incident. (required)
    * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;IncidentTodoResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<IncidentTodoResponse>> createIncidentTodoWithHttpInfoAsync(
-      String incidentId, IncidentTodoCreateRequest body) {
+      String incidentId,
+      IncidentTodoCreateRequest body,
+      CreateIncidentTodoOptionalParameters parameters) {
     // Check if unstable operation is enabled
     String operationId = "createIncidentTodo";
     if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
@@ -3146,13 +3222,18 @@ public class IncidentsApi {
               400, "Missing the required parameter 'body' when calling createIncidentTodo"));
       return result;
     }
+    IncidentTodoExpectedFollowUpMode expectedFollowUpMode = parameters.expectedFollowUpMode;
     // create path and map variables
     String localVarPath =
         "/api/v2/incidents/{incident_id}/relationships/todos"
             .replaceAll(
                 "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "expected_follow_up_mode", expectedFollowUpMode));
 
     Invocation.Builder builder;
     try {
@@ -3160,7 +3241,7 @@ public class IncidentsApi {
           apiClient.createBuilder(
               "v2.IncidentsApi.createIncidentTodo",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
@@ -7211,6 +7292,7 @@ public class IncidentsApi {
   /** Manage optional parameters to getIncident. */
   public static class GetIncidentOptionalParameters {
     private List<IncidentRelatedObject> include;
+    private Boolean includeFollowUpMode;
 
     /**
      * Set include.
@@ -7221,6 +7303,18 @@ public class IncidentsApi {
      */
     public GetIncidentOptionalParameters include(List<IncidentRelatedObject> include) {
       this.include = include;
+      return this;
+    }
+
+    /**
+     * Set includeFollowUpMode.
+     *
+     * @param includeFollowUpMode Include the incident organization's follow-up mode in <code>
+     *     meta.follow_up_mode</code> when available. (optional)
+     * @return GetIncidentOptionalParameters
+     */
+    public GetIncidentOptionalParameters includeFollowUpMode(Boolean includeFollowUpMode) {
+      this.includeFollowUpMode = includeFollowUpMode;
       return this;
     }
   }
@@ -7323,6 +7417,7 @@ public class IncidentsApi {
           400, "Missing the required parameter 'incidentId' when calling getIncident");
     }
     List<IncidentRelatedObject> include = parameters.include;
+    Boolean includeFollowUpMode = parameters.includeFollowUpMode;
     // create path and map variables
     String localVarPath =
         "/api/v2/incidents/{incident_id}"
@@ -7333,6 +7428,8 @@ public class IncidentsApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "include_follow_up_mode", includeFollowUpMode));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
@@ -7386,6 +7483,7 @@ public class IncidentsApi {
       return result;
     }
     List<IncidentRelatedObject> include = parameters.include;
+    Boolean includeFollowUpMode = parameters.includeFollowUpMode;
     // create path and map variables
     String localVarPath =
         "/api/v2/incidents/{incident_id}"
@@ -7396,6 +7494,8 @@ public class IncidentsApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("csv", "include", include));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "include_follow_up_mode", includeFollowUpMode));
 
     Invocation.Builder builder;
     try {
@@ -17010,6 +17110,53 @@ public class IncidentsApi {
         new GenericType<IncidentRuleResponse>() {});
   }
 
+  /** Manage optional parameters to updateIncidentTodo. */
+  public static class UpdateIncidentTodoOptionalParameters {
+    private IncidentTodoExpectedFollowUpMode expectedFollowUpMode;
+    private String updateFields;
+    private Boolean preserveCompletionTime;
+
+    /**
+     * Set expectedFollowUpMode.
+     *
+     * @param expectedFollowUpMode Set to <code>legacy</code> to write the todo only if the
+     *     incident's organization still uses legacy follow-ups. If the organization uses external
+     *     follow-ups, the request returns a <code>409</code> error. (optional)
+     * @return UpdateIncidentTodoOptionalParameters
+     */
+    public UpdateIncidentTodoOptionalParameters expectedFollowUpMode(
+        IncidentTodoExpectedFollowUpMode expectedFollowUpMode) {
+      this.expectedFollowUpMode = expectedFollowUpMode;
+      return this;
+    }
+
+    /**
+     * Set updateFields.
+     *
+     * @param updateFields Comma-separated fields to update. Supported fields are <code>content
+     *     </code>, <code>assignees</code>, <code>completed</code>, and <code>due_date</code>. Other
+     *     request body fields keep their current values. (optional)
+     * @return UpdateIncidentTodoOptionalParameters
+     */
+    public UpdateIncidentTodoOptionalParameters updateFields(String updateFields) {
+      this.updateFields = updateFields;
+      return this;
+    }
+
+    /**
+     * Set preserveCompletionTime.
+     *
+     * @param preserveCompletionTime Keep an existing completion timestamp when the request supplies
+     *     a timestamp. A null completion value still reopens the todo. (optional)
+     * @return UpdateIncidentTodoOptionalParameters
+     */
+    public UpdateIncidentTodoOptionalParameters preserveCompletionTime(
+        Boolean preserveCompletionTime) {
+      this.preserveCompletionTime = preserveCompletionTime;
+      return this;
+    }
+  }
+
   /**
    * Update an incident todo.
    *
@@ -17023,7 +17170,9 @@ public class IncidentsApi {
    */
   public IncidentTodoResponse updateIncidentTodo(
       String incidentId, String todoId, IncidentTodoPatchRequest body) throws ApiException {
-    return updateIncidentTodoWithHttpInfo(incidentId, todoId, body).getData();
+    return updateIncidentTodoWithHttpInfo(
+            incidentId, todoId, body, new UpdateIncidentTodoOptionalParameters())
+        .getData();
   }
 
   /**
@@ -17038,7 +17187,52 @@ public class IncidentsApi {
    */
   public CompletableFuture<IncidentTodoResponse> updateIncidentTodoAsync(
       String incidentId, String todoId, IncidentTodoPatchRequest body) {
-    return updateIncidentTodoWithHttpInfoAsync(incidentId, todoId, body)
+    return updateIncidentTodoWithHttpInfoAsync(
+            incidentId, todoId, body, new UpdateIncidentTodoOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update an incident todo.
+   *
+   * <p>See {@link #updateIncidentTodoWithHttpInfo}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param todoId The UUID of the incident todo. (required)
+   * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentTodoResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentTodoResponse updateIncidentTodo(
+      String incidentId,
+      String todoId,
+      IncidentTodoPatchRequest body,
+      UpdateIncidentTodoOptionalParameters parameters)
+      throws ApiException {
+    return updateIncidentTodoWithHttpInfo(incidentId, todoId, body, parameters).getData();
+  }
+
+  /**
+   * Update an incident todo.
+   *
+   * <p>See {@link #updateIncidentTodoWithHttpInfoAsync}.
+   *
+   * @param incidentId The UUID of the incident. (required)
+   * @param todoId The UUID of the incident todo. (required)
+   * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentTodoResponse&gt;
+   */
+  public CompletableFuture<IncidentTodoResponse> updateIncidentTodoAsync(
+      String incidentId,
+      String todoId,
+      IncidentTodoPatchRequest body,
+      UpdateIncidentTodoOptionalParameters parameters) {
+    return updateIncidentTodoWithHttpInfoAsync(incidentId, todoId, body, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -17051,6 +17245,7 @@ public class IncidentsApi {
    * @param incidentId The UUID of the incident. (required)
    * @param todoId The UUID of the incident todo. (required)
    * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;IncidentTodoResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -17062,11 +17257,16 @@ public class IncidentsApi {
    *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> The organization no longer uses the expected follow-up mode. </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<IncidentTodoResponse> updateIncidentTodoWithHttpInfo(
-      String incidentId, String todoId, IncidentTodoPatchRequest body) throws ApiException {
+      String incidentId,
+      String todoId,
+      IncidentTodoPatchRequest body,
+      UpdateIncidentTodoOptionalParameters parameters)
+      throws ApiException {
     // Check if unstable operation is enabled
     String operationId = "updateIncidentTodo";
     if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
@@ -17093,6 +17293,9 @@ public class IncidentsApi {
       throw new ApiException(
           400, "Missing the required parameter 'body' when calling updateIncidentTodo");
     }
+    IncidentTodoExpectedFollowUpMode expectedFollowUpMode = parameters.expectedFollowUpMode;
+    String updateFields = parameters.updateFields;
+    Boolean preserveCompletionTime = parameters.preserveCompletionTime;
     // create path and map variables
     String localVarPath =
         "/api/v2/incidents/{incident_id}/relationships/todos/{todo_id}"
@@ -17100,13 +17303,20 @@ public class IncidentsApi {
                 "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()))
             .replaceAll("\\{" + "todo_id" + "\\}", apiClient.escapeString(todoId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "expected_follow_up_mode", expectedFollowUpMode));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "update_fields", updateFields));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "preserve_completion_time", preserveCompletionTime));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
             "v2.IncidentsApi.updateIncidentTodo",
             localVarPath,
-            new ArrayList<Pair>(),
+            localVarQueryParams,
             localVarHeaderParams,
             new HashMap<String, String>(),
             new String[] {"application/json"},
@@ -17130,10 +17340,14 @@ public class IncidentsApi {
    * @param incidentId The UUID of the incident. (required)
    * @param todoId The UUID of the incident todo. (required)
    * @param body Incident todo payload. (required)
+   * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;IncidentTodoResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<IncidentTodoResponse>> updateIncidentTodoWithHttpInfoAsync(
-      String incidentId, String todoId, IncidentTodoPatchRequest body) {
+      String incidentId,
+      String todoId,
+      IncidentTodoPatchRequest body,
+      UpdateIncidentTodoOptionalParameters parameters) {
     // Check if unstable operation is enabled
     String operationId = "updateIncidentTodo";
     if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
@@ -17172,6 +17386,9 @@ public class IncidentsApi {
               400, "Missing the required parameter 'body' when calling updateIncidentTodo"));
       return result;
     }
+    IncidentTodoExpectedFollowUpMode expectedFollowUpMode = parameters.expectedFollowUpMode;
+    String updateFields = parameters.updateFields;
+    Boolean preserveCompletionTime = parameters.preserveCompletionTime;
     // create path and map variables
     String localVarPath =
         "/api/v2/incidents/{incident_id}/relationships/todos/{todo_id}"
@@ -17179,7 +17396,14 @@ public class IncidentsApi {
                 "\\{" + "incident_id" + "\\}", apiClient.escapeString(incidentId.toString()))
             .replaceAll("\\{" + "todo_id" + "\\}", apiClient.escapeString(todoId.toString()));
 
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "expected_follow_up_mode", expectedFollowUpMode));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "update_fields", updateFields));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "preserve_completion_time", preserveCompletionTime));
 
     Invocation.Builder builder;
     try {
@@ -17187,7 +17411,7 @@ public class IncidentsApi {
           apiClient.createBuilder(
               "v2.IncidentsApi.updateIncidentTodo",
               localVarPath,
-              new ArrayList<Pair>(),
+              localVarQueryParams,
               localVarHeaderParams,
               new HashMap<String, String>(),
               new String[] {"application/json"},
