@@ -1318,8 +1318,6 @@ public class ApiClient {
           put("v2.updateDataset", false);
           put("v2.addErrorTrackingIssueTeamOwner", false);
           put("v2.getErrorTrackingIngestionSummary", false);
-          put("v2.getErrorTrackingIssueImpactedAccounts", false);
-          put("v2.getErrorTrackingIssueImpactedUsers", false);
           put("v2.getIssueImpact", false);
           put("v2.listErrorTrackingSkipReasons", false);
           put("v2.removeErrorTrackingIssueTeamOwner", false);
