@@ -892,13 +892,6 @@ public class ErrorTrackingApi {
           Long filterTo,
           GetErrorTrackingIssueImpactedAccountsOptionalParameters parameters)
           throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getErrorTrackingIssueImpactedAccounts";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'issueId' is set
@@ -991,17 +984,6 @@ public class ErrorTrackingApi {
           Long filterFrom,
           Long filterTo,
           GetErrorTrackingIssueImpactedAccountsOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "getErrorTrackingIssueImpactedAccounts";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<IssueImpactedAccountsResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'issueId' is set
@@ -1318,13 +1300,6 @@ public class ErrorTrackingApi {
       Long filterTo,
       GetErrorTrackingIssueImpactedUsersOptionalParameters parameters)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getErrorTrackingIssueImpactedUsers";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'issueId' is set
@@ -1417,16 +1392,6 @@ public class ErrorTrackingApi {
           Long filterFrom,
           Long filterTo,
           GetErrorTrackingIssueImpactedUsersOptionalParameters parameters) {
-    // Check if unstable operation is enabled
-    String operationId = "getErrorTrackingIssueImpactedUsers";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<IssueImpactedUsersResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'issueId' is set
