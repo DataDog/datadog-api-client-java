@@ -70,8 +70,10 @@ public class ApmTraceApi {
     /**
      * Set timeHint.
      *
-     * @param timeHint Optional Unix time hint, in seconds, used to optimize the lookup of the trace
-     *     in long-term storage. (optional)
+     * @param timeHint Optional Unix timestamp, in seconds, used to optimize trace lookup in
+     *     long-term storage and to classify <code>404 Not Found</code> retention reasons. When
+     *     provided, <code>time_hint</code> takes precedence over any timestamp embedded in a
+     *     128-bit trace ID. (optional)
      * @return GetPrunedTraceByIDOptionalParameters
      */
     public GetPrunedTraceByIDOptionalParameters timeHint(Integer timeHint) {
@@ -232,9 +234,26 @@ public class ApmTraceApi {
    * Retrieve a pruned, hierarchical view of an APM trace by its trace ID. The trace is summarized
    * as a tree of spans rooted at the trace root and reduced in size to keep rendering large traces
    * in the UI practical. A <code>400 Bad Request</code> response means the trace ID is malformed. A
-   * <code>404 Not Found</code> response means no trace with this ID is available, such as when the
-   * trace is outside the retention period. This endpoint is rate limited to <code>200</code>
-   * requests per minute per organization.
+   * <code>404 Not Found</code> response returns a JSON:API error object with <code>status</code>
+   * set to <code>"404"</code>, <code>title</code> set to <code>"Trace not found"</code>, and an
+   * explanatory message in <code>detail</code>. Both <code>code</code> and <code>meta.reason</code>
+   * contain one of the following values:
+   *
+   * <ul>
+   *   <li><code>expired</code>: The trace start time (from <code>time_hint</code> if provided,
+   *       otherwise extracted from a 128-bit Datadog trace ID) is older than the 30-day live
+   *       blob-store retention window. Includes <code>meta.retention_days</code> (<code>30</code>)
+   *       and <code>meta.retention_cutoff</code> (an RFC 3339 UTC timestamp).
+   *   <li><code>not_found_within_retention</code>: The derived trace start time falls on or after
+   *       the 30-day retention cutoff. Check your APM retention filters and sampling configuration.
+   *   <li><code>unknown</code>: No start time could be derived (for example, a 64-bit trace ID or a
+   *       non-timestamp W3C 128-bit trace ID without <code>time_hint</code>), the request targets a
+   *       CloudPrem (BYOC) index whose per-index retention is configurable, or the request
+   *       explicitly targets an archive or snapshot source (<code>event_platform_store_archive
+   *       </code> or <code>husky_snapshot</code>).
+   * </ul>
+   *
+   * <p>This endpoint is rate limited to <code>200</code> requests per minute per organization.
    *
    * @param traceId The trace ID. Accepts either a hexadecimal string of up to 32 characters
    *     (128-bit trace ID) or a decimal string of up to 39 digits. Hexadecimal IDs are
@@ -408,7 +427,22 @@ public class ApmTraceApi {
 
   /** Manage optional parameters to getTraceByID. */
   public static class GetTraceByIDOptionalParameters {
+    private Integer timeHint;
     private List<String> includeFields;
+
+    /**
+     * Set timeHint.
+     *
+     * @param timeHint Optional Unix timestamp, in seconds, used to optimize trace lookup in
+     *     long-term storage and to classify <code>404 Not Found</code> retention reasons. When
+     *     provided, <code>time_hint</code> takes precedence over any timestamp embedded in a
+     *     128-bit trace ID. (optional)
+     * @return GetTraceByIDOptionalParameters
+     */
+    public GetTraceByIDOptionalParameters timeHint(Integer timeHint) {
+      this.timeHint = timeHint;
+      return this;
+    }
 
     /**
      * Set includeFields.
@@ -519,10 +553,28 @@ public class ApmTraceApi {
    * Retrieve a full APM trace by its trace ID, including every span in the trace. Traces are
    * returned from live storage when available and fall back to longer-term storage. A <code>
    * 400 Bad Request</code> response means the trace ID is malformed. A <code>404 Not Found</code>
-   * response means no trace with this ID is available, such as when the trace is outside the
-   * retention period. This endpoint is rate limited to <code>200</code> requests per minute per
-   * organization. For very large traces, use Get a pruned trace by ID, or set <code>include_fields
-   * </code> to keep only the tags you need.
+   * response returns a JSON:API error object with <code>status</code> set to <code>"404"</code>,
+   * <code>title</code> set to <code>"Trace not found"</code>, and an explanatory message in <code>
+   * detail</code>. Both <code>code</code> and <code>meta.reason</code> contain one of the following
+   * values:
+   *
+   * <ul>
+   *   <li><code>expired</code>: The trace start time (from <code>time_hint</code> if provided,
+   *       otherwise extracted from a 128-bit Datadog trace ID) is older than the 30-day live
+   *       blob-store retention window. Includes <code>meta.retention_days</code> (<code>30</code>)
+   *       and <code>meta.retention_cutoff</code> (an RFC 3339 UTC timestamp).
+   *   <li><code>not_found_within_retention</code>: The derived trace start time falls on or after
+   *       the 30-day retention cutoff. Check your APM retention filters and sampling configuration.
+   *   <li><code>unknown</code>: No start time could be derived (for example, a 64-bit trace ID or a
+   *       non-timestamp W3C 128-bit trace ID without <code>time_hint</code>), the request targets a
+   *       CloudPrem (BYOC) index whose per-index retention is configurable, or the request
+   *       explicitly targets an archive or snapshot source (<code>event_platform_store_archive
+   *       </code> or <code>husky_snapshot</code>).
+   * </ul>
+   *
+   * <p>This endpoint is rate limited to <code>200</code> requests per minute per organization. For
+   * very large traces, use Get a pruned trace by ID, or set <code>include_fields</code> to keep
+   * only the tags you need.
    *
    * @param traceId The trace ID. Accepts either a hexadecimal string of up to 32 characters
    *     (128-bit trace ID) or a decimal string of up to 39 digits. Hexadecimal IDs are
@@ -562,6 +614,7 @@ public class ApmTraceApi {
       throw new ApiException(
           400, "Missing the required parameter 'traceId' when calling getTraceByID");
     }
+    Integer timeHint = parameters.timeHint;
     List<String> includeFields = parameters.includeFields;
     // create path and map variables
     String localVarPath =
@@ -571,6 +624,7 @@ public class ApmTraceApi {
     List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "time_hint", timeHint));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "include_fields", includeFields));
 
@@ -631,6 +685,7 @@ public class ApmTraceApi {
               400, "Missing the required parameter 'traceId' when calling getTraceByID"));
       return result;
     }
+    Integer timeHint = parameters.timeHint;
     List<String> includeFields = parameters.includeFields;
     // create path and map variables
     String localVarPath =
@@ -640,6 +695,7 @@ public class ApmTraceApi {
     List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "time_hint", timeHint));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "include_fields", includeFields));
 
