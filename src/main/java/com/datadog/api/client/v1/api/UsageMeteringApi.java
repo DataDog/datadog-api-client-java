@@ -1242,7 +1242,8 @@ public class UsageMeteringApi {
     /**
      * Set includeOrgDetails.
      *
-     * @param includeOrgDetails Include usage summaries for each sub-org. (optional)
+     * @param includeOrgDetails Include per-organization usage summaries. Includes the calling
+     *     organization and its descendants. (optional)
      * @return GetUsageSummaryOptionalParameters
      */
     public GetUsageSummaryOptionalParameters includeOrgDetails(Boolean includeOrgDetails) {
@@ -1342,9 +1343,9 @@ public class UsageMeteringApi {
    * href="https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/">Get
    * available fields for usage summary</a> to enumerate every available key at each response level.
    *
-   * <p>This endpoint is only accessible for <a
-   * href="https://docs.datadoghq.com/account_management/multi_organization/">parent-level
-   * organizations</a>.
+   * <p>Requires the <code>usage_read</code> permission. Returns usage for the calling organization
+   * and its descendants, including when the calling organization is a child organization. Calling
+   * from a child organization does not grant access to its parent or siblings.
    *
    * @param startMonth Datetime in ISO-8601 format, UTC, precise to month: <code>[YYYY-MM]</code>
    *     for usage beginning in this month. Maximum of 15 months ago. (required)
