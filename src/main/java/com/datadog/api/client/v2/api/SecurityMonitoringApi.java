@@ -87,6 +87,9 @@ import com.datadog.api.client.v2.model.MuteRuleReorderResponse;
 import com.datadog.api.client.v2.model.MuteRuleResponse;
 import com.datadog.api.client.v2.model.MuteRuleUpdateRequest;
 import com.datadog.api.client.v2.model.MuteRulesResponse;
+import com.datadog.api.client.v2.model.MutedIndicatorSortField;
+import com.datadog.api.client.v2.model.MutedIndicatorSortOrder;
+import com.datadog.api.client.v2.model.MutedIndicatorsListResponse;
 import com.datadog.api.client.v2.model.NodeTypesResponse;
 import com.datadog.api.client.v2.model.NotificationRulePreviewResponse;
 import com.datadog.api.client.v2.model.NotificationRuleResponse;
@@ -24202,6 +24205,267 @@ public class SecurityMonitoringApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<GetMultipleRulesetsResponse>() {});
+  }
+
+  /** Manage optional parameters to listMutedIndicators. */
+  public static class ListMutedIndicatorsOptionalParameters {
+    private Integer limit;
+    private Integer offset;
+    private String query;
+    private MutedIndicatorSortField sort;
+    private MutedIndicatorSortOrder order;
+
+    /**
+     * Set limit.
+     *
+     * @param limit Number of results per page. Values outside 1 to 500 fall back to the default.
+     *     (optional, default to 25)
+     * @return ListMutedIndicatorsOptionalParameters
+     */
+    public ListMutedIndicatorsOptionalParameters limit(Integer limit) {
+      this.limit = limit;
+      return this;
+    }
+
+    /**
+     * Set offset.
+     *
+     * @param offset Pagination offset. (optional, default to 0)
+     * @return ListMutedIndicatorsOptionalParameters
+     */
+    public ListMutedIndicatorsOptionalParameters offset(Integer offset) {
+      this.offset = offset;
+      return this;
+    }
+
+    /**
+     * Set query.
+     *
+     * @param query Search query supporting the facets <code>indicator</code>, <code>indicator_type
+     *     </code>, <code>source</code>, <code>reason</code>, and <code>scope</code> (<code>global
+     *     </code> or <code>org</code>), with wildcards. Bare terms match against the indicator.
+     *     <code>scope:all</code> is not a valid filter and matches nothing; use <code>
+     *     scope:global AND scope:org</code> for indicators muted both globally and by the
+     *     organization. (optional)
+     * @return ListMutedIndicatorsOptionalParameters
+     */
+    public ListMutedIndicatorsOptionalParameters query(String query) {
+      this.query = query;
+      return this;
+    }
+
+    /**
+     * Set sort.
+     *
+     * @param sort Field to sort by. When omitted, results are ordered by global popularity rank,
+     *     then indicator. (optional)
+     * @return ListMutedIndicatorsOptionalParameters
+     */
+    public ListMutedIndicatorsOptionalParameters sort(MutedIndicatorSortField sort) {
+      this.sort = sort;
+      return this;
+    }
+
+    /**
+     * Set order.
+     *
+     * @param order Sort direction. (optional, default to "asc")
+     * @return ListMutedIndicatorsOptionalParameters
+     */
+    public ListMutedIndicatorsOptionalParameters order(MutedIndicatorSortOrder order) {
+      this.order = order;
+      return this;
+    }
+  }
+
+  /**
+   * List muted indicators.
+   *
+   * <p>See {@link #listMutedIndicatorsWithHttpInfo}.
+   *
+   * @return MutedIndicatorsListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MutedIndicatorsListResponse listMutedIndicators() throws ApiException {
+    return listMutedIndicatorsWithHttpInfo(new ListMutedIndicatorsOptionalParameters()).getData();
+  }
+
+  /**
+   * List muted indicators.
+   *
+   * <p>See {@link #listMutedIndicatorsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;MutedIndicatorsListResponse&gt;
+   */
+  public CompletableFuture<MutedIndicatorsListResponse> listMutedIndicatorsAsync() {
+    return listMutedIndicatorsWithHttpInfoAsync(new ListMutedIndicatorsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List muted indicators.
+   *
+   * <p>See {@link #listMutedIndicatorsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return MutedIndicatorsListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MutedIndicatorsListResponse listMutedIndicators(
+      ListMutedIndicatorsOptionalParameters parameters) throws ApiException {
+    return listMutedIndicatorsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List muted indicators.
+   *
+   * <p>See {@link #listMutedIndicatorsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;MutedIndicatorsListResponse&gt;
+   */
+  public CompletableFuture<MutedIndicatorsListResponse> listMutedIndicatorsAsync(
+      ListMutedIndicatorsOptionalParameters parameters) {
+    return listMutedIndicatorsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the known-good indicators that are muted for the organization, combining the global
+   * known-good list maintained by Datadog with indicators muted by the organization. Each indicator
+   * appears once.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;MutedIndicatorsListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MutedIndicatorsListResponse> listMutedIndicatorsWithHttpInfo(
+      ListMutedIndicatorsOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listMutedIndicators";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    Integer limit = parameters.limit;
+    Integer offset = parameters.offset;
+    String query = parameters.query;
+    MutedIndicatorSortField sort = parameters.sort;
+    MutedIndicatorSortOrder order = parameters.order;
+    // create path and map variables
+    String localVarPath = "/api/v2/security/siem/muted-indicators";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "limit", limit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "offset", offset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "query", query));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "order", order));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.SecurityMonitoringApi.listMutedIndicators",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MutedIndicatorsListResponse>() {});
+  }
+
+  /**
+   * List muted indicators.
+   *
+   * <p>See {@link #listMutedIndicatorsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;MutedIndicatorsListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MutedIndicatorsListResponse>>
+      listMutedIndicatorsWithHttpInfoAsync(ListMutedIndicatorsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listMutedIndicators";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<MutedIndicatorsListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    Integer limit = parameters.limit;
+    Integer offset = parameters.offset;
+    String query = parameters.query;
+    MutedIndicatorSortField sort = parameters.sort;
+    MutedIndicatorSortOrder order = parameters.order;
+    // create path and map variables
+    String localVarPath = "/api/v2/security/siem/muted-indicators";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "limit", limit));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "offset", offset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "query", query));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "order", order));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.SecurityMonitoringApi.listMutedIndicators",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MutedIndicatorsListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MutedIndicatorsListResponse>() {});
   }
 
   /** Manage optional parameters to listSampleLogGenerationSubscriptions. */
