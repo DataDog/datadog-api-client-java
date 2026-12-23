@@ -37,7 +37,7 @@ public class Example {
             .groupBy(
                 Collections.singletonList(
                     new RUMGroupBy()
-                        .facet("@view.time_spent")
+                        .facet("@view.name")
                         .limit(10L)
                         .total(new RUMGroupByTotal(false))))
             .options(new RUMQueryOptions().timezone("GMT"))
