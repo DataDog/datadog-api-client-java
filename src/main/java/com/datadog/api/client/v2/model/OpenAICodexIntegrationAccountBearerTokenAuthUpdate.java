@@ -14,9 +14,10 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.Objects;
 
 /**
- * Bearer token authentication. Use a workspace-scoped OpenAI Admin key with the <code>
- * codex.enterprise.analytics.read</code> scope. Only the provided fields are changed. To keep the
- * stored token, omit <code>token</code>.
+ * Bearer token authentication. Use a workspace-scoped OpenAI Admin key with both the <code>
+ * enterprise.analytics.usage.read</code> scope (for daily usage metrics) and the <code>
+ * codex.enterprise.analytics.read</code> scope (for Codex code-review metrics). Only the provided
+ * fields are changed. To keep the stored token, omit <code>token</code>.
  */
 @JsonPropertyOrder({
   OpenAICodexIntegrationAccountBearerTokenAuthUpdate.JSON_PROPERTY_AUTH_TYPE,
@@ -74,8 +75,9 @@ public class OpenAICodexIntegrationAccountBearerTokenAuthUpdate {
   }
 
   /**
-   * Workspace-scoped OpenAI Admin key with the <code>codex.enterprise.analytics.read</code> scope.
-   * To collect turn metrics, also grant <code>
+   * Workspace-scoped OpenAI Admin key with both the <code>enterprise.analytics.usage.read</code>
+   * scope (for daily usage metrics) and the <code>codex.enterprise.analytics.read</code> scope (for
+   * Codex code-review metrics). To collect turn metrics, also grant <code>
    * chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read</code> to the same key.
    *
    * @return token
