@@ -18,7 +18,11 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** The type of sorting algorithm. */
+/**
+ * The type of sorting algorithm. <code>alphabetical</code> sorts buckets by the facet value, while
+ * <code>measure</code> sorts them by a computed aggregation. A sort that sets <code>aggregation
+ * </code> or <code>metric</code> must use <code>measure</code>.
+ */
 @JsonSerialize(using = CIAppAggregateSortType.CIAppAggregateSortTypeSerializer.class)
 public class CIAppAggregateSortType extends ModelEnum<String> {
 
