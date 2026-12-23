@@ -25,6 +25,11 @@ import com.datadog.api.client.v2.model.LLMObsCreatePromptVersionRequest;
 import com.datadog.api.client.v2.model.LLMObsCustomEvalConfigListResponse;
 import com.datadog.api.client.v2.model.LLMObsCustomEvalConfigResponse;
 import com.datadog.api.client.v2.model.LLMObsCustomEvalConfigUpdateRequest;
+import com.datadog.api.client.v2.model.LLMObsCustomPricingCatalogResponse;
+import com.datadog.api.client.v2.model.LLMObsCustomPricingRuleCreateRequest;
+import com.datadog.api.client.v2.model.LLMObsCustomPricingRuleResponse;
+import com.datadog.api.client.v2.model.LLMObsCustomPricingRuleUpdateRequest;
+import com.datadog.api.client.v2.model.LLMObsCustomPricingRulesResponse;
 import com.datadog.api.client.v2.model.LLMObsDatasetBatchUpdateRequest;
 import com.datadog.api.client.v2.model.LLMObsDatasetCloneRequest;
 import com.datadog.api.client.v2.model.LLMObsDatasetDraftStateResponse;
@@ -97,6 +102,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -966,6 +972,186 @@ public class AgentObservabilityApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<LLMObsAnnotationQueueInteractionsResponse>() {});
+  }
+
+  /**
+   * Create a custom pricing rule.
+   *
+   * <p>See {@link #createLLMObsCustomPricingRuleWithHttpInfo}.
+   *
+   * @param body Custom pricing rule to create. (required)
+   * @return LLMObsCustomPricingRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public LLMObsCustomPricingRuleResponse createLLMObsCustomPricingRule(
+      LLMObsCustomPricingRuleCreateRequest body) throws ApiException {
+    return createLLMObsCustomPricingRuleWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create a custom pricing rule.
+   *
+   * <p>See {@link #createLLMObsCustomPricingRuleWithHttpInfoAsync}.
+   *
+   * @param body Custom pricing rule to create. (required)
+   * @return CompletableFuture&lt;LLMObsCustomPricingRuleResponse&gt;
+   */
+  public CompletableFuture<LLMObsCustomPricingRuleResponse> createLLMObsCustomPricingRuleAsync(
+      LLMObsCustomPricingRuleCreateRequest body) {
+    return createLLMObsCustomPricingRuleWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a custom pricing rule. The required fields depend on <code>rule_type</code>:
+   *
+   * <ul>
+   *   <li><code>multiplier_for_model</code>: <code>provider_id</code>, <code>model_id</code>, and
+   *       <code>multiplier</code>.
+   *   <li><code>multiplier_for_provider</code>: <code>provider_id</code> and <code>multiplier
+   *       </code>. <code>model_id</code> must not be set.
+   *   <li><code>custom_catalog_rates</code>: <code>provider_id</code>, <code>model_id</code>, and
+   *       at least one rate or tier.
+   *   <li><code>custom_model</code>: <code>provider_id</code>, <code>model_id</code>, <code>
+   *       non_cached_input_mtok</code>, and <code>output_mtok</code>.
+   * </ul>
+   *
+   * <p>Provider and model IDs are stored lowercase and match catalog IDs regardless of case.
+   * Catalog rules must name a provider or model in the public pricing catalog. An organization can
+   * have one rule per provider, model, and service tier, one <code>multiplier_for_provider</code>
+   * rule per provider, and at most 500 rules. Request bodies are limited to 64 KiB.
+   *
+   * <p>The response can include <code>warnings</code>. For example, a <code>custom_model</code>
+   * rule whose model the catalog already prices under another ID replaces that price, and a <code>
+   * custom_catalog_rates</code> rule that sets base input or output rates without <code>extra_tiers
+   * </code> on a model with public long-context tiers also applies those rates to long-context
+   * spans.
+   *
+   * @param body Custom pricing rule to create. (required)
+   * @return ApiResponse&lt;LLMObsCustomPricingRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 413 </td><td> Payload Too Large </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<LLMObsCustomPricingRuleResponse> createLLMObsCustomPricingRuleWithHttpInfo(
+      LLMObsCustomPricingRuleCreateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createLLMObsCustomPricingRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createLLMObsCustomPricingRule");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/llm-obs/v1/custom-pricing/rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AgentObservabilityApi.createLLMObsCustomPricingRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingRuleResponse>() {});
+  }
+
+  /**
+   * Create a custom pricing rule.
+   *
+   * <p>See {@link #createLLMObsCustomPricingRuleWithHttpInfo}.
+   *
+   * @param body Custom pricing rule to create. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;LLMObsCustomPricingRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>>
+      createLLMObsCustomPricingRuleWithHttpInfoAsync(LLMObsCustomPricingRuleCreateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createLLMObsCustomPricingRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling createLLMObsCustomPricingRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/llm-obs/v1/custom-pricing/rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AgentObservabilityApi.createLLMObsCustomPricingRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingRuleResponse>() {});
   }
 
   /**
@@ -2857,6 +3043,166 @@ public class AgentObservabilityApi {
       builder =
           apiClient.createBuilder(
               "v2.AgentObservabilityApi.deleteLLMObsCustomEvalConfig",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a custom pricing rule.
+   *
+   * <p>See {@link #deleteLLMObsCustomPricingRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteLLMObsCustomPricingRule(UUID ruleId) throws ApiException {
+    deleteLLMObsCustomPricingRuleWithHttpInfo(ruleId);
+  }
+
+  /**
+   * Delete a custom pricing rule.
+   *
+   * <p>See {@link #deleteLLMObsCustomPricingRuleWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteLLMObsCustomPricingRuleAsync(UUID ruleId) {
+    return deleteLLMObsCustomPricingRuleWithHttpInfoAsync(ruleId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete a custom pricing rule. After the rule is deleted, spans are priced at the next matching
+   * rule or the public rate.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteLLMObsCustomPricingRuleWithHttpInfo(UUID ruleId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteLLMObsCustomPricingRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling deleteLLMObsCustomPricingRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AgentObservabilityApi.deleteLLMObsCustomPricingRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete a custom pricing rule.
+   *
+   * <p>See {@link #deleteLLMObsCustomPricingRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteLLMObsCustomPricingRuleWithHttpInfoAsync(
+      UUID ruleId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteLLMObsCustomPricingRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " deleteLLMObsCustomPricingRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AgentObservabilityApi.deleteLLMObsCustomPricingRule",
               localVarPath,
               new ArrayList<Pair>(),
               localVarHeaderParams,
@@ -6108,6 +6454,394 @@ public class AgentObservabilityApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<LLMObsCustomEvalConfigListResponse>() {});
+  }
+
+  /** Manage optional parameters to listLLMObsCustomPricingCatalog. */
+  public static class ListLLMObsCustomPricingCatalogOptionalParameters {
+    private String providerId;
+    private String modelId;
+    private String pageCursor;
+    private Long pageLimit;
+
+    /**
+     * Set providerId.
+     *
+     * @param providerId Provider to search, such as <code>openai</code>. (optional)
+     * @return ListLLMObsCustomPricingCatalogOptionalParameters
+     */
+    public ListLLMObsCustomPricingCatalogOptionalParameters providerId(String providerId) {
+      this.providerId = providerId;
+      return this;
+    }
+
+    /**
+     * Set modelId.
+     *
+     * @param modelId Model to search for. Uses fuzzy matching against catalog model IDs. (optional)
+     * @return ListLLMObsCustomPricingCatalogOptionalParameters
+     */
+    public ListLLMObsCustomPricingCatalogOptionalParameters modelId(String modelId) {
+      this.modelId = modelId;
+      return this;
+    }
+
+    /**
+     * Set pageCursor.
+     *
+     * @param pageCursor Cursor from <code>meta.after</code> of the previous page. A malformed
+     *     cursor returns <code>400</code>. (optional)
+     * @return ListLLMObsCustomPricingCatalogOptionalParameters
+     */
+    public ListLLMObsCustomPricingCatalogOptionalParameters pageCursor(String pageCursor) {
+      this.pageCursor = pageCursor;
+      return this;
+    }
+
+    /**
+     * Set pageLimit.
+     *
+     * @param pageLimit Maximum number of models to return. Values above 100 are capped at 100. If
+     *     not set, a search returns 25 models, and a request with neither <code>provider_id</code>
+     *     nor <code>model_id</code> returns the whole catalog in one page. (optional)
+     * @return ListLLMObsCustomPricingCatalogOptionalParameters
+     */
+    public ListLLMObsCustomPricingCatalogOptionalParameters pageLimit(Long pageLimit) {
+      this.pageLimit = pageLimit;
+      return this;
+    }
+  }
+
+  /**
+   * Search the custom pricing catalog.
+   *
+   * <p>See {@link #listLLMObsCustomPricingCatalogWithHttpInfo}.
+   *
+   * @return LLMObsCustomPricingCatalogResponse
+   * @throws ApiException if fails to make API call
+   */
+  public LLMObsCustomPricingCatalogResponse listLLMObsCustomPricingCatalog() throws ApiException {
+    return listLLMObsCustomPricingCatalogWithHttpInfo(
+            new ListLLMObsCustomPricingCatalogOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Search the custom pricing catalog.
+   *
+   * <p>See {@link #listLLMObsCustomPricingCatalogWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;LLMObsCustomPricingCatalogResponse&gt;
+   */
+  public CompletableFuture<LLMObsCustomPricingCatalogResponse>
+      listLLMObsCustomPricingCatalogAsync() {
+    return listLLMObsCustomPricingCatalogWithHttpInfoAsync(
+            new ListLLMObsCustomPricingCatalogOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Search the custom pricing catalog.
+   *
+   * <p>See {@link #listLLMObsCustomPricingCatalogWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return LLMObsCustomPricingCatalogResponse
+   * @throws ApiException if fails to make API call
+   */
+  public LLMObsCustomPricingCatalogResponse listLLMObsCustomPricingCatalog(
+      ListLLMObsCustomPricingCatalogOptionalParameters parameters) throws ApiException {
+    return listLLMObsCustomPricingCatalogWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * Search the custom pricing catalog.
+   *
+   * <p>See {@link #listLLMObsCustomPricingCatalogWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;LLMObsCustomPricingCatalogResponse&gt;
+   */
+  public CompletableFuture<LLMObsCustomPricingCatalogResponse> listLLMObsCustomPricingCatalogAsync(
+      ListLLMObsCustomPricingCatalogOptionalParameters parameters) {
+    return listLLMObsCustomPricingCatalogWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Search the public pricing catalog for models that a custom pricing rule can name, joined with
+   * the organization's rules. Each model includes its public pricing tiers, the organization's
+   * <code>custom_catalog_rates</code> or <code>multiplier_for_model</code> rule for it (<code>
+   * model_rule</code>), and the organization's <code>multiplier_for_provider</code> rule for its
+   * provider (<code>provider_rule</code>).
+   *
+   * <p>Set <code>provider_id</code>, <code>model_id</code>, or both to search. <code>model_id
+   * </code> is a fuzzy query, and <code>provider_id</code> scopes the search to that provider. With
+   * neither set, the whole catalog is listed. Results are paginated with <code>page[cursor]</code>
+   * and <code>page[limit]</code>.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;LLMObsCustomPricingCatalogResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<LLMObsCustomPricingCatalogResponse> listLLMObsCustomPricingCatalogWithHttpInfo(
+      ListLLMObsCustomPricingCatalogOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listLLMObsCustomPricingCatalog";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    String providerId = parameters.providerId;
+    String modelId = parameters.modelId;
+    String pageCursor = parameters.pageCursor;
+    Long pageLimit = parameters.pageLimit;
+    // create path and map variables
+    String localVarPath = "/api/v2/llm-obs/v1/custom-pricing/catalog";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider_id", providerId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "model_id", modelId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[cursor]", pageCursor));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AgentObservabilityApi.listLLMObsCustomPricingCatalog",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingCatalogResponse>() {});
+  }
+
+  /**
+   * Search the custom pricing catalog.
+   *
+   * <p>See {@link #listLLMObsCustomPricingCatalogWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;LLMObsCustomPricingCatalogResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<LLMObsCustomPricingCatalogResponse>>
+      listLLMObsCustomPricingCatalogWithHttpInfoAsync(
+          ListLLMObsCustomPricingCatalogOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listLLMObsCustomPricingCatalog";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingCatalogResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    String providerId = parameters.providerId;
+    String modelId = parameters.modelId;
+    String pageCursor = parameters.pageCursor;
+    Long pageLimit = parameters.pageLimit;
+    // create path and map variables
+    String localVarPath = "/api/v2/llm-obs/v1/custom-pricing/catalog";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider_id", providerId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "model_id", modelId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[cursor]", pageCursor));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AgentObservabilityApi.listLLMObsCustomPricingCatalog",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingCatalogResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingCatalogResponse>() {});
+  }
+
+  /**
+   * List custom pricing rules.
+   *
+   * <p>See {@link #listLLMObsCustomPricingRulesWithHttpInfo}.
+   *
+   * @return LLMObsCustomPricingRulesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public LLMObsCustomPricingRulesResponse listLLMObsCustomPricingRules() throws ApiException {
+    return listLLMObsCustomPricingRulesWithHttpInfo().getData();
+  }
+
+  /**
+   * List custom pricing rules.
+   *
+   * <p>See {@link #listLLMObsCustomPricingRulesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;LLMObsCustomPricingRulesResponse&gt;
+   */
+  public CompletableFuture<LLMObsCustomPricingRulesResponse> listLLMObsCustomPricingRulesAsync() {
+    return listLLMObsCustomPricingRulesWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the organization's custom pricing rules. Custom pricing rules replace or scale the public
+   * model rates that Agent Observability uses to estimate span costs. Each rule includes its <code>
+   * status</code>: <code>unmatched</code> rules name a provider or model that is no longer in the
+   * public pricing catalog, so no span resolves to them.
+   *
+   * @return ApiResponse&lt;LLMObsCustomPricingRulesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<LLMObsCustomPricingRulesResponse> listLLMObsCustomPricingRulesWithHttpInfo()
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listLLMObsCustomPricingRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/llm-obs/v1/custom-pricing/rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AgentObservabilityApi.listLLMObsCustomPricingRules",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingRulesResponse>() {});
+  }
+
+  /**
+   * List custom pricing rules.
+   *
+   * <p>See {@link #listLLMObsCustomPricingRulesWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;LLMObsCustomPricingRulesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<LLMObsCustomPricingRulesResponse>>
+      listLLMObsCustomPricingRulesWithHttpInfoAsync() {
+    // Check if unstable operation is enabled
+    String operationId = "listLLMObsCustomPricingRules";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRulesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/llm-obs/v1/custom-pricing/rules";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AgentObservabilityApi.listLLMObsCustomPricingRules",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRulesResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingRulesResponse>() {});
   }
 
   /** Manage optional parameters to listLLMObsDatasetRecords. */
@@ -11558,6 +12292,199 @@ public class AgentObservabilityApi {
         new HashMap<String, Object>(),
         false,
         null);
+  }
+
+  /**
+   * Update a custom pricing rule.
+   *
+   * <p>See {@link #updateLLMObsCustomPricingRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @param body Fields to change on the custom pricing rule. (required)
+   * @return LLMObsCustomPricingRuleResponse
+   * @throws ApiException if fails to make API call
+   */
+  public LLMObsCustomPricingRuleResponse updateLLMObsCustomPricingRule(
+      UUID ruleId, LLMObsCustomPricingRuleUpdateRequest body) throws ApiException {
+    return updateLLMObsCustomPricingRuleWithHttpInfo(ruleId, body).getData();
+  }
+
+  /**
+   * Update a custom pricing rule.
+   *
+   * <p>See {@link #updateLLMObsCustomPricingRuleWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @param body Fields to change on the custom pricing rule. (required)
+   * @return CompletableFuture&lt;LLMObsCustomPricingRuleResponse&gt;
+   */
+  public CompletableFuture<LLMObsCustomPricingRuleResponse> updateLLMObsCustomPricingRuleAsync(
+      UUID ruleId, LLMObsCustomPricingRuleUpdateRequest body) {
+    return updateLLMObsCustomPricingRuleWithHttpInfoAsync(ruleId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update a custom pricing rule with a JSON merge patch: a field left out keeps its value, and
+   * <code>null</code> clears it. The merged rule is validated the same way as on create. <code>
+   * rule_type</code>, <code>provider_id</code>, <code>model_id</code>, and <code>service_tier
+   * </code> can't change. To change them, delete the rule and create a new one. Request bodies are
+   * limited to 64 KiB.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @param body Fields to change on the custom pricing rule. (required)
+   * @return ApiResponse&lt;LLMObsCustomPricingRuleResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 413 </td><td> Payload Too Large </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<LLMObsCustomPricingRuleResponse> updateLLMObsCustomPricingRuleWithHttpInfo(
+      UUID ruleId, LLMObsCustomPricingRuleUpdateRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateLLMObsCustomPricingRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling updateLLMObsCustomPricingRule");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateLLMObsCustomPricingRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.AgentObservabilityApi.updateLLMObsCustomPricingRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingRuleResponse>() {});
+  }
+
+  /**
+   * Update a custom pricing rule.
+   *
+   * <p>See {@link #updateLLMObsCustomPricingRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the custom pricing rule. An ID that is not a UUID returns <code>404
+   *     </code>, the same as a rule that does not exist. (required)
+   * @param body Fields to change on the custom pricing rule. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;LLMObsCustomPricingRuleResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>>
+      updateLLMObsCustomPricingRuleWithHttpInfoAsync(
+          UUID ruleId, LLMObsCustomPricingRuleUpdateRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateLLMObsCustomPricingRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " updateLLMObsCustomPricingRule"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling updateLLMObsCustomPricingRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.AgentObservabilityApi.updateLLMObsCustomPricingRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<LLMObsCustomPricingRuleResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LLMObsCustomPricingRuleResponse>() {});
   }
 
   /**
