@@ -19,7 +19,11 @@ import java.util.Map;
 import java.util.Objects;
 
 /** Response with an incident. */
-@JsonPropertyOrder({IncidentResponse.JSON_PROPERTY_DATA, IncidentResponse.JSON_PROPERTY_INCLUDED})
+@JsonPropertyOrder({
+  IncidentResponse.JSON_PROPERTY_DATA,
+  IncidentResponse.JSON_PROPERTY_INCLUDED,
+  IncidentResponse.JSON_PROPERTY_META
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class IncidentResponse {
@@ -29,6 +33,9 @@ public class IncidentResponse {
 
   public static final String JSON_PROPERTY_INCLUDED = "included";
   private List<IncidentResponseIncludedItem> included = null;
+
+  public static final String JSON_PROPERTY_META = "meta";
+  private IncidentFollowUpModeMeta meta;
 
   public IncidentResponse() {}
 
@@ -73,6 +80,18 @@ public class IncidentResponse {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public List<IncidentResponseIncludedItem> getIncluded() {
     return included;
+  }
+
+  /**
+   * Follow-up routing information for the incident's organization.
+   *
+   * @return meta
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_META)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public IncidentFollowUpModeMeta getMeta() {
+    return meta;
   }
 
   /**
@@ -133,12 +152,13 @@ public class IncidentResponse {
     IncidentResponse incidentResponse = (IncidentResponse) o;
     return Objects.equals(this.data, incidentResponse.data)
         && Objects.equals(this.included, incidentResponse.included)
+        && Objects.equals(this.meta, incidentResponse.meta)
         && Objects.equals(this.additionalProperties, incidentResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, included, additionalProperties);
+    return Objects.hash(data, included, meta, additionalProperties);
   }
 
   @Override
@@ -147,6 +167,7 @@ public class IncidentResponse {
     sb.append("class IncidentResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    included: ").append(toIndentedString(included)).append("\n");
+    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
