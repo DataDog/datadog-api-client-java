@@ -5,10 +5,15 @@ import com.datadog.api.client.ApiException;
 import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.PaginationIterable;
 import com.datadog.api.client.Pair;
+import com.datadog.api.client.v2.model.CreateDeploymentGateEvaluationFeedbackRequest;
 import com.datadog.api.client.v2.model.CreateDeploymentGateParams;
 import com.datadog.api.client.v2.model.CreateDeploymentRuleParams;
 import com.datadog.api.client.v2.model.DeploymentGateEvaluationData;
+import com.datadog.api.client.v2.model.DeploymentGateEvaluationFeedbackListResponse;
 import com.datadog.api.client.v2.model.DeploymentGateEvaluationsResponse;
+import com.datadog.api.client.v2.model.DeploymentGateFeedbackData;
+import com.datadog.api.client.v2.model.DeploymentGateFeedbackListResponse;
+import com.datadog.api.client.v2.model.DeploymentGateFeedbackResponse;
 import com.datadog.api.client.v2.model.DeploymentGateResponse;
 import com.datadog.api.client.v2.model.DeploymentGateRuleEvaluationData;
 import com.datadog.api.client.v2.model.DeploymentGateRuleEvaluationType;
@@ -20,6 +25,7 @@ import com.datadog.api.client.v2.model.DeploymentGatesEvaluationResultResponse;
 import com.datadog.api.client.v2.model.DeploymentGatesEvaluationResultResponseAttributesGateStatus;
 import com.datadog.api.client.v2.model.DeploymentGatesListResponse;
 import com.datadog.api.client.v2.model.DeploymentRuleResponse;
+import com.datadog.api.client.v2.model.UpdateDeploymentGateEvaluationFeedbackRequest;
 import com.datadog.api.client.v2.model.UpdateDeploymentGateParams;
 import com.datadog.api.client.v2.model.UpdateDeploymentRuleParams;
 import jakarta.ws.rs.client.Invocation;
@@ -199,6 +205,207 @@ public class DeploymentGatesApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<DeploymentGateResponse>() {});
+  }
+
+  /**
+   * Create deployment gate evaluation feedback.
+   *
+   * <p>See {@link #createDeploymentGateEvaluationFeedbackWithHttpInfo}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param body (required)
+   * @return DeploymentGateFeedbackResponse
+   * @throws ApiException if fails to make API call
+   */
+  public DeploymentGateFeedbackResponse createDeploymentGateEvaluationFeedback(
+      UUID id, CreateDeploymentGateEvaluationFeedbackRequest body) throws ApiException {
+    return createDeploymentGateEvaluationFeedbackWithHttpInfo(id, body).getData();
+  }
+
+  /**
+   * Create deployment gate evaluation feedback.
+   *
+   * <p>See {@link #createDeploymentGateEvaluationFeedbackWithHttpInfoAsync}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;DeploymentGateFeedbackResponse&gt;
+   */
+  public CompletableFuture<DeploymentGateFeedbackResponse>
+      createDeploymentGateEvaluationFeedbackAsync(
+          UUID id, CreateDeploymentGateEvaluationFeedbackRequest body) {
+    return createDeploymentGateEvaluationFeedbackWithHttpInfoAsync(id, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Submit feedback (a verdict and an optional comment) on a finished deployment gate evaluation or
+   * one of its rule evaluations. Omit <code>rule_evaluation_id</code> for gate-level feedback. For
+   * per-rule feedback, provide the UUID of a rule evaluation that belongs to <code>{id}</code>.
+   *
+   * <p>Feedback can be submitted only on passed or failed evaluations that are still within
+   * retention. Expired or missing evaluations return <code>404 Not Found</code>.
+   *
+   * <p>Each user may submit at most one feedback record per target (gate evaluation or rule
+   * evaluation). If feedback already exists for that target, the endpoint returns <code>
+   * 409 Conflict</code>. Use the feedback UUID in <code>errors[0].meta.existing_id</code> to update
+   * the existing record instead.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;DeploymentGateFeedbackResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<DeploymentGateFeedbackResponse>
+      createDeploymentGateEvaluationFeedbackWithHttpInfo(
+          UUID id, CreateDeploymentGateEvaluationFeedbackRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createDeploymentGateEvaluationFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'id' when calling"
+              + " createDeploymentGateEvaluationFeedback");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " createDeploymentGateEvaluationFeedback");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/evaluations/{id}/feedback"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.DeploymentGatesApi.createDeploymentGateEvaluationFeedback",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateFeedbackResponse>() {});
+  }
+
+  /**
+   * Create deployment gate evaluation feedback.
+   *
+   * <p>See {@link #createDeploymentGateEvaluationFeedbackWithHttpInfo}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;DeploymentGateFeedbackResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>>
+      createDeploymentGateEvaluationFeedbackWithHttpInfoAsync(
+          UUID id, CreateDeploymentGateEvaluationFeedbackRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createDeploymentGateEvaluationFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'id' when calling"
+                  + " createDeploymentGateEvaluationFeedback"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " createDeploymentGateEvaluationFeedback"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/evaluations/{id}/feedback"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.DeploymentGatesApi.createDeploymentGateEvaluationFeedback",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateFeedbackResponse>() {});
   }
 
   /**
@@ -1238,6 +1445,170 @@ public class DeploymentGatesApi {
         new GenericType<DeploymentRuleResponse>() {});
   }
 
+  /**
+   * List deployment gate evaluation feedback.
+   *
+   * <p>See {@link #listDeploymentGateEvaluationFeedbackWithHttpInfo}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @return DeploymentGateEvaluationFeedbackListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public DeploymentGateEvaluationFeedbackListResponse listDeploymentGateEvaluationFeedback(UUID id)
+      throws ApiException {
+    return listDeploymentGateEvaluationFeedbackWithHttpInfo(id).getData();
+  }
+
+  /**
+   * List deployment gate evaluation feedback.
+   *
+   * <p>See {@link #listDeploymentGateEvaluationFeedbackWithHttpInfoAsync}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @return CompletableFuture&lt;DeploymentGateEvaluationFeedbackListResponse&gt;
+   */
+  public CompletableFuture<DeploymentGateEvaluationFeedbackListResponse>
+      listDeploymentGateEvaluationFeedbackAsync(UUID id) {
+    return listDeploymentGateEvaluationFeedbackWithHttpInfoAsync(id)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Returns all feedback records (both gate-level and per-rule) submitted for a specific deployment
+   * gate evaluation. Each record includes <code>is_own</code>, which indicates whether the
+   * authenticated user authored that feedback.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @return ApiResponse&lt;DeploymentGateEvaluationFeedbackListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<DeploymentGateEvaluationFeedbackListResponse>
+      listDeploymentGateEvaluationFeedbackWithHttpInfo(UUID id) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listDeploymentGateEvaluationFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'id' when calling listDeploymentGateEvaluationFeedback");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/evaluations/{id}/feedback"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.DeploymentGatesApi.listDeploymentGateEvaluationFeedback",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateEvaluationFeedbackListResponse>() {});
+  }
+
+  /**
+   * List deployment gate evaluation feedback.
+   *
+   * <p>See {@link #listDeploymentGateEvaluationFeedbackWithHttpInfo}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;DeploymentGateEvaluationFeedbackListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<DeploymentGateEvaluationFeedbackListResponse>>
+      listDeploymentGateEvaluationFeedbackWithHttpInfoAsync(UUID id) {
+    // Check if unstable operation is enabled
+    String operationId = "listDeploymentGateEvaluationFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<DeploymentGateEvaluationFeedbackListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<DeploymentGateEvaluationFeedbackListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'id' when calling"
+                  + " listDeploymentGateEvaluationFeedback"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/evaluations/{id}/feedback"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.DeploymentGatesApi.listDeploymentGateEvaluationFeedback",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<DeploymentGateEvaluationFeedbackListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateEvaluationFeedbackListResponse>() {});
+  }
+
   /** Manage optional parameters to listDeploymentGateEvaluations. */
   public static class ListDeploymentGateEvaluationsOptionalParameters {
     private OffsetDateTime filterFrom;
@@ -1671,6 +2042,306 @@ public class DeploymentGatesApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<DeploymentGateEvaluationsResponse>() {});
+  }
+
+  /** Manage optional parameters to listDeploymentGateFeedback. */
+  public static class ListDeploymentGateFeedbackOptionalParameters {
+    private Long pageSize;
+    private String pageCursor;
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Maximum number of feedback records returned per page. (optional, default to
+     *     50)
+     * @return ListDeploymentGateFeedbackOptionalParameters
+     */
+    public ListDeploymentGateFeedbackOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+
+    /**
+     * Set pageCursor.
+     *
+     * @param pageCursor Opaque cursor returned in <code>meta.page.next_cursor</code> by the
+     *     previous page. Invalid cursors return <code>400 Bad Request</code>. (optional)
+     * @return ListDeploymentGateFeedbackOptionalParameters
+     */
+    public ListDeploymentGateFeedbackOptionalParameters pageCursor(String pageCursor) {
+      this.pageCursor = pageCursor;
+      return this;
+    }
+  }
+
+  /**
+   * List deployment gate feedback.
+   *
+   * <p>See {@link #listDeploymentGateFeedbackWithHttpInfo}.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @return DeploymentGateFeedbackListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public DeploymentGateFeedbackListResponse listDeploymentGateFeedback(UUID id)
+      throws ApiException {
+    return listDeploymentGateFeedbackWithHttpInfo(
+            id, new ListDeploymentGateFeedbackOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List deployment gate feedback.
+   *
+   * <p>See {@link #listDeploymentGateFeedbackWithHttpInfoAsync}.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @return CompletableFuture&lt;DeploymentGateFeedbackListResponse&gt;
+   */
+  public CompletableFuture<DeploymentGateFeedbackListResponse> listDeploymentGateFeedbackAsync(
+      UUID id) {
+    return listDeploymentGateFeedbackWithHttpInfoAsync(
+            id, new ListDeploymentGateFeedbackOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List deployment gate feedback.
+   *
+   * <p>See {@link #listDeploymentGateFeedbackWithHttpInfo}.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return DeploymentGateFeedbackListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public DeploymentGateFeedbackListResponse listDeploymentGateFeedback(
+      UUID id, ListDeploymentGateFeedbackOptionalParameters parameters) throws ApiException {
+    return listDeploymentGateFeedbackWithHttpInfo(id, parameters).getData();
+  }
+
+  /**
+   * List deployment gate feedback.
+   *
+   * <p>See {@link #listDeploymentGateFeedbackWithHttpInfoAsync}.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;DeploymentGateFeedbackListResponse&gt;
+   */
+  public CompletableFuture<DeploymentGateFeedbackListResponse> listDeploymentGateFeedbackAsync(
+      UUID id, ListDeploymentGateFeedbackOptionalParameters parameters) {
+    return listDeploymentGateFeedbackWithHttpInfoAsync(id, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List deployment gate feedback.
+   *
+   * <p>See {@link #listDeploymentGateFeedbackWithHttpInfo}.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @return PaginationIterable&lt;DeploymentGateFeedbackData&gt;
+   */
+  public PaginationIterable<DeploymentGateFeedbackData> listDeploymentGateFeedbackWithPagination(
+      UUID id) {
+    ListDeploymentGateFeedbackOptionalParameters parameters =
+        new ListDeploymentGateFeedbackOptionalParameters();
+    return listDeploymentGateFeedbackWithPagination(id, parameters);
+  }
+
+  /**
+   * List deployment gate feedback.
+   *
+   * <p>See {@link #listDeploymentGateFeedbackWithHttpInfo}.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @return DeploymentGateFeedbackListResponse
+   */
+  public PaginationIterable<DeploymentGateFeedbackData> listDeploymentGateFeedbackWithPagination(
+      UUID id, ListDeploymentGateFeedbackOptionalParameters parameters) {
+    String resultsPath = "getData";
+    String valueGetterPath = "getMeta.getPage.getNextCursor";
+    String valueSetterPath = "pageCursor";
+    Boolean valueSetterParamOptional = true;
+    Long limit;
+
+    if (parameters.pageSize == null) {
+      limit = 50l;
+      parameters.pageSize(limit);
+    } else {
+      limit = parameters.pageSize;
+    }
+
+    LinkedHashMap<String, Object> args = new LinkedHashMap<String, Object>();
+    args.put("id", id);
+    args.put("optionalParams", parameters);
+
+    PaginationIterable iterator =
+        new PaginationIterable(
+            this,
+            "listDeploymentGateFeedback",
+            resultsPath,
+            valueGetterPath,
+            valueSetterPath,
+            valueSetterParamOptional,
+            true,
+            true,
+            limit,
+            args,
+            0);
+
+    return iterator;
+  }
+
+  /**
+   * Returns a cursor-paginated list of feedback records across evaluations for a configured
+   * deployment gate. Use <code>page[cursor]</code> and <code>page[size]</code> query parameters to
+   * paginate through results.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;DeploymentGateFeedbackListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<DeploymentGateFeedbackListResponse> listDeploymentGateFeedbackWithHttpInfo(
+      UUID id, ListDeploymentGateFeedbackOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listDeploymentGateFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'id' when calling listDeploymentGateFeedback");
+    }
+    Long pageSize = parameters.pageSize;
+    String pageCursor = parameters.pageCursor;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/{id}/feedback"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[cursor]", pageCursor));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.DeploymentGatesApi.listDeploymentGateFeedback",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateFeedbackListResponse>() {});
+  }
+
+  /**
+   * List deployment gate feedback.
+   *
+   * <p>See {@link #listDeploymentGateFeedbackWithHttpInfo}.
+   *
+   * @param id Configured deployment gate UUID. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;DeploymentGateFeedbackListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<DeploymentGateFeedbackListResponse>>
+      listDeploymentGateFeedbackWithHttpInfoAsync(
+          UUID id, ListDeploymentGateFeedbackOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listDeploymentGateFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'id' when calling listDeploymentGateFeedback"));
+      return result;
+    }
+    Long pageSize = parameters.pageSize;
+    String pageCursor = parameters.pageCursor;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/{id}/feedback"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[cursor]", pageCursor));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.DeploymentGatesApi.listDeploymentGateFeedback",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateFeedbackListResponse>() {});
   }
 
   /** Manage optional parameters to listDeploymentGates. */
@@ -2769,6 +3440,230 @@ public class DeploymentGatesApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<DeploymentGateResponse>() {});
+  }
+
+  /**
+   * Update deployment gate evaluation feedback.
+   *
+   * <p>See {@link #updateDeploymentGateEvaluationFeedbackWithHttpInfo}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param feedbackId Deployment gate feedback UUID to update. (required)
+   * @param body (required)
+   * @return DeploymentGateFeedbackResponse
+   * @throws ApiException if fails to make API call
+   */
+  public DeploymentGateFeedbackResponse updateDeploymentGateEvaluationFeedback(
+      UUID id, UUID feedbackId, UpdateDeploymentGateEvaluationFeedbackRequest body)
+      throws ApiException {
+    return updateDeploymentGateEvaluationFeedbackWithHttpInfo(id, feedbackId, body).getData();
+  }
+
+  /**
+   * Update deployment gate evaluation feedback.
+   *
+   * <p>See {@link #updateDeploymentGateEvaluationFeedbackWithHttpInfoAsync}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param feedbackId Deployment gate feedback UUID to update. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;DeploymentGateFeedbackResponse&gt;
+   */
+  public CompletableFuture<DeploymentGateFeedbackResponse>
+      updateDeploymentGateEvaluationFeedbackAsync(
+          UUID id, UUID feedbackId, UpdateDeploymentGateEvaluationFeedbackRequest body) {
+    return updateDeploymentGateEvaluationFeedbackWithHttpInfoAsync(id, feedbackId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update an existing deployment gate evaluation feedback record authored by the authenticated
+   * user. Provide at least one of <code>verdict</code> (or legacy <code>feedback</code>) or <code>
+   * comment</code>. Omitting <code>comment</code> (or passing <code>null</code>) preserves the
+   * existing comment; passing an empty string clears it. Returns <code>403 Forbidden</code> if the
+   * feedback was authored by a different user.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param feedbackId Deployment gate feedback UUID to update. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;DeploymentGateFeedbackResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<DeploymentGateFeedbackResponse>
+      updateDeploymentGateEvaluationFeedbackWithHttpInfo(
+          UUID id, UUID feedbackId, UpdateDeploymentGateEvaluationFeedbackRequest body)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateDeploymentGateEvaluationFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'id' when calling"
+              + " updateDeploymentGateEvaluationFeedback");
+    }
+
+    // verify the required parameter 'feedbackId' is set
+    if (feedbackId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'feedbackId' when calling"
+              + " updateDeploymentGateEvaluationFeedback");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " updateDeploymentGateEvaluationFeedback");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/evaluations/{id}/feedback/{feedback_id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()))
+            .replaceAll(
+                "\\{" + "feedback_id" + "\\}", apiClient.escapeString(feedbackId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.DeploymentGatesApi.updateDeploymentGateEvaluationFeedback",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateFeedbackResponse>() {});
+  }
+
+  /**
+   * Update deployment gate evaluation feedback.
+   *
+   * <p>See {@link #updateDeploymentGateEvaluationFeedbackWithHttpInfo}.
+   *
+   * @param id Deployment gate evaluation UUID. (required)
+   * @param feedbackId Deployment gate feedback UUID to update. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;DeploymentGateFeedbackResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>>
+      updateDeploymentGateEvaluationFeedbackWithHttpInfoAsync(
+          UUID id, UUID feedbackId, UpdateDeploymentGateEvaluationFeedbackRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateDeploymentGateEvaluationFeedback";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'id' when calling"
+                  + " updateDeploymentGateEvaluationFeedback"));
+      return result;
+    }
+
+    // verify the required parameter 'feedbackId' is set
+    if (feedbackId == null) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'feedbackId' when calling"
+                  + " updateDeploymentGateEvaluationFeedback"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateDeploymentGateEvaluationFeedback"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/deployment_gates/evaluations/{id}/feedback/{feedback_id}"
+            .replaceAll("\\{" + "id" + "\\}", apiClient.escapeString(id.toString()))
+            .replaceAll(
+                "\\{" + "feedback_id" + "\\}", apiClient.escapeString(feedbackId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.DeploymentGatesApi.updateDeploymentGateEvaluationFeedback",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<DeploymentGateFeedbackResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<DeploymentGateFeedbackResponse>() {});
   }
 
   /**

@@ -1316,6 +1316,10 @@ public class ApiClient {
           put("v2.getAllDatasets", false);
           put("v2.getDataset", false);
           put("v2.updateDataset", false);
+          put("v2.createDeploymentGateEvaluationFeedback", false);
+          put("v2.listDeploymentGateEvaluationFeedback", false);
+          put("v2.listDeploymentGateFeedback", false);
+          put("v2.updateDeploymentGateEvaluationFeedback", false);
           put("v2.addErrorTrackingIssueTeamOwner", false);
           put("v2.getErrorTrackingIngestionSummary", false);
           put("v2.getErrorTrackingIssueImpactedAccounts", false);
