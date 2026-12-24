@@ -74,6 +74,10 @@ import com.datadog.api.client.v2.model.IncidentTodoCreateRequest;
 import com.datadog.api.client.v2.model.IncidentTodoListResponse;
 import com.datadog.api.client.v2.model.IncidentTodoPatchRequest;
 import com.datadog.api.client.v2.model.IncidentTodoResponse;
+import com.datadog.api.client.v2.model.IncidentTransitionFormPatchRequest;
+import com.datadog.api.client.v2.model.IncidentTransitionFormRequest;
+import com.datadog.api.client.v2.model.IncidentTransitionFormResponse;
+import com.datadog.api.client.v2.model.IncidentTransitionFormsResponse;
 import com.datadog.api.client.v2.model.IncidentTypeCreateRequest;
 import com.datadog.api.client.v2.model.IncidentTypeListResponse;
 import com.datadog.api.client.v2.model.IncidentTypePatchRequest;
@@ -3179,6 +3183,163 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentTodoResponse>() {});
+  }
+
+  /**
+   * Create an incident transition form.
+   *
+   * <p>See {@link #createIncidentTransitionFormWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return IncidentTransitionFormResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentTransitionFormResponse createIncidentTransitionForm(
+      IncidentTransitionFormRequest body) throws ApiException {
+    return createIncidentTransitionFormWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Create an incident transition form.
+   *
+   * <p>See {@link #createIncidentTransitionFormWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;IncidentTransitionFormResponse&gt;
+   */
+  public CompletableFuture<IncidentTransitionFormResponse> createIncidentTransitionFormAsync(
+      IncidentTransitionFormRequest body) {
+    return createIncidentTransitionFormWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a transition form for an incident status. Each status of an incident type can have one
+   * transition form.
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;IncidentTransitionFormResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentTransitionFormResponse> createIncidentTransitionFormWithHttpInfo(
+      IncidentTransitionFormRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createIncidentTransitionForm";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createIncidentTransitionForm");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/transition-forms";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.createIncidentTransitionForm",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentTransitionFormResponse>() {});
+  }
+
+  /**
+   * Create an incident transition form.
+   *
+   * <p>See {@link #createIncidentTransitionFormWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentTransitionFormResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentTransitionFormResponse>>
+      createIncidentTransitionFormWithHttpInfoAsync(IncidentTransitionFormRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createIncidentTransitionForm";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentTransitionFormResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IncidentTransitionFormResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling createIncidentTransitionForm"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/transition-forms";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.createIncidentTransitionForm",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentTransitionFormResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentTransitionFormResponse>() {});
   }
 
   /**
@@ -12586,6 +12747,204 @@ public class IncidentsApi {
         new GenericType<IncidentTodoListResponse>() {});
   }
 
+  /** Manage optional parameters to listIncidentTransitionForms. */
+  public static class ListIncidentTransitionFormsOptionalParameters {
+    private UUID filterIncidentType;
+
+    /**
+     * Set filterIncidentType.
+     *
+     * @param filterIncidentType Only return transition forms that belong to this incident type.
+     *     (optional)
+     * @return ListIncidentTransitionFormsOptionalParameters
+     */
+    public ListIncidentTransitionFormsOptionalParameters filterIncidentType(
+        UUID filterIncidentType) {
+      this.filterIncidentType = filterIncidentType;
+      return this;
+    }
+  }
+
+  /**
+   * List incident transition forms.
+   *
+   * <p>See {@link #listIncidentTransitionFormsWithHttpInfo}.
+   *
+   * @return IncidentTransitionFormsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentTransitionFormsResponse listIncidentTransitionForms() throws ApiException {
+    return listIncidentTransitionFormsWithHttpInfo(
+            new ListIncidentTransitionFormsOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * List incident transition forms.
+   *
+   * <p>See {@link #listIncidentTransitionFormsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;IncidentTransitionFormsResponse&gt;
+   */
+  public CompletableFuture<IncidentTransitionFormsResponse> listIncidentTransitionFormsAsync() {
+    return listIncidentTransitionFormsWithHttpInfoAsync(
+            new ListIncidentTransitionFormsOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List incident transition forms.
+   *
+   * <p>See {@link #listIncidentTransitionFormsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return IncidentTransitionFormsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentTransitionFormsResponse listIncidentTransitionForms(
+      ListIncidentTransitionFormsOptionalParameters parameters) throws ApiException {
+    return listIncidentTransitionFormsWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List incident transition forms.
+   *
+   * <p>See {@link #listIncidentTransitionFormsWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentTransitionFormsResponse&gt;
+   */
+  public CompletableFuture<IncidentTransitionFormsResponse> listIncidentTransitionFormsAsync(
+      ListIncidentTransitionFormsOptionalParameters parameters) {
+    return listIncidentTransitionFormsWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List incident transition forms. A transition form lists the fields and roles that responders
+   * are prompted to fill in when they move an incident to a given status, such as <code>resolved
+   * </code>.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentTransitionFormsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentTransitionFormsResponse> listIncidentTransitionFormsWithHttpInfo(
+      ListIncidentTransitionFormsOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listIncidentTransitionForms";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    UUID filterIncidentType = parameters.filterIncidentType;
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/transition-forms";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[incident-type]", filterIncidentType));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.listIncidentTransitionForms",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentTransitionFormsResponse>() {});
+  }
+
+  /**
+   * List incident transition forms.
+   *
+   * <p>See {@link #listIncidentTransitionFormsWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentTransitionFormsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentTransitionFormsResponse>>
+      listIncidentTransitionFormsWithHttpInfoAsync(
+          ListIncidentTransitionFormsOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listIncidentTransitionForms";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentTransitionFormsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    UUID filterIncidentType = parameters.filterIncidentType;
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/transition-forms";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[incident-type]", filterIncidentType));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.listIncidentTransitionForms",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentTransitionFormsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentTransitionFormsResponse>() {});
+  }
+
   /** Manage optional parameters to listIncidentTypes. */
   public static class ListIncidentTypesOptionalParameters {
     private Boolean includeDeleted;
@@ -17206,6 +17565,196 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentTodoResponse>() {});
+  }
+
+  /**
+   * Update an incident transition form.
+   *
+   * <p>See {@link #updateIncidentTransitionFormWithHttpInfo}.
+   *
+   * @param transitionFormId The UUID of the incident transition form. (required)
+   * @param body (required)
+   * @return IncidentTransitionFormResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentTransitionFormResponse updateIncidentTransitionForm(
+      UUID transitionFormId, IncidentTransitionFormPatchRequest body) throws ApiException {
+    return updateIncidentTransitionFormWithHttpInfo(transitionFormId, body).getData();
+  }
+
+  /**
+   * Update an incident transition form.
+   *
+   * <p>See {@link #updateIncidentTransitionFormWithHttpInfoAsync}.
+   *
+   * @param transitionFormId The UUID of the incident transition form. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;IncidentTransitionFormResponse&gt;
+   */
+  public CompletableFuture<IncidentTransitionFormResponse> updateIncidentTransitionFormAsync(
+      UUID transitionFormId, IncidentTransitionFormPatchRequest body) {
+    return updateIncidentTransitionFormWithHttpInfoAsync(transitionFormId, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Replace the elements of an incident transition form. To stop prompting responders, set <code>
+   * elements</code> to an empty list.
+   *
+   * @param transitionFormId The UUID of the incident transition form. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;IncidentTransitionFormResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentTransitionFormResponse> updateIncidentTransitionFormWithHttpInfo(
+      UUID transitionFormId, IncidentTransitionFormPatchRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateIncidentTransitionForm";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'transitionFormId' is set
+    if (transitionFormId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'transitionFormId' when calling"
+              + " updateIncidentTransitionForm");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateIncidentTransitionForm");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/transition-forms/{transition_form_id}"
+            .replaceAll(
+                "\\{" + "transition_form_id" + "\\}",
+                apiClient.escapeString(transitionFormId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.updateIncidentTransitionForm",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentTransitionFormResponse>() {});
+  }
+
+  /**
+   * Update an incident transition form.
+   *
+   * <p>See {@link #updateIncidentTransitionFormWithHttpInfo}.
+   *
+   * @param transitionFormId The UUID of the incident transition form. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentTransitionFormResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentTransitionFormResponse>>
+      updateIncidentTransitionFormWithHttpInfoAsync(
+          UUID transitionFormId, IncidentTransitionFormPatchRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "updateIncidentTransitionForm";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentTransitionFormResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'transitionFormId' is set
+    if (transitionFormId == null) {
+      CompletableFuture<ApiResponse<IncidentTransitionFormResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'transitionFormId' when calling"
+                  + " updateIncidentTransitionForm"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IncidentTransitionFormResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling updateIncidentTransitionForm"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/transition-forms/{transition_form_id}"
+            .replaceAll(
+                "\\{" + "transition_form_id" + "\\}",
+                apiClient.escapeString(transitionFormId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.updateIncidentTransitionForm",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentTransitionFormResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentTransitionFormResponse>() {});
   }
 
   /**
