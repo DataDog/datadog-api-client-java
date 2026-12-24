@@ -97,6 +97,7 @@ import com.datadog.api.client.v2.model.PostmortemTemplatesResponse;
 import com.datadog.api.client.v2.model.PutIncidentNotificationRuleRequest;
 import jakarta.ws.rs.client.Invocation;
 import jakarta.ws.rs.core.GenericType;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -9944,6 +9945,335 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentImportResponse>() {});
+  }
+
+  /** Manage optional parameters to importIncidentUserDefinedFieldValues. */
+  public static class ImportIncidentUserDefinedFieldValuesOptionalParameters {
+    private Long columnIdx;
+    private String columnName;
+    private Boolean replaceValues;
+
+    /**
+     * Set columnIdx.
+     *
+     * @param columnIdx The zero-based index of the column to read values from. Takes precedence
+     *     over <code>column_name</code>. (optional)
+     * @return ImportIncidentUserDefinedFieldValuesOptionalParameters
+     */
+    public ImportIncidentUserDefinedFieldValuesOptionalParameters columnIdx(Long columnIdx) {
+      this.columnIdx = columnIdx;
+      return this;
+    }
+
+    /**
+     * Set columnName.
+     *
+     * @param columnName The header of the column to read values from. Matching is case-insensitive
+     *     and ignores surrounding whitespace. (optional)
+     * @return ImportIncidentUserDefinedFieldValuesOptionalParameters
+     */
+    public ImportIncidentUserDefinedFieldValuesOptionalParameters columnName(String columnName) {
+      this.columnName = columnName;
+      return this;
+    }
+
+    /**
+     * Set replaceValues.
+     *
+     * @param replaceValues Whether to replace the field's existing valid values with the imported
+     *     ones. When <code>false</code>, imported values are appended to the existing ones.
+     *     (optional, default to false)
+     * @return ImportIncidentUserDefinedFieldValuesOptionalParameters
+     */
+    public ImportIncidentUserDefinedFieldValuesOptionalParameters replaceValues(
+        Boolean replaceValues) {
+      this.replaceValues = replaceValues;
+      return this;
+    }
+  }
+
+  /**
+   * Import incident user-defined field values.
+   *
+   * <p>See {@link #importIncidentUserDefinedFieldValuesWithHttpInfo}.
+   *
+   * @param fieldId The ID of the incident user-defined field. (required)
+   * @param file A CSV file with a header row. Each distinct, non-empty value in the selected column
+   *     becomes a valid value of the field. (required)
+   * @return IncidentUserDefinedFieldResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentUserDefinedFieldResponse importIncidentUserDefinedFieldValues(
+      String fieldId, File file) throws ApiException {
+    return importIncidentUserDefinedFieldValuesWithHttpInfo(
+            fieldId, file, new ImportIncidentUserDefinedFieldValuesOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Import incident user-defined field values.
+   *
+   * <p>See {@link #importIncidentUserDefinedFieldValuesWithHttpInfoAsync}.
+   *
+   * @param fieldId The ID of the incident user-defined field. (required)
+   * @param file A CSV file with a header row. Each distinct, non-empty value in the selected column
+   *     becomes a valid value of the field. (required)
+   * @return CompletableFuture&lt;IncidentUserDefinedFieldResponse&gt;
+   */
+  public CompletableFuture<IncidentUserDefinedFieldResponse>
+      importIncidentUserDefinedFieldValuesAsync(String fieldId, File file) {
+    return importIncidentUserDefinedFieldValuesWithHttpInfoAsync(
+            fieldId, file, new ImportIncidentUserDefinedFieldValuesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Import incident user-defined field values.
+   *
+   * <p>See {@link #importIncidentUserDefinedFieldValuesWithHttpInfo}.
+   *
+   * @param fieldId The ID of the incident user-defined field. (required)
+   * @param file A CSV file with a header row. Each distinct, non-empty value in the selected column
+   *     becomes a valid value of the field. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentUserDefinedFieldResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentUserDefinedFieldResponse importIncidentUserDefinedFieldValues(
+      String fieldId, File file, ImportIncidentUserDefinedFieldValuesOptionalParameters parameters)
+      throws ApiException {
+    return importIncidentUserDefinedFieldValuesWithHttpInfo(fieldId, file, parameters).getData();
+  }
+
+  /**
+   * Import incident user-defined field values.
+   *
+   * <p>See {@link #importIncidentUserDefinedFieldValuesWithHttpInfoAsync}.
+   *
+   * @param fieldId The ID of the incident user-defined field. (required)
+   * @param file A CSV file with a header row. Each distinct, non-empty value in the selected column
+   *     becomes a valid value of the field. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentUserDefinedFieldResponse&gt;
+   */
+  public CompletableFuture<IncidentUserDefinedFieldResponse>
+      importIncidentUserDefinedFieldValuesAsync(
+          String fieldId,
+          File file,
+          ImportIncidentUserDefinedFieldValuesOptionalParameters parameters) {
+    return importIncidentUserDefinedFieldValuesWithHttpInfoAsync(fieldId, file, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Import valid values into an incident user-defined field from a column of a CSV file. Only
+   * dropdown, multiselect, and autocomplete fields accept imported values, and reserved fields
+   * cannot be changed. The import fails if it would leave the field with duplicate values. If the
+   * field's default value is not among the resulting values, the default value is cleared.
+   *
+   * @param fieldId The ID of the incident user-defined field. (required)
+   * @param file A CSV file with a header row. Each distinct, non-empty value in the selected column
+   *     becomes a valid value of the field. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentUserDefinedFieldResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentUserDefinedFieldResponse>
+      importIncidentUserDefinedFieldValuesWithHttpInfo(
+          String fieldId,
+          File file,
+          ImportIncidentUserDefinedFieldValuesOptionalParameters parameters)
+          throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "importIncidentUserDefinedFieldValues";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'fieldId' is set
+    if (fieldId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'fieldId' when calling"
+              + " importIncidentUserDefinedFieldValues");
+    }
+
+    // verify the required parameter 'file' is set
+    if (file == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'file' when calling"
+              + " importIncidentUserDefinedFieldValues");
+    }
+    Long columnIdx = parameters.columnIdx;
+    String columnName = parameters.columnName;
+    Boolean replaceValues = parameters.replaceValues;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/fields/{field_id}/values/import"
+            .replaceAll("\\{" + "field_id" + "\\}", apiClient.escapeString(fieldId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (columnIdx != null) {
+      localVarFormParams.put("column_idx", columnIdx);
+    }
+    if (columnName != null) {
+      localVarFormParams.put("column_name", columnName);
+    }
+    if (file != null) {
+      localVarFormParams.put("file", file);
+    }
+    if (replaceValues != null) {
+      localVarFormParams.put("replace_values", replaceValues);
+    }
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.importIncidentUserDefinedFieldValues",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"multipart/form-data"},
+        localVarPostBody,
+        localVarFormParams,
+        false,
+        new GenericType<IncidentUserDefinedFieldResponse>() {});
+  }
+
+  /**
+   * Import incident user-defined field values.
+   *
+   * <p>See {@link #importIncidentUserDefinedFieldValuesWithHttpInfo}.
+   *
+   * @param fieldId The ID of the incident user-defined field. (required)
+   * @param file A CSV file with a header row. Each distinct, non-empty value in the selected column
+   *     becomes a valid value of the field. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentUserDefinedFieldResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentUserDefinedFieldResponse>>
+      importIncidentUserDefinedFieldValuesWithHttpInfoAsync(
+          String fieldId,
+          File file,
+          ImportIncidentUserDefinedFieldValuesOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "importIncidentUserDefinedFieldValues";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentUserDefinedFieldResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'fieldId' is set
+    if (fieldId == null) {
+      CompletableFuture<ApiResponse<IncidentUserDefinedFieldResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'fieldId' when calling"
+                  + " importIncidentUserDefinedFieldValues"));
+      return result;
+    }
+
+    // verify the required parameter 'file' is set
+    if (file == null) {
+      CompletableFuture<ApiResponse<IncidentUserDefinedFieldResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'file' when calling"
+                  + " importIncidentUserDefinedFieldValues"));
+      return result;
+    }
+    Long columnIdx = parameters.columnIdx;
+    String columnName = parameters.columnName;
+    Boolean replaceValues = parameters.replaceValues;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/fields/{field_id}/values/import"
+            .replaceAll("\\{" + "field_id" + "\\}", apiClient.escapeString(fieldId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+    Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+    if (columnIdx != null) {
+      localVarFormParams.put("column_idx", columnIdx);
+    }
+
+    if (columnName != null) {
+      localVarFormParams.put("column_name", columnName);
+    }
+
+    if (file != null) {
+      localVarFormParams.put("file", file);
+    }
+
+    if (replaceValues != null) {
+      localVarFormParams.put("replace_values", replaceValues);
+    }
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.importIncidentUserDefinedFieldValues",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentUserDefinedFieldResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"multipart/form-data"},
+        localVarPostBody,
+        localVarFormParams,
+        false,
+        new GenericType<IncidentUserDefinedFieldResponse>() {});
   }
 
   /**

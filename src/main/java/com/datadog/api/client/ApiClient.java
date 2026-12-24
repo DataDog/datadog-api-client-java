@@ -1473,6 +1473,7 @@ public class ApiClient {
           put("v2.getIncidentUserDefinedRole", false);
           put("v2.getOrgSettingsByIncidentType", false);
           put("v2.importIncident", false);
+          put("v2.importIncidentUserDefinedFieldValues", false);
           put("v2.linkPageToIncident", false);
           put("v2.listGlobalIncidentHandles", false);
           put("v2.listIncidentAttachments", false);
