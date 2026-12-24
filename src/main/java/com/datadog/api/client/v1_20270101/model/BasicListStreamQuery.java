@@ -1,0 +1,193 @@
+/*
+ * Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+ * This product includes software developed at Datadog (https://www.datadoghq.com/).
+ * Copyright 2019-Present Datadog, Inc.
+ */
+
+package com.datadog.api.client.v1_20270101.model;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/** Basic list stream query with search and sorting. */
+@JsonPropertyOrder({
+  BasicListStreamQuery.JSON_PROPERTY_CROSS_ORG_UUIDS,
+  BasicListStreamQuery.JSON_PROPERTY_DATA_SOURCE,
+  BasicListStreamQuery.JSON_PROPERTY_QUERY_STRING,
+  BasicListStreamQuery.JSON_PROPERTY_SORT
+})
+@jakarta.annotation.Generated(
+    value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
+public class BasicListStreamQuery {
+  @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CROSS_ORG_UUIDS = "cross_org_uuids";
+  private List<String> crossOrgUuids = null;
+
+  public static final String JSON_PROPERTY_DATA_SOURCE = "data_source";
+  private BasicListStreamDataSource dataSource;
+
+  public static final String JSON_PROPERTY_QUERY_STRING = "query_string";
+  private String queryString;
+
+  public static final String JSON_PROPERTY_SORT = "sort";
+  private ListStreamSort sort;
+
+  public BasicListStreamQuery() {}
+
+  @JsonCreator
+  public BasicListStreamQuery(
+      @JsonProperty(required = true, value = JSON_PROPERTY_DATA_SOURCE)
+          BasicListStreamDataSource dataSource,
+      @JsonProperty(required = true, value = JSON_PROPERTY_QUERY_STRING) String queryString) {
+    this.dataSource = dataSource;
+    this.unparsed |= !dataSource.isValid();
+    this.queryString = queryString;
+  }
+
+  public BasicListStreamQuery crossOrgUuids(List<String> crossOrgUuids) {
+    this.crossOrgUuids = crossOrgUuids;
+    return this;
+  }
+
+  public BasicListStreamQuery addCrossOrgUuidsItem(String crossOrgUuidsItem) {
+    if (this.crossOrgUuids == null) {
+      this.crossOrgUuids = new ArrayList<>();
+    }
+    this.crossOrgUuids.add(crossOrgUuidsItem);
+    return this;
+  }
+
+  /**
+   * Source organization UUIDs for cross-organization queries.
+   *
+   * @return crossOrgUuids
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CROSS_ORG_UUIDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getCrossOrgUuids() {
+    return crossOrgUuids;
+  }
+
+  public void setCrossOrgUuids(List<String> crossOrgUuids) {
+    this.crossOrgUuids = crossOrgUuids;
+  }
+
+  public BasicListStreamQuery dataSource(BasicListStreamDataSource dataSource) {
+    this.dataSource = dataSource;
+    this.unparsed |= !dataSource.isValid();
+    return this;
+  }
+
+  /**
+   * Data source for basic list stream queries.
+   *
+   * @return dataSource
+   */
+  @JsonProperty(JSON_PROPERTY_DATA_SOURCE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public BasicListStreamDataSource getDataSource() {
+    return dataSource;
+  }
+
+  public void setDataSource(BasicListStreamDataSource dataSource) {
+    if (!dataSource.isValid()) {
+      this.unparsed = true;
+    }
+    this.dataSource = dataSource;
+  }
+
+  public BasicListStreamQuery queryString(String queryString) {
+    this.queryString = queryString;
+    return this;
+  }
+
+  /**
+   * Query string used to filter results.
+   *
+   * @return queryString
+   */
+  @JsonProperty(JSON_PROPERTY_QUERY_STRING)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public String getQueryString() {
+    return queryString;
+  }
+
+  public void setQueryString(String queryString) {
+    this.queryString = queryString;
+  }
+
+  public BasicListStreamQuery sort(ListStreamSort sort) {
+    this.sort = sort;
+    this.unparsed |= sort.unparsed;
+    return this;
+  }
+
+  /**
+   * List Stream Sort.
+   *
+   * @return sort
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SORT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ListStreamSort getSort() {
+    return sort;
+  }
+
+  public void setSort(ListStreamSort sort) {
+    this.sort = sort;
+    if (sort != null) {
+      this.unparsed |= sort.unparsed;
+    }
+  }
+
+  /** Return true if this BasicListStreamQuery object is equal to o. */
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    BasicListStreamQuery basicListStreamQuery = (BasicListStreamQuery) o;
+    return Objects.equals(this.crossOrgUuids, basicListStreamQuery.crossOrgUuids)
+        && Objects.equals(this.dataSource, basicListStreamQuery.dataSource)
+        && Objects.equals(this.queryString, basicListStreamQuery.queryString)
+        && Objects.equals(this.sort, basicListStreamQuery.sort);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(crossOrgUuids, dataSource, queryString, sort);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class BasicListStreamQuery {\n");
+    sb.append("    crossOrgUuids: ").append(toIndentedString(crossOrgUuids)).append("\n");
+    sb.append("    dataSource: ").append(toIndentedString(dataSource)).append("\n");
+    sb.append("    queryString: ").append(toIndentedString(queryString)).append("\n");
+    sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
+    sb.append('}');
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}
