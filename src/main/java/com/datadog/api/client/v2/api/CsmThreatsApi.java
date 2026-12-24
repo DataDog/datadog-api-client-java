@@ -1592,6 +1592,8 @@ public class CsmThreatsApi {
    * excluded unless <code>filter.include_internal_events</code> is <code>true</code>. Results
    * respect the caller's data access restrictions.
    *
+   * <p>This endpoint is rate limited to <code>60</code> requests per minute per organization.
+   *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;CSMThreatsAgentEventsResponse&gt;
    * @throws ApiException if fails to make API call
