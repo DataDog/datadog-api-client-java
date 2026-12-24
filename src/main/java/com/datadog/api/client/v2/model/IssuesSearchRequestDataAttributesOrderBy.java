@@ -20,7 +20,9 @@ import java.util.Set;
 
 /**
  * The attribute to sort the search results by, in descending order. Defaults to <code>TOTAL_COUNT
- * </code>.
+ * </code>. <code>IMPACTED_ACCOUNTS</code> and <code>IMPACTED_USERS</code> sort by the number of
+ * distinct <code>account.id</code> or <code>usr.id</code> values in the issue's errors over the
+ * time range.
  */
 @JsonSerialize(
     using =
@@ -31,7 +33,12 @@ public class IssuesSearchRequestDataAttributesOrderBy extends ModelEnum<String> 
   private static final Set<String> allowedValues =
       new HashSet<String>(
           Arrays.asList(
-              "TOTAL_COUNT", "FIRST_SEEN", "IMPACTED_SESSIONS", "PRIORITY", "IMPACTED_ACCOUNTS"));
+              "TOTAL_COUNT",
+              "FIRST_SEEN",
+              "IMPACTED_SESSIONS",
+              "PRIORITY",
+              "IMPACTED_ACCOUNTS",
+              "IMPACTED_USERS"));
 
   public static final IssuesSearchRequestDataAttributesOrderBy TOTAL_COUNT =
       new IssuesSearchRequestDataAttributesOrderBy("TOTAL_COUNT");
@@ -43,6 +50,8 @@ public class IssuesSearchRequestDataAttributesOrderBy extends ModelEnum<String> 
       new IssuesSearchRequestDataAttributesOrderBy("PRIORITY");
   public static final IssuesSearchRequestDataAttributesOrderBy IMPACTED_ACCOUNTS =
       new IssuesSearchRequestDataAttributesOrderBy("IMPACTED_ACCOUNTS");
+  public static final IssuesSearchRequestDataAttributesOrderBy IMPACTED_USERS =
+      new IssuesSearchRequestDataAttributesOrderBy("IMPACTED_USERS");
 
   IssuesSearchRequestDataAttributesOrderBy(String value) {
     super(value, allowedValues);

@@ -133,7 +133,9 @@ public class IssuesSearchRequestDataAttributes {
 
   /**
    * The attribute to sort the search results by, in descending order. Defaults to <code>TOTAL_COUNT
-   * </code>.
+   * </code>. <code>IMPACTED_ACCOUNTS</code> and <code>IMPACTED_USERS</code> sort by the number of
+   * distinct <code>account.id</code> or <code>usr.id</code> values in the issue's errors over the
+   * time range.
    *
    * @return orderBy
    */
