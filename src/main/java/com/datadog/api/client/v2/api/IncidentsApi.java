@@ -66,6 +66,10 @@ import com.datadog.api.client.v2.model.IncidentSearchResponse;
 import com.datadog.api.client.v2.model.IncidentSearchResponseIncidentsData;
 import com.datadog.api.client.v2.model.IncidentSearchSortOrder;
 import com.datadog.api.client.v2.model.IncidentServiceNowRecordRequest;
+import com.datadog.api.client.v2.model.IncidentStatusPatchRequest;
+import com.datadog.api.client.v2.model.IncidentStatusRequest;
+import com.datadog.api.client.v2.model.IncidentStatusResponse;
+import com.datadog.api.client.v2.model.IncidentStatusesResponse;
 import com.datadog.api.client.v2.model.IncidentTimestampOverridePatchRequest;
 import com.datadog.api.client.v2.model.IncidentTimestampOverrideRequest;
 import com.datadog.api.client.v2.model.IncidentTimestampOverrideResponse;
@@ -3002,6 +3006,224 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentIntegrationMetadataResponse>() {});
+  }
+
+  /** Manage optional parameters to createIncidentStatus. */
+  public static class CreateIncidentStatusOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of related resources to include in the response.
+     *     Supported values are <code>incident_type</code>, <code>created_by_user</code>, and <code>
+     *     last_modified_by_user</code>. (optional)
+     * @return CreateIncidentStatusOptionalParameters
+     */
+    public CreateIncidentStatusOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Create an incident status.
+   *
+   * <p>See {@link #createIncidentStatusWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return IncidentStatusResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusResponse createIncidentStatus(IncidentStatusRequest body)
+      throws ApiException {
+    return createIncidentStatusWithHttpInfo(body, new CreateIncidentStatusOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Create an incident status.
+   *
+   * <p>See {@link #createIncidentStatusWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;IncidentStatusResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusResponse> createIncidentStatusAsync(
+      IncidentStatusRequest body) {
+    return createIncidentStatusWithHttpInfoAsync(body, new CreateIncidentStatusOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create an incident status.
+   *
+   * <p>See {@link #createIncidentStatusWithHttpInfo}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentStatusResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusResponse createIncidentStatus(
+      IncidentStatusRequest body, CreateIncidentStatusOptionalParameters parameters)
+      throws ApiException {
+    return createIncidentStatusWithHttpInfo(body, parameters).getData();
+  }
+
+  /**
+   * Create an incident status.
+   *
+   * <p>See {@link #createIncidentStatusWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentStatusResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusResponse> createIncidentStatusAsync(
+      IncidentStatusRequest body, CreateIncidentStatusOptionalParameters parameters) {
+    return createIncidentStatusWithHttpInfoAsync(body, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Create a status for an incident type. An incident type can have at most 30 statuses, and at
+   * most 10 in each category.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentStatusResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentStatusResponse> createIncidentStatusWithHttpInfo(
+      IncidentStatusRequest body, CreateIncidentStatusOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createIncidentStatus");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/statuses";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.createIncidentStatus",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusResponse>() {});
+  }
+
+  /**
+   * Create an incident status.
+   *
+   * <p>See {@link #createIncidentStatusWithHttpInfo}.
+   *
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentStatusResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentStatusResponse>>
+      createIncidentStatusWithHttpInfoAsync(
+          IncidentStatusRequest body, CreateIncidentStatusOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "createIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createIncidentStatus"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/statuses";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.createIncidentStatus",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusResponse>() {});
   }
 
   /**
@@ -6258,6 +6480,159 @@ public class IncidentsApi {
   }
 
   /**
+   * Delete an incident status.
+   *
+   * <p>See {@link #deleteIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteIncidentStatus(UUID statusId) throws ApiException {
+    deleteIncidentStatusWithHttpInfo(statusId);
+  }
+
+  /**
+   * Delete an incident status.
+   *
+   * <p>See {@link #deleteIncidentStatusWithHttpInfoAsync}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteIncidentStatusAsync(UUID statusId) {
+    return deleteIncidentStatusWithHttpInfoAsync(statusId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Delete an incident status. The status is archived and is only listed when <code>
+   * filter[with_archived]</code> is <code>true</code>. The default status, and statuses that
+   * incidents currently use, cannot be deleted.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteIncidentStatusWithHttpInfo(UUID statusId) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'statusId' is set
+    if (statusId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'statusId' when calling deleteIncidentStatus");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/statuses/{status_id}"
+            .replaceAll("\\{" + "status_id" + "\\}", apiClient.escapeString(statusId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.deleteIncidentStatus",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete an incident status.
+   *
+   * <p>See {@link #deleteIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteIncidentStatusWithHttpInfoAsync(UUID statusId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'statusId' is set
+    if (statusId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'statusId' when calling deleteIncidentStatus"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/statuses/{status_id}"
+            .replaceAll("\\{" + "status_id" + "\\}", apiClient.escapeString(statusId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.deleteIncidentStatus",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete an incident todo.
    *
    * <p>See {@link #deleteIncidentTodoWithHttpInfo}.
@@ -8715,6 +9090,221 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentRuleResponse>() {});
+  }
+
+  /** Manage optional parameters to getIncidentStatus. */
+  public static class GetIncidentStatusOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of related resources to include in the response.
+     *     Supported values are <code>incident_type</code>, <code>created_by_user</code>, and <code>
+     *     last_modified_by_user</code>. (optional)
+     * @return GetIncidentStatusOptionalParameters
+     */
+    public GetIncidentStatusOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Get an incident status.
+   *
+   * <p>See {@link #getIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @return IncidentStatusResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusResponse getIncidentStatus(UUID statusId) throws ApiException {
+    return getIncidentStatusWithHttpInfo(statusId, new GetIncidentStatusOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Get an incident status.
+   *
+   * <p>See {@link #getIncidentStatusWithHttpInfoAsync}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @return CompletableFuture&lt;IncidentStatusResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusResponse> getIncidentStatusAsync(UUID statusId) {
+    return getIncidentStatusWithHttpInfoAsync(statusId, new GetIncidentStatusOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get an incident status.
+   *
+   * <p>See {@link #getIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentStatusResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusResponse getIncidentStatus(
+      UUID statusId, GetIncidentStatusOptionalParameters parameters) throws ApiException {
+    return getIncidentStatusWithHttpInfo(statusId, parameters).getData();
+  }
+
+  /**
+   * Get an incident status.
+   *
+   * <p>See {@link #getIncidentStatusWithHttpInfoAsync}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentStatusResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusResponse> getIncidentStatusAsync(
+      UUID statusId, GetIncidentStatusOptionalParameters parameters) {
+    return getIncidentStatusWithHttpInfoAsync(statusId, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get a single incident status. Deleted statuses are not returned.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentStatusResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentStatusResponse> getIncidentStatusWithHttpInfo(
+      UUID statusId, GetIncidentStatusOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'statusId' is set
+    if (statusId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'statusId' when calling getIncidentStatus");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/statuses/{status_id}"
+            .replaceAll("\\{" + "status_id" + "\\}", apiClient.escapeString(statusId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.getIncidentStatus",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusResponse>() {});
+  }
+
+  /**
+   * Get an incident status.
+   *
+   * <p>See {@link #getIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentStatusResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentStatusResponse>> getIncidentStatusWithHttpInfoAsync(
+      UUID statusId, GetIncidentStatusOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "getIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'statusId' is set
+    if (statusId == null) {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'statusId' when calling getIncidentStatus"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/statuses/{status_id}"
+            .replaceAll("\\{" + "status_id" + "\\}", apiClient.escapeString(statusId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.getIncidentStatus",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusResponse>() {});
   }
 
   /**
@@ -12428,6 +13018,251 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentsResponse>() {});
+  }
+
+  /** Manage optional parameters to listIncidentStatuses. */
+  public static class ListIncidentStatusesOptionalParameters {
+    private UUID filterIncidentType;
+    private Boolean filterEnabled;
+    private Boolean filterWithArchived;
+    private String include;
+
+    /**
+     * Set filterIncidentType.
+     *
+     * @param filterIncidentType Only return statuses that belong to this incident type. (optional)
+     * @return ListIncidentStatusesOptionalParameters
+     */
+    public ListIncidentStatusesOptionalParameters filterIncidentType(UUID filterIncidentType) {
+      this.filterIncidentType = filterIncidentType;
+      return this;
+    }
+
+    /**
+     * Set filterEnabled.
+     *
+     * @param filterEnabled Only return statuses that are enabled (<code>true</code>) or disabled (
+     *     <code>false</code>). (optional)
+     * @return ListIncidentStatusesOptionalParameters
+     */
+    public ListIncidentStatusesOptionalParameters filterEnabled(Boolean filterEnabled) {
+      this.filterEnabled = filterEnabled;
+      return this;
+    }
+
+    /**
+     * Set filterWithArchived.
+     *
+     * @param filterWithArchived Whether to include deleted statuses. (optional, default to false)
+     * @return ListIncidentStatusesOptionalParameters
+     */
+    public ListIncidentStatusesOptionalParameters filterWithArchived(Boolean filterWithArchived) {
+      this.filterWithArchived = filterWithArchived;
+      return this;
+    }
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of related resources to include in the response.
+     *     Supported values are <code>incident_type</code>, <code>created_by_user</code>, and <code>
+     *     last_modified_by_user</code>. (optional)
+     * @return ListIncidentStatusesOptionalParameters
+     */
+    public ListIncidentStatusesOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * List incident statuses.
+   *
+   * <p>See {@link #listIncidentStatusesWithHttpInfo}.
+   *
+   * @return IncidentStatusesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusesResponse listIncidentStatuses() throws ApiException {
+    return listIncidentStatusesWithHttpInfo(new ListIncidentStatusesOptionalParameters()).getData();
+  }
+
+  /**
+   * List incident statuses.
+   *
+   * <p>See {@link #listIncidentStatusesWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;IncidentStatusesResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusesResponse> listIncidentStatusesAsync() {
+    return listIncidentStatusesWithHttpInfoAsync(new ListIncidentStatusesOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List incident statuses.
+   *
+   * <p>See {@link #listIncidentStatusesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return IncidentStatusesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusesResponse listIncidentStatuses(
+      ListIncidentStatusesOptionalParameters parameters) throws ApiException {
+    return listIncidentStatusesWithHttpInfo(parameters).getData();
+  }
+
+  /**
+   * List incident statuses.
+   *
+   * <p>See {@link #listIncidentStatusesWithHttpInfoAsync}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentStatusesResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusesResponse> listIncidentStatusesAsync(
+      ListIncidentStatusesOptionalParameters parameters) {
+    return listIncidentStatusesWithHttpInfoAsync(parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the statuses that incidents can be in. Each incident type has its own set of statuses,
+   * grouped into the <code>live</code>, <code>resolved</code>, and <code>completed</code>
+   * categories. Deleted statuses are excluded unless <code>filter[with_archived]</code> is <code>
+   * true</code>.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentStatusesResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentStatusesResponse> listIncidentStatusesWithHttpInfo(
+      ListIncidentStatusesOptionalParameters parameters) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "listIncidentStatuses";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+    UUID filterIncidentType = parameters.filterIncidentType;
+    Boolean filterEnabled = parameters.filterEnabled;
+    Boolean filterWithArchived = parameters.filterWithArchived;
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/statuses";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[incident-type]", filterIncidentType));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[enabled]", filterEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[with_archived]", filterWithArchived));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.listIncidentStatuses",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusesResponse>() {});
+  }
+
+  /**
+   * List incident statuses.
+   *
+   * <p>See {@link #listIncidentStatusesWithHttpInfo}.
+   *
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentStatusesResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentStatusesResponse>>
+      listIncidentStatusesWithHttpInfoAsync(ListIncidentStatusesOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "listIncidentStatuses";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentStatusesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+    UUID filterIncidentType = parameters.filterIncidentType;
+    Boolean filterEnabled = parameters.filterEnabled;
+    Boolean filterWithArchived = parameters.filterWithArchived;
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath = "/api/v2/incidents/config/statuses";
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[incident-type]", filterIncidentType));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[enabled]", filterEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[with_archived]", filterWithArchived));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.listIncidentStatuses",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentStatusesResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusesResponse>() {});
   }
 
   /**
@@ -17008,6 +17843,259 @@ public class IncidentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<IncidentRuleResponse>() {});
+  }
+
+  /** Manage optional parameters to updateIncidentStatus. */
+  public static class UpdateIncidentStatusOptionalParameters {
+    private String include;
+
+    /**
+     * Set include.
+     *
+     * @param include Comma-separated list of related resources to include in the response.
+     *     Supported values are <code>incident_type</code>, <code>created_by_user</code>, and <code>
+     *     last_modified_by_user</code>. (optional)
+     * @return UpdateIncidentStatusOptionalParameters
+     */
+    public UpdateIncidentStatusOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+  }
+
+  /**
+   * Update an incident status.
+   *
+   * <p>See {@link #updateIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param body (required)
+   * @return IncidentStatusResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusResponse updateIncidentStatus(UUID statusId, IncidentStatusPatchRequest body)
+      throws ApiException {
+    return updateIncidentStatusWithHttpInfo(
+            statusId, body, new UpdateIncidentStatusOptionalParameters())
+        .getData();
+  }
+
+  /**
+   * Update an incident status.
+   *
+   * <p>See {@link #updateIncidentStatusWithHttpInfoAsync}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;IncidentStatusResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusResponse> updateIncidentStatusAsync(
+      UUID statusId, IncidentStatusPatchRequest body) {
+    return updateIncidentStatusWithHttpInfoAsync(
+            statusId, body, new UpdateIncidentStatusOptionalParameters())
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update an incident status.
+   *
+   * <p>See {@link #updateIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return IncidentStatusResponse
+   * @throws ApiException if fails to make API call
+   */
+  public IncidentStatusResponse updateIncidentStatus(
+      UUID statusId,
+      IncidentStatusPatchRequest body,
+      UpdateIncidentStatusOptionalParameters parameters)
+      throws ApiException {
+    return updateIncidentStatusWithHttpInfo(statusId, body, parameters).getData();
+  }
+
+  /**
+   * Update an incident status.
+   *
+   * <p>See {@link #updateIncidentStatusWithHttpInfoAsync}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;IncidentStatusResponse&gt;
+   */
+  public CompletableFuture<IncidentStatusResponse> updateIncidentStatusAsync(
+      UUID statusId,
+      IncidentStatusPatchRequest body,
+      UpdateIncidentStatusOptionalParameters parameters) {
+    return updateIncidentStatusWithHttpInfoAsync(statusId, body, parameters)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update an incident status. Only the attributes in the request are changed. A status's name and
+   * category cannot be changed; to change them, delete the status and create a new one.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return ApiResponse&lt;IncidentStatusResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<IncidentStatusResponse> updateIncidentStatusWithHttpInfo(
+      UUID statusId,
+      IncidentStatusPatchRequest body,
+      UpdateIncidentStatusOptionalParameters parameters)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "updateIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'statusId' is set
+    if (statusId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'statusId' when calling updateIncidentStatus");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateIncidentStatus");
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/statuses/{status_id}"
+            .replaceAll("\\{" + "status_id" + "\\}", apiClient.escapeString(statusId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.IncidentsApi.updateIncidentStatus",
+            localVarPath,
+            localVarQueryParams,
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusResponse>() {});
+  }
+
+  /**
+   * Update an incident status.
+   *
+   * <p>See {@link #updateIncidentStatusWithHttpInfo}.
+   *
+   * @param statusId The UUID of the incident status. (required)
+   * @param body (required)
+   * @param parameters Optional parameters for the request.
+   * @return CompletableFuture&lt;ApiResponse&lt;IncidentStatusResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<IncidentStatusResponse>>
+      updateIncidentStatusWithHttpInfoAsync(
+          UUID statusId,
+          IncidentStatusPatchRequest body,
+          UpdateIncidentStatusOptionalParameters parameters) {
+    // Check if unstable operation is enabled
+    String operationId = "updateIncidentStatus";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'statusId' is set
+    if (statusId == null) {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'statusId' when calling updateIncidentStatus"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling updateIncidentStatus"));
+      return result;
+    }
+    String include = parameters.include;
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/incidents/config/statuses/{status_id}"
+            .replaceAll("\\{" + "status_id" + "\\}", apiClient.escapeString(statusId.toString()));
+
+    List<Pair> localVarQueryParams = new ArrayList<Pair>();
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.IncidentsApi.updateIncidentStatus",
+              localVarPath,
+              localVarQueryParams,
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<IncidentStatusResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<IncidentStatusResponse>() {});
   }
 
   /**

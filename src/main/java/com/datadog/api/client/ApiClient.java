@@ -1436,6 +1436,7 @@ public class ApiClient {
           put("v2.createIncidentResponder", false);
           put("v2.createIncidentRule", false);
           put("v2.createIncidentServiceNowRecord", false);
+          put("v2.createIncidentStatus", false);
           put("v2.createIncidentTodo", false);
           put("v2.createIncidentType", false);
           put("v2.createIncidentUserDefinedField", false);
@@ -1453,6 +1454,7 @@ public class ApiClient {
           put("v2.deleteIncidentPostmortemTemplate", false);
           put("v2.deleteIncidentResponder", false);
           put("v2.deleteIncidentRule", false);
+          put("v2.deleteIncidentStatus", false);
           put("v2.deleteIncidentTodo", false);
           put("v2.deleteIncidentType", false);
           put("v2.deleteIncidentUserDefinedField", false);
@@ -1467,6 +1469,7 @@ public class ApiClient {
           put("v2.getIncidentPostmortemTemplate", false);
           put("v2.getIncidentResponder", false);
           put("v2.getIncidentRule", false);
+          put("v2.getIncidentStatus", false);
           put("v2.getIncidentTodo", false);
           put("v2.getIncidentType", false);
           put("v2.getIncidentUserDefinedField", false);
@@ -1484,6 +1487,7 @@ public class ApiClient {
           put("v2.listIncidentResponders", false);
           put("v2.listIncidentRules", false);
           put("v2.listIncidents", false);
+          put("v2.listIncidentStatuses", false);
           put("v2.listIncidentTodos", false);
           put("v2.listIncidentTypes", false);
           put("v2.listIncidentUserDefinedFields", false);
@@ -1505,6 +1509,7 @@ public class ApiClient {
           put("v2.updateIncidentNotificationTemplate", false);
           put("v2.updateIncidentPostmortemTemplate", false);
           put("v2.updateIncidentRule", false);
+          put("v2.updateIncidentStatus", false);
           put("v2.updateIncidentTodo", false);
           put("v2.updateIncidentType", false);
           put("v2.updateIncidentUserDefinedField", false);
