@@ -21,6 +21,7 @@ import java.util.Objects;
 
 /** Create a new Cloud Workload Security Agent policy */
 @JsonPropertyOrder({
+  CloudWorkloadSecurityAgentPolicyCreateAttributes.JSON_PROPERTY_CLONES,
   CloudWorkloadSecurityAgentPolicyCreateAttributes.JSON_PROPERTY_DESCRIPTION,
   CloudWorkloadSecurityAgentPolicyCreateAttributes.JSON_PROPERTY_ENABLED,
   CloudWorkloadSecurityAgentPolicyCreateAttributes.JSON_PROPERTY_HOST_TAGS,
@@ -31,6 +32,9 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CLONES = "clones";
+  private String clones;
+
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
 
@@ -52,6 +56,29 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
   public CloudWorkloadSecurityAgentPolicyCreateAttributes(
       @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name) {
     this.name = name;
+  }
+
+  public CloudWorkloadSecurityAgentPolicyCreateAttributes clones(String clones) {
+    this.clones = clones;
+    return this;
+  }
+
+  /**
+   * The ID of a custom policy to copy. The new policy starts with the rules of that policy and,
+   * unless <code>hostTags</code> or <code>hostTagsLists</code> is set, its host tags.
+   * Datadog-managed policies cannot be cloned.
+   *
+   * @return clones
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CLONES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getClones() {
+    return clones;
+  }
+
+  public void setClones(String clones) {
+    this.clones = clones;
   }
 
   public CloudWorkloadSecurityAgentPolicyCreateAttributes description(String description) {
@@ -81,7 +108,8 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
   }
 
   /**
-   * Whether the policy is enabled
+   * Whether the policy is enabled. Defaults to <code>true</code>. A policy created with <code>
+   * clones</code> is always created disabled.
    *
    * @return enabled
    */
@@ -110,10 +138,13 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
   }
 
   /**
-   * The host tags defining where this policy is deployed
+   * The host tags defining where this policy is deployed. Deprecated: use <code>hostTagsLists
+   * </code> instead. <code>hostTags</code> and <code>hostTagsLists</code> cannot both be set.
    *
    * @return hostTags
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_HOST_TAGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -121,6 +152,7 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
     return hostTags;
   }
 
+  @Deprecated
   public void setHostTags(List<String> hostTags) {
     this.hostTags = hostTags;
   }
@@ -142,7 +174,8 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
 
   /**
    * The host tags defining where this policy is deployed, the inner values are linked with AND, the
-   * outer values are linked with OR
+   * outer values are linked with OR. <code>hostTags</code> and <code>hostTagsLists</code> cannot
+   * both be set.
    *
    * @return hostTagsLists
    */
@@ -163,7 +196,8 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
   }
 
   /**
-   * The name of the policy
+   * The name of the policy. It must be unique: a name already used by another policy returns a
+   * <code>400</code> error.
    *
    * @return name
    */
@@ -236,7 +270,8 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
     CloudWorkloadSecurityAgentPolicyCreateAttributes
         cloudWorkloadSecurityAgentPolicyCreateAttributes =
             (CloudWorkloadSecurityAgentPolicyCreateAttributes) o;
-    return Objects.equals(
+    return Objects.equals(this.clones, cloudWorkloadSecurityAgentPolicyCreateAttributes.clones)
+        && Objects.equals(
             this.description, cloudWorkloadSecurityAgentPolicyCreateAttributes.description)
         && Objects.equals(this.enabled, cloudWorkloadSecurityAgentPolicyCreateAttributes.enabled)
         && Objects.equals(this.hostTags, cloudWorkloadSecurityAgentPolicyCreateAttributes.hostTags)
@@ -250,13 +285,15 @@ public class CloudWorkloadSecurityAgentPolicyCreateAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, enabled, hostTags, hostTagsLists, name, additionalProperties);
+    return Objects.hash(
+        clones, description, enabled, hostTags, hostTagsLists, name, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CloudWorkloadSecurityAgentPolicyCreateAttributes {\n");
+    sb.append("    clones: ").append(toIndentedString(clones)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    hostTags: ").append(toIndentedString(hostTags)).append("\n");

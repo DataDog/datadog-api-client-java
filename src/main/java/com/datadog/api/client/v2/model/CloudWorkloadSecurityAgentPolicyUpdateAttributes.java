@@ -24,7 +24,8 @@ import java.util.Objects;
   CloudWorkloadSecurityAgentPolicyUpdateAttributes.JSON_PROPERTY_ENABLED,
   CloudWorkloadSecurityAgentPolicyUpdateAttributes.JSON_PROPERTY_HOST_TAGS,
   CloudWorkloadSecurityAgentPolicyUpdateAttributes.JSON_PROPERTY_HOST_TAGS_LISTS,
-  CloudWorkloadSecurityAgentPolicyUpdateAttributes.JSON_PROPERTY_NAME
+  CloudWorkloadSecurityAgentPolicyUpdateAttributes.JSON_PROPERTY_NAME,
+  CloudWorkloadSecurityAgentPolicyUpdateAttributes.JSON_PROPERTY_RULES
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -44,6 +45,9 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
+
+  public static final String JSON_PROPERTY_RULES = "rules";
+  private List<CloudWorkloadSecurityAgentPolicyRuleStatusUpdate> rules = null;
 
   public CloudWorkloadSecurityAgentPolicyUpdateAttributes description(String description) {
     this.description = description;
@@ -101,10 +105,13 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
   }
 
   /**
-   * The host tags defining where this policy is deployed
+   * The host tags defining where this policy is deployed. Deprecated: use <code>hostTagsLists
+   * </code> instead. <code>hostTags</code> and <code>hostTagsLists</code> cannot both be set.
    *
    * @return hostTags
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_HOST_TAGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -112,6 +119,7 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
     return hostTags;
   }
 
+  @Deprecated
   public void setHostTags(List<String> hostTags) {
     this.hostTags = hostTags;
   }
@@ -133,7 +141,8 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
 
   /**
    * The host tags defining where this policy is deployed, the inner values are linked with AND, the
-   * outer values are linked with OR
+   * outer values are linked with OR. <code>hostTags</code> and <code>hostTagsLists</code> cannot
+   * both be set.
    *
    * @return hostTagsLists
    */
@@ -154,7 +163,8 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
   }
 
   /**
-   * The name of the policy
+   * The name of the policy. It must be unique: a name already used by another policy returns a
+   * <code>400</code> error.
    *
    * @return name
    */
@@ -167,6 +177,49 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public CloudWorkloadSecurityAgentPolicyUpdateAttributes rules(
+      List<CloudWorkloadSecurityAgentPolicyRuleStatusUpdate> rules) {
+    this.rules = rules;
+    if (rules != null) {
+      for (CloudWorkloadSecurityAgentPolicyRuleStatusUpdate item : rules) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public CloudWorkloadSecurityAgentPolicyUpdateAttributes addRulesItem(
+      CloudWorkloadSecurityAgentPolicyRuleStatusUpdate rulesItem) {
+    if (this.rules == null) {
+      this.rules = new ArrayList<>();
+    }
+    this.rules.add(rulesItem);
+    this.unparsed |= rulesItem.unparsed;
+    return this;
+  }
+
+  /**
+   * The new status of rules in the policy. Each rule ID can appear only once. A rule of another
+   * custom policy that is not in this policy yet is added to it.
+   *
+   * @return rules
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RULES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CloudWorkloadSecurityAgentPolicyRuleStatusUpdate> getRules() {
+    return rules;
+  }
+
+  public void setRules(List<CloudWorkloadSecurityAgentPolicyRuleStatusUpdate> rules) {
+    this.rules = rules;
+    if (rules != null) {
+      for (CloudWorkloadSecurityAgentPolicyRuleStatusUpdate item : rules) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   /**
@@ -235,6 +288,7 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
         && Objects.equals(
             this.hostTagsLists, cloudWorkloadSecurityAgentPolicyUpdateAttributes.hostTagsLists)
         && Objects.equals(this.name, cloudWorkloadSecurityAgentPolicyUpdateAttributes.name)
+        && Objects.equals(this.rules, cloudWorkloadSecurityAgentPolicyUpdateAttributes.rules)
         && Objects.equals(
             this.additionalProperties,
             cloudWorkloadSecurityAgentPolicyUpdateAttributes.additionalProperties);
@@ -242,7 +296,8 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, enabled, hostTags, hostTagsLists, name, additionalProperties);
+    return Objects.hash(
+        description, enabled, hostTags, hostTagsLists, name, rules, additionalProperties);
   }
 
   @Override
@@ -254,6 +309,7 @@ public class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
     sb.append("    hostTags: ").append(toIndentedString(hostTags)).append("\n");
     sb.append("    hostTagsLists: ").append(toIndentedString(hostTagsLists)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    rules: ").append(toIndentedString(rules)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

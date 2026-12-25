@@ -12,11 +12,17 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** The metadata action applied on the scope matching the rule */
+/**
+ * The metadata action applied on the scope matching the rule. It is not a valid action on its own:
+ * the action must also set <code>kill</code>, <code>set</code>, <code>hash</code>, <code>coredump
+ * </code>, or <code>network_filter</code>.
+ */
 @JsonPropertyOrder({
   CloudWorkloadSecurityAgentRuleActionMetadata.JSON_PROPERTY_IMAGE_TAG,
   CloudWorkloadSecurityAgentRuleActionMetadata.JSON_PROPERTY_SERVICE,
@@ -27,74 +33,98 @@ import java.util.Objects;
 public class CloudWorkloadSecurityAgentRuleActionMetadata {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_IMAGE_TAG = "image_tag";
-  private String imageTag;
+  private List<String> imageTag = null;
 
   public static final String JSON_PROPERTY_SERVICE = "service";
-  private String service;
+  private List<String> service = null;
 
   public static final String JSON_PROPERTY_SHORT_IMAGE = "short_image";
-  private String shortImage;
+  private List<String> shortImage = null;
 
-  public CloudWorkloadSecurityAgentRuleActionMetadata imageTag(String imageTag) {
+  public CloudWorkloadSecurityAgentRuleActionMetadata imageTag(List<String> imageTag) {
     this.imageTag = imageTag;
     return this;
   }
 
+  public CloudWorkloadSecurityAgentRuleActionMetadata addImageTagItem(String imageTagItem) {
+    if (this.imageTag == null) {
+      this.imageTag = new ArrayList<>();
+    }
+    this.imageTag.add(imageTagItem);
+    return this;
+  }
+
   /**
-   * The image tag of the metadata action
+   * The image tags of the metadata action
    *
    * @return imageTag
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_IMAGE_TAG)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getImageTag() {
+  public List<String> getImageTag() {
     return imageTag;
   }
 
-  public void setImageTag(String imageTag) {
+  public void setImageTag(List<String> imageTag) {
     this.imageTag = imageTag;
   }
 
-  public CloudWorkloadSecurityAgentRuleActionMetadata service(String service) {
+  public CloudWorkloadSecurityAgentRuleActionMetadata service(List<String> service) {
     this.service = service;
     return this;
   }
 
+  public CloudWorkloadSecurityAgentRuleActionMetadata addServiceItem(String serviceItem) {
+    if (this.service == null) {
+      this.service = new ArrayList<>();
+    }
+    this.service.add(serviceItem);
+    return this;
+  }
+
   /**
-   * The service of the metadata action
+   * The services of the metadata action
    *
    * @return service
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_SERVICE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getService() {
+  public List<String> getService() {
     return service;
   }
 
-  public void setService(String service) {
+  public void setService(List<String> service) {
     this.service = service;
   }
 
-  public CloudWorkloadSecurityAgentRuleActionMetadata shortImage(String shortImage) {
+  public CloudWorkloadSecurityAgentRuleActionMetadata shortImage(List<String> shortImage) {
     this.shortImage = shortImage;
     return this;
   }
 
+  public CloudWorkloadSecurityAgentRuleActionMetadata addShortImageItem(String shortImageItem) {
+    if (this.shortImage == null) {
+      this.shortImage = new ArrayList<>();
+    }
+    this.shortImage.add(shortImageItem);
+    return this;
+  }
+
   /**
-   * The short image of the metadata action
+   * The short images of the metadata action
    *
    * @return shortImage
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_SHORT_IMAGE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getShortImage() {
+  public List<String> getShortImage() {
     return shortImage;
   }
 
-  public void setShortImage(String shortImage) {
+  public void setShortImage(List<String> shortImage) {
     this.shortImage = shortImage;
   }
 
