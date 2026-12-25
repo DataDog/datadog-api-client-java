@@ -27,8 +27,10 @@ import org.openapitools.jackson.nullable.JsonNullable;
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_DESCRIPTION,
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_DISABLED,
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_ENABLED,
+  CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_EVERY,
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_EXPRESSION,
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_FILTERS,
+  CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_GROUP_ID,
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_MONITORING,
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_NAME,
   CloudWorkloadSecurityAgentRuleCreateAttributes.JSON_PROPERTY_POLICY_ID,
@@ -55,11 +57,17 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   private Boolean enabled;
 
+  public static final String JSON_PROPERTY_EVERY = "every";
+  private Long every;
+
   public static final String JSON_PROPERTY_EXPRESSION = "expression";
   private String expression;
 
   public static final String JSON_PROPERTY_FILTERS = "filters";
   private List<String> filters = null;
+
+  public static final String JSON_PROPERTY_GROUP_ID = "group_id";
+  private String groupId;
 
   public static final String JSON_PROPERTY_MONITORING = "monitoring";
   private List<String> monitoring = null;
@@ -159,7 +167,7 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   }
 
   /**
-   * The description of the Agent rule.
+   * The description of the Agent rule, at most 1000 characters long.
    *
    * @return description
    */
@@ -188,7 +196,7 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   }
 
   /**
-   * The disabled policies that the rule belongs to.
+   * The disabled policies that the rule belongs to. Cannot be combined with <code>policy_id</code>.
    *
    * @return disabled
    */
@@ -209,7 +217,13 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   }
 
   /**
-   * Whether the Agent rule is enabled.
+   * Whether the Agent rule is enabled. Without <code>monitoring</code> or <code>disabled</code>, it
+   * applies to the policy set by <code>policy_id</code> (or the <code>CWS_CUSTOM-canary</code>
+   * policy). When not set, the rule is created disabled, unless it has a <code>kill</code> or
+   * <code>network_filter</code> action that is not disabled. With <code>monitoring</code> or <code>
+   * disabled</code>, the rule is enabled in the <code>monitoring</code> policies and disabled in
+   * the <code>disabled</code> policies when <code>enabled</code> is not set or is <code>true</code>
+   * ; <code>false</code> disables it in every listed policy.
    *
    * @return enabled
    */
@@ -224,13 +238,34 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
     this.enabled = enabled;
   }
 
+  public CloudWorkloadSecurityAgentRuleCreateAttributes every(Long every) {
+    this.every = every;
+    return this;
+  }
+
+  /**
+   * The rate limiting duration of the Agent rule, in nanoseconds.
+   *
+   * @return every
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EVERY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getEvery() {
+    return every;
+  }
+
+  public void setEvery(Long every) {
+    this.every = every;
+  }
+
   public CloudWorkloadSecurityAgentRuleCreateAttributes expression(String expression) {
     this.expression = expression;
     return this;
   }
 
   /**
-   * The SECL expression of the Agent rule. See <a
+   * The SECL expression of the Agent rule, at most 4096 characters long. See <a
    * href="https://docs.datadoghq.com/security/workload_protection/agent_expressions/">Agent
    * expressions</a>.
    *
@@ -260,7 +295,10 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   }
 
   /**
-   * The platforms the Agent rule is supported on.
+   * The platforms the Agent rule is supported on. At most one filter is allowed: <code>
+   * os == "linux"</code> or <code>os ==
+   * "windows"</code>, optionally combined with conditions as <code>
+   * (&lt;conditions&gt;) &amp;&amp; (os == "linux")</code>. Defaults to <code>os == "linux"</code>.
    *
    * @return filters
    */
@@ -273,6 +311,28 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
 
   public void setFilters(List<String> filters) {
     this.filters = filters;
+  }
+
+  public CloudWorkloadSecurityAgentRuleCreateAttributes groupId(String groupId) {
+    this.groupId = groupId;
+    return this;
+  }
+
+  /**
+   * The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and
+   * underscores, and is at most 255 characters long.
+   *
+   * @return groupId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_GROUP_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getGroupId() {
+    return groupId;
+  }
+
+  public void setGroupId(String groupId) {
+    this.groupId = groupId;
   }
 
   public CloudWorkloadSecurityAgentRuleCreateAttributes monitoring(List<String> monitoring) {
@@ -289,7 +349,8 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   }
 
   /**
-   * The monitoring policies that the rule belongs to.
+   * The monitoring policies that the rule belongs to. Cannot be combined with <code>policy_id
+   * </code>.
    *
    * @return monitoring
    */
@@ -310,7 +371,9 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   }
 
   /**
-   * The name of the Agent rule.
+   * The name of the Agent rule. It can only contain alphanumeric characters and underscores, and is
+   * at most 255 characters long. It must be unique: a name already used by another rule, ignoring
+   * case, returns a <code>400</code> error.
    *
    * @return name
    */
@@ -330,7 +393,8 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
   }
 
   /**
-   * The ID of the policy where the Agent rule is saved.
+   * The ID of the policy where the Agent rule is saved. Cannot be combined with <code>monitoring
+   * </code> or <code>disabled</code>. An unknown policy ID returns a <code>404</code> error.
    *
    * @return policyId
    */
@@ -460,9 +524,11 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
             this.description, cloudWorkloadSecurityAgentRuleCreateAttributes.description)
         && Objects.equals(this.disabled, cloudWorkloadSecurityAgentRuleCreateAttributes.disabled)
         && Objects.equals(this.enabled, cloudWorkloadSecurityAgentRuleCreateAttributes.enabled)
+        && Objects.equals(this.every, cloudWorkloadSecurityAgentRuleCreateAttributes.every)
         && Objects.equals(
             this.expression, cloudWorkloadSecurityAgentRuleCreateAttributes.expression)
         && Objects.equals(this.filters, cloudWorkloadSecurityAgentRuleCreateAttributes.filters)
+        && Objects.equals(this.groupId, cloudWorkloadSecurityAgentRuleCreateAttributes.groupId)
         && Objects.equals(
             this.monitoring, cloudWorkloadSecurityAgentRuleCreateAttributes.monitoring)
         && Objects.equals(this.name, cloudWorkloadSecurityAgentRuleCreateAttributes.name)
@@ -483,8 +549,10 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
         description,
         disabled,
         enabled,
+        every,
         expression,
         filters,
+        groupId,
         monitoring,
         name,
         policyId,
@@ -502,8 +570,10 @@ public class CloudWorkloadSecurityAgentRuleCreateAttributes {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    disabled: ").append(toIndentedString(disabled)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    every: ").append(toIndentedString(every)).append("\n");
     sb.append("    expression: ").append(toIndentedString(expression)).append("\n");
     sb.append("    filters: ").append(toIndentedString(filters)).append("\n");
+    sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
     sb.append("    monitoring: ").append(toIndentedString(monitoring)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    policyId: ").append(toIndentedString(policyId)).append("\n");
