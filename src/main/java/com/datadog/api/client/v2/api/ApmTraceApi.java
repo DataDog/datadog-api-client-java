@@ -409,6 +409,7 @@ public class ApmTraceApi {
   /** Manage optional parameters to getTraceByID. */
   public static class GetTraceByIDOptionalParameters {
     private List<String> includeFields;
+    private Integer timeHint;
 
     /**
      * Set includeFields.
@@ -425,6 +426,18 @@ public class ApmTraceApi {
      */
     public GetTraceByIDOptionalParameters includeFields(List<String> includeFields) {
       this.includeFields = includeFields;
+      return this;
+    }
+
+    /**
+     * Set timeHint.
+     *
+     * @param timeHint Optional Unix time hint, in seconds, used to optimize the lookup of the trace
+     *     in long-term storage. (optional)
+     * @return GetTraceByIDOptionalParameters
+     */
+    public GetTraceByIDOptionalParameters timeHint(Integer timeHint) {
+      this.timeHint = timeHint;
       return this;
     }
   }
@@ -563,6 +576,7 @@ public class ApmTraceApi {
           400, "Missing the required parameter 'traceId' when calling getTraceByID");
     }
     List<String> includeFields = parameters.includeFields;
+    Integer timeHint = parameters.timeHint;
     // create path and map variables
     String localVarPath =
         "/api/v2/trace/{trace_id}"
@@ -573,6 +587,7 @@ public class ApmTraceApi {
 
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "include_fields", includeFields));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "time_hint", timeHint));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
@@ -632,6 +647,7 @@ public class ApmTraceApi {
       return result;
     }
     List<String> includeFields = parameters.includeFields;
+    Integer timeHint = parameters.timeHint;
     // create path and map variables
     String localVarPath =
         "/api/v2/trace/{trace_id}"
@@ -642,6 +658,7 @@ public class ApmTraceApi {
 
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("multi", "include_fields", includeFields));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "time_hint", timeHint));
 
     Invocation.Builder builder;
     try {
