@@ -33,7 +33,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
   ExperimentsVariantResultsV2DTODataAttributesMetricsItems.JSON_PROPERTY_METRIC_NAME,
   ExperimentsVariantResultsV2DTODataAttributesMetricsItems.JSON_PROPERTY_NUMERATOR,
   ExperimentsVariantResultsV2DTODataAttributesMetricsItems.JSON_PROPERTY_SUB_METRIC_PROPERTY_NAME,
-  ExperimentsVariantResultsV2DTODataAttributesMetricsItems.JSON_PROPERTY_SUB_METRIC_PROPERTY_VALUE
+  ExperimentsVariantResultsV2DTODataAttributesMetricsItems.JSON_PROPERTY_SUB_METRIC_PROPERTY_SUFFIX,
+  ExperimentsVariantResultsV2DTODataAttributesMetricsItems.JSON_PROPERTY_SUB_METRIC_PROPERTY_VALUE,
+  ExperimentsVariantResultsV2DTODataAttributesMetricsItems.JSON_PROPERTY_SUB_METRIC_VALUE_SUFFIX
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
@@ -74,8 +76,15 @@ public class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
   public static final String JSON_PROPERTY_SUB_METRIC_PROPERTY_NAME = "sub_metric_property_name";
   private String subMetricPropertyName;
 
+  public static final String JSON_PROPERTY_SUB_METRIC_PROPERTY_SUFFIX =
+      "sub_metric_property_suffix";
+  private String subMetricPropertySuffix;
+
   public static final String JSON_PROPERTY_SUB_METRIC_PROPERTY_VALUE = "sub_metric_property_value";
   private String subMetricPropertyValue;
+
+  public static final String JSON_PROPERTY_SUB_METRIC_VALUE_SUFFIX = "sub_metric_value_suffix";
+  private String subMetricValueSuffix;
 
   public ExperimentsVariantResultsV2DTODataAttributesMetricsItems analyses(
       List<ExperimentsVariantResultsV2DTODataAttributesMetricsItemsAnalysesItems> analyses) {
@@ -366,6 +375,21 @@ public class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
     this.subMetricPropertyName = subMetricPropertyName;
   }
 
+  /**
+   * Read-only. The <code>pipeline_column_suffix</code> of the metric SQL model property for this
+   * breakout. The breakout's warehouse column is <code>
+   * aggregation_&lt;AGGREGATION_SUFFIX&gt;_&lt;PROPERTY_SUFFIX&gt;_&lt;VALUE_SUFFIX&gt;</code>.
+   * Absent on rows without a breakout.
+   *
+   * @return subMetricPropertySuffix
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SUB_METRIC_PROPERTY_SUFFIX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSubMetricPropertySuffix() {
+    return subMetricPropertySuffix;
+  }
+
   public ExperimentsVariantResultsV2DTODataAttributesMetricsItems subMetricPropertyValue(
       String subMetricPropertyValue) {
     this.subMetricPropertyValue = subMetricPropertyValue;
@@ -386,6 +410,19 @@ public class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
 
   public void setSubMetricPropertyValue(String subMetricPropertyValue) {
     this.subMetricPropertyValue = subMetricPropertyValue;
+  }
+
+  /**
+   * Read-only. The <code>pipeline_column_suffix</code> of the property value for this breakout.
+   * Absent on rows without a breakout.
+   *
+   * @return subMetricValueSuffix
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SUB_METRIC_VALUE_SUFFIX)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSubMetricValueSuffix() {
+    return subMetricValueSuffix;
   }
 
   /**
@@ -478,8 +515,14 @@ public class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
             this.subMetricPropertyName,
             experimentsVariantResultsV2DtoDataAttributesMetricsItems.subMetricPropertyName)
         && Objects.equals(
+            this.subMetricPropertySuffix,
+            experimentsVariantResultsV2DtoDataAttributesMetricsItems.subMetricPropertySuffix)
+        && Objects.equals(
             this.subMetricPropertyValue,
             experimentsVariantResultsV2DtoDataAttributesMetricsItems.subMetricPropertyValue)
+        && Objects.equals(
+            this.subMetricValueSuffix,
+            experimentsVariantResultsV2DtoDataAttributesMetricsItems.subMetricValueSuffix)
         && Objects.equals(
             this.additionalProperties,
             experimentsVariantResultsV2DtoDataAttributesMetricsItems.additionalProperties);
@@ -499,7 +542,9 @@ public class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
         metricName,
         numerator,
         subMetricPropertyName,
+        subMetricPropertySuffix,
         subMetricPropertyValue,
+        subMetricValueSuffix,
         additionalProperties);
   }
 
@@ -522,8 +567,14 @@ public class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
     sb.append("    subMetricPropertyName: ")
         .append(toIndentedString(subMetricPropertyName))
         .append("\n");
+    sb.append("    subMetricPropertySuffix: ")
+        .append(toIndentedString(subMetricPropertySuffix))
+        .append("\n");
     sb.append("    subMetricPropertyValue: ")
         .append(toIndentedString(subMetricPropertyValue))
+        .append("\n");
+    sb.append("    subMetricValueSuffix: ")
+        .append(toIndentedString(subMetricValueSuffix))
         .append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
