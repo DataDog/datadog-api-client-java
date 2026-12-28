@@ -7022,7 +7022,7 @@ public class CaseManagementApi {
     /**
      * Set pageNumber.
      *
-     * @param pageNumber Specific page number to return. (optional, default to 0)
+     * @param pageNumber Page number to return, starting at 1. (optional, default to 1)
      * @return SearchCasesOptionalParameters
      */
     public SearchCasesOptionalParameters pageNumber(Long pageNumber) {
