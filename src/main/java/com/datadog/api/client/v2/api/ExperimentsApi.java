@@ -49,6 +49,7 @@ import com.datadog.api.client.v2.model.ExperimentsHoldoutV2MutationResponse;
 import com.datadog.api.client.v2.model.ExperimentsHoldoutVariantResultsV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsMetricCollectionV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsMetricCollectionV2DTOArray;
+import com.datadog.api.client.v2.model.ExperimentsMetricSQLModelPropertyValueV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsMetricSQLModelV2DTO;
 import com.datadog.api.client.v2.model.ExperimentsMetricSQLModelV2DTOArray;
 import com.datadog.api.client.v2.model.ExperimentsMetricV2DTO;
@@ -10056,6 +10057,189 @@ public class ExperimentsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ExperimentsMetricV2DTOArray>() {});
+  }
+
+  /**
+   * List metric SQL model property values.
+   *
+   * <p>See {@link #listMetricSQLModelPropertyValuesWithHttpInfo}.
+   *
+   * @param metricSqlModelId The UUID of the metric SQL model. (required)
+   * @param propertyId The UUID of a property of the metric SQL model. (required)
+   * @return ExperimentsMetricSQLModelPropertyValueV2DTOArray
+   * @throws ApiException if fails to make API call
+   */
+  public ExperimentsMetricSQLModelPropertyValueV2DTOArray listMetricSQLModelPropertyValues(
+      UUID metricSqlModelId, UUID propertyId) throws ApiException {
+    return listMetricSQLModelPropertyValuesWithHttpInfo(metricSqlModelId, propertyId).getData();
+  }
+
+  /**
+   * List metric SQL model property values.
+   *
+   * <p>See {@link #listMetricSQLModelPropertyValuesWithHttpInfoAsync}.
+   *
+   * @param metricSqlModelId The UUID of the metric SQL model. (required)
+   * @param propertyId The UUID of a property of the metric SQL model. (required)
+   * @return CompletableFuture&lt;ExperimentsMetricSQLModelPropertyValueV2DTOArray&gt;
+   */
+  public CompletableFuture<ExperimentsMetricSQLModelPropertyValueV2DTOArray>
+      listMetricSQLModelPropertyValuesAsync(UUID metricSqlModelId, UUID propertyId) {
+    return listMetricSQLModelPropertyValuesWithHttpInfoAsync(metricSqlModelId, propertyId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the known values of a metric SQL model property, most common first. Each value includes
+   * the <code>pipeline_column_suffix</code> that names its property breakout column in the
+   * warehouse: <code>
+   * aggregation_&lt;AGGREGATION_SUFFIX&gt;_&lt;PROPERTY_SUFFIX&gt;_&lt;VALUE_SUFFIX&gt;</code>.
+   * Values come from the last value discovery for the property.
+   *
+   * @param metricSqlModelId The UUID of the metric SQL model. (required)
+   * @param propertyId The UUID of a property of the metric SQL model. (required)
+   * @return ApiResponse&lt;ExperimentsMetricSQLModelPropertyValueV2DTOArray&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Malformed metric SQL model ID or property ID (not a valid UUID). </td><td>  -  </td></tr>
+   *       <tr><td> 401 </td><td> Missing or invalid authentication. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Authenticated caller lacks the product_analytics_metrics_read permission. </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> No metric SQL model with this ID exists for the organization, or the property does not belong to it. </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<ExperimentsMetricSQLModelPropertyValueV2DTOArray>
+      listMetricSQLModelPropertyValuesWithHttpInfo(UUID metricSqlModelId, UUID propertyId)
+          throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'metricSqlModelId' is set
+    if (metricSqlModelId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'metricSqlModelId' when calling"
+              + " listMetricSQLModelPropertyValues");
+    }
+
+    // verify the required parameter 'propertyId' is set
+    if (propertyId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'propertyId' when calling"
+              + " listMetricSQLModelPropertyValues");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/metric-sql-models/{metric_sql_model_id}/properties/{property_id}/values"
+            .replaceAll(
+                "\\{" + "metric_sql_model_id" + "\\}",
+                apiClient.escapeString(metricSqlModelId.toString()))
+            .replaceAll(
+                "\\{" + "property_id" + "\\}", apiClient.escapeString(propertyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ExperimentsApi.listMetricSQLModelPropertyValues",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsMetricSQLModelPropertyValueV2DTOArray>() {});
+  }
+
+  /**
+   * List metric SQL model property values.
+   *
+   * <p>See {@link #listMetricSQLModelPropertyValuesWithHttpInfo}.
+   *
+   * @param metricSqlModelId The UUID of the metric SQL model. (required)
+   * @param propertyId The UUID of a property of the metric SQL model. (required)
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;ExperimentsMetricSQLModelPropertyValueV2DTOArray&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<ExperimentsMetricSQLModelPropertyValueV2DTOArray>>
+      listMetricSQLModelPropertyValuesWithHttpInfoAsync(UUID metricSqlModelId, UUID propertyId) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'metricSqlModelId' is set
+    if (metricSqlModelId == null) {
+      CompletableFuture<ApiResponse<ExperimentsMetricSQLModelPropertyValueV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'metricSqlModelId' when calling"
+                  + " listMetricSQLModelPropertyValues"));
+      return result;
+    }
+
+    // verify the required parameter 'propertyId' is set
+    if (propertyId == null) {
+      CompletableFuture<ApiResponse<ExperimentsMetricSQLModelPropertyValueV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'propertyId' when calling"
+                  + " listMetricSQLModelPropertyValues"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/experiments/metric-sql-models/{metric_sql_model_id}/properties/{property_id}/values"
+            .replaceAll(
+                "\\{" + "metric_sql_model_id" + "\\}",
+                apiClient.escapeString(metricSqlModelId.toString()))
+            .replaceAll(
+                "\\{" + "property_id" + "\\}", apiClient.escapeString(propertyId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ExperimentsApi.listMetricSQLModelPropertyValues",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<ExperimentsMetricSQLModelPropertyValueV2DTOArray>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<ExperimentsMetricSQLModelPropertyValueV2DTOArray>() {});
   }
 
   /** Manage optional parameters to listMetricSQLModels. */
