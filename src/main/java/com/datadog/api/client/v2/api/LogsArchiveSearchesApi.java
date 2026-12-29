@@ -95,13 +95,6 @@ public class LogsArchiveSearchesApi {
    */
   public ApiResponse<ArchiveSearchResponse> cancelArchiveSearchWithHttpInfo(String archiveSearchId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "cancelArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'archiveSearchId' is set
@@ -148,16 +141,6 @@ public class LogsArchiveSearchesApi {
    */
   public CompletableFuture<ApiResponse<ArchiveSearchResponse>> cancelArchiveSearchWithHttpInfoAsync(
       String archiveSearchId) {
-    // Check if unstable operation is enabled
-    String operationId = "cancelArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ArchiveSearchResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'archiveSearchId' is set
@@ -249,6 +232,10 @@ public class LogsArchiveSearchesApi {
    * an Archive Search</a> endpoint to retrieve the final <code>bytes_scanned</code> and <code>
    * events_scanned</code> totals, which report the actual data scanned.
    *
+   * <p>The request returns <code>412 Precondition Failed</code> when the organization has reached
+   * the maximum number of running Archive Searches, or when the requested rehydration tier is not
+   * available for it.
+   *
    * @param body (required)
    * @return ApiResponse&lt;ArchiveSearchResponse&gt;
    * @throws ApiException if fails to make API call
@@ -260,18 +247,12 @@ public class LogsArchiveSearchesApi {
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
    *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 412 </td><td> Precondition Failed </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
   public ApiResponse<ArchiveSearchResponse> createArchiveSearchWithHttpInfo(
       ArchiveSearchCreateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "createArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -314,16 +295,6 @@ public class LogsArchiveSearchesApi {
    */
   public CompletableFuture<ApiResponse<ArchiveSearchResponse>> createArchiveSearchWithHttpInfoAsync(
       ArchiveSearchCreateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "createArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ArchiveSearchResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'body' is set
@@ -415,13 +386,6 @@ public class LogsArchiveSearchesApi {
    */
   public ApiResponse<ArchiveSearchResponse> getArchiveSearchWithHttpInfo(String archiveSearchId)
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "getArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'archiveSearchId' is set
@@ -468,16 +432,6 @@ public class LogsArchiveSearchesApi {
    */
   public CompletableFuture<ApiResponse<ArchiveSearchResponse>> getArchiveSearchWithHttpInfoAsync(
       String archiveSearchId) {
-    // Check if unstable operation is enabled
-    String operationId = "getArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ArchiveSearchResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
 
     // verify the required parameter 'archiveSearchId' is set
@@ -569,13 +523,6 @@ public class LogsArchiveSearchesApi {
    */
   public ApiResponse<ArchiveSearchListResponse> listArchiveSearchesWithHttpInfo()
       throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "listArchiveSearches";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/logs/archive_searches";
@@ -611,16 +558,6 @@ public class LogsArchiveSearchesApi {
    */
   public CompletableFuture<ApiResponse<ArchiveSearchListResponse>>
       listArchiveSearchesWithHttpInfoAsync() {
-    // Check if unstable operation is enabled
-    String operationId = "listArchiveSearches";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ArchiveSearchListResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = null;
     // create path and map variables
     String localVarPath = "/api/v2/logs/archive_searches";
@@ -710,13 +647,6 @@ public class LogsArchiveSearchesApi {
    */
   public ApiResponse<ArchiveSearchResponse> rehydrateArchiveSearchWithHttpInfo(
       String archiveSearchId, ArchiveSearchRehydrateRequest body) throws ApiException {
-    // Check if unstable operation is enabled
-    String operationId = "rehydrateArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'archiveSearchId' is set
@@ -772,16 +702,6 @@ public class LogsArchiveSearchesApi {
   public CompletableFuture<ApiResponse<ArchiveSearchResponse>>
       rehydrateArchiveSearchWithHttpInfoAsync(
           String archiveSearchId, ArchiveSearchRehydrateRequest body) {
-    // Check if unstable operation is enabled
-    String operationId = "rehydrateArchiveSearch";
-    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
-      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
-    } else {
-      CompletableFuture<ApiResponse<ArchiveSearchResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
-      return result;
-    }
     Object localVarPostBody = body;
 
     // verify the required parameter 'archiveSearchId' is set
