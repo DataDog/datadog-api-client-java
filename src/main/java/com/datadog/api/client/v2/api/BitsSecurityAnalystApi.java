@@ -2545,6 +2545,7 @@ public class BitsSecurityAnalystApi {
     private List<String> filterAuthorUuid;
     private OffsetDateTime filterExpiresBefore;
     private OffsetDateTime filterExpiresAfter;
+    private Boolean filterLearnedByBits;
     private SecurityAgentSituationalKnowledgeSort sort;
     private Long pageNumber;
     private Long pageSize;
@@ -2623,6 +2624,20 @@ public class BitsSecurityAnalystApi {
     public ListSecurityAgentSituationalKnowledgeOptionalParameters filterExpiresAfter(
         OffsetDateTime filterExpiresAfter) {
       this.filterExpiresAfter = filterExpiresAfter;
+      return this;
+    }
+
+    /**
+     * Set filterLearnedByBits.
+     *
+     * @param filterLearnedByBits When <code>true</code>, only return entries Bits Security Analyst
+     *     learned, including ones a person has since edited. When <code>false</code>, only return
+     *     entries from any other source. An empty value is read as no filter. (optional)
+     * @return ListSecurityAgentSituationalKnowledgeOptionalParameters
+     */
+    public ListSecurityAgentSituationalKnowledgeOptionalParameters filterLearnedByBits(
+        Boolean filterLearnedByBits) {
+      this.filterLearnedByBits = filterLearnedByBits;
       return this;
     }
 
@@ -2755,6 +2770,7 @@ public class BitsSecurityAnalystApi {
     List<String> filterAuthorUuid = parameters.filterAuthorUuid;
     OffsetDateTime filterExpiresBefore = parameters.filterExpiresBefore;
     OffsetDateTime filterExpiresAfter = parameters.filterExpiresAfter;
+    Boolean filterLearnedByBits = parameters.filterLearnedByBits;
     SecurityAgentSituationalKnowledgeSort sort = parameters.sort;
     Long pageNumber = parameters.pageNumber;
     Long pageSize = parameters.pageSize;
@@ -2773,6 +2789,8 @@ public class BitsSecurityAnalystApi {
         apiClient.parameterToPairs("", "filter[expires_before]", filterExpiresBefore));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[expires_after]", filterExpiresAfter));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[learned_by_bits]", filterLearnedByBits));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
@@ -2816,6 +2834,7 @@ public class BitsSecurityAnalystApi {
     List<String> filterAuthorUuid = parameters.filterAuthorUuid;
     OffsetDateTime filterExpiresBefore = parameters.filterExpiresBefore;
     OffsetDateTime filterExpiresAfter = parameters.filterExpiresAfter;
+    Boolean filterLearnedByBits = parameters.filterLearnedByBits;
     SecurityAgentSituationalKnowledgeSort sort = parameters.sort;
     Long pageNumber = parameters.pageNumber;
     Long pageSize = parameters.pageSize;
@@ -2834,6 +2853,8 @@ public class BitsSecurityAnalystApi {
         apiClient.parameterToPairs("", "filter[expires_before]", filterExpiresBefore));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[expires_after]", filterExpiresAfter));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[learned_by_bits]", filterLearnedByBits));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[number]", pageNumber));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
