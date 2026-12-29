@@ -356,6 +356,103 @@ public class CommitmentsListItem extends AbstractOpenApiSchema {
             e);
       }
 
+      // deserialize CommitmentsAzurePrePurchasePlanCommitment
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (CommitmentsAzurePrePurchasePlanCommitment.class.equals(Integer.class)
+            || CommitmentsAzurePrePurchasePlanCommitment.class.equals(Long.class)
+            || CommitmentsAzurePrePurchasePlanCommitment.class.equals(Float.class)
+            || CommitmentsAzurePrePurchasePlanCommitment.class.equals(Double.class)
+            || CommitmentsAzurePrePurchasePlanCommitment.class.equals(Boolean.class)
+            || CommitmentsAzurePrePurchasePlanCommitment.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((CommitmentsAzurePrePurchasePlanCommitment.class.equals(Integer.class)
+                        || CommitmentsAzurePrePurchasePlanCommitment.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((CommitmentsAzurePrePurchasePlanCommitment.class.equals(Float.class)
+                        || CommitmentsAzurePrePurchasePlanCommitment.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (CommitmentsAzurePrePurchasePlanCommitment.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (CommitmentsAzurePrePurchasePlanCommitment.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp =
+              tree.traverse(jp.getCodec())
+                  .readValueAs(CommitmentsAzurePrePurchasePlanCommitment.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((CommitmentsAzurePrePurchasePlanCommitment) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(
+              Level.FINER, "Input data matches schema 'CommitmentsAzurePrePurchasePlanCommitment'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(
+            Level.FINER,
+            "Input data does not match schema 'CommitmentsAzurePrePurchasePlanCommitment'",
+            e);
+      }
+
+      // deserialize CommitmentsGcpFlexCUDCommitment
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (CommitmentsGcpFlexCUDCommitment.class.equals(Integer.class)
+            || CommitmentsGcpFlexCUDCommitment.class.equals(Long.class)
+            || CommitmentsGcpFlexCUDCommitment.class.equals(Float.class)
+            || CommitmentsGcpFlexCUDCommitment.class.equals(Double.class)
+            || CommitmentsGcpFlexCUDCommitment.class.equals(Boolean.class)
+            || CommitmentsGcpFlexCUDCommitment.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((CommitmentsGcpFlexCUDCommitment.class.equals(Integer.class)
+                        || CommitmentsGcpFlexCUDCommitment.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((CommitmentsGcpFlexCUDCommitment.class.equals(Float.class)
+                        || CommitmentsGcpFlexCUDCommitment.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (CommitmentsGcpFlexCUDCommitment.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |=
+                (CommitmentsGcpFlexCUDCommitment.class.equals(String.class)
+                    && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp = tree.traverse(jp.getCodec()).readValueAs(CommitmentsGcpFlexCUDCommitment.class);
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          if (!((CommitmentsGcpFlexCUDCommitment) tmp).unparsed) {
+            deserialized = tmp;
+            match++;
+          }
+          log.log(Level.FINER, "Input data matches schema 'CommitmentsGcpFlexCUDCommitment'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(
+            Level.FINER, "Input data does not match schema 'CommitmentsGcpFlexCUDCommitment'", e);
+      }
+
       CommitmentsListItem ret = new CommitmentsListItem();
       if (match == 1) {
         ret.setActualInstance(deserialized);
@@ -415,6 +512,16 @@ public class CommitmentsListItem extends AbstractOpenApiSchema {
     setActualInstance(o);
   }
 
+  public CommitmentsListItem(CommitmentsAzurePrePurchasePlanCommitment o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
+  public CommitmentsListItem(CommitmentsGcpFlexCUDCommitment o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put(
         "CommitmentsAwsEC2RICommitment", new GenericType<CommitmentsAwsEC2RICommitment>() {});
@@ -429,6 +536,11 @@ public class CommitmentsListItem extends AbstractOpenApiSchema {
     schemas.put(
         "CommitmentsAzureComputeSPCommitment",
         new GenericType<CommitmentsAzureComputeSPCommitment>() {});
+    schemas.put(
+        "CommitmentsAzurePrePurchasePlanCommitment",
+        new GenericType<CommitmentsAzurePrePurchasePlanCommitment>() {});
+    schemas.put(
+        "CommitmentsGcpFlexCUDCommitment", new GenericType<CommitmentsGcpFlexCUDCommitment>() {});
     JSON.registerDescendants(CommitmentsListItem.class, Collections.unmodifiableMap(schemas));
   }
 
@@ -441,7 +553,8 @@ public class CommitmentsListItem extends AbstractOpenApiSchema {
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
    * against the oneOf child schemas: CommitmentsAwsEC2RICommitment, CommitmentsAwsRDSRICommitment,
    * CommitmentsAwsElasticacheRICommitment, CommitmentsAwsSPCommitment,
-   * CommitmentsAzureVMRICommitment, CommitmentsAzureComputeSPCommitment
+   * CommitmentsAzureVMRICommitment, CommitmentsAzureComputeSPCommitment,
+   * CommitmentsAzurePrePurchasePlanCommitment, CommitmentsGcpFlexCUDCommitment
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -475,6 +588,16 @@ public class CommitmentsListItem extends AbstractOpenApiSchema {
       super.setActualInstance(instance);
       return;
     }
+    if (JSON.isInstanceOf(
+        CommitmentsAzurePrePurchasePlanCommitment.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
+    if (JSON.isInstanceOf(
+        CommitmentsGcpFlexCUDCommitment.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     if (JSON.isInstanceOf(UnparsedObject.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
@@ -484,17 +607,21 @@ public class CommitmentsListItem extends AbstractOpenApiSchema {
         "Invalid instance type. Must be CommitmentsAwsEC2RICommitment,"
             + " CommitmentsAwsRDSRICommitment, CommitmentsAwsElasticacheRICommitment,"
             + " CommitmentsAwsSPCommitment, CommitmentsAzureVMRICommitment,"
-            + " CommitmentsAzureComputeSPCommitment");
+            + " CommitmentsAzureComputeSPCommitment, CommitmentsAzurePrePurchasePlanCommitment,"
+            + " CommitmentsGcpFlexCUDCommitment");
   }
 
   /**
    * Get the actual instance, which can be the following: CommitmentsAwsEC2RICommitment,
    * CommitmentsAwsRDSRICommitment, CommitmentsAwsElasticacheRICommitment,
-   * CommitmentsAwsSPCommitment, CommitmentsAzureVMRICommitment, CommitmentsAzureComputeSPCommitment
+   * CommitmentsAwsSPCommitment, CommitmentsAzureVMRICommitment,
+   * CommitmentsAzureComputeSPCommitment, CommitmentsAzurePrePurchasePlanCommitment,
+   * CommitmentsGcpFlexCUDCommitment
    *
    * @return The actual instance (CommitmentsAwsEC2RICommitment, CommitmentsAwsRDSRICommitment,
    *     CommitmentsAwsElasticacheRICommitment, CommitmentsAwsSPCommitment,
-   *     CommitmentsAzureVMRICommitment, CommitmentsAzureComputeSPCommitment)
+   *     CommitmentsAzureVMRICommitment, CommitmentsAzureComputeSPCommitment,
+   *     CommitmentsAzurePrePurchasePlanCommitment, CommitmentsGcpFlexCUDCommitment)
    */
   @Override
   public Object getActualInstance() {
@@ -570,5 +697,29 @@ public class CommitmentsListItem extends AbstractOpenApiSchema {
   public CommitmentsAzureComputeSPCommitment getCommitmentsAzureComputeSPCommitment()
       throws ClassCastException {
     return (CommitmentsAzureComputeSPCommitment) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `CommitmentsAzurePrePurchasePlanCommitment`. If the actual instance
+   * is not `CommitmentsAzurePrePurchasePlanCommitment`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `CommitmentsAzurePrePurchasePlanCommitment`
+   * @throws ClassCastException if the instance is not `CommitmentsAzurePrePurchasePlanCommitment`
+   */
+  public CommitmentsAzurePrePurchasePlanCommitment getCommitmentsAzurePrePurchasePlanCommitment()
+      throws ClassCastException {
+    return (CommitmentsAzurePrePurchasePlanCommitment) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `CommitmentsGcpFlexCUDCommitment`. If the actual instance is not
+   * `CommitmentsGcpFlexCUDCommitment`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `CommitmentsGcpFlexCUDCommitment`
+   * @throws ClassCastException if the instance is not `CommitmentsGcpFlexCUDCommitment`
+   */
+  public CommitmentsGcpFlexCUDCommitment getCommitmentsGcpFlexCUDCommitment()
+      throws ClassCastException {
+    return (CommitmentsGcpFlexCUDCommitment) super.getActualInstance();
   }
 }

@@ -18,15 +18,24 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Type of commitment. ri for Reserved Instances, sp for Savings Plans. */
+/**
+ * Type of commitment: <code>ri</code> for Reserved Instances, <code>sp</code> for Savings Plans,
+ * <code>ppp</code> for Azure pre-purchase plans, or <code>flex-cud</code> for GCP Flex committed
+ * use discounts.
+ */
 @JsonSerialize(using = CommitmentsCommitmentType.CommitmentsCommitmentTypeSerializer.class)
 public class CommitmentsCommitmentType extends ModelEnum<String> {
 
-  private static final Set<String> allowedValues = new HashSet<String>(Arrays.asList("ri", "sp"));
+  private static final Set<String> allowedValues =
+      new HashSet<String>(Arrays.asList("ri", "sp", "ppp", "flex-cud"));
 
   public static final CommitmentsCommitmentType RESERVED_INSTANCES =
       new CommitmentsCommitmentType("ri");
   public static final CommitmentsCommitmentType SAVINGS_PLANS = new CommitmentsCommitmentType("sp");
+  public static final CommitmentsCommitmentType PRE_PURCHASE_PLANS =
+      new CommitmentsCommitmentType("ppp");
+  public static final CommitmentsCommitmentType FLEX_CUD =
+      new CommitmentsCommitmentType("flex-cud");
 
   CommitmentsCommitmentType(String value) {
     super(value, allowedValues);

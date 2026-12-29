@@ -6,15 +6,11 @@
 
 package com.datadog.api.client.v2.model;
 
-import com.fasterxml.jackson.annotation.JsonAnyGetter;
-import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 
 /** Azure Compute Savings Plan commitment details. */
@@ -25,6 +21,7 @@ import java.util.Objects;
   CommitmentsAzureComputeSPCommitment.JSON_PROPERTY_EXPIRATION_DATE,
   CommitmentsAzureComputeSPCommitment.JSON_PROPERTY_SAVINGS_PLAN_TYPE,
   CommitmentsAzureComputeSPCommitment.JSON_PROPERTY_START_DATE,
+  CommitmentsAzureComputeSPCommitment.JSON_PROPERTY_STATUS,
   CommitmentsAzureComputeSPCommitment.JSON_PROPERTY_TERM_LENGTH_MONTHS,
   CommitmentsAzureComputeSPCommitment.JSON_PROPERTY_UTILIZATION
 })
@@ -50,6 +47,9 @@ public class CommitmentsAzureComputeSPCommitment {
   public static final String JSON_PROPERTY_START_DATE = "start_date";
   private String startDate;
 
+  public static final String JSON_PROPERTY_STATUS = "status";
+  private CommitmentsAzureSPStatus status;
+
   public static final String JSON_PROPERTY_TERM_LENGTH_MONTHS = "term_length_months";
   private Long termLengthMonths;
 
@@ -61,9 +61,13 @@ public class CommitmentsAzureComputeSPCommitment {
   @JsonCreator
   public CommitmentsAzureComputeSPCommitment(
       @JsonProperty(required = true, value = JSON_PROPERTY_BENEFIT_NAME) String benefitName,
-      @JsonProperty(required = true, value = JSON_PROPERTY_COMMITMENT_ID) String commitmentId) {
+      @JsonProperty(required = true, value = JSON_PROPERTY_COMMITMENT_ID) String commitmentId,
+      @JsonProperty(required = true, value = JSON_PROPERTY_STATUS)
+          CommitmentsAzureSPStatus status) {
     this.benefitName = benefitName;
     this.commitmentId = commitmentId;
+    this.status = status;
+    this.unparsed |= !status.isValid();
   }
 
   public CommitmentsAzureComputeSPCommitment benefitName(String benefitName) {
@@ -191,6 +195,30 @@ public class CommitmentsAzureComputeSPCommitment {
     this.startDate = startDate;
   }
 
+  public CommitmentsAzureComputeSPCommitment status(CommitmentsAzureSPStatus status) {
+    this.status = status;
+    this.unparsed |= !status.isValid();
+    return this;
+  }
+
+  /**
+   * Status of an Azure Savings Plan.
+   *
+   * @return status
+   */
+  @JsonProperty(JSON_PROPERTY_STATUS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public CommitmentsAzureSPStatus getStatus() {
+    return status;
+  }
+
+  public void setStatus(CommitmentsAzureSPStatus status) {
+    if (!status.isValid()) {
+      this.unparsed = true;
+    }
+    this.status = status;
+  }
+
   public CommitmentsAzureComputeSPCommitment termLengthMonths(Long termLengthMonths) {
     this.termLengthMonths = termLengthMonths;
     return this;
@@ -233,52 +261,6 @@ public class CommitmentsAzureComputeSPCommitment {
     this.utilization = utilization;
   }
 
-  /**
-   * A container for additional, undeclared properties. This is a holder for any undeclared
-   * properties as specified with the 'additionalProperties' keyword in the OAS document.
-   */
-  private Map<String, Object> additionalProperties;
-
-  /**
-   * Set the additional (undeclared) property with the specified name and value. If the property
-   * does not already exist, create it otherwise replace it.
-   *
-   * @param key The arbitrary key to set
-   * @param value The associated value
-   * @return CommitmentsAzureComputeSPCommitment
-   */
-  @JsonAnySetter
-  public CommitmentsAzureComputeSPCommitment putAdditionalProperty(String key, Object value) {
-    if (this.additionalProperties == null) {
-      this.additionalProperties = new HashMap<String, Object>();
-    }
-    this.additionalProperties.put(key, value);
-    return this;
-  }
-
-  /**
-   * Return the additional (undeclared) property.
-   *
-   * @return The additional properties
-   */
-  @JsonAnyGetter
-  public Map<String, Object> getAdditionalProperties() {
-    return additionalProperties;
-  }
-
-  /**
-   * Return the additional (undeclared) property with the specified name.
-   *
-   * @param key The arbitrary key to get
-   * @return The specific additional property for the given key
-   */
-  public Object getAdditionalProperty(String key) {
-    if (this.additionalProperties == null) {
-      return null;
-    }
-    return this.additionalProperties.get(key);
-  }
-
   /** Return true if this CommitmentsAzureComputeSPCommitment object is equal to o. */
   @Override
   public boolean equals(Object o) {
@@ -297,11 +279,10 @@ public class CommitmentsAzureComputeSPCommitment {
         && Objects.equals(this.expirationDate, commitmentsAzureComputeSpCommitment.expirationDate)
         && Objects.equals(this.savingsPlanType, commitmentsAzureComputeSpCommitment.savingsPlanType)
         && Objects.equals(this.startDate, commitmentsAzureComputeSpCommitment.startDate)
+        && Objects.equals(this.status, commitmentsAzureComputeSpCommitment.status)
         && Objects.equals(
             this.termLengthMonths, commitmentsAzureComputeSpCommitment.termLengthMonths)
-        && Objects.equals(this.utilization, commitmentsAzureComputeSpCommitment.utilization)
-        && Objects.equals(
-            this.additionalProperties, commitmentsAzureComputeSpCommitment.additionalProperties);
+        && Objects.equals(this.utilization, commitmentsAzureComputeSpCommitment.utilization);
   }
 
   @Override
@@ -313,9 +294,9 @@ public class CommitmentsAzureComputeSPCommitment {
         expirationDate,
         savingsPlanType,
         startDate,
+        status,
         termLengthMonths,
-        utilization,
-        additionalProperties);
+        utilization);
   }
 
   @Override
@@ -330,11 +311,9 @@ public class CommitmentsAzureComputeSPCommitment {
     sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     sb.append("    savingsPlanType: ").append(toIndentedString(savingsPlanType)).append("\n");
     sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    termLengthMonths: ").append(toIndentedString(termLengthMonths)).append("\n");
     sb.append("    utilization: ").append(toIndentedString(utilization)).append("\n");
-    sb.append("    additionalProperties: ")
-        .append(toIndentedString(additionalProperties))
-        .append("\n");
     sb.append('}');
     return sb.toString();
   }

@@ -19,10 +19,10 @@ public class Example {
       CommitmentsListResponse result =
           apiInstance.getCommitmentsCommitmentList(
               CommitmentsProvider.AWS,
-              "ec2",
               1788220800000L,
               1790812799000L,
               new GetCommitmentsCommitmentListOptionalParameters()
+                  .product("ec2")
                   .commitmentType(CommitmentsCommitmentType.RESERVED_INSTANCES));
       System.out.println(result);
     } catch (ApiException e) {
