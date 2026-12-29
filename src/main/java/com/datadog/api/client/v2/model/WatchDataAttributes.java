@@ -37,7 +37,7 @@ public class WatchDataAttributes {
   private UUID applicationId;
 
   public static final String JSON_PROPERTY_DATA_SOURCE = "data_source";
-  private String dataSource;
+  private String dataSource = "replay";
 
   public static final String JSON_PROPERTY_EVENT_ID = "event_id";
   private String eventId;
@@ -83,7 +83,8 @@ public class WatchDataAttributes {
   }
 
   /**
-   * Data source type indicating the origin of the session data (e.g., rum or product_analytics).
+   * Data source type indicating the origin of the session data. Valid values: <code>replay</code>,
+   * <code>rum</code>, or <code>product_analytics</code>. Defaults to <code>replay</code>.
    *
    * @return dataSource
    */

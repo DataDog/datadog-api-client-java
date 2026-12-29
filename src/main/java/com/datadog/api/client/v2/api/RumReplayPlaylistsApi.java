@@ -55,8 +55,9 @@ public class RumReplayPlaylistsApi {
     /**
      * Set dataSource.
      *
-     * @param dataSource Data source type. Valid values: 'rum' or 'product_analytics'. Defaults to
-     *     'rum'. (optional)
+     * @param dataSource Data source type. Valid values: <code>replay</code>, <code>rum</code>, or
+     *     <code>product_analytics</code>. Defaults to <code>replay</code>. When this parameter is
+     *     omitted, a session without a replay returns <code>404</code>. (optional)
      * @return AddRUMReplaySessionToPlaylistOptionalParameters
      */
     public AddRUMReplaySessionToPlaylistOptionalParameters dataSource(String dataSource) {

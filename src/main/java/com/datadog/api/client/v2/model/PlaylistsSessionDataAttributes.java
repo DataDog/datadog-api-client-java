@@ -68,7 +68,8 @@ public class PlaylistsSessionDataAttributes {
   }
 
   /**
-   * Replay track identifier indicating which recording track the session belongs to.
+   * Track the session was recorded on: <code>replay</code>, <code>rum</code>, or <code>prodlytics
+   * </code>. Sessions added without <code>data_source</code> are on <code>replay</code>.
    *
    * @return track
    */
