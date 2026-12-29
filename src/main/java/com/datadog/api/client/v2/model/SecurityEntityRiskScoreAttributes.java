@@ -38,6 +38,7 @@ import java.util.Objects;
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_LAST_DETECTED,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RESOLVED_ENTITY_ID,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RESOLVED_ENTITY_NAME,
+  SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RESOURCE_I_DS,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RISK_SCORE,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_RISK_SCORE_EVOLUTION,
   SecurityEntityRiskScoreAttributes.JSON_PROPERTY_SEVERITY,
@@ -99,6 +100,9 @@ public class SecurityEntityRiskScoreAttributes {
 
   public static final String JSON_PROPERTY_RESOLVED_ENTITY_NAME = "resolvedEntityName";
   private String resolvedEntityName;
+
+  public static final String JSON_PROPERTY_RESOURCE_I_DS = "resourceIDs";
+  private List<String> resourceIDs = null;
 
   public static final String JSON_PROPERTY_RISK_SCORE = "riskScore";
   private Double riskScore;
@@ -555,6 +559,37 @@ public class SecurityEntityRiskScoreAttributes {
     this.resolvedEntityName = resolvedEntityName;
   }
 
+  public SecurityEntityRiskScoreAttributes resourceIDs(List<String> resourceIDs) {
+    this.resourceIDs = resourceIDs;
+    return this;
+  }
+
+  public SecurityEntityRiskScoreAttributes addResourceIDsItem(String resourceIDsItem) {
+    if (this.resourceIDs == null) {
+      this.resourceIDs = new ArrayList<>();
+    }
+    this.resourceIDs.add(resourceIDsItem);
+    return this;
+  }
+
+  /**
+   * Identifiers of the cloud resources tied to the entity, collected from its security signals and
+   * from its misconfiguration and identity-risk findings. Omitted when the entity has no linked
+   * resources.
+   *
+   * @return resourceIDs
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RESOURCE_I_DS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getResourceIDs() {
+    return resourceIDs;
+  }
+
+  public void setResourceIDs(List<String> resourceIDs) {
+    this.resourceIDs = resourceIDs;
+  }
+
   public SecurityEntityRiskScoreAttributes riskScore(Double riskScore) {
     this.riskScore = riskScore;
     return this;
@@ -779,6 +814,7 @@ public class SecurityEntityRiskScoreAttributes {
         && Objects.equals(this.resolvedEntityId, securityEntityRiskScoreAttributes.resolvedEntityId)
         && Objects.equals(
             this.resolvedEntityName, securityEntityRiskScoreAttributes.resolvedEntityName)
+        && Objects.equals(this.resourceIDs, securityEntityRiskScoreAttributes.resourceIDs)
         && Objects.equals(this.riskScore, securityEntityRiskScoreAttributes.riskScore)
         && Objects.equals(
             this.riskScoreEvolution, securityEntityRiskScoreAttributes.riskScoreEvolution)
@@ -812,6 +848,7 @@ public class SecurityEntityRiskScoreAttributes {
         lastDetected,
         resolvedEntityId,
         resolvedEntityName,
+        resourceIDs,
         riskScore,
         riskScoreEvolution,
         severity,
@@ -842,6 +879,7 @@ public class SecurityEntityRiskScoreAttributes {
     sb.append("    lastDetected: ").append(toIndentedString(lastDetected)).append("\n");
     sb.append("    resolvedEntityId: ").append(toIndentedString(resolvedEntityId)).append("\n");
     sb.append("    resolvedEntityName: ").append(toIndentedString(resolvedEntityName)).append("\n");
+    sb.append("    resourceIDs: ").append(toIndentedString(resourceIDs)).append("\n");
     sb.append("    riskScore: ").append(toIndentedString(riskScore)).append("\n");
     sb.append("    riskScoreEvolution: ").append(toIndentedString(riskScoreEvolution)).append("\n");
     sb.append("    severity: ").append(toIndentedString(severity)).append("\n");
