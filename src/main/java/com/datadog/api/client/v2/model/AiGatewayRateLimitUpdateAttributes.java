@@ -25,6 +25,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayRateLimitUpdateAttributes.JSON_PROPERTY_ENABLED,
   AiGatewayRateLimitUpdateAttributes.JSON_PROPERTY_INPUT_TOKENS_PER_MINUTE,
   AiGatewayRateLimitUpdateAttributes.JSON_PROPERTY_MODE,
+  AiGatewayRateLimitUpdateAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayRateLimitUpdateAttributes.JSON_PROPERTY_NAME,
   AiGatewayRateLimitUpdateAttributes.JSON_PROPERTY_OUTPUT_TOKENS_PER_MINUTE,
   AiGatewayRateLimitUpdateAttributes.JSON_PROPERTY_REQUESTS_PER_MINUTE,
@@ -49,6 +50,9 @@ public class AiGatewayRateLimitUpdateAttributes {
 
   public static final String JSON_PROPERTY_MODE = "mode";
   private AiGatewayRateLimitMode mode;
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private JsonNullable<List<String>> monitorTags = JsonNullable.<List<String>>undefined();
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -181,6 +185,51 @@ public class AiGatewayRateLimitUpdateAttributes {
       this.unparsed = true;
     }
     this.mode = mode;
+  }
+
+  public AiGatewayRateLimitUpdateAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = JsonNullable.<List<String>>of(monitorTags);
+    return this;
+  }
+
+  public AiGatewayRateLimitUpdateAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null || !this.monitorTags.isPresent()) {
+      this.monitorTags = JsonNullable.<List<String>>of(new ArrayList<>());
+    }
+    try {
+      this.monitorTags.get().add(monitorTagsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Replaces the tags added to the rate limit's Datadog monitor and updates the monitor. An empty
+   * array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when
+   * Monitor Gateway rejects the monitor with the new tags.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public List<String> getMonitorTags() {
+    return monitorTags.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<List<String>> getMonitorTags_JsonNullable() {
+    return monitorTags;
+  }
+
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  public void setMonitorTags_JsonNullable(JsonNullable<List<String>> monitorTags) {
+    this.monitorTags = monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = JsonNullable.<List<String>>of(monitorTags);
   }
 
   public AiGatewayRateLimitUpdateAttributes name(String name) {
@@ -490,6 +539,7 @@ public class AiGatewayRateLimitUpdateAttributes {
         && Objects.equals(
             this.inputTokensPerMinute, aiGatewayRateLimitUpdateAttributes.inputTokensPerMinute)
         && Objects.equals(this.mode, aiGatewayRateLimitUpdateAttributes.mode)
+        && Objects.equals(this.monitorTags, aiGatewayRateLimitUpdateAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayRateLimitUpdateAttributes.name)
         && Objects.equals(
             this.outputTokensPerMinute, aiGatewayRateLimitUpdateAttributes.outputTokensPerMinute)
@@ -510,6 +560,7 @@ public class AiGatewayRateLimitUpdateAttributes {
         enabled,
         inputTokensPerMinute,
         mode,
+        monitorTags,
         name,
         outputTokensPerMinute,
         requestsPerMinute,
@@ -532,6 +583,7 @@ public class AiGatewayRateLimitUpdateAttributes {
         .append(toIndentedString(inputTokensPerMinute))
         .append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    outputTokensPerMinute: ")
         .append(toIndentedString(outputTokensPerMinute))

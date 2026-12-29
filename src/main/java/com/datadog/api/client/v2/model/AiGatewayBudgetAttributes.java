@@ -30,6 +30,10 @@ import org.openapitools.jackson.nullable.JsonNullable;
   AiGatewayBudgetAttributes.JSON_PROPERTY_ENABLED,
   AiGatewayBudgetAttributes.JSON_PROPERTY_ENFORCEMENT,
   AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_ID,
+  AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_STATUS,
+  AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_STATUS_CHECKED_AT,
+  AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_STATUS_REASON,
+  AiGatewayBudgetAttributes.JSON_PROPERTY_MONITOR_TAGS,
   AiGatewayBudgetAttributes.JSON_PROPERTY_NAME,
   AiGatewayBudgetAttributes.JSON_PROPERTY_SCOPE_RESTRICTED,
   AiGatewayBudgetAttributes.JSON_PROPERTY_SCOPE_UPDATED_AT,
@@ -63,6 +67,18 @@ public class AiGatewayBudgetAttributes {
 
   public static final String JSON_PROPERTY_MONITOR_ID = "monitor_id";
   private Long monitorId;
+
+  public static final String JSON_PROPERTY_MONITOR_STATUS = "monitor_status";
+  private AiGatewayMonitorStatus monitorStatus;
+
+  public static final String JSON_PROPERTY_MONITOR_STATUS_CHECKED_AT = "monitor_status_checked_at";
+  private OffsetDateTime monitorStatusCheckedAt;
+
+  public static final String JSON_PROPERTY_MONITOR_STATUS_REASON = "monitor_status_reason";
+  private String monitorStatusReason;
+
+  public static final String JSON_PROPERTY_MONITOR_TAGS = "monitor_tags";
+  private List<String> monitorTags = null;
 
   public static final String JSON_PROPERTY_NAME = "name";
   private String name;
@@ -261,6 +277,107 @@ public class AiGatewayBudgetAttributes {
 
   public void setMonitorId(Long monitorId) {
     this.monitorId = monitorId;
+  }
+
+  public AiGatewayBudgetAttributes monitorStatus(AiGatewayMonitorStatus monitorStatus) {
+    this.monitorStatus = monitorStatus;
+    this.unparsed |= !monitorStatus.isValid();
+    return this;
+  }
+
+  /**
+   * Result of the last attempt to sync the Datadog monitor with this rule. <code>rejected</code>
+   * means Datadog refused the change, for example because of the organization's monitor tag policy,
+   * so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync.
+   * Absent until the first attempt is recorded.
+   *
+   * @return monitorStatus
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_STATUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AiGatewayMonitorStatus getMonitorStatus() {
+    return monitorStatus;
+  }
+
+  public void setMonitorStatus(AiGatewayMonitorStatus monitorStatus) {
+    if (!monitorStatus.isValid()) {
+      this.unparsed = true;
+    }
+    this.monitorStatus = monitorStatus;
+  }
+
+  public AiGatewayBudgetAttributes monitorStatusCheckedAt(OffsetDateTime monitorStatusCheckedAt) {
+    this.monitorStatusCheckedAt = monitorStatusCheckedAt;
+    return this;
+  }
+
+  /**
+   * When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is
+   * recorded.
+   *
+   * @return monitorStatusCheckedAt
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_STATUS_CHECKED_AT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OffsetDateTime getMonitorStatusCheckedAt() {
+    return monitorStatusCheckedAt;
+  }
+
+  public void setMonitorStatusCheckedAt(OffsetDateTime monitorStatusCheckedAt) {
+    this.monitorStatusCheckedAt = monitorStatusCheckedAt;
+  }
+
+  public AiGatewayBudgetAttributes monitorStatusReason(String monitorStatusReason) {
+    this.monitorStatusReason = monitorStatusReason;
+    return this;
+  }
+
+  /**
+   * Why Datadog rejected the monitor change. Set only when <code>monitor_status</code> is <code>
+   * rejected</code>.
+   *
+   * @return monitorStatusReason
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_STATUS_REASON)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getMonitorStatusReason() {
+    return monitorStatusReason;
+  }
+
+  public void setMonitorStatusReason(String monitorStatusReason) {
+    this.monitorStatusReason = monitorStatusReason;
+  }
+
+  public AiGatewayBudgetAttributes monitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
+    return this;
+  }
+
+  public AiGatewayBudgetAttributes addMonitorTagsItem(String monitorTagsItem) {
+    if (this.monitorTags == null) {
+      this.monitorTags = new ArrayList<>();
+    }
+    this.monitorTags.add(monitorTagsItem);
+    return this;
+  }
+
+  /**
+   * Tags added to the budget's Datadog monitor. Empty when there are none.
+   *
+   * @return monitorTags
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MONITOR_TAGS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getMonitorTags() {
+    return monitorTags;
+  }
+
+  public void setMonitorTags(List<String> monitorTags) {
+    this.monitorTags = monitorTags;
   }
 
   public AiGatewayBudgetAttributes name(String name) {
@@ -604,6 +721,11 @@ public class AiGatewayBudgetAttributes {
         && Objects.equals(this.enabled, aiGatewayBudgetAttributes.enabled)
         && Objects.equals(this.enforcement, aiGatewayBudgetAttributes.enforcement)
         && Objects.equals(this.monitorId, aiGatewayBudgetAttributes.monitorId)
+        && Objects.equals(this.monitorStatus, aiGatewayBudgetAttributes.monitorStatus)
+        && Objects.equals(
+            this.monitorStatusCheckedAt, aiGatewayBudgetAttributes.monitorStatusCheckedAt)
+        && Objects.equals(this.monitorStatusReason, aiGatewayBudgetAttributes.monitorStatusReason)
+        && Objects.equals(this.monitorTags, aiGatewayBudgetAttributes.monitorTags)
         && Objects.equals(this.name, aiGatewayBudgetAttributes.name)
         && Objects.equals(this.scopeRestricted, aiGatewayBudgetAttributes.scopeRestricted)
         && Objects.equals(this.scopeUpdatedAt, aiGatewayBudgetAttributes.scopeUpdatedAt)
@@ -628,6 +750,10 @@ public class AiGatewayBudgetAttributes {
         enabled,
         enforcement,
         monitorId,
+        monitorStatus,
+        monitorStatusCheckedAt,
+        monitorStatusReason,
+        monitorTags,
         name,
         scopeRestricted,
         scopeUpdatedAt,
@@ -652,6 +778,14 @@ public class AiGatewayBudgetAttributes {
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    enforcement: ").append(toIndentedString(enforcement)).append("\n");
     sb.append("    monitorId: ").append(toIndentedString(monitorId)).append("\n");
+    sb.append("    monitorStatus: ").append(toIndentedString(monitorStatus)).append("\n");
+    sb.append("    monitorStatusCheckedAt: ")
+        .append(toIndentedString(monitorStatusCheckedAt))
+        .append("\n");
+    sb.append("    monitorStatusReason: ")
+        .append(toIndentedString(monitorStatusReason))
+        .append("\n");
+    sb.append("    monitorTags: ").append(toIndentedString(monitorTags)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    scopeRestricted: ").append(toIndentedString(scopeRestricted)).append("\n");
     sb.append("    scopeUpdatedAt: ").append(toIndentedString(scopeUpdatedAt)).append("\n");

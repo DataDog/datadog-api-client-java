@@ -12,6 +12,7 @@ import com.datadog.api.client.v2.model.AiGatewayRateLimitUpdateRequest;
 import com.datadog.api.client.v2.model.AiGatewayRateLimitWindowLimit;
 import com.datadog.api.client.v2.model.AiGatewayRateLimitWindowLimitMetric;
 import com.datadog.api.client.v2.model.AiGatewayRateLimitWindowLimitWindow;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.UUID;
 
@@ -31,6 +32,7 @@ public class Example {
                             .costMicrocentsPerMinute(null)
                             .inputTokensPerMinute(null)
                             .mode(AiGatewayRateLimitMode.ALERT)
+                            .monitorTags(Arrays.asList("team:ml-platform", "env:prod"))
                             .outputTokensPerMinute(null)
                             .requestsPerMinute(null)
                             .tags(null)
