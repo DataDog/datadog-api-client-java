@@ -747,10 +747,16 @@ public class FleetAutomationApi {
    * matching the filter query. 2. Validates that the specified version is available. 3. Begins
    * rolling out the package upgrade to the target hosts.
    *
+   * <p>Set <code>dry_run</code> to <code>true</code> to validate the target packages against the
+   * catalog and resolve target hosts without creating or starting a deployment. At runtime, dry-run
+   * requests return HTTP 200 with <code>data.id</code> set to <code>"dry-run"</code>, <code>query
+   * </code>, <code>total_hosts</code>, and the validation result in <code>data.attributes.dry_run
+   * </code>.
+   *
    * <p>Returns a 400 if <code>filter_query</code> or <code>target_packages</code> is missing, a
-   * target package is missing a name or version, or the filter query does not match any host
-   * eligible for the upgrade. Returns a 409 if a conflicting upgrade is already running on one or
-   * more target hosts.
+   * target package is missing a name or version, appears more than once, or cannot be resolved, or
+   * the filter query does not match any host eligible for the upgrade. Returns a 409 if a
+   * conflicting upgrade is already running on one or more target hosts.
    *
    * @param body Request payload containing the package upgrade details. (required)
    * @return ApiResponse&lt;FleetDeploymentV2CreateResponse&gt;

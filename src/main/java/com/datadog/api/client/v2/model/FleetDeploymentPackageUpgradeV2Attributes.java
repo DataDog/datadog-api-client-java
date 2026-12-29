@@ -21,6 +21,7 @@ import java.util.Objects;
 
 /** Attributes for creating a new v2 package upgrade deployment. */
 @JsonPropertyOrder({
+  FleetDeploymentPackageUpgradeV2Attributes.JSON_PROPERTY_DRY_RUN,
   FleetDeploymentPackageUpgradeV2Attributes.JSON_PROPERTY_FILTER_QUERY,
   FleetDeploymentPackageUpgradeV2Attributes.JSON_PROPERTY_TARGET_PACKAGES
 })
@@ -28,6 +29,9 @@ import java.util.Objects;
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class FleetDeploymentPackageUpgradeV2Attributes {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_DRY_RUN = "dry_run";
+  private Boolean dryRun;
+
   public static final String JSON_PROPERTY_FILTER_QUERY = "filter_query";
   private String filterQuery;
 
@@ -46,6 +50,30 @@ public class FleetDeploymentPackageUpgradeV2Attributes {
     for (FleetDeploymentPackage item : targetPackages) {
       this.unparsed |= item.unparsed;
     }
+  }
+
+  public FleetDeploymentPackageUpgradeV2Attributes dryRun(Boolean dryRun) {
+    this.dryRun = dryRun;
+    return this;
+  }
+
+  /**
+   * Set to <code>true</code> to validate the target packages and versions against the catalog and
+   * resolve target hosts without creating or starting a deployment. At runtime, dry-run requests
+   * return HTTP 200 with <code>data.id</code> set to <code>"dry-run"</code> and the validation
+   * result in <code>data.attributes.dry_run</code>.
+   *
+   * @return dryRun
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DRY_RUN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getDryRun() {
+    return dryRun;
+  }
+
+  public void setDryRun(Boolean dryRun) {
+    this.dryRun = dryRun;
   }
 
   public FleetDeploymentPackageUpgradeV2Attributes filterQuery(String filterQuery) {
@@ -161,7 +189,8 @@ public class FleetDeploymentPackageUpgradeV2Attributes {
     }
     FleetDeploymentPackageUpgradeV2Attributes fleetDeploymentPackageUpgradeV2Attributes =
         (FleetDeploymentPackageUpgradeV2Attributes) o;
-    return Objects.equals(this.filterQuery, fleetDeploymentPackageUpgradeV2Attributes.filterQuery)
+    return Objects.equals(this.dryRun, fleetDeploymentPackageUpgradeV2Attributes.dryRun)
+        && Objects.equals(this.filterQuery, fleetDeploymentPackageUpgradeV2Attributes.filterQuery)
         && Objects.equals(
             this.targetPackages, fleetDeploymentPackageUpgradeV2Attributes.targetPackages)
         && Objects.equals(
@@ -171,13 +200,14 @@ public class FleetDeploymentPackageUpgradeV2Attributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filterQuery, targetPackages, additionalProperties);
+    return Objects.hash(dryRun, filterQuery, targetPackages, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class FleetDeploymentPackageUpgradeV2Attributes {\n");
+    sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
     sb.append("    filterQuery: ").append(toIndentedString(filterQuery)).append("\n");
     sb.append("    targetPackages: ").append(toIndentedString(targetPackages)).append("\n");
     sb.append("    additionalProperties: ")
