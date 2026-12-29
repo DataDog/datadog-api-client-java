@@ -28,6 +28,7 @@ import java.util.Objects;
   ObservabilityPipelineDatadogMetricsDestination.JSON_PROPERTY_BUFFER,
   ObservabilityPipelineDatadogMetricsDestination.JSON_PROPERTY_ID,
   ObservabilityPipelineDatadogMetricsDestination.JSON_PROPERTY_INPUTS,
+  ObservabilityPipelineDatadogMetricsDestination.JSON_PROPERTY_ROUTES,
   ObservabilityPipelineDatadogMetricsDestination.JSON_PROPERTY_TYPE
 })
 @jakarta.annotation.Generated(
@@ -42,6 +43,9 @@ public class ObservabilityPipelineDatadogMetricsDestination {
 
   public static final String JSON_PROPERTY_INPUTS = "inputs";
   private List<String> inputs = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ROUTES = "routes";
+  private List<ObservabilityPipelineDatadogMetricsDestinationRoute> routes = null;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private ObservabilityPipelineDatadogMetricsDestinationType type =
@@ -132,6 +136,51 @@ public class ObservabilityPipelineDatadogMetricsDestination {
     this.inputs = inputs;
   }
 
+  public ObservabilityPipelineDatadogMetricsDestination routes(
+      List<ObservabilityPipelineDatadogMetricsDestinationRoute> routes) {
+    this.routes = routes;
+    if (routes != null) {
+      for (ObservabilityPipelineDatadogMetricsDestinationRoute item : routes) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public ObservabilityPipelineDatadogMetricsDestination addRoutesItem(
+      ObservabilityPipelineDatadogMetricsDestinationRoute routesItem) {
+    if (this.routes == null) {
+      this.routes = new ArrayList<>();
+    }
+    this.routes.add(routesItem);
+    this.unparsed |= routesItem.unparsed;
+    return this;
+  }
+
+  /**
+   * A list of routing rules that forward matching metrics to Datadog organizations using dedicated
+   * API keys. Each metric is sent to every route whose <code>include</code> query it matches. When
+   * one or more routes are configured, metrics that match no route are dropped and are not sent to
+   * the Worker's own organization. Requires Observability Pipelines Worker 2.27.0 or later.
+   *
+   * @return routes
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ROUTES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<ObservabilityPipelineDatadogMetricsDestinationRoute> getRoutes() {
+    return routes;
+  }
+
+  public void setRoutes(List<ObservabilityPipelineDatadogMetricsDestinationRoute> routes) {
+    this.routes = routes;
+    if (routes != null) {
+      for (ObservabilityPipelineDatadogMetricsDestinationRoute item : routes) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
   public ObservabilityPipelineDatadogMetricsDestination type(
       ObservabilityPipelineDatadogMetricsDestinationType type) {
     this.type = type;
@@ -218,6 +267,7 @@ public class ObservabilityPipelineDatadogMetricsDestination {
     return Objects.equals(this.buffer, observabilityPipelineDatadogMetricsDestination.buffer)
         && Objects.equals(this.id, observabilityPipelineDatadogMetricsDestination.id)
         && Objects.equals(this.inputs, observabilityPipelineDatadogMetricsDestination.inputs)
+        && Objects.equals(this.routes, observabilityPipelineDatadogMetricsDestination.routes)
         && Objects.equals(this.type, observabilityPipelineDatadogMetricsDestination.type)
         && Objects.equals(
             this.additionalProperties,
@@ -226,7 +276,7 @@ public class ObservabilityPipelineDatadogMetricsDestination {
 
   @Override
   public int hashCode() {
-    return Objects.hash(buffer, id, inputs, type, additionalProperties);
+    return Objects.hash(buffer, id, inputs, routes, type, additionalProperties);
   }
 
   @Override
@@ -236,6 +286,7 @@ public class ObservabilityPipelineDatadogMetricsDestination {
     sb.append("    buffer: ").append(toIndentedString(buffer)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    inputs: ").append(toIndentedString(inputs)).append("\n");
+    sb.append("    routes: ").append(toIndentedString(routes)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
