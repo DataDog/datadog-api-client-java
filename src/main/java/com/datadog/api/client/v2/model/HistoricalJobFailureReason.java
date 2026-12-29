@@ -24,12 +24,12 @@ public class HistoricalJobFailureReason extends ModelEnum<String> {
 
   private static final Set<String> allowedValues =
       new HashSet<String>(
-          Arrays.asList("rule_configuration", "query_too_expensive", "internal_error"));
+          Arrays.asList("rule_configuration", "query_result_too_large", "internal_error"));
 
   public static final HistoricalJobFailureReason RULE_CONFIGURATION =
       new HistoricalJobFailureReason("rule_configuration");
-  public static final HistoricalJobFailureReason QUERY_TOO_EXPENSIVE =
-      new HistoricalJobFailureReason("query_too_expensive");
+  public static final HistoricalJobFailureReason QUERY_RESULT_TOO_LARGE =
+      new HistoricalJobFailureReason("query_result_too_large");
   public static final HistoricalJobFailureReason INTERNAL_ERROR =
       new HistoricalJobFailureReason("internal_error");
 

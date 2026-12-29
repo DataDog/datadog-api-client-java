@@ -1208,6 +1208,7 @@ public class ApiClient {
           put("v2.getSecurityMonitoringHistsignalsByJobId", false);
           put("v2.getSecurityMonitoringIntegrationConfig", false);
           put("v2.getSecurityMonitoringRuleProposal", false);
+          put("v2.getSecurityMonitoringScheduledRuleExecutions", false);
           put("v2.getSignalEntities", false);
           put("v2.getSignalGroupingStrategy", false);
           put("v2.getSignalGroupingStrategyConfiguration", false);
@@ -1227,6 +1228,7 @@ public class ApiClient {
           put("v2.listSecurityMonitoringBatchMigrationResources", false);
           put("v2.listSecurityMonitoringBatchMigrations", false);
           put("v2.listSecurityMonitoringDatasets", false);
+          put("v2.listSecurityMonitoringFailedScheduledRules", false);
           put("v2.listSecurityMonitoringHistsignals", false);
           put("v2.listSecurityMonitoringIntegrationConfigs", false);
           put("v2.listSignalGroupingStrategies", false);
