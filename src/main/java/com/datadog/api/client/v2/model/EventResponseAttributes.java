@@ -184,7 +184,10 @@ public class EventResponseAttributes {
   }
 
   /**
-   * An array of tags associated with the event.
+   * An array of tags associated with the event. The event's source is in this list as <code>
+   * source:&lt;name&gt;</code>, the same value the query syntax <code>source:</code> matches. An
+   * event can carry more than one <code>source:</code> tag, and a <code>source:</code> query
+   * matches any of them.
    *
    * @return tags
    */
