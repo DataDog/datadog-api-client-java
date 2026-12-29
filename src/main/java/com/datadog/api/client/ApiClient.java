@@ -1438,6 +1438,7 @@ public class ApiClient {
           put("v2.createIncidentServiceNowRecord", false);
           put("v2.createIncidentStatus", false);
           put("v2.createIncidentTodo", false);
+          put("v2.createIncidentTransitionForm", false);
           put("v2.createIncidentType", false);
           put("v2.createIncidentUserDefinedField", false);
           put("v2.createIncidentUserDefinedRole", false);
@@ -1489,6 +1490,7 @@ public class ApiClient {
           put("v2.listIncidents", false);
           put("v2.listIncidentStatuses", false);
           put("v2.listIncidentTodos", false);
+          put("v2.listIncidentTransitionForms", false);
           put("v2.listIncidentTypes", false);
           put("v2.listIncidentUserDefinedFields", false);
           put("v2.listIncidentUserDefinedRoles", false);
@@ -1511,6 +1513,7 @@ public class ApiClient {
           put("v2.updateIncidentRule", false);
           put("v2.updateIncidentStatus", false);
           put("v2.updateIncidentTodo", false);
+          put("v2.updateIncidentTransitionForm", false);
           put("v2.updateIncidentType", false);
           put("v2.updateIncidentUserDefinedField", false);
           put("v2.updateIncidentUserDefinedRole", false);
