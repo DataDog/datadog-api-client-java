@@ -57,14 +57,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @throws ApiException if fails to make API call
    */
   public void deleteRestrictionPolicy(String resourceId) throws ApiException {
@@ -83,14 +84,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @return CompletableFuture
    */
   public CompletableFuture<Void> deleteRestrictionPolicyAsync(String resourceId) {
@@ -115,14 +117,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -184,14 +187,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
    */
   public CompletableFuture<ApiResponse<Void>> deleteRestrictionPolicyWithHttpInfoAsync(
@@ -254,14 +258,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @return RestrictionPolicyResponse
    * @throws ApiException if fails to make API call
    */
@@ -281,14 +286,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @return CompletableFuture&lt;RestrictionPolicyResponse&gt;
    */
   public CompletableFuture<RestrictionPolicyResponse> getRestrictionPolicyAsync(String resourceId) {
@@ -311,14 +317,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @return ApiResponse&lt;RestrictionPolicyResponse&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -380,14 +387,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @return CompletableFuture&lt;ApiResponse&lt;RestrictionPolicyResponse&gt;&gt;
    */
   public CompletableFuture<ApiResponse<RestrictionPolicyResponse>>
@@ -469,14 +477,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @param body Restriction policy payload (required)
    * @return RestrictionPolicyResponse
    * @throws ApiException if fails to make API call
@@ -500,14 +509,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @param body Restriction policy payload (required)
    * @return CompletableFuture&lt;RestrictionPolicyResponse&gt;
    */
@@ -533,14 +543,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return RestrictionPolicyResponse
@@ -566,14 +577,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;RestrictionPolicyResponse&gt;
@@ -604,18 +616,19 @@ public class RestrictionPoliciesApi {
    * <code>powerpack</code> - Reference Tables: <code>reference-table</code> - Security Rules:
    * <code>security-rule</code> - Service Level Objectives: <code>slo</code> - Synthetic Global
    * Variables: <code>synthetics-global-variable</code> - Synthetic Tests: <code>synthetics-test
-   * </code> - Synthetic Private Locations: <code>synthetics-private-location</code> - Monitors:
-   * <code>monitor</code> - Workflows: <code>workflow</code> - App Builder Apps: <code>
-   * app-builder-app</code> - Connections: <code>connection</code> - Connection Groups: <code>
-   * connection-group</code> - RUM Applications: <code>rum-application</code> - Cross Org
-   * Connections: <code>cross-org-connection</code> - Spreadsheets: <code>spreadsheet</code> -
-   * On-Call Schedules: <code>on-call-schedule</code> - On-Call Escalation Policies: <code>
-   * on-call-escalation-policy</code> - On-Call Team Routing Rules: <code>on-call-team-routing-rules
-   * </code> - Logs Pipelines: <code>logs-pipeline</code> - Case Management Projects: <code>
-   * case-management-project</code> - Monitor Notification Rules: <code>monitor-notification-rule
-   * </code> - Status Pages: <code>status-page</code> - Feature Flags: <code>feature-flag</code> -
-   * Feature Flag Environments: <code>feature-flag-environment</code> - Fleet Automation Scopes:
-   * <code>fleet-scope</code> - Network Path Configs: <code>network-path-config</code>
+   * </code> - Synthetic Private Locations: <code>synthetics-private-location</code> - Synthetic
+   * Downtimes: <code>synthetics-downtime</code> - Monitors: <code>monitor</code> - Workflows:
+   * <code>workflow</code> - App Builder Apps: <code>app-builder-app</code> - Connections: <code>
+   * connection</code> - Connection Groups: <code>connection-group</code> - RUM Applications: <code>
+   * rum-application</code> - Cross Org Connections: <code>cross-org-connection</code> -
+   * Spreadsheets: <code>spreadsheet</code> - On-Call Schedules: <code>on-call-schedule</code> -
+   * On-Call Escalation Policies: <code>on-call-escalation-policy</code> - On-Call Team Routing
+   * Rules: <code>on-call-team-routing-rules</code> - Logs Pipelines: <code>logs-pipeline</code> -
+   * Case Management Projects: <code>case-management-project</code> - Monitor Notification Rules:
+   * <code>monitor-notification-rule</code> - Status Pages: <code>status-page</code> - Feature
+   * Flags: <code>feature-flag</code> - Feature Flag Environments: <code>feature-flag-environment
+   * </code> - Fleet Automation Scopes: <code>fleet-scope</code> - Network Path Configs: <code>
+   * network-path-config</code>
    *
    * <p>AI Gateway provider policies control configuration and inherited model/catalog/pricing
    * visibility. Route policies control route configuration and identifying nested references. Rate
@@ -650,23 +663,24 @@ public class RestrictionPoliciesApi {
    * viewer</code>, <code>editor</code> Security Rules | <code>viewer</code>, <code>editor</code>
    * Service Level Objectives | <code>viewer</code>, <code>editor</code> Synthetic Global Variables
    * | <code>viewer</code>, <code>editor</code> Synthetic Tests | <code>viewer</code>, <code>editor
-   * </code> Synthetic Private Locations | <code>viewer</code>, <code>editor</code> Monitors |
-   * <code>viewer</code>, <code>editor</code> Reference Tables | <code>viewer</code>, <code>editor
-   * </code> Workflows | <code>viewer</code>, <code>runner</code>, <code>editor</code> App Builder
-   * Apps | <code>viewer</code>, <code>editor</code> Connections | <code>viewer</code>, <code>
-   * resolver</code>, <code>editor</code> Connection Groups | <code>viewer</code>, <code>editor
-   * </code> RUM Application | <code>viewer</code>, <code>editor</code> Cross Org Connections |
-   * <code>viewer</code>, <code>editor</code> Spreadsheets | <code>viewer</code>, <code>editor
-   * </code> On-Call Schedules | <code>viewer</code>, <code>overrider</code>, <code>editor</code>
-   * On-Call Escalation Policies | <code>viewer</code>, <code>editor</code> On-Call Team Routing
-   * Rules | <code>viewer</code>, <code>editor</code> Logs Pipelines | <code>viewer</code>, <code>
-   * processors_editor</code>, <code>editor</code> Case Management Projects | <code>viewer</code>,
-   * <code>contributor</code>, <code>manager</code> Monitor Notification Rules | <code>viewer</code>
-   * , <code>editor</code> Status Pages | <code>viewer</code>, <code>responder</code>, <code>manager
-   * </code> Feature Flags | <code>viewer</code>, <code>contributor</code>, <code>editor</code>
-   * Feature Flag Environments | <code>viewer</code>, <code>contributor</code>, <code>editor</code>
-   * Fleet Automation Scopes | <code>viewer</code>, <code>editor</code> Network Path Configs |
-   * <code>viewer</code>, <code>editor</code>
+   * </code> Synthetic Private Locations | <code>viewer</code>, <code>editor</code> Synthetic
+   * Downtimes | <code>viewer</code>, <code>editor</code> Monitors | <code>viewer</code>, <code>
+   * editor</code> Reference Tables | <code>viewer</code>, <code>editor</code> Workflows | <code>
+   * viewer</code>, <code>runner</code>, <code>editor</code> App Builder Apps | <code>viewer</code>,
+   * <code>editor</code> Connections | <code>viewer</code>, <code>resolver</code>, <code>editor
+   * </code> Connection Groups | <code>viewer</code>, <code>editor</code> RUM Application | <code>
+   * viewer</code>, <code>editor</code> Cross Org Connections | <code>viewer</code>, <code>editor
+   * </code> Spreadsheets | <code>viewer</code>, <code>editor</code> On-Call Schedules | <code>
+   * viewer</code>, <code>overrider</code>, <code>editor</code> On-Call Escalation Policies | <code>
+   * viewer</code>, <code>editor</code> On-Call Team Routing Rules | <code>viewer</code>, <code>
+   * editor</code> Logs Pipelines | <code>viewer</code>, <code>processors_editor</code>, <code>
+   * editor</code> Case Management Projects | <code>viewer</code>, <code>contributor</code>, <code>
+   * manager</code> Monitor Notification Rules | <code>viewer</code>, <code>editor</code> Status
+   * Pages | <code>viewer</code>, <code>responder</code>, <code>manager</code> Feature Flags |
+   * <code>viewer</code>, <code>contributor</code>, <code>editor</code> Feature Flag Environments |
+   * <code>viewer</code>, <code>contributor</code>, <code>editor</code> Fleet Automation Scopes |
+   * <code>viewer</code>, <code>editor</code> Network Path Configs | <code>viewer</code>, <code>
+   * editor</code>
    *
    * @param resourceId Identifier, formatted as <code>type:id</code>. Supported types: <code>
    *     ai-gateway-provider</code>, <code>ai-gateway-route</code>, <code>
@@ -675,14 +689,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;RestrictionPolicyResponse&gt;
@@ -760,14 +775,15 @@ public class RestrictionPoliciesApi {
    *     </code>, <code>integration-service</code>, <code>integration-webhook</code>, <code>notebook
    *     </code>, <code>powerpack</code>, <code>reference-table</code>, <code>security-rule</code>,
    *     <code>slo</code>, <code>synthetics-global-variable</code>, <code>synthetics-test</code>,
-   *     <code>synthetics-private-location</code>, <code>monitor</code>, <code>workflow</code>,
-   *     <code>app-builder-app</code>, <code>connection</code>, <code>connection-group</code>,
-   *     <code>rum-application</code>, <code>cross-org-connection</code>, <code>spreadsheet</code>,
-   *     <code>on-call-schedule</code>, <code>on-call-escalation-policy</code>, <code>
-   *     on-call-team-routing-rules</code>, <code>logs-pipeline</code>, <code>
-   *     case-management-project</code>, <code>monitor-notification-rule</code>, <code>status-page
-   *     </code>, <code>feature-flag</code>, <code>feature-flag-environment</code>, <code>
-   *     fleet-scope</code>, <code>network-path-config</code>. (required)
+   *     <code>synthetics-private-location</code>, <code>synthetics-downtime</code>, <code>monitor
+   *     </code>, <code>workflow</code>, <code>app-builder-app</code>, <code>connection</code>,
+   *     <code>connection-group</code>, <code>rum-application</code>, <code>cross-org-connection
+   *     </code>, <code>spreadsheet</code>, <code>on-call-schedule</code>, <code>
+   *     on-call-escalation-policy</code>, <code>on-call-team-routing-rules</code>, <code>
+   *     logs-pipeline</code>, <code>case-management-project</code>, <code>monitor-notification-rule
+   *     </code>, <code>status-page</code>, <code>feature-flag</code>, <code>
+   *     feature-flag-environment</code>, <code>fleet-scope</code>, <code>network-path-config</code>
+   *     . (required)
    * @param body Restriction policy payload (required)
    * @param parameters Optional parameters for the request.
    * @return CompletableFuture&lt;ApiResponse&lt;RestrictionPolicyResponse&gt;&gt;
