@@ -16,7 +16,7 @@ public class Example {
     try {
       CommitmentsUtilizationScalarResponse result =
           apiInstance.getCommitmentsUtilizationScalar(
-              CommitmentsProvider.AWS, "ec2", 1693526400000L, 1696118400000L);
+              CommitmentsProvider.AWS, 1693526400000L, 1696118400000L);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println(

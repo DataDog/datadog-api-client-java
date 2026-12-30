@@ -29,6 +29,7 @@ import com.datadog.api.client.v2.model.CommitmentsCoverageScalarResponse;
 import com.datadog.api.client.v2.model.CommitmentsCoverageTimeseriesResponse;
 import com.datadog.api.client.v2.model.CommitmentsListResponse;
 import com.datadog.api.client.v2.model.CommitmentsOnDemandHotspotsScalarResponse;
+import com.datadog.api.client.v2.model.CommitmentsProductScope;
 import com.datadog.api.client.v2.model.CommitmentsProvider;
 import com.datadog.api.client.v2.model.CommitmentsSavingsScalarResponse;
 import com.datadog.api.client.v2.model.CommitmentsSavingsTimeseriesResponse;
@@ -2980,8 +2981,38 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsCommitmentList. */
   public static class GetCommitmentsCommitmentListOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
     private CommitmentsCommitmentType commitmentType;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsCommitmentListOptionalParameters
+     */
+    public GetCommitmentsCommitmentListOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsCommitmentListOptionalParameters
+     */
+    public GetCommitmentsCommitmentListOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -2997,8 +3028,11 @@ public class CloudCostManagementApi {
     /**
      * Set commitmentType.
      *
-     * @param commitmentType Type of commitment to query. ri for Reserved Instances, sp for Savings
-     *     Plans. Defaults to ri. (optional)
+     * @param commitmentType Type of commitment to query: <code>ri</code> for Reserved Instances,
+     *     <code>sp</code> for Savings Plans, <code>ppp</code> for Azure pre-purchase plans
+     *     (commitments list only, when enabled for your organization), or <code>flex-cud</code> for
+     *     GCP Flex committed use discounts. Defaults to <code>flex-cud</code> for <code>gcp</code>,
+     *     and to <code>ri</code> otherwise. (optional)
      * @return GetCommitmentsCommitmentListOptionalParameters
      */
     public GetCommitmentsCommitmentListOptionalParameters commitmentType(
@@ -3014,16 +3048,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCommitmentListWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsListResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsListResponse getCommitmentsCommitmentList(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsCommitmentListWithHttpInfo(
-            provider, product, start, end, new GetCommitmentsCommitmentListOptionalParameters())
+            provider, start, end, new GetCommitmentsCommitmentListOptionalParameters())
         .getData();
   }
 
@@ -3033,15 +3066,14 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCommitmentListWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsListResponse&gt;
    */
   public CompletableFuture<CommitmentsListResponse> getCommitmentsCommitmentListAsync(
-      CommitmentsProvider provider, String product, Long start, Long end) {
+      CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsCommitmentListWithHttpInfoAsync(
-            provider, product, start, end, new GetCommitmentsCommitmentListOptionalParameters())
+            provider, start, end, new GetCommitmentsCommitmentListOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -3054,7 +3086,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCommitmentListWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3063,13 +3094,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsListResponse getCommitmentsCommitmentList(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsCommitmentListOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsCommitmentListWithHttpInfo(provider, product, start, end, parameters)
-        .getData();
+    return getCommitmentsCommitmentListWithHttpInfo(provider, start, end, parameters).getData();
   }
 
   /**
@@ -3078,7 +3107,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCommitmentListWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3086,11 +3114,10 @@ public class CloudCostManagementApi {
    */
   public CompletableFuture<CommitmentsListResponse> getCommitmentsCommitmentListAsync(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsCommitmentListOptionalParameters parameters) {
-    return getCommitmentsCommitmentListWithHttpInfoAsync(provider, product, start, end, parameters)
+    return getCommitmentsCommitmentListWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -3098,12 +3125,11 @@ public class CloudCostManagementApi {
   }
 
   /**
-   * Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their
-   * utilization details. The response schema varies based on the provider, product, and commitment
-   * type.
+   * Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure
+   * pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The
+   * response schema varies based on the provider, product, and commitment type.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3120,7 +3146,6 @@ public class CloudCostManagementApi {
    */
   public ApiResponse<CommitmentsListResponse> getCommitmentsCommitmentListWithHttpInfo(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsCommitmentListOptionalParameters parameters)
@@ -3141,13 +3166,6 @@ public class CloudCostManagementApi {
           "Missing the required parameter 'provider' when calling getCommitmentsCommitmentList");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400,
-          "Missing the required parameter 'product' when calling getCommitmentsCommitmentList");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -3159,6 +3177,8 @@ public class CloudCostManagementApi {
       throw new ApiException(
           400, "Missing the required parameter 'end' when calling getCommitmentsCommitmentList");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     CommitmentsCommitmentType commitmentType = parameters.commitmentType;
     // create path and map variables
@@ -3168,9 +3188,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "commitmentType", commitmentType));
 
@@ -3200,7 +3221,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCommitmentListWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3209,7 +3229,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsListResponse>>
       getCommitmentsCommitmentListWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsCommitmentListOptionalParameters parameters) {
@@ -3236,17 +3255,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsListResponse>> result = new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling"
-                  + " getCommitmentsCommitmentList"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsListResponse>> result = new CompletableFuture<>();
@@ -3266,6 +3274,8 @@ public class CloudCostManagementApi {
               "Missing the required parameter 'end' when calling getCommitmentsCommitmentList"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     CommitmentsCommitmentType commitmentType = parameters.commitmentType;
     // create path and map variables
@@ -3275,9 +3285,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "commitmentType", commitmentType));
 
@@ -3310,7 +3321,37 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsCoverageScalar. */
   public static class GetCommitmentsCoverageScalarOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsCoverageScalarOptionalParameters
+     */
+    public GetCommitmentsCoverageScalarOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsCoverageScalarOptionalParameters
+     */
+    public GetCommitmentsCoverageScalarOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -3330,16 +3371,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsCoverageScalarResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsCoverageScalarResponse getCommitmentsCoverageScalar(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsCoverageScalarWithHttpInfo(
-            provider, product, start, end, new GetCommitmentsCoverageScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsCoverageScalarOptionalParameters())
         .getData();
   }
 
@@ -3349,15 +3389,14 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsCoverageScalarResponse&gt;
    */
   public CompletableFuture<CommitmentsCoverageScalarResponse> getCommitmentsCoverageScalarAsync(
-      CommitmentsProvider provider, String product, Long start, Long end) {
+      CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsCoverageScalarWithHttpInfoAsync(
-            provider, product, start, end, new GetCommitmentsCoverageScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsCoverageScalarOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -3370,7 +3409,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3379,13 +3417,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsCoverageScalarResponse getCommitmentsCoverageScalar(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsCoverageScalarOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsCoverageScalarWithHttpInfo(provider, product, start, end, parameters)
-        .getData();
+    return getCommitmentsCoverageScalarWithHttpInfo(provider, start, end, parameters).getData();
   }
 
   /**
@@ -3394,7 +3430,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3402,11 +3437,10 @@ public class CloudCostManagementApi {
    */
   public CompletableFuture<CommitmentsCoverageScalarResponse> getCommitmentsCoverageScalarAsync(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsCoverageScalarOptionalParameters parameters) {
-    return getCommitmentsCoverageScalarWithHttpInfoAsync(provider, product, start, end, parameters)
+    return getCommitmentsCoverageScalarWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -3418,7 +3452,6 @@ public class CloudCostManagementApi {
    * percentages.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3435,7 +3468,6 @@ public class CloudCostManagementApi {
    */
   public ApiResponse<CommitmentsCoverageScalarResponse> getCommitmentsCoverageScalarWithHttpInfo(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsCoverageScalarOptionalParameters parameters)
@@ -3456,13 +3488,6 @@ public class CloudCostManagementApi {
           "Missing the required parameter 'provider' when calling getCommitmentsCoverageScalar");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400,
-          "Missing the required parameter 'product' when calling getCommitmentsCoverageScalar");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -3474,6 +3499,8 @@ public class CloudCostManagementApi {
       throw new ApiException(
           400, "Missing the required parameter 'end' when calling getCommitmentsCoverageScalar");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/coverage/scalar";
@@ -3482,9 +3509,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder =
@@ -3513,7 +3541,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3522,7 +3549,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsCoverageScalarResponse>>
       getCommitmentsCoverageScalarWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsCoverageScalarOptionalParameters parameters) {
@@ -3551,18 +3577,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsCoverageScalarResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling"
-                  + " getCommitmentsCoverageScalar"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsCoverageScalarResponse>> result =
@@ -3584,6 +3598,8 @@ public class CloudCostManagementApi {
               "Missing the required parameter 'end' when calling getCommitmentsCoverageScalar"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/coverage/scalar";
@@ -3592,9 +3608,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder;
@@ -3627,7 +3644,37 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsCoverageTimeseries. */
   public static class GetCommitmentsCoverageTimeseriesOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsCoverageTimeseriesOptionalParameters
+     */
+    public GetCommitmentsCoverageTimeseriesOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsCoverageTimeseriesOptionalParameters
+     */
+    public GetCommitmentsCoverageTimeseriesOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -3647,16 +3694,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsCoverageTimeseriesResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsCoverageTimeseriesResponse getCommitmentsCoverageTimeseries(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsCoverageTimeseriesWithHttpInfo(
-            provider, product, start, end, new GetCommitmentsCoverageTimeseriesOptionalParameters())
+            provider, start, end, new GetCommitmentsCoverageTimeseriesOptionalParameters())
         .getData();
   }
 
@@ -3666,16 +3712,14 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageTimeseriesWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsCoverageTimeseriesResponse&gt;
    */
   public CompletableFuture<CommitmentsCoverageTimeseriesResponse>
-      getCommitmentsCoverageTimeseriesAsync(
-          CommitmentsProvider provider, String product, Long start, Long end) {
+      getCommitmentsCoverageTimeseriesAsync(CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsCoverageTimeseriesWithHttpInfoAsync(
-            provider, product, start, end, new GetCommitmentsCoverageTimeseriesOptionalParameters())
+            provider, start, end, new GetCommitmentsCoverageTimeseriesOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -3688,7 +3732,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3697,13 +3740,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsCoverageTimeseriesResponse getCommitmentsCoverageTimeseries(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsCoverageTimeseriesOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsCoverageTimeseriesWithHttpInfo(provider, product, start, end, parameters)
-        .getData();
+    return getCommitmentsCoverageTimeseriesWithHttpInfo(provider, start, end, parameters).getData();
   }
 
   /**
@@ -3712,7 +3753,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageTimeseriesWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3721,12 +3761,10 @@ public class CloudCostManagementApi {
   public CompletableFuture<CommitmentsCoverageTimeseriesResponse>
       getCommitmentsCoverageTimeseriesAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsCoverageTimeseriesOptionalParameters parameters) {
-    return getCommitmentsCoverageTimeseriesWithHttpInfoAsync(
-            provider, product, start, end, parameters)
+    return getCommitmentsCoverageTimeseriesWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -3739,7 +3777,6 @@ public class CloudCostManagementApi {
    * Spot. GCP reports Flex Committed Use Discounts and On-Demand.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3757,7 +3794,6 @@ public class CloudCostManagementApi {
   public ApiResponse<CommitmentsCoverageTimeseriesResponse>
       getCommitmentsCoverageTimeseriesWithHttpInfo(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsCoverageTimeseriesOptionalParameters parameters)
@@ -3779,13 +3815,6 @@ public class CloudCostManagementApi {
               + " getCommitmentsCoverageTimeseries");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400,
-          "Missing the required parameter 'product' when calling getCommitmentsCoverageTimeseries");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -3799,6 +3828,8 @@ public class CloudCostManagementApi {
           400,
           "Missing the required parameter 'end' when calling getCommitmentsCoverageTimeseries");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/coverage/timeseries";
@@ -3807,9 +3838,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder =
@@ -3838,7 +3870,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsCoverageTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -3847,7 +3878,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsCoverageTimeseriesResponse>>
       getCommitmentsCoverageTimeseriesWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsCoverageTimeseriesOptionalParameters parameters) {
@@ -3876,18 +3906,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsCoverageTimeseriesResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling"
-                  + " getCommitmentsCoverageTimeseries"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsCoverageTimeseriesResponse>> result =
@@ -3911,6 +3929,8 @@ public class CloudCostManagementApi {
                   + " getCommitmentsCoverageTimeseries"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/coverage/timeseries";
@@ -3919,9 +3939,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder;
@@ -3954,7 +3975,37 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsOnDemandHotspotsScalar. */
   public static class GetCommitmentsOnDemandHotspotsScalarOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsOnDemandHotspotsScalarOptionalParameters
+     */
+    public GetCommitmentsOnDemandHotspotsScalarOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsOnDemandHotspotsScalarOptionalParameters
+     */
+    public GetCommitmentsOnDemandHotspotsScalarOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -3974,20 +4025,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsOnDemandHotspotsScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsOnDemandHotspotsScalarResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsOnDemandHotspotsScalarResponse getCommitmentsOnDemandHotspotsScalar(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsOnDemandHotspotsScalarWithHttpInfo(
-            provider,
-            product,
-            start,
-            end,
-            new GetCommitmentsOnDemandHotspotsScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsOnDemandHotspotsScalarOptionalParameters())
         .getData();
   }
 
@@ -3997,20 +4043,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsOnDemandHotspotsScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsOnDemandHotspotsScalarResponse&gt;
    */
   public CompletableFuture<CommitmentsOnDemandHotspotsScalarResponse>
       getCommitmentsOnDemandHotspotsScalarAsync(
-          CommitmentsProvider provider, String product, Long start, Long end) {
+          CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsOnDemandHotspotsScalarWithHttpInfoAsync(
-            provider,
-            product,
-            start,
-            end,
-            new GetCommitmentsOnDemandHotspotsScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsOnDemandHotspotsScalarOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -4023,7 +4064,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsOnDemandHotspotsScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4032,13 +4072,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsOnDemandHotspotsScalarResponse getCommitmentsOnDemandHotspotsScalar(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsOnDemandHotspotsScalarOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsOnDemandHotspotsScalarWithHttpInfo(
-            provider, product, start, end, parameters)
+    return getCommitmentsOnDemandHotspotsScalarWithHttpInfo(provider, start, end, parameters)
         .getData();
   }
 
@@ -4048,7 +4086,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsOnDemandHotspotsScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4057,12 +4094,10 @@ public class CloudCostManagementApi {
   public CompletableFuture<CommitmentsOnDemandHotspotsScalarResponse>
       getCommitmentsOnDemandHotspotsScalarAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsOnDemandHotspotsScalarOptionalParameters parameters) {
-    return getCommitmentsOnDemandHotspotsScalarWithHttpInfoAsync(
-            provider, product, start, end, parameters)
+    return getCommitmentsOnDemandHotspotsScalarWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -4074,7 +4109,6 @@ public class CloudCostManagementApi {
    * breakdowns of on-demand spending with coverage metrics and potential savings.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4092,7 +4126,6 @@ public class CloudCostManagementApi {
   public ApiResponse<CommitmentsOnDemandHotspotsScalarResponse>
       getCommitmentsOnDemandHotspotsScalarWithHttpInfo(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsOnDemandHotspotsScalarOptionalParameters parameters)
@@ -4114,14 +4147,6 @@ public class CloudCostManagementApi {
               + " getCommitmentsOnDemandHotspotsScalar");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400,
-          "Missing the required parameter 'product' when calling"
-              + " getCommitmentsOnDemandHotspotsScalar");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -4136,6 +4161,8 @@ public class CloudCostManagementApi {
           400,
           "Missing the required parameter 'end' when calling getCommitmentsOnDemandHotspotsScalar");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/on-demand-hot-spots/scalar";
@@ -4144,9 +4171,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder =
@@ -4175,7 +4203,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsOnDemandHotspotsScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4184,7 +4211,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsOnDemandHotspotsScalarResponse>>
       getCommitmentsOnDemandHotspotsScalarWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsOnDemandHotspotsScalarOptionalParameters parameters) {
@@ -4213,18 +4239,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsOnDemandHotspotsScalarResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling"
-                  + " getCommitmentsOnDemandHotspotsScalar"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsOnDemandHotspotsScalarResponse>> result =
@@ -4248,6 +4262,8 @@ public class CloudCostManagementApi {
                   + " getCommitmentsOnDemandHotspotsScalar"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/on-demand-hot-spots/scalar";
@@ -4256,9 +4272,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder;
@@ -4291,7 +4308,37 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsSavingsScalar. */
   public static class GetCommitmentsSavingsScalarOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsSavingsScalarOptionalParameters
+     */
+    public GetCommitmentsSavingsScalarOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsSavingsScalarOptionalParameters
+     */
+    public GetCommitmentsSavingsScalarOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -4311,16 +4358,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsSavingsScalarResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsSavingsScalarResponse getCommitmentsSavingsScalar(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsSavingsScalarWithHttpInfo(
-            provider, product, start, end, new GetCommitmentsSavingsScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsSavingsScalarOptionalParameters())
         .getData();
   }
 
@@ -4330,15 +4376,14 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsSavingsScalarResponse&gt;
    */
   public CompletableFuture<CommitmentsSavingsScalarResponse> getCommitmentsSavingsScalarAsync(
-      CommitmentsProvider provider, String product, Long start, Long end) {
+      CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsSavingsScalarWithHttpInfoAsync(
-            provider, product, start, end, new GetCommitmentsSavingsScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsSavingsScalarOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -4351,7 +4396,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4360,13 +4404,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsSavingsScalarResponse getCommitmentsSavingsScalar(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsSavingsScalarOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsSavingsScalarWithHttpInfo(provider, product, start, end, parameters)
-        .getData();
+    return getCommitmentsSavingsScalarWithHttpInfo(provider, start, end, parameters).getData();
   }
 
   /**
@@ -4375,7 +4417,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4383,11 +4424,10 @@ public class CloudCostManagementApi {
    */
   public CompletableFuture<CommitmentsSavingsScalarResponse> getCommitmentsSavingsScalarAsync(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsSavingsScalarOptionalParameters parameters) {
-    return getCommitmentsSavingsScalarWithHttpInfoAsync(provider, product, start, end, parameters)
+    return getCommitmentsSavingsScalarWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -4399,7 +4439,6 @@ public class CloudCostManagementApi {
    * effective savings rate.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4416,7 +4455,6 @@ public class CloudCostManagementApi {
    */
   public ApiResponse<CommitmentsSavingsScalarResponse> getCommitmentsSavingsScalarWithHttpInfo(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsSavingsScalarOptionalParameters parameters)
@@ -4437,12 +4475,6 @@ public class CloudCostManagementApi {
           "Missing the required parameter 'provider' when calling getCommitmentsSavingsScalar");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400, "Missing the required parameter 'product' when calling getCommitmentsSavingsScalar");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -4454,6 +4486,8 @@ public class CloudCostManagementApi {
       throw new ApiException(
           400, "Missing the required parameter 'end' when calling getCommitmentsSavingsScalar");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/savings/scalar";
@@ -4462,9 +4496,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder =
@@ -4493,7 +4528,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4502,7 +4536,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsSavingsScalarResponse>>
       getCommitmentsSavingsScalarWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsSavingsScalarOptionalParameters parameters) {
@@ -4531,17 +4564,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsSavingsScalarResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling getCommitmentsSavingsScalar"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsSavingsScalarResponse>> result =
@@ -4563,6 +4585,8 @@ public class CloudCostManagementApi {
               "Missing the required parameter 'end' when calling getCommitmentsSavingsScalar"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/savings/scalar";
@@ -4571,9 +4595,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder;
@@ -4606,7 +4631,37 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsSavingsTimeseries. */
   public static class GetCommitmentsSavingsTimeseriesOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsSavingsTimeseriesOptionalParameters
+     */
+    public GetCommitmentsSavingsTimeseriesOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsSavingsTimeseriesOptionalParameters
+     */
+    public GetCommitmentsSavingsTimeseriesOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -4626,16 +4681,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsSavingsTimeseriesResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsSavingsTimeseriesResponse getCommitmentsSavingsTimeseries(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsSavingsTimeseriesWithHttpInfo(
-            provider, product, start, end, new GetCommitmentsSavingsTimeseriesOptionalParameters())
+            provider, start, end, new GetCommitmentsSavingsTimeseriesOptionalParameters())
         .getData();
   }
 
@@ -4645,16 +4699,14 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsTimeseriesWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsSavingsTimeseriesResponse&gt;
    */
   public CompletableFuture<CommitmentsSavingsTimeseriesResponse>
-      getCommitmentsSavingsTimeseriesAsync(
-          CommitmentsProvider provider, String product, Long start, Long end) {
+      getCommitmentsSavingsTimeseriesAsync(CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsSavingsTimeseriesWithHttpInfoAsync(
-            provider, product, start, end, new GetCommitmentsSavingsTimeseriesOptionalParameters())
+            provider, start, end, new GetCommitmentsSavingsTimeseriesOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -4667,7 +4719,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4676,13 +4727,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsSavingsTimeseriesResponse getCommitmentsSavingsTimeseries(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsSavingsTimeseriesOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsSavingsTimeseriesWithHttpInfo(provider, product, start, end, parameters)
-        .getData();
+    return getCommitmentsSavingsTimeseriesWithHttpInfo(provider, start, end, parameters).getData();
   }
 
   /**
@@ -4691,7 +4740,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsTimeseriesWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4700,12 +4748,10 @@ public class CloudCostManagementApi {
   public CompletableFuture<CommitmentsSavingsTimeseriesResponse>
       getCommitmentsSavingsTimeseriesAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsSavingsTimeseriesOptionalParameters parameters) {
-    return getCommitmentsSavingsTimeseriesWithHttpInfoAsync(
-            provider, product, start, end, parameters)
+    return getCommitmentsSavingsTimeseriesWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -4717,7 +4763,6 @@ public class CloudCostManagementApi {
    * equivalent cost, realized savings, and effective savings rate over time.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4735,7 +4780,6 @@ public class CloudCostManagementApi {
   public ApiResponse<CommitmentsSavingsTimeseriesResponse>
       getCommitmentsSavingsTimeseriesWithHttpInfo(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsSavingsTimeseriesOptionalParameters parameters)
@@ -4756,13 +4800,6 @@ public class CloudCostManagementApi {
           "Missing the required parameter 'provider' when calling getCommitmentsSavingsTimeseries");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400,
-          "Missing the required parameter 'product' when calling getCommitmentsSavingsTimeseries");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -4775,6 +4812,8 @@ public class CloudCostManagementApi {
       throw new ApiException(
           400, "Missing the required parameter 'end' when calling getCommitmentsSavingsTimeseries");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/savings/timeseries";
@@ -4783,9 +4822,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder =
@@ -4814,7 +4854,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsSavingsTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -4823,7 +4862,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsSavingsTimeseriesResponse>>
       getCommitmentsSavingsTimeseriesWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsSavingsTimeseriesOptionalParameters parameters) {
@@ -4852,18 +4890,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsSavingsTimeseriesResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling"
-                  + " getCommitmentsSavingsTimeseries"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsSavingsTimeseriesResponse>> result =
@@ -4886,6 +4912,8 @@ public class CloudCostManagementApi {
               "Missing the required parameter 'end' when calling getCommitmentsSavingsTimeseries"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     // create path and map variables
     String localVarPath = "/api/v2/cost/commitments/savings/timeseries";
@@ -4894,9 +4922,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
 
     Invocation.Builder builder;
@@ -4929,8 +4958,38 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsUtilizationScalar. */
   public static class GetCommitmentsUtilizationScalarOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
     private CommitmentsCommitmentType commitmentType;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsUtilizationScalarOptionalParameters
+     */
+    public GetCommitmentsUtilizationScalarOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsUtilizationScalarOptionalParameters
+     */
+    public GetCommitmentsUtilizationScalarOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -4946,8 +5005,11 @@ public class CloudCostManagementApi {
     /**
      * Set commitmentType.
      *
-     * @param commitmentType Type of commitment to query. ri for Reserved Instances, sp for Savings
-     *     Plans. Defaults to ri. (optional)
+     * @param commitmentType Type of commitment to query: <code>ri</code> for Reserved Instances,
+     *     <code>sp</code> for Savings Plans, <code>ppp</code> for Azure pre-purchase plans
+     *     (commitments list only, when enabled for your organization), or <code>flex-cud</code> for
+     *     GCP Flex committed use discounts. Defaults to <code>flex-cud</code> for <code>gcp</code>,
+     *     and to <code>ri</code> otherwise. (optional)
      * @return GetCommitmentsUtilizationScalarOptionalParameters
      */
     public GetCommitmentsUtilizationScalarOptionalParameters commitmentType(
@@ -4963,16 +5025,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsUtilizationScalarResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsUtilizationScalarResponse getCommitmentsUtilizationScalar(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsUtilizationScalarWithHttpInfo(
-            provider, product, start, end, new GetCommitmentsUtilizationScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsUtilizationScalarOptionalParameters())
         .getData();
   }
 
@@ -4982,16 +5043,14 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsUtilizationScalarResponse&gt;
    */
   public CompletableFuture<CommitmentsUtilizationScalarResponse>
-      getCommitmentsUtilizationScalarAsync(
-          CommitmentsProvider provider, String product, Long start, Long end) {
+      getCommitmentsUtilizationScalarAsync(CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsUtilizationScalarWithHttpInfoAsync(
-            provider, product, start, end, new GetCommitmentsUtilizationScalarOptionalParameters())
+            provider, start, end, new GetCommitmentsUtilizationScalarOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -5004,7 +5063,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5013,13 +5071,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsUtilizationScalarResponse getCommitmentsUtilizationScalar(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsUtilizationScalarOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsUtilizationScalarWithHttpInfo(provider, product, start, end, parameters)
-        .getData();
+    return getCommitmentsUtilizationScalarWithHttpInfo(provider, start, end, parameters).getData();
   }
 
   /**
@@ -5028,7 +5084,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationScalarWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5037,12 +5092,10 @@ public class CloudCostManagementApi {
   public CompletableFuture<CommitmentsUtilizationScalarResponse>
       getCommitmentsUtilizationScalarAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsUtilizationScalarOptionalParameters parameters) {
-    return getCommitmentsUtilizationScalarWithHttpInfoAsync(
-            provider, product, start, end, parameters)
+    return getCommitmentsUtilizationScalarWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -5054,7 +5107,6 @@ public class CloudCostManagementApi {
    * and unused cost.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5072,7 +5124,6 @@ public class CloudCostManagementApi {
   public ApiResponse<CommitmentsUtilizationScalarResponse>
       getCommitmentsUtilizationScalarWithHttpInfo(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsUtilizationScalarOptionalParameters parameters)
@@ -5093,13 +5144,6 @@ public class CloudCostManagementApi {
           "Missing the required parameter 'provider' when calling getCommitmentsUtilizationScalar");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400,
-          "Missing the required parameter 'product' when calling getCommitmentsUtilizationScalar");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -5112,6 +5156,8 @@ public class CloudCostManagementApi {
       throw new ApiException(
           400, "Missing the required parameter 'end' when calling getCommitmentsUtilizationScalar");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     CommitmentsCommitmentType commitmentType = parameters.commitmentType;
     // create path and map variables
@@ -5121,9 +5167,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "commitmentType", commitmentType));
 
@@ -5153,7 +5200,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationScalarWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5162,7 +5208,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsUtilizationScalarResponse>>
       getCommitmentsUtilizationScalarWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsUtilizationScalarOptionalParameters parameters) {
@@ -5191,18 +5236,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsUtilizationScalarResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling"
-                  + " getCommitmentsUtilizationScalar"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsUtilizationScalarResponse>> result =
@@ -5225,6 +5258,8 @@ public class CloudCostManagementApi {
               "Missing the required parameter 'end' when calling getCommitmentsUtilizationScalar"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     CommitmentsCommitmentType commitmentType = parameters.commitmentType;
     // create path and map variables
@@ -5234,9 +5269,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "commitmentType", commitmentType));
 
@@ -5270,8 +5306,38 @@ public class CloudCostManagementApi {
 
   /** Manage optional parameters to getCommitmentsUtilizationTimeseries. */
   public static class GetCommitmentsUtilizationTimeseriesOptionalParameters {
+    private String product;
+    private CommitmentsProductScope productScope;
     private String filterBy;
     private CommitmentsCommitmentType commitmentType;
+
+    /**
+     * Set product.
+     *
+     * @param product Cloud product identifier (for example, <code>ec2</code>, <code>rds</code>,
+     *     <code>virtualmachines</code>). Required for <code>aws</code>, and for <code>azure</code>
+     *     when <code>productScope</code> is <code>single</code>, except when <code>commitmentType
+     *     </code> is <code>ppp</code>. Omit it for <code>gcp</code>. (optional)
+     * @return GetCommitmentsUtilizationTimeseriesOptionalParameters
+     */
+    public GetCommitmentsUtilizationTimeseriesOptionalParameters product(String product) {
+      this.product = product;
+      return this;
+    }
+
+    /**
+     * Set productScope.
+     *
+     * @param productScope Whether an Azure request covers a single product or all products. When
+     *     set to <code>all</code>, <code>product</code> is ignored. Defaults to <code>single</code>
+     *     . (optional, default to "single")
+     * @return GetCommitmentsUtilizationTimeseriesOptionalParameters
+     */
+    public GetCommitmentsUtilizationTimeseriesOptionalParameters productScope(
+        CommitmentsProductScope productScope) {
+      this.productScope = productScope;
+      return this;
+    }
 
     /**
      * Set filterBy.
@@ -5287,8 +5353,11 @@ public class CloudCostManagementApi {
     /**
      * Set commitmentType.
      *
-     * @param commitmentType Type of commitment to query. ri for Reserved Instances, sp for Savings
-     *     Plans. Defaults to ri. (optional)
+     * @param commitmentType Type of commitment to query: <code>ri</code> for Reserved Instances,
+     *     <code>sp</code> for Savings Plans, <code>ppp</code> for Azure pre-purchase plans
+     *     (commitments list only, when enabled for your organization), or <code>flex-cud</code> for
+     *     GCP Flex committed use discounts. Defaults to <code>flex-cud</code> for <code>gcp</code>,
+     *     and to <code>ri</code> otherwise. (optional)
      * @return GetCommitmentsUtilizationTimeseriesOptionalParameters
      */
     public GetCommitmentsUtilizationTimeseriesOptionalParameters commitmentType(
@@ -5304,20 +5373,15 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CommitmentsUtilizationTimeseriesResponse
    * @throws ApiException if fails to make API call
    */
   public CommitmentsUtilizationTimeseriesResponse getCommitmentsUtilizationTimeseries(
-      CommitmentsProvider provider, String product, Long start, Long end) throws ApiException {
+      CommitmentsProvider provider, Long start, Long end) throws ApiException {
     return getCommitmentsUtilizationTimeseriesWithHttpInfo(
-            provider,
-            product,
-            start,
-            end,
-            new GetCommitmentsUtilizationTimeseriesOptionalParameters())
+            provider, start, end, new GetCommitmentsUtilizationTimeseriesOptionalParameters())
         .getData();
   }
 
@@ -5327,20 +5391,14 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationTimeseriesWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @return CompletableFuture&lt;CommitmentsUtilizationTimeseriesResponse&gt;
    */
   public CompletableFuture<CommitmentsUtilizationTimeseriesResponse>
-      getCommitmentsUtilizationTimeseriesAsync(
-          CommitmentsProvider provider, String product, Long start, Long end) {
+      getCommitmentsUtilizationTimeseriesAsync(CommitmentsProvider provider, Long start, Long end) {
     return getCommitmentsUtilizationTimeseriesWithHttpInfoAsync(
-            provider,
-            product,
-            start,
-            end,
-            new GetCommitmentsUtilizationTimeseriesOptionalParameters())
+            provider, start, end, new GetCommitmentsUtilizationTimeseriesOptionalParameters())
         .thenApply(
             response -> {
               return response.getData();
@@ -5353,7 +5411,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5362,13 +5419,11 @@ public class CloudCostManagementApi {
    */
   public CommitmentsUtilizationTimeseriesResponse getCommitmentsUtilizationTimeseries(
       CommitmentsProvider provider,
-      String product,
       Long start,
       Long end,
       GetCommitmentsUtilizationTimeseriesOptionalParameters parameters)
       throws ApiException {
-    return getCommitmentsUtilizationTimeseriesWithHttpInfo(
-            provider, product, start, end, parameters)
+    return getCommitmentsUtilizationTimeseriesWithHttpInfo(provider, start, end, parameters)
         .getData();
   }
 
@@ -5378,7 +5433,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationTimeseriesWithHttpInfoAsync}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5387,12 +5441,10 @@ public class CloudCostManagementApi {
   public CompletableFuture<CommitmentsUtilizationTimeseriesResponse>
       getCommitmentsUtilizationTimeseriesAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsUtilizationTimeseriesOptionalParameters parameters) {
-    return getCommitmentsUtilizationTimeseriesWithHttpInfoAsync(
-            provider, product, start, end, parameters)
+    return getCommitmentsUtilizationTimeseriesWithHttpInfoAsync(provider, start, end, parameters)
         .thenApply(
             response -> {
               return response.getData();
@@ -5404,7 +5456,6 @@ public class CloudCostManagementApi {
    * cost series over time.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5422,7 +5473,6 @@ public class CloudCostManagementApi {
   public ApiResponse<CommitmentsUtilizationTimeseriesResponse>
       getCommitmentsUtilizationTimeseriesWithHttpInfo(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsUtilizationTimeseriesOptionalParameters parameters)
@@ -5444,14 +5494,6 @@ public class CloudCostManagementApi {
               + " getCommitmentsUtilizationTimeseries");
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      throw new ApiException(
-          400,
-          "Missing the required parameter 'product' when calling"
-              + " getCommitmentsUtilizationTimeseries");
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       throw new ApiException(
@@ -5466,6 +5508,8 @@ public class CloudCostManagementApi {
           400,
           "Missing the required parameter 'end' when calling getCommitmentsUtilizationTimeseries");
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     CommitmentsCommitmentType commitmentType = parameters.commitmentType;
     // create path and map variables
@@ -5475,9 +5519,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "commitmentType", commitmentType));
 
@@ -5507,7 +5552,6 @@ public class CloudCostManagementApi {
    * <p>See {@link #getCommitmentsUtilizationTimeseriesWithHttpInfo}.
    *
    * @param provider Cloud provider for commitment programs (aws, azure, or gcp). (required)
-   * @param product Cloud product identifier (for example, ec2, rds, virtualmachines). (required)
    * @param start Start of the query time range in Unix milliseconds. (required)
    * @param end End of the query time range in Unix milliseconds. (required)
    * @param parameters Optional parameters for the request.
@@ -5516,7 +5560,6 @@ public class CloudCostManagementApi {
   public CompletableFuture<ApiResponse<CommitmentsUtilizationTimeseriesResponse>>
       getCommitmentsUtilizationTimeseriesWithHttpInfoAsync(
           CommitmentsProvider provider,
-          String product,
           Long start,
           Long end,
           GetCommitmentsUtilizationTimeseriesOptionalParameters parameters) {
@@ -5545,18 +5588,6 @@ public class CloudCostManagementApi {
       return result;
     }
 
-    // verify the required parameter 'product' is set
-    if (product == null) {
-      CompletableFuture<ApiResponse<CommitmentsUtilizationTimeseriesResponse>> result =
-          new CompletableFuture<>();
-      result.completeExceptionally(
-          new ApiException(
-              400,
-              "Missing the required parameter 'product' when calling"
-                  + " getCommitmentsUtilizationTimeseries"));
-      return result;
-    }
-
     // verify the required parameter 'start' is set
     if (start == null) {
       CompletableFuture<ApiResponse<CommitmentsUtilizationTimeseriesResponse>> result =
@@ -5580,6 +5611,8 @@ public class CloudCostManagementApi {
                   + " getCommitmentsUtilizationTimeseries"));
       return result;
     }
+    String product = parameters.product;
+    CommitmentsProductScope productScope = parameters.productScope;
     String filterBy = parameters.filterBy;
     CommitmentsCommitmentType commitmentType = parameters.commitmentType;
     // create path and map variables
@@ -5589,9 +5622,10 @@ public class CloudCostManagementApi {
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "provider", provider));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "start", start));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "end", end));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "product", product));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "productScope", productScope));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filterBy", filterBy));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "commitmentType", commitmentType));
 

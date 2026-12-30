@@ -12,7 +12,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -20,6 +22,8 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /** Metadata for a commitments list response. */
 @JsonPropertyOrder({
   CommitmentsListMeta.JSON_PROPERTY_COMMITTED_SPEND_UNIT,
+  CommitmentsListMeta.JSON_PROPERTY_COST_UNIT,
+  CommitmentsListMeta.JSON_PROPERTY_METADATA_EXPORTS,
   CommitmentsListMeta.JSON_PROPERTY_UNUSED_COST_UNAVAILABLE
 })
 @jakarta.annotation.Generated(
@@ -29,6 +33,12 @@ public class CommitmentsListMeta {
   public static final String JSON_PROPERTY_COMMITTED_SPEND_UNIT = "committed_spend_unit";
   private JsonNullable<CommitmentsUnit> committedSpendUnit =
       JsonNullable.<CommitmentsUnit>undefined();
+
+  public static final String JSON_PROPERTY_COST_UNIT = "cost_unit";
+  private JsonNullable<CommitmentsUnit> costUnit = JsonNullable.<CommitmentsUnit>undefined();
+
+  public static final String JSON_PROPERTY_METADATA_EXPORTS = "metadata_exports";
+  private List<CommitmentsGcpMetadataExportStatus> metadataExports = null;
 
   public static final String JSON_PROPERTY_UNUSED_COST_UNAVAILABLE = "unused_cost_unavailable";
   private Boolean unusedCostUnavailable;
@@ -63,6 +73,80 @@ public class CommitmentsListMeta {
 
   public void setCommittedSpendUnit(CommitmentsUnit committedSpendUnit) {
     this.committedSpendUnit = JsonNullable.<CommitmentsUnit>of(committedSpendUnit);
+  }
+
+  public CommitmentsListMeta costUnit(CommitmentsUnit costUnit) {
+    this.costUnit = JsonNullable.<CommitmentsUnit>of(costUnit);
+    return this;
+  }
+
+  /**
+   * Unit metadata for a numeric metric. Unset fields are omitted, and the unit is <code>null</code>
+   * when it is unknown.
+   *
+   * @return costUnit
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public CommitmentsUnit getCostUnit() {
+    return costUnit.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_COST_UNIT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public JsonNullable<CommitmentsUnit> getCostUnit_JsonNullable() {
+    return costUnit;
+  }
+
+  @JsonProperty(JSON_PROPERTY_COST_UNIT)
+  public void setCostUnit_JsonNullable(JsonNullable<CommitmentsUnit> costUnit) {
+    this.costUnit = costUnit;
+  }
+
+  public void setCostUnit(CommitmentsUnit costUnit) {
+    this.costUnit = JsonNullable.<CommitmentsUnit>of(costUnit);
+  }
+
+  public CommitmentsListMeta metadataExports(
+      List<CommitmentsGcpMetadataExportStatus> metadataExports) {
+    this.metadataExports = metadataExports;
+    if (metadataExports != null) {
+      for (CommitmentsGcpMetadataExportStatus item : metadataExports) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public CommitmentsListMeta addMetadataExportsItem(
+      CommitmentsGcpMetadataExportStatus metadataExportsItem) {
+    if (this.metadataExports == null) {
+      this.metadataExports = new ArrayList<>();
+    }
+    this.metadataExports.add(metadataExportsItem);
+    this.unparsed |= metadataExportsItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Metadata export health of each GCP billing account tied to the returned commitments.
+   *
+   * @return metadataExports
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_METADATA_EXPORTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CommitmentsGcpMetadataExportStatus> getMetadataExports() {
+    return metadataExports;
+  }
+
+  public void setMetadataExports(List<CommitmentsGcpMetadataExportStatus> metadataExports) {
+    this.metadataExports = metadataExports;
+    if (metadataExports != null) {
+      for (CommitmentsGcpMetadataExportStatus item : metadataExports) {
+        this.unparsed |= item.unparsed;
+      }
+    }
   }
 
   public CommitmentsListMeta unusedCostUnavailable(Boolean unusedCostUnavailable) {
@@ -144,13 +228,16 @@ public class CommitmentsListMeta {
     }
     CommitmentsListMeta commitmentsListMeta = (CommitmentsListMeta) o;
     return Objects.equals(this.committedSpendUnit, commitmentsListMeta.committedSpendUnit)
+        && Objects.equals(this.costUnit, commitmentsListMeta.costUnit)
+        && Objects.equals(this.metadataExports, commitmentsListMeta.metadataExports)
         && Objects.equals(this.unusedCostUnavailable, commitmentsListMeta.unusedCostUnavailable)
         && Objects.equals(this.additionalProperties, commitmentsListMeta.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(committedSpendUnit, unusedCostUnavailable, additionalProperties);
+    return Objects.hash(
+        committedSpendUnit, costUnit, metadataExports, unusedCostUnavailable, additionalProperties);
   }
 
   @Override
@@ -158,6 +245,8 @@ public class CommitmentsListMeta {
     StringBuilder sb = new StringBuilder();
     sb.append("class CommitmentsListMeta {\n");
     sb.append("    committedSpendUnit: ").append(toIndentedString(committedSpendUnit)).append("\n");
+    sb.append("    costUnit: ").append(toIndentedString(costUnit)).append("\n");
+    sb.append("    metadataExports: ").append(toIndentedString(metadataExports)).append("\n");
     sb.append("    unusedCostUnavailable: ")
         .append(toIndentedString(unusedCostUnavailable))
         .append("\n");
