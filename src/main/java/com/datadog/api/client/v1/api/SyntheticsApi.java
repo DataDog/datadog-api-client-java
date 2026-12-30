@@ -3691,6 +3691,9 @@ public class SyntheticsApi {
    * requested page. Access filtering can leave a page short or empty even when later pages contain
    * tests.
    *
+   * <p>In paginated responses, <code>meta.pagination.next_number</code> gives the <code>page_number
+   * </code> for the next request, when available.
+   *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;SyntheticsListTestsResponse&gt;
    * @throws ApiException if fails to make API call

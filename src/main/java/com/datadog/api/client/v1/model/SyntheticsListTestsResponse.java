@@ -25,13 +25,45 @@ import java.util.Objects;
  * these are available as <code>response.additionalProperties?.total</code> and <code>
  * response.additionalProperties?.facets</code>.
  */
-@JsonPropertyOrder({SyntheticsListTestsResponse.JSON_PROPERTY_TESTS})
+@JsonPropertyOrder({
+  SyntheticsListTestsResponse.JSON_PROPERTY_META,
+  SyntheticsListTestsResponse.JSON_PROPERTY_TESTS
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class SyntheticsListTestsResponse {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_META = "meta";
+  private SyntheticsListTestsResponseMeta meta;
+
   public static final String JSON_PROPERTY_TESTS = "tests";
   private List<SyntheticsTestDetailsWithoutSteps> tests = null;
+
+  public SyntheticsListTestsResponse meta(SyntheticsListTestsResponseMeta meta) {
+    this.meta = meta;
+    this.unparsed |= meta.unparsed;
+    return this;
+  }
+
+  /**
+   * Metadata for paginated responses from the Get the list of all Synthetic tests endpoint. The
+   * Search Synthetic tests with filters endpoint does not return this metadata.
+   *
+   * @return meta
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_META)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SyntheticsListTestsResponseMeta getMeta() {
+    return meta;
+  }
+
+  public void setMeta(SyntheticsListTestsResponseMeta meta) {
+    this.meta = meta;
+    if (meta != null) {
+      this.unparsed |= meta.unparsed;
+    }
+  }
 
   public SyntheticsListTestsResponse tests(List<SyntheticsTestDetailsWithoutSteps> tests) {
     this.tests = tests;
@@ -129,20 +161,22 @@ public class SyntheticsListTestsResponse {
       return false;
     }
     SyntheticsListTestsResponse syntheticsListTestsResponse = (SyntheticsListTestsResponse) o;
-    return Objects.equals(this.tests, syntheticsListTestsResponse.tests)
+    return Objects.equals(this.meta, syntheticsListTestsResponse.meta)
+        && Objects.equals(this.tests, syntheticsListTestsResponse.tests)
         && Objects.equals(
             this.additionalProperties, syntheticsListTestsResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tests, additionalProperties);
+    return Objects.hash(meta, tests, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SyntheticsListTestsResponse {\n");
+    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("    tests: ").append(toIndentedString(tests)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
