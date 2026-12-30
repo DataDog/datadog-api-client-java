@@ -21,6 +21,8 @@ import java.util.Objects;
 @JsonPropertyOrder({
   CampaignResponseData.JSON_PROPERTY_ATTRIBUTES,
   CampaignResponseData.JSON_PROPERTY_ID,
+  CampaignResponseData.JSON_PROPERTY_META,
+  CampaignResponseData.JSON_PROPERTY_RELATIONSHIPS,
   CampaignResponseData.JSON_PROPERTY_TYPE
 })
 @jakarta.annotation.Generated(
@@ -32,6 +34,12 @@ public class CampaignResponseData {
 
   public static final String JSON_PROPERTY_ID = "id";
   private String id;
+
+  public static final String JSON_PROPERTY_META = "meta";
+  private CampaignMeta meta;
+
+  public static final String JSON_PROPERTY_RELATIONSHIPS = "relationships";
+  private CampaignRelationships relationships;
 
   public static final String JSON_PROPERTY_TYPE = "type";
   private CampaignType type;
@@ -93,6 +101,57 @@ public class CampaignResponseData {
 
   public void setId(String id) {
     this.id = id;
+  }
+
+  public CampaignResponseData meta(CampaignMeta meta) {
+    this.meta = meta;
+    this.unparsed |= meta.unparsed;
+    return this;
+  }
+
+  /**
+   * Counts for the campaign, returned with <code>include_meta=true</code>. Counts can lag a few
+   * minutes behind a change to the campaign or its rules.
+   *
+   * @return meta
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_META)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public CampaignMeta getMeta() {
+    return meta;
+  }
+
+  public void setMeta(CampaignMeta meta) {
+    this.meta = meta;
+    if (meta != null) {
+      this.unparsed |= meta.unparsed;
+    }
+  }
+
+  public CampaignResponseData relationships(CampaignRelationships relationships) {
+    this.relationships = relationships;
+    this.unparsed |= relationships.unparsed;
+    return this;
+  }
+
+  /**
+   * Resources related to a campaign.
+   *
+   * @return relationships
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RELATIONSHIPS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public CampaignRelationships getRelationships() {
+    return relationships;
+  }
+
+  public void setRelationships(CampaignRelationships relationships) {
+    this.relationships = relationships;
+    if (relationships != null) {
+      this.unparsed |= relationships.unparsed;
+    }
   }
 
   public CampaignResponseData type(CampaignType type) {
@@ -177,13 +236,15 @@ public class CampaignResponseData {
     CampaignResponseData campaignResponseData = (CampaignResponseData) o;
     return Objects.equals(this.attributes, campaignResponseData.attributes)
         && Objects.equals(this.id, campaignResponseData.id)
+        && Objects.equals(this.meta, campaignResponseData.meta)
+        && Objects.equals(this.relationships, campaignResponseData.relationships)
         && Objects.equals(this.type, campaignResponseData.type)
         && Objects.equals(this.additionalProperties, campaignResponseData.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributes, id, type, additionalProperties);
+    return Objects.hash(attributes, id, meta, relationships, type, additionalProperties);
   }
 
   @Override
@@ -192,6 +253,8 @@ public class CampaignResponseData {
     sb.append("class CampaignResponseData {\n");
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
+    sb.append("    relationships: ").append(toIndentedString(relationships)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

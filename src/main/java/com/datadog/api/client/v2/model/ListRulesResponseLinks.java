@@ -17,13 +17,19 @@ import java.util.Map;
 import java.util.Objects;
 
 /** Links attributes. */
-@JsonPropertyOrder({ListRulesResponseLinks.JSON_PROPERTY_NEXT})
+@JsonPropertyOrder({
+  ListRulesResponseLinks.JSON_PROPERTY_NEXT,
+  ListRulesResponseLinks.JSON_PROPERTY_PREVIOUS
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class ListRulesResponseLinks {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_NEXT = "next";
   private String next;
+
+  public static final String JSON_PROPERTY_PREVIOUS = "previous";
+  private String previous;
 
   public ListRulesResponseLinks next(String next) {
     this.next = next;
@@ -44,6 +50,27 @@ public class ListRulesResponseLinks {
 
   public void setNext(String next) {
     this.next = next;
+  }
+
+  public ListRulesResponseLinks previous(String previous) {
+    this.previous = previous;
+    return this;
+  }
+
+  /**
+   * Link for the previous set of rules. Omitted when the offset is lower than the page size.
+   *
+   * @return previous
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PREVIOUS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPrevious() {
+    return previous;
+  }
+
+  public void setPrevious(String previous) {
+    this.previous = previous;
   }
 
   /**
@@ -103,12 +130,13 @@ public class ListRulesResponseLinks {
     }
     ListRulesResponseLinks listRulesResponseLinks = (ListRulesResponseLinks) o;
     return Objects.equals(this.next, listRulesResponseLinks.next)
+        && Objects.equals(this.previous, listRulesResponseLinks.previous)
         && Objects.equals(this.additionalProperties, listRulesResponseLinks.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(next, additionalProperties);
+    return Objects.hash(next, previous, additionalProperties);
   }
 
   @Override
@@ -116,6 +144,7 @@ public class ListRulesResponseLinks {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListRulesResponseLinks {\n");
     sb.append("    next: ").append(toIndentedString(next)).append("\n");
+    sb.append("    previous: ").append(toIndentedString(previous)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

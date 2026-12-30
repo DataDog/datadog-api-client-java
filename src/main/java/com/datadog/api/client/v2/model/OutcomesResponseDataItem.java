@@ -92,7 +92,7 @@ public class OutcomesResponseDataItem {
   }
 
   /**
-   * The JSON:API relationship to a scorecard rule.
+   * The JSON:API relationships of an outcome.
    *
    * @return relationships
    */

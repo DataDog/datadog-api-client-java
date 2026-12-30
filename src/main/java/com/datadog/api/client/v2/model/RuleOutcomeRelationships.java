@@ -16,14 +16,50 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The JSON:API relationship to a scorecard rule. */
-@JsonPropertyOrder({RuleOutcomeRelationships.JSON_PROPERTY_RULE})
+/** The JSON:API relationships of an outcome. */
+@JsonPropertyOrder({
+  RuleOutcomeRelationships.JSON_PROPERTY_ENTITY,
+  RuleOutcomeRelationships.JSON_PROPERTY_RULE,
+  RuleOutcomeRelationships.JSON_PROPERTY_SCORECARD
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class RuleOutcomeRelationships {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_ENTITY = "entity";
+  private OutcomeRelationshipEntity entity;
+
   public static final String JSON_PROPERTY_RULE = "rule";
   private RelationshipToOutcome rule;
+
+  public static final String JSON_PROPERTY_SCORECARD = "scorecard";
+  private RelationshipToRuleData scorecard;
+
+  public RuleOutcomeRelationships entity(OutcomeRelationshipEntity entity) {
+    this.entity = entity;
+    this.unparsed |= entity.unparsed;
+    return this;
+  }
+
+  /**
+   * The entity of the outcome. With <code>include=entity</code>, the entity is in <code>included
+   * </code>.
+   *
+   * @return entity
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ENTITY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OutcomeRelationshipEntity getEntity() {
+    return entity;
+  }
+
+  public void setEntity(OutcomeRelationshipEntity entity) {
+    this.entity = entity;
+    if (entity != null) {
+      this.unparsed |= entity.unparsed;
+    }
+  }
 
   public RuleOutcomeRelationships rule(RelationshipToOutcome rule) {
     this.rule = rule;
@@ -47,6 +83,31 @@ public class RuleOutcomeRelationships {
     this.rule = rule;
     if (rule != null) {
       this.unparsed |= rule.unparsed;
+    }
+  }
+
+  public RuleOutcomeRelationships scorecard(RelationshipToRuleData scorecard) {
+    this.scorecard = scorecard;
+    this.unparsed |= scorecard.unparsed;
+    return this;
+  }
+
+  /**
+   * Relationship data for a rule.
+   *
+   * @return scorecard
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SCORECARD)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public RelationshipToRuleData getScorecard() {
+    return scorecard;
+  }
+
+  public void setScorecard(RelationshipToRuleData scorecard) {
+    this.scorecard = scorecard;
+    if (scorecard != null) {
+      this.unparsed |= scorecard.unparsed;
     }
   }
 
@@ -106,20 +167,24 @@ public class RuleOutcomeRelationships {
       return false;
     }
     RuleOutcomeRelationships ruleOutcomeRelationships = (RuleOutcomeRelationships) o;
-    return Objects.equals(this.rule, ruleOutcomeRelationships.rule)
+    return Objects.equals(this.entity, ruleOutcomeRelationships.entity)
+        && Objects.equals(this.rule, ruleOutcomeRelationships.rule)
+        && Objects.equals(this.scorecard, ruleOutcomeRelationships.scorecard)
         && Objects.equals(this.additionalProperties, ruleOutcomeRelationships.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rule, additionalProperties);
+    return Objects.hash(entity, rule, scorecard, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class RuleOutcomeRelationships {\n");
+    sb.append("    entity: ").append(toIndentedString(entity)).append("\n");
     sb.append("    rule: ").append(toIndentedString(rule)).append("\n");
+    sb.append("    scorecard: ").append(toIndentedString(scorecard)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

@@ -10,11 +10,11 @@ public class Example {
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
     ScorecardsApi apiInstance = new ScorecardsApi(defaultClient);
 
-    // there is a valid "create_scorecard_rule" in the system
-    String CREATE_SCORECARD_RULE_DATA_ID = System.getenv("CREATE_SCORECARD_RULE_DATA_ID");
+    // there is a valid "rule_in_new_scorecard" in the system
+    String RULE_IN_NEW_SCORECARD_DATA_ID = System.getenv("RULE_IN_NEW_SCORECARD_DATA_ID");
 
     try {
-      apiInstance.deleteScorecardRule(CREATE_SCORECARD_RULE_DATA_ID);
+      apiInstance.deleteScorecardRule(RULE_IN_NEW_SCORECARD_DATA_ID);
     } catch (ApiException e) {
       System.err.println("Exception when calling ScorecardsApi#deleteScorecardRule");
       System.err.println("Status code: " + e.getCode());

@@ -52,7 +52,11 @@ public class UpdateCampaignRequestData {
   }
 
   /**
-   * Attributes for updating a campaign.
+   * Attributes for updating a campaign. The update replaces the campaign: <code>name</code>, <code>
+   * owner_id</code>, <code>status</code>, <code>start_date</code>, and <code>rule_ids</code> are
+   * required, and an omitted <code>description</code>, <code>guidance</code>, <code>policy_scope
+   * </code>, <code>entity_scope</code>, <code>due_date</code>, or <code>priority</code> is cleared.
+   * Unknown rule IDs in <code>rule_ids</code> return 400.
    *
    * @return attributes
    */

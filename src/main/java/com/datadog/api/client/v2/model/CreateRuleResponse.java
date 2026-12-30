@@ -12,18 +12,26 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** Created rule in response. */
-@JsonPropertyOrder({CreateRuleResponse.JSON_PROPERTY_DATA})
+@JsonPropertyOrder({
+  CreateRuleResponse.JSON_PROPERTY_DATA,
+  CreateRuleResponse.JSON_PROPERTY_INCLUDED
+})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CreateRuleResponse {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_DATA = "data";
   private CreateRuleResponseData data;
+
+  public static final String JSON_PROPERTY_INCLUDED = "included";
+  private List<RuleResponseIncludedItem> included = null;
 
   public CreateRuleResponse data(CreateRuleResponseData data) {
     this.data = data;
@@ -47,6 +55,48 @@ public class CreateRuleResponse {
     this.data = data;
     if (data != null) {
       this.unparsed |= data.unparsed;
+    }
+  }
+
+  public CreateRuleResponse included(List<RuleResponseIncludedItem> included) {
+    this.included = included;
+    if (included != null) {
+      for (RuleResponseIncludedItem item : included) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public CreateRuleResponse addIncludedItem(RuleResponseIncludedItem includedItem) {
+    if (this.included == null) {
+      this.included = new ArrayList<>();
+    }
+    this.included.add(includedItem);
+    this.unparsed |= includedItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Resources related to the returned rules. On create and update, it holds the rule's <code>
+   * policy_scope</code> when the rule has one; a <code>ddsql</code> rule saved without a scope has
+   * none. On list, it holds the resources requested with <code>include</code>.
+   *
+   * @return included
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INCLUDED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<RuleResponseIncludedItem> getIncluded() {
+    return included;
+  }
+
+  public void setIncluded(List<RuleResponseIncludedItem> included) {
+    this.included = included;
+    if (included != null) {
+      for (RuleResponseIncludedItem item : included) {
+        this.unparsed |= item.unparsed;
+      }
     }
   }
 
@@ -107,12 +157,13 @@ public class CreateRuleResponse {
     }
     CreateRuleResponse createRuleResponse = (CreateRuleResponse) o;
     return Objects.equals(this.data, createRuleResponse.data)
+        && Objects.equals(this.included, createRuleResponse.included)
         && Objects.equals(this.additionalProperties, createRuleResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, additionalProperties);
+    return Objects.hash(data, included, additionalProperties);
   }
 
   @Override
@@ -120,6 +171,7 @@ public class CreateRuleResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateRuleResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    included: ").append(toIndentedString(included)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");

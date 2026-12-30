@@ -29,6 +29,7 @@ import java.util.Objects;
   CampaignResponseAttributes.JSON_PROPERTY_MODIFIED_AT,
   CampaignResponseAttributes.JSON_PROPERTY_NAME,
   CampaignResponseAttributes.JSON_PROPERTY_OWNER,
+  CampaignResponseAttributes.JSON_PROPERTY_PRIORITY,
   CampaignResponseAttributes.JSON_PROPERTY_START_DATE,
   CampaignResponseAttributes.JSON_PROPERTY_STATUS
 })
@@ -63,6 +64,9 @@ public class CampaignResponseAttributes {
   public static final String JSON_PROPERTY_OWNER = "owner";
   private String owner;
 
+  public static final String JSON_PROPERTY_PRIORITY = "priority";
+  private String priority;
+
   public static final String JSON_PROPERTY_START_DATE = "start_date";
   private OffsetDateTime startDate;
 
@@ -75,14 +79,12 @@ public class CampaignResponseAttributes {
   public CampaignResponseAttributes(
       @JsonProperty(required = true, value = JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
       @JsonProperty(required = true, value = JSON_PROPERTY_KEY) String key,
-      @JsonProperty(required = true, value = JSON_PROPERTY_MODIFIED_AT) OffsetDateTime modifiedAt,
       @JsonProperty(required = true, value = JSON_PROPERTY_NAME) String name,
       @JsonProperty(required = true, value = JSON_PROPERTY_OWNER) String owner,
       @JsonProperty(required = true, value = JSON_PROPERTY_START_DATE) OffsetDateTime startDate,
       @JsonProperty(required = true, value = JSON_PROPERTY_STATUS) String status) {
     this.createdAt = createdAt;
     this.key = key;
-    this.modifiedAt = modifiedAt;
     this.name = name;
     this.owner = owner;
     this.startDate = startDate;
@@ -157,10 +159,13 @@ public class CampaignResponseAttributes {
   }
 
   /**
-   * Entity scope query to filter entities for this campaign.
+   * The legacy entity query that filters the entities of the campaign. Read the <code>policy_scope
+   * </code> resource in <code>included</code> instead.
    *
    * @return entityScope
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ENTITY_SCOPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -168,6 +173,7 @@ public class CampaignResponseAttributes {
     return entityScope;
   }
 
+  @Deprecated
   public void setEntityScope(String entityScope) {
     this.entityScope = entityScope;
   }
@@ -219,12 +225,13 @@ public class CampaignResponseAttributes {
   }
 
   /**
-   * Time of last campaign modification.
+   * Time of last campaign modification. Omitted until the campaign is first modified.
    *
    * @return modifiedAt
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_MODIFIED_AT)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public OffsetDateTime getModifiedAt() {
     return modifiedAt;
   }
@@ -259,7 +266,7 @@ public class CampaignResponseAttributes {
   }
 
   /**
-   * The UUID of the campaign owner.
+   * The ID of the team that owns the campaign.
    *
    * @return owner
    */
@@ -271,6 +278,28 @@ public class CampaignResponseAttributes {
 
   public void setOwner(String owner) {
     this.owner = owner;
+  }
+
+  public CampaignResponseAttributes priority(String priority) {
+    this.priority = priority;
+    return this;
+  }
+
+  /**
+   * The priority of the campaign, such as <code>high</code>, <code>medium</code>, or <code>low
+   * </code>. Omitted when not set; <code>no_priority</code> in a request clears it.
+   *
+   * @return priority
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PRIORITY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPriority() {
+    return priority;
+  }
+
+  public void setPriority(String priority) {
+    this.priority = priority;
   }
 
   public CampaignResponseAttributes startDate(OffsetDateTime startDate) {
@@ -299,7 +328,8 @@ public class CampaignResponseAttributes {
   }
 
   /**
-   * The status of the campaign.
+   * The status of the campaign, such as <code>not_started</code>, <code>in_progress</code>, or
+   * <code>completed</code>.
    *
    * @return status
    */
@@ -378,6 +408,7 @@ public class CampaignResponseAttributes {
         && Objects.equals(this.modifiedAt, campaignResponseAttributes.modifiedAt)
         && Objects.equals(this.name, campaignResponseAttributes.name)
         && Objects.equals(this.owner, campaignResponseAttributes.owner)
+        && Objects.equals(this.priority, campaignResponseAttributes.priority)
         && Objects.equals(this.startDate, campaignResponseAttributes.startDate)
         && Objects.equals(this.status, campaignResponseAttributes.status)
         && Objects.equals(
@@ -396,6 +427,7 @@ public class CampaignResponseAttributes {
         modifiedAt,
         name,
         owner,
+        priority,
         startDate,
         status,
         additionalProperties);
@@ -414,6 +446,7 @@ public class CampaignResponseAttributes {
     sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ")

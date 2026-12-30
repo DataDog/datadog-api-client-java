@@ -1757,6 +1757,8 @@ public class ApiClient {
           put("v2.getRUMConfig", false);
           put("v2.updateRUMConfig", false);
           put("v2.createScorecardOutcomesBatch", false);
+          put("v2.linkWorkflowToScorecardRule", false);
+          put("v2.unlinkWorkflowFromScorecardRule", false);
           put("v2.getEntityRiskContributors", false);
           put("v2.getEntityRiskScore", false);
           put("v2.listEntityRiskScores", false);

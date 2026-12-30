@@ -3,14 +3,16 @@
 import com.datadog.api.client.ApiClient;
 import com.datadog.api.client.ApiException;
 import com.datadog.api.client.v2.api.ScorecardsApi;
+import com.datadog.api.client.v2.model.CampaignPriority;
 import com.datadog.api.client.v2.model.CampaignResponse;
-import com.datadog.api.client.v2.model.CampaignStatus;
 import com.datadog.api.client.v2.model.CampaignType;
 import com.datadog.api.client.v2.model.CreateCampaignRequest;
 import com.datadog.api.client.v2.model.CreateCampaignRequestAttributes;
 import com.datadog.api.client.v2.model.CreateCampaignRequestData;
+import com.datadog.api.client.v2.model.ScorecardPolicyScope;
+import com.datadog.api.client.v2.model.ScorecardPolicyScopeEntry;
 import java.time.OffsetDateTime;
-import java.util.Arrays;
+import java.util.Collections;
 
 public class Example {
   public static void main(String[] args) {
@@ -18,22 +20,28 @@ public class Example {
     defaultClient.setAccessToken(System.getenv("DD_BEARER_TOKEN"));
     ScorecardsApi apiInstance = new ScorecardsApi(defaultClient);
 
+    // there is a valid "create_scorecard_rule" in the system
+    String CREATE_SCORECARD_RULE_DATA_ID = System.getenv("CREATE_SCORECARD_RULE_DATA_ID");
+
     CreateCampaignRequest body =
         new CreateCampaignRequest()
             .data(
                 new CreateCampaignRequestData()
                     .attributes(
                         new CreateCampaignRequestAttributes()
-                            .description("Campaign to improve security posture for Q1 2024.")
-                            .dueDate(OffsetDateTime.parse("2024-03-31T23:59:59Z"))
-                            .entityScope("kind:service AND team:platform")
-                            .guidance("Please ensure all services pass the security requirements.")
-                            .key("q1-security-2024")
-                            .name("Q1 Security Campaign")
+                            .name("Example-Scorecard")
+                            .key("examplescorecard")
                             .ownerId("550e8400-e29b-41d4-a716-446655440000")
-                            .ruleIds(Arrays.asList("q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"))
-                            .startDate(OffsetDateTime.parse("2024-01-01T00:00:00Z"))
-                            .status(CampaignStatus.IN_PROGRESS))
+                            .startDate(OffsetDateTime.parse("2026-01-01T00:00:00Z"))
+                            .priority(CampaignPriority.HIGH)
+                            .policyScope(
+                                new ScorecardPolicyScope()
+                                    .scopes(
+                                        Collections.singletonList(
+                                            new ScorecardPolicyScopeEntry()
+                                                .kind("service")
+                                                .query("*:*"))))
+                            .ruleIds(Collections.singletonList(CREATE_SCORECARD_RULE_DATA_ID)))
                     .type(CampaignType.CAMPAIGN));
 
     try {

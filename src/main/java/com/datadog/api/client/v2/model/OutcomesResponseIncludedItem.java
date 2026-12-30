@@ -8,6 +8,7 @@ package com.datadog.api.client.v2.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -16,10 +17,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Attributes of the included rule. */
+/** The rule of an outcome, returned with <code>include=rule</code>. */
 @JsonPropertyOrder({
   OutcomesResponseIncludedItem.JSON_PROPERTY_ATTRIBUTES,
   OutcomesResponseIncludedItem.JSON_PROPERTY_ID,
+  OutcomesResponseIncludedItem.JSON_PROPERTY_RELATIONSHIPS,
   OutcomesResponseIncludedItem.JSON_PROPERTY_TYPE
 })
 @jakarta.annotation.Generated(
@@ -32,8 +34,22 @@ public class OutcomesResponseIncludedItem {
   public static final String JSON_PROPERTY_ID = "id";
   private String id;
 
+  public static final String JSON_PROPERTY_RELATIONSHIPS = "relationships";
+  private OutcomeIncludedRuleRelationships relationships;
+
   public static final String JSON_PROPERTY_TYPE = "type";
   private RuleType type = RuleType.RULE;
+
+  public OutcomesResponseIncludedItem() {}
+
+  @JsonCreator
+  public OutcomesResponseIncludedItem(
+      @JsonProperty(required = true, value = JSON_PROPERTY_ID) String id,
+      @JsonProperty(required = true, value = JSON_PROPERTY_TYPE) RuleType type) {
+    this.id = id;
+    this.type = type;
+    this.unparsed |= !type.isValid();
+  }
 
   public OutcomesResponseIncludedItem attributes(
       OutcomesResponseIncludedRuleAttributes attributes) {
@@ -71,15 +87,40 @@ public class OutcomesResponseIncludedItem {
    *
    * @return id
    */
-  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ID)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public String getId() {
     return id;
   }
 
   public void setId(String id) {
     this.id = id;
+  }
+
+  public OutcomesResponseIncludedItem relationships(
+      OutcomeIncludedRuleRelationships relationships) {
+    this.relationships = relationships;
+    this.unparsed |= relationships.unparsed;
+    return this;
+  }
+
+  /**
+   * Resources related to the included rule.
+   *
+   * @return relationships
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_RELATIONSHIPS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public OutcomeIncludedRuleRelationships getRelationships() {
+    return relationships;
+  }
+
+  public void setRelationships(OutcomeIncludedRuleRelationships relationships) {
+    this.relationships = relationships;
+    if (relationships != null) {
+      this.unparsed |= relationships.unparsed;
+    }
   }
 
   public OutcomesResponseIncludedItem type(RuleType type) {
@@ -93,9 +134,8 @@ public class OutcomesResponseIncludedItem {
    *
    * @return type
    */
-  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_TYPE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public RuleType getType() {
     return type;
   }
@@ -165,6 +205,7 @@ public class OutcomesResponseIncludedItem {
     OutcomesResponseIncludedItem outcomesResponseIncludedItem = (OutcomesResponseIncludedItem) o;
     return Objects.equals(this.attributes, outcomesResponseIncludedItem.attributes)
         && Objects.equals(this.id, outcomesResponseIncludedItem.id)
+        && Objects.equals(this.relationships, outcomesResponseIncludedItem.relationships)
         && Objects.equals(this.type, outcomesResponseIncludedItem.type)
         && Objects.equals(
             this.additionalProperties, outcomesResponseIncludedItem.additionalProperties);
@@ -172,7 +213,7 @@ public class OutcomesResponseIncludedItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributes, id, type, additionalProperties);
+    return Objects.hash(attributes, id, relationships, type, additionalProperties);
   }
 
   @Override
@@ -181,6 +222,7 @@ public class OutcomesResponseIncludedItem {
     sb.append("class OutcomesResponseIncludedItem {\n");
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    relationships: ").append(toIndentedString(relationships)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

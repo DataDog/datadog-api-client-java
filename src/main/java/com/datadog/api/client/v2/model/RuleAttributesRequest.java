@@ -18,26 +18,37 @@ import java.util.Objects;
 
 /**
  * Attributes for creating or updating a rule. Server-managed fields (created_at, modified_at,
- * custom) are excluded.
+ * custom) are excluded. Set the scorecard with one of <code>scorecard_id</code> or <code>
+ * scorecard_name</code>. When both are sent, <code>scorecard_id</code> is used. For a rule defined
+ * in a Git repository (<code>source_repo_id</code> or <code>source_file_path</code> is set), an
+ * update ignores the policy and scope fields and changes only the other attributes.
  */
 @JsonPropertyOrder({
+  RuleAttributesRequest.JSON_PROPERTY_CATEGORY,
   RuleAttributesRequest.JSON_PROPERTY_DESCRIPTION,
   RuleAttributesRequest.JSON_PROPERTY_ENABLED,
   RuleAttributesRequest.JSON_PROPERTY_LEVEL,
   RuleAttributesRequest.JSON_PROPERTY_NAME,
   RuleAttributesRequest.JSON_PROPERTY_OWNER,
+  RuleAttributesRequest.JSON_PROPERTY_POLICY_DEFINITION,
+  RuleAttributesRequest.JSON_PROPERTY_POLICY_SCOPE,
+  RuleAttributesRequest.JSON_PROPERTY_POLICY_TYPE,
   RuleAttributesRequest.JSON_PROPERTY_SCOPE_QUERY,
+  RuleAttributesRequest.JSON_PROPERTY_SCORECARD_ID,
   RuleAttributesRequest.JSON_PROPERTY_SCORECARD_NAME
 })
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class RuleAttributesRequest {
   @JsonIgnore public boolean unparsed = false;
+  public static final String JSON_PROPERTY_CATEGORY = "category";
+  private String category;
+
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private String description;
 
   public static final String JSON_PROPERTY_ENABLED = "enabled";
-  private Boolean enabled;
+  private Boolean enabled = true;
 
   public static final String JSON_PROPERTY_LEVEL = "level";
   private Integer level;
@@ -48,11 +59,47 @@ public class RuleAttributesRequest {
   public static final String JSON_PROPERTY_OWNER = "owner";
   private String owner;
 
+  public static final String JSON_PROPERTY_POLICY_DEFINITION = "policy_definition";
+  private String policyDefinition;
+
+  public static final String JSON_PROPERTY_POLICY_SCOPE = "policy_scope";
+  private ScorecardPolicyScope policyScope;
+
+  public static final String JSON_PROPERTY_POLICY_TYPE = "policy_type";
+  private RulePolicyType policyType;
+
   public static final String JSON_PROPERTY_SCOPE_QUERY = "scope_query";
   private String scopeQuery;
 
+  public static final String JSON_PROPERTY_SCORECARD_ID = "scorecard_id";
+  private String scorecardId;
+
   public static final String JSON_PROPERTY_SCORECARD_NAME = "scorecard_name";
   private String scorecardName;
+
+  public RuleAttributesRequest category(String category) {
+    this.category = category;
+    return this;
+  }
+
+  /**
+   * The scorecard name to which this rule must belong. Use <code>scorecard_name</code> instead.
+   *
+   * @return category
+   * @deprecated
+   */
+  @Deprecated
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_CATEGORY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getCategory() {
+    return category;
+  }
+
+  @Deprecated
+  public void setCategory(String category) {
+    this.category = category;
+  }
 
   public RuleAttributesRequest description(String description) {
     this.description = description;
@@ -123,7 +170,7 @@ public class RuleAttributesRequest {
   }
 
   /**
-   * Name of the rule.
+   * Name of the rule. Must be unique in the organization; a duplicate name returns 400.
    *
    * @return name
    */
@@ -144,7 +191,7 @@ public class RuleAttributesRequest {
   }
 
   /**
-   * Owner of the rule.
+   * Handle of the team that owns the rule. Datadog does not check that the team exists.
    *
    * @return owner
    */
@@ -159,16 +206,130 @@ public class RuleAttributesRequest {
     this.owner = owner;
   }
 
+  public RuleAttributesRequest policyDefinition(String policyDefinition) {
+    this.policyDefinition = policyDefinition;
+    return this;
+  }
+
+  /**
+   * The DDSQL query that evaluates the rule, required when <code>policy_type</code> is <code>ddsql
+   * </code>. The query must be a single <code>SELECT</code> statement that returns these string
+   * columns. Other columns are ignored. - <code>entity_kind</code>: the kind of the entity, for
+   * example <code>service</code>. - <code>entity_key</code>: the name of the entity, for example
+   * <code>my-service</code>. Together with <code>entity_kind</code>, it must form a valid entity
+   * reference. - <code>state</code>: <code>pass</code>, <code>fail</code>, or <code>skip</code>.
+   * The column must be able to produce both <code>pass</code> and <code>fail</code>, for example
+   * with <code>CASE WHEN ... THEN 'pass' ELSE 'fail' END AS state</code>.
+   *
+   * <p>An entity can appear in several rows only with the same state, and the query can return at
+   * most 100,000 entities. The query cannot use common table expressions (<code>WITH</code>) or set
+   * operations (<code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code>). It can read these
+   * tables: <code>dd.services</code>, <code>dd.queues</code>, <code>dd.datastores</code>, <code>
+   * dd.systems</code>, <code>dd.teams</code>, <code>dd.monitors</code>, <code>dd.monitor_groups
+   * </code>, <code>dd.service_level_objectives</code>, <code>dd.service_deployments</code>, <code>
+   * dd.logs</code>, <code>dd.oncall_units</code>, and <code>dd.services_to_oncall_units</code>.
+   * Some organizations can also read infrastructure tables. The entities the rule applies to are
+   * the ones the query returns: put the entity filter in the query's <code>WHERE</code> clause
+   * rather than in <code>policy_scope</code>.
+   *
+   * <p>Datadog runs the query when the rule is saved. A query that reads data the user cannot
+   * access returns 403. An invalid query returns 400, and the error in the raw response body has
+   * one of these values in its <code>code</code> field: <code>timeout</code>, <code>invalid_syntax
+   * </code>, <code>result_too_large</code>, <code>cte_not_allowed</code>, <code>
+   * set_operation_not_allowed</code>, <code>unsupported_table</code>, <code>
+   * invalid_state_definition</code>, <code>missing_columns</code>, <code>invalid_state</code>, or
+   * <code>invalid_entity</code>.
+   *
+   * <p>Examples: - Services with a deployment recorded in <code>dd.service_deployments</code> pass:
+   * <code>
+   * SELECT 'service' AS entity_kind, service.name AS entity_key, CASE WHEN service.name IN (SELECT service_name FROM dd.service_deployments) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS service WHERE service.is_archived = FALSE
+   * </code> - Services with at least one contact pass: <code>
+   * SELECT 'service' AS entity_kind, s.name AS entity_key, CASE WHEN BOOL_OR(contact IS NOT NULL) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS s LEFT JOIN json_array_elements(s.contacts) AS contact ON true WHERE s.is_archived = FALSE GROUP BY s.name
+   * </code>
+   *
+   * @return policyDefinition
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_POLICY_DEFINITION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPolicyDefinition() {
+    return policyDefinition;
+  }
+
+  public void setPolicyDefinition(String policyDefinition) {
+    this.policyDefinition = policyDefinition;
+  }
+
+  public RuleAttributesRequest policyScope(ScorecardPolicyScope policyScope) {
+    this.policyScope = policyScope;
+    this.unparsed |= policyScope.unparsed;
+    return this;
+  }
+
+  /**
+   * The entities a rule or campaign applies to, as one entity query per kind. Replaces <code>
+   * scope_query</code> on rules and <code>entity_scope</code> on campaigns; do not send both.
+   *
+   * @return policyScope
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_POLICY_SCOPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ScorecardPolicyScope getPolicyScope() {
+    return policyScope;
+  }
+
+  public void setPolicyScope(ScorecardPolicyScope policyScope) {
+    this.policyScope = policyScope;
+    if (policyScope != null) {
+      this.unparsed |= policyScope.unparsed;
+    }
+  }
+
+  public RuleAttributesRequest policyType(RulePolicyType policyType) {
+    this.policyType = policyType;
+    this.unparsed |= !policyType.isValid();
+    return this;
+  }
+
+  /**
+   * How the rule is evaluated. <code>ddsql</code> evaluates the DDSQL query in <code>
+   * policy_definition</code>. <code>manual</code> takes its outcomes from a linked workflow or from
+   * the outcomes API, and must be sent without <code>policy_definition</code>. <code>policy_type
+   * </code> and <code>policy_definition</code> go together: send both for a <code>ddsql</code>
+   * rule, and an invalid query returns 400. On create, only <code>ddsql</code> is accepted. To
+   * create a manual rule, omit <code>policy_type</code> and <code>policy_definition</code>. On
+   * update, omitting both keeps the stored policy, and <code>manual</code> removes the DDSQL query.
+   *
+   * @return policyType
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_POLICY_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public RulePolicyType getPolicyType() {
+    return policyType;
+  }
+
+  public void setPolicyType(RulePolicyType policyType) {
+    if (!policyType.isValid()) {
+      this.unparsed = true;
+    }
+    this.policyType = policyType;
+  }
+
   public RuleAttributesRequest scopeQuery(String scopeQuery) {
     this.scopeQuery = scopeQuery;
     return this;
   }
 
   /**
-   * A query to filter which entities this rule applies to.
+   * The legacy query that filters which entities this rule applies to. Use <code>policy_scope
+   * </code> instead. Do not send both.
    *
    * @return scopeQuery
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_SCOPE_QUERY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -176,8 +337,30 @@ public class RuleAttributesRequest {
     return scopeQuery;
   }
 
+  @Deprecated
   public void setScopeQuery(String scopeQuery) {
     this.scopeQuery = scopeQuery;
+  }
+
+  public RuleAttributesRequest scorecardId(String scorecardId) {
+    this.scorecardId = scorecardId;
+    return this;
+  }
+
+  /**
+   * ID of an existing scorecard the rule belongs to. An unknown ID returns 400.
+   *
+   * @return scorecardId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SCORECARD_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getScorecardId() {
+    return scorecardId;
+  }
+
+  public void setScorecardId(String scorecardId) {
+    this.scorecardId = scorecardId;
   }
 
   public RuleAttributesRequest scorecardName(String scorecardName) {
@@ -186,7 +369,8 @@ public class RuleAttributesRequest {
   }
 
   /**
-   * The scorecard name to which this rule must belong.
+   * Name of the scorecard the rule belongs to. The scorecard is created if no scorecard has this
+   * name. A scorecard is deleted when its last rule is deleted.
    *
    * @return scorecardName
    */
@@ -257,12 +441,17 @@ public class RuleAttributesRequest {
       return false;
     }
     RuleAttributesRequest ruleAttributesRequest = (RuleAttributesRequest) o;
-    return Objects.equals(this.description, ruleAttributesRequest.description)
+    return Objects.equals(this.category, ruleAttributesRequest.category)
+        && Objects.equals(this.description, ruleAttributesRequest.description)
         && Objects.equals(this.enabled, ruleAttributesRequest.enabled)
         && Objects.equals(this.level, ruleAttributesRequest.level)
         && Objects.equals(this.name, ruleAttributesRequest.name)
         && Objects.equals(this.owner, ruleAttributesRequest.owner)
+        && Objects.equals(this.policyDefinition, ruleAttributesRequest.policyDefinition)
+        && Objects.equals(this.policyScope, ruleAttributesRequest.policyScope)
+        && Objects.equals(this.policyType, ruleAttributesRequest.policyType)
         && Objects.equals(this.scopeQuery, ruleAttributesRequest.scopeQuery)
+        && Objects.equals(this.scorecardId, ruleAttributesRequest.scorecardId)
         && Objects.equals(this.scorecardName, ruleAttributesRequest.scorecardName)
         && Objects.equals(this.additionalProperties, ruleAttributesRequest.additionalProperties);
   }
@@ -270,19 +459,36 @@ public class RuleAttributesRequest {
   @Override
   public int hashCode() {
     return Objects.hash(
-        description, enabled, level, name, owner, scopeQuery, scorecardName, additionalProperties);
+        category,
+        description,
+        enabled,
+        level,
+        name,
+        owner,
+        policyDefinition,
+        policyScope,
+        policyType,
+        scopeQuery,
+        scorecardId,
+        scorecardName,
+        additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class RuleAttributesRequest {\n");
+    sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    level: ").append(toIndentedString(level)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
+    sb.append("    policyDefinition: ").append(toIndentedString(policyDefinition)).append("\n");
+    sb.append("    policyScope: ").append(toIndentedString(policyScope)).append("\n");
+    sb.append("    policyType: ").append(toIndentedString(policyType)).append("\n");
     sb.append("    scopeQuery: ").append(toIndentedString(scopeQuery)).append("\n");
+    sb.append("    scorecardId: ").append(toIndentedString(scorecardId)).append("\n");
     sb.append("    scorecardName: ").append(toIndentedString(scorecardName)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

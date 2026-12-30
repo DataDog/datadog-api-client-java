@@ -39,7 +39,10 @@ public class CreateRuleRequestData {
 
   /**
    * Attributes for creating or updating a rule. Server-managed fields (created_at, modified_at,
-   * custom) are excluded.
+   * custom) are excluded. Set the scorecard with one of <code>scorecard_id</code> or <code>
+   * scorecard_name</code>. When both are sent, <code>scorecard_id</code> is used. For a rule
+   * defined in a Git repository (<code>source_repo_id</code> or <code>source_file_path</code> is
+   * set), an update ignores the policy and scope fields and changes only the other attributes.
    *
    * @return attributes
    */

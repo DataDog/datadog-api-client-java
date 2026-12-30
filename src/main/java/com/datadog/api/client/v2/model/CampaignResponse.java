@@ -13,18 +13,23 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** Response containing campaign data. */
-@JsonPropertyOrder({CampaignResponse.JSON_PROPERTY_DATA})
+@JsonPropertyOrder({CampaignResponse.JSON_PROPERTY_DATA, CampaignResponse.JSON_PROPERTY_INCLUDED})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
 public class CampaignResponse {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_DATA = "data";
   private CampaignResponseData data;
+
+  public static final String JSON_PROPERTY_INCLUDED = "included";
+  private List<CampaignResponseIncludedItem> included = null;
 
   public CampaignResponse() {}
 
@@ -56,6 +61,47 @@ public class CampaignResponse {
     this.data = data;
     if (data != null) {
       this.unparsed |= data.unparsed;
+    }
+  }
+
+  public CampaignResponse included(List<CampaignResponseIncludedItem> included) {
+    this.included = included;
+    if (included != null) {
+      for (CampaignResponseIncludedItem item : included) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public CampaignResponse addIncludedItem(CampaignResponseIncludedItem includedItem) {
+    if (this.included == null) {
+      this.included = new ArrayList<>();
+    }
+    this.included.add(includedItem);
+    this.unparsed |= includedItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Resources related to the returned campaigns. Holds the policy scope of each campaign that has
+   * one, and the scores returned with <code>include=scores</code>.
+   *
+   * @return included
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INCLUDED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CampaignResponseIncludedItem> getIncluded() {
+    return included;
+  }
+
+  public void setIncluded(List<CampaignResponseIncludedItem> included) {
+    this.included = included;
+    if (included != null) {
+      for (CampaignResponseIncludedItem item : included) {
+        this.unparsed |= item.unparsed;
+      }
     }
   }
 
@@ -116,12 +162,13 @@ public class CampaignResponse {
     }
     CampaignResponse campaignResponse = (CampaignResponse) o;
     return Objects.equals(this.data, campaignResponse.data)
+        && Objects.equals(this.included, campaignResponse.included)
         && Objects.equals(this.additionalProperties, campaignResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, additionalProperties);
+    return Objects.hash(data, included, additionalProperties);
   }
 
   @Override
@@ -129,6 +176,7 @@ public class CampaignResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class CampaignResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    included: ").append(toIndentedString(included)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))
         .append("\n");
