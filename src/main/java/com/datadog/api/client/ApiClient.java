@@ -1159,7 +1159,6 @@ public class ApiClient {
           put("v2.listCloudIntegrationAccounts", false);
           put("v2.updateCloudIntegrationAccount", false);
           put("v2.activateContentPack", false);
-          put("v2.activateIntegration", false);
           put("v2.batchGetSecurityMonitoringDatasetDependencies", false);
           put("v2.bulkCreateSampleLogGenerationSubscriptions", false);
           put("v2.bulkExportSecurityMonitoringTerraformResources", false);
@@ -1178,7 +1177,6 @@ public class ApiClient {
           put("v2.createStaticAnalysisAst", false);
           put("v2.createStaticAnalysisServerAnalysis", false);
           put("v2.deactivateContentPack", false);
-          put("v2.deactivateIntegration", false);
           put("v2.deleteHistoricalJob", false);
           put("v2.deleteSampleLogGenerationSubscription", false);
           put("v2.deleteSecurityFindingsNotificationRule", false);
