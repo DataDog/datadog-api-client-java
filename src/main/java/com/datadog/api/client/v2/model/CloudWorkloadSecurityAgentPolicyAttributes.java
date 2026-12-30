@@ -34,11 +34,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_PINNED,
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_POLICY_TYPE,
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_POLICY_VERSION,
-  CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_PRIORITY,
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_RULE_COUNT,
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_SOURCE_DEFAULT_POLICY_ID,
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_UPDATE_DATE,
-  CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_UPDATED_AT,
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_UPDATER,
   CloudWorkloadSecurityAgentPolicyAttributes.JSON_PROPERTY_VERSIONS
 })
@@ -86,9 +84,6 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
   public static final String JSON_PROPERTY_POLICY_VERSION = "policyVersion";
   private String policyVersion;
 
-  public static final String JSON_PROPERTY_PRIORITY = "priority";
-  private Long priority;
-
   public static final String JSON_PROPERTY_RULE_COUNT = "ruleCount";
   private Integer ruleCount;
 
@@ -97,9 +92,6 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
 
   public static final String JSON_PROPERTY_UPDATE_DATE = "updateDate";
   private Long updateDate;
-
-  public static final String JSON_PROPERTY_UPDATED_AT = "updatedAt";
-  private Long updatedAt;
 
   public static final String JSON_PROPERTY_UPDATER = "updater";
   private CloudWorkloadSecurityAgentPolicyUpdaterAttributes updater;
@@ -260,10 +252,13 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
   }
 
   /**
-   * The host tags defining where this policy is deployed
+   * The host tags defining where this policy is deployed. Deprecated: use <code>hostTagsLists
+   * </code> instead.
    *
    * @return hostTags
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_HOST_TAGS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -271,6 +266,7 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
     return hostTags;
   }
 
+  @Deprecated
   public void setHostTags(List<String> hostTags) {
     this.hostTags = hostTags;
   }
@@ -413,27 +409,6 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
     this.policyVersion = policyVersion;
   }
 
-  public CloudWorkloadSecurityAgentPolicyAttributes priority(Long priority) {
-    this.priority = priority;
-    return this;
-  }
-
-  /**
-   * The priority of the policy
-   *
-   * @return priority
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_PRIORITY)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Long getPriority() {
-    return priority;
-  }
-
-  public void setPriority(Long priority) {
-    this.priority = priority;
-  }
-
   public CloudWorkloadSecurityAgentPolicyAttributes ruleCount(Integer ruleCount) {
     this.ruleCount = ruleCount;
     return this;
@@ -496,27 +471,6 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
 
   public void setUpdateDate(Long updateDate) {
     this.updateDate = updateDate;
-  }
-
-  public CloudWorkloadSecurityAgentPolicyAttributes updatedAt(Long updatedAt) {
-    this.updatedAt = updatedAt;
-    return this;
-  }
-
-  /**
-   * When the policy was last updated, timestamp in milliseconds
-   *
-   * @return updatedAt
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_UPDATED_AT)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Long getUpdatedAt() {
-    return updatedAt;
-  }
-
-  public void setUpdatedAt(Long updatedAt) {
-    this.updatedAt = updatedAt;
   }
 
   public CloudWorkloadSecurityAgentPolicyAttributes updater(
@@ -667,13 +621,11 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
         && Objects.equals(this.policyType, cloudWorkloadSecurityAgentPolicyAttributes.policyType)
         && Objects.equals(
             this.policyVersion, cloudWorkloadSecurityAgentPolicyAttributes.policyVersion)
-        && Objects.equals(this.priority, cloudWorkloadSecurityAgentPolicyAttributes.priority)
         && Objects.equals(this.ruleCount, cloudWorkloadSecurityAgentPolicyAttributes.ruleCount)
         && Objects.equals(
             this.sourceDefaultPolicyId,
             cloudWorkloadSecurityAgentPolicyAttributes.sourceDefaultPolicyId)
         && Objects.equals(this.updateDate, cloudWorkloadSecurityAgentPolicyAttributes.updateDate)
-        && Objects.equals(this.updatedAt, cloudWorkloadSecurityAgentPolicyAttributes.updatedAt)
         && Objects.equals(this.updater, cloudWorkloadSecurityAgentPolicyAttributes.updater)
         && Objects.equals(this.versions, cloudWorkloadSecurityAgentPolicyAttributes.versions)
         && Objects.equals(
@@ -697,11 +649,9 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
         pinned,
         policyType,
         policyVersion,
-        priority,
         ruleCount,
         sourceDefaultPolicyId,
         updateDate,
-        updatedAt,
         updater,
         versions,
         additionalProperties);
@@ -728,13 +678,11 @@ public class CloudWorkloadSecurityAgentPolicyAttributes {
     sb.append("    pinned: ").append(toIndentedString(pinned)).append("\n");
     sb.append("    policyType: ").append(toIndentedString(policyType)).append("\n");
     sb.append("    policyVersion: ").append(toIndentedString(policyVersion)).append("\n");
-    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    ruleCount: ").append(toIndentedString(ruleCount)).append("\n");
     sb.append("    sourceDefaultPolicyId: ")
         .append(toIndentedString(sourceDefaultPolicyId))
         .append("\n");
     sb.append("    updateDate: ").append(toIndentedString(updateDate)).append("\n");
-    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    updater: ").append(toIndentedString(updater)).append("\n");
     sb.append("    versions: ").append(toIndentedString(versions)).append("\n");
     sb.append("    additionalProperties: ")

@@ -224,7 +224,8 @@ public class CloudWorkloadSecurityAgentRuleActionSet {
   }
 
   /**
-   * The scope of the set action.
+   * The scope of the set action: <code>process</code>, <code>container</code>, or <code>cgroup
+   * </code>.
    *
    * @return scope
    */
@@ -310,7 +311,7 @@ public class CloudWorkloadSecurityAgentRuleActionSet {
   }
 
   /**
-   * The value of the set action
+   * The value of the set action. An array of strings sets a list of values.
    *
    * @return value
    */

@@ -16,7 +16,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** The action the rule can perform if triggered */
+/**
+ * The action the rule can perform if triggered. Each action must set one of <code>kill</code>,
+ * <code>set</code>, <code>hash</code>, <code>coredump</code>, or <code>network_filter</code>: an
+ * action with only <code>log</code>, <code>metadata</code>, or <code>filter</code> returns a <code>
+ * 400</code> error.
+ */
 @JsonPropertyOrder({
   CloudWorkloadSecurityAgentRuleAction.JSON_PROPERTY_COREDUMP,
   CloudWorkloadSecurityAgentRuleAction.JSON_PROPERTY_DISABLED,
@@ -198,7 +203,9 @@ public class CloudWorkloadSecurityAgentRuleAction {
   }
 
   /**
-   * The metadata action applied on the scope matching the rule
+   * The metadata action applied on the scope matching the rule. It is not a valid action on its
+   * own: the action must also set <code>kill</code>, <code>set</code>, <code>hash</code>, <code>
+   * coredump</code>, or <code>network_filter</code>.
    *
    * @return metadata
    */

@@ -42,7 +42,6 @@ import org.openapitools.jackson.nullable.JsonNullable;
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_SILENT,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_UPDATE_AUTHOR_UU_ID,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_UPDATE_DATE,
-  CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_UPDATED_AT,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_UPDATER,
   CloudWorkloadSecurityAgentRuleAttributes.JSON_PROPERTY_VERSION
 })
@@ -114,9 +113,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
   public static final String JSON_PROPERTY_UPDATE_DATE = "updateDate";
   private Long updateDate;
 
-  public static final String JSON_PROPERTY_UPDATED_AT = "updatedAt";
-  private Long updatedAt;
-
   public static final String JSON_PROPERTY_UPDATER = "updater";
   private CloudWorkloadSecurityAgentRuleUpdaterAttributes updater;
 
@@ -175,7 +171,8 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
   }
 
   /**
-   * The version of the Agent
+   * The version of the Agent. Only returned by the deprecated <code>
+   * /api/v2/security_monitoring/cloud_workload_security/agent_rules</code> endpoints.
    *
    * @return agentConstraint
    */
@@ -238,7 +235,8 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
   }
 
   /**
-   * The ID of the user who created the rule
+   * The ID of the user who created the rule. Only returned by the deprecated <code>
+   * /api/v2/security_monitoring/cloud_workload_security/agent_rules</code> endpoints.
    *
    * @return creationAuthorUuId
    */
@@ -590,7 +588,8 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
   }
 
   /**
-   * The ID of the user who updated the rule
+   * The ID of the user who updated the rule. Only returned by the deprecated <code>
+   * /api/v2/security_monitoring/cloud_workload_security/agent_rules</code> endpoints.
    *
    * @return updateAuthorUuId
    */
@@ -626,27 +625,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
     this.updateDate = updateDate;
   }
 
-  public CloudWorkloadSecurityAgentRuleAttributes updatedAt(Long updatedAt) {
-    this.updatedAt = updatedAt;
-    return this;
-  }
-
-  /**
-   * When the Agent rule was last updated, timestamp in milliseconds
-   *
-   * @return updatedAt
-   */
-  @jakarta.annotation.Nullable
-  @JsonProperty(JSON_PROPERTY_UPDATED_AT)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Long getUpdatedAt() {
-    return updatedAt;
-  }
-
-  public void setUpdatedAt(Long updatedAt) {
-    this.updatedAt = updatedAt;
-  }
-
   public CloudWorkloadSecurityAgentRuleAttributes updater(
       CloudWorkloadSecurityAgentRuleUpdaterAttributes updater) {
     this.updater = updater;
@@ -679,7 +657,8 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
   }
 
   /**
-   * The version of the Agent rule
+   * The version of the Agent rule. Only returned by the deprecated <code>
+   * /api/v2/security_monitoring/cloud_workload_security/agent_rules</code> endpoints.
    *
    * @return version
    */
@@ -775,7 +754,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
         && Objects.equals(
             this.updateAuthorUuId, cloudWorkloadSecurityAgentRuleAttributes.updateAuthorUuId)
         && Objects.equals(this.updateDate, cloudWorkloadSecurityAgentRuleAttributes.updateDate)
-        && Objects.equals(this.updatedAt, cloudWorkloadSecurityAgentRuleAttributes.updatedAt)
         && Objects.equals(this.updater, cloudWorkloadSecurityAgentRuleAttributes.updater)
         && Objects.equals(this.version, cloudWorkloadSecurityAgentRuleAttributes.version)
         && Objects.equals(
@@ -807,7 +785,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
         silent,
         updateAuthorUuId,
         updateDate,
-        updatedAt,
         updater,
         version,
         additionalProperties);
@@ -838,7 +815,6 @@ public class CloudWorkloadSecurityAgentRuleAttributes {
     sb.append("    silent: ").append(toIndentedString(silent)).append("\n");
     sb.append("    updateAuthorUuId: ").append(toIndentedString(updateAuthorUuId)).append("\n");
     sb.append("    updateDate: ").append(toIndentedString(updateDate)).append("\n");
-    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    updater: ").append(toIndentedString(updater)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    additionalProperties: ")

@@ -30,6 +30,7 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -213,6 +214,46 @@ public class CloudWorkloadSecurityAgentRuleActionSetValue extends AbstractOpenAp
         log.log(Level.FINER, "Input data does not match schema 'Boolean'", e);
       }
 
+      // deserialize List<String>
+      try {
+        boolean attemptParsing = true;
+        // ensure that we respect type coercion as set on the client ObjectMapper
+        if (List.class.equals(Integer.class)
+            || List.class.equals(Long.class)
+            || List.class.equals(Float.class)
+            || List.class.equals(Double.class)
+            || List.class.equals(Boolean.class)
+            || List.class.equals(String.class)) {
+          attemptParsing = typeCoercion;
+          if (!attemptParsing) {
+            attemptParsing |=
+                ((List.class.equals(Integer.class) || List.class.equals(Long.class))
+                    && token == JsonToken.VALUE_NUMBER_INT);
+            attemptParsing |=
+                ((List.class.equals(Float.class) || List.class.equals(Double.class))
+                    && (token == JsonToken.VALUE_NUMBER_FLOAT
+                        || token == JsonToken.VALUE_NUMBER_INT));
+            attemptParsing |=
+                (List.class.equals(Boolean.class)
+                    && (token == JsonToken.VALUE_FALSE || token == JsonToken.VALUE_TRUE));
+            attemptParsing |= (List.class.equals(String.class) && token == JsonToken.VALUE_STRING);
+          }
+        }
+        if (attemptParsing) {
+          tmp = tree.traverse(jp.getCodec()).readValueAs(new TypeReference<List<String>>() {});
+          // TODO: there is no validation against JSON schema constraints
+          // (min, max, enum, pattern...), this does not perform a strict JSON
+          // validation, which means the 'match' count may be higher than it should be.
+          deserialized = tmp;
+          match++;
+
+          log.log(Level.FINER, "Input data matches schema 'List<String>'");
+        }
+      } catch (Exception e) {
+        // deserialization failed, continue
+        log.log(Level.FINER, "Input data does not match schema 'List<String>'", e);
+      }
+
       CloudWorkloadSecurityAgentRuleActionSetValue ret =
           new CloudWorkloadSecurityAgentRuleActionSetValue();
       if (match == 1) {
@@ -259,10 +300,16 @@ public class CloudWorkloadSecurityAgentRuleActionSetValue extends AbstractOpenAp
     setActualInstance(o);
   }
 
+  public CloudWorkloadSecurityAgentRuleActionSetValue(List<String> o) {
+    super("oneOf", Boolean.FALSE);
+    setActualInstance(o);
+  }
+
   static {
     schemas.put("String", new GenericType<String>() {});
     schemas.put("Integer", new GenericType<Integer>() {});
     schemas.put("Boolean", new GenericType<Boolean>() {});
+    schemas.put("List<String>", new GenericType<List<String>>() {});
     JSON.registerDescendants(
         CloudWorkloadSecurityAgentRuleActionSetValue.class, Collections.unmodifiableMap(schemas));
   }
@@ -274,7 +321,7 @@ public class CloudWorkloadSecurityAgentRuleActionSetValue extends AbstractOpenAp
 
   /**
    * Set the instance that matches the oneOf child schema, check the instance parameter is valid
-   * against the oneOf child schemas: String, Integer, Boolean
+   * against the oneOf child schemas: String, Integer, Boolean, List&lt;String&gt;
    *
    * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be a
    * composed schema (allOf, anyOf, oneOf).
@@ -293,18 +340,24 @@ public class CloudWorkloadSecurityAgentRuleActionSetValue extends AbstractOpenAp
       super.setActualInstance(instance);
       return;
     }
+    if (JSON.isInstanceOf(List.class, instance, new HashSet<Class<?>>())) {
+      super.setActualInstance(instance);
+      return;
+    }
 
     if (JSON.isInstanceOf(UnparsedObject.class, instance, new HashSet<Class<?>>())) {
       super.setActualInstance(instance);
       return;
     }
-    throw new RuntimeException("Invalid instance type. Must be String, Integer, Boolean");
+    throw new RuntimeException(
+        "Invalid instance type. Must be String, Integer, Boolean, List<String>");
   }
 
   /**
-   * Get the actual instance, which can be the following: String, Integer, Boolean
+   * Get the actual instance, which can be the following: String, Integer, Boolean,
+   * List&lt;String&gt;
    *
-   * @return The actual instance (String, Integer, Boolean)
+   * @return The actual instance (String, Integer, Boolean, List&lt;String&gt;)
    */
   @Override
   public Object getActualInstance() {
@@ -342,5 +395,16 @@ public class CloudWorkloadSecurityAgentRuleActionSetValue extends AbstractOpenAp
    */
   public Boolean getBoolean() throws ClassCastException {
     return (Boolean) super.getActualInstance();
+  }
+
+  /**
+   * Get the actual instance of `List&lt;String&gt;`. If the actual instance is not
+   * `List&lt;String&gt;`, the ClassCastException will be thrown.
+   *
+   * @return The actual instance of `List&lt;String&gt;`
+   * @throws ClassCastException if the instance is not `List&lt;String&gt;`
+   */
+  public List<String> getList() throws ClassCastException {
+    return (List<String>) super.getActualInstance();
   }
 }

@@ -26,7 +26,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_DESCRIPTION,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_DISABLED,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_ENABLED,
+  CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_EVERY,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_EXPRESSION,
+  CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_GROUP_ID,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_MONITORING,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_POLICY_ID,
   CloudWorkloadSecurityAgentRuleUpdateAttributes.JSON_PROPERTY_PRODUCT_TAGS,
@@ -52,8 +54,14 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   private Boolean enabled;
 
+  public static final String JSON_PROPERTY_EVERY = "every";
+  private Long every;
+
   public static final String JSON_PROPERTY_EXPRESSION = "expression";
   private String expression;
+
+  public static final String JSON_PROPERTY_GROUP_ID = "group_id";
+  private String groupId;
 
   public static final String JSON_PROPERTY_MONITORING = "monitoring";
   private List<String> monitoring = null;
@@ -140,7 +148,7 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
   }
 
   /**
-   * The description of the Agent rule
+   * The description of the Agent rule, at most 1000 characters long
    *
    * @return description
    */
@@ -169,7 +177,7 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
   }
 
   /**
-   * The disabled policies that the rule belongs to
+   * The disabled policies that the rule belongs to. Cannot be combined with <code>policy_id</code>.
    *
    * @return disabled
    */
@@ -205,13 +213,34 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
     this.enabled = enabled;
   }
 
+  public CloudWorkloadSecurityAgentRuleUpdateAttributes every(Long every) {
+    this.every = every;
+    return this;
+  }
+
+  /**
+   * The rate limiting duration of the Agent rule, in nanoseconds.
+   *
+   * @return every
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_EVERY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getEvery() {
+    return every;
+  }
+
+  public void setEvery(Long every) {
+    this.every = every;
+  }
+
   public CloudWorkloadSecurityAgentRuleUpdateAttributes expression(String expression) {
     this.expression = expression;
     return this;
   }
 
   /**
-   * The SECL expression of the Agent rule
+   * The SECL expression of the Agent rule, at most 4096 characters long
    *
    * @return expression
    */
@@ -224,6 +253,28 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
 
   public void setExpression(String expression) {
     this.expression = expression;
+  }
+
+  public CloudWorkloadSecurityAgentRuleUpdateAttributes groupId(String groupId) {
+    this.groupId = groupId;
+    return this;
+  }
+
+  /**
+   * The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and
+   * underscores, and is at most 255 characters long.
+   *
+   * @return groupId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_GROUP_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getGroupId() {
+    return groupId;
+  }
+
+  public void setGroupId(String groupId) {
+    this.groupId = groupId;
   }
 
   public CloudWorkloadSecurityAgentRuleUpdateAttributes monitoring(List<String> monitoring) {
@@ -240,7 +291,8 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
   }
 
   /**
-   * The monitoring policies that the rule belongs to
+   * The monitoring policies that the rule belongs to. Cannot be combined with <code>policy_id
+   * </code>.
    *
    * @return monitoring
    */
@@ -261,7 +313,8 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
   }
 
   /**
-   * The ID of the policy where the Agent rule is saved
+   * The ID of the policy where the Agent rule is saved. Cannot be combined with <code>monitoring
+   * </code> or <code>disabled</code>.
    *
    * @return policyId
    */
@@ -391,8 +444,10 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
             this.description, cloudWorkloadSecurityAgentRuleUpdateAttributes.description)
         && Objects.equals(this.disabled, cloudWorkloadSecurityAgentRuleUpdateAttributes.disabled)
         && Objects.equals(this.enabled, cloudWorkloadSecurityAgentRuleUpdateAttributes.enabled)
+        && Objects.equals(this.every, cloudWorkloadSecurityAgentRuleUpdateAttributes.every)
         && Objects.equals(
             this.expression, cloudWorkloadSecurityAgentRuleUpdateAttributes.expression)
+        && Objects.equals(this.groupId, cloudWorkloadSecurityAgentRuleUpdateAttributes.groupId)
         && Objects.equals(
             this.monitoring, cloudWorkloadSecurityAgentRuleUpdateAttributes.monitoring)
         && Objects.equals(this.policyId, cloudWorkloadSecurityAgentRuleUpdateAttributes.policyId)
@@ -412,7 +467,9 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
         description,
         disabled,
         enabled,
+        every,
         expression,
+        groupId,
         monitoring,
         policyId,
         productTags,
@@ -429,7 +486,9 @@ public class CloudWorkloadSecurityAgentRuleUpdateAttributes {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    disabled: ").append(toIndentedString(disabled)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    every: ").append(toIndentedString(every)).append("\n");
     sb.append("    expression: ").append(toIndentedString(expression)).append("\n");
+    sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
     sb.append("    monitoring: ").append(toIndentedString(monitoring)).append("\n");
     sb.append("    policyId: ").append(toIndentedString(policyId)).append("\n");
     sb.append("    productTags: ").append(toIndentedString(productTags)).append("\n");

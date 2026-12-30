@@ -17,7 +17,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Object for a single Agent rule */
+/**
+ * Object for a single Agent rule. On the <code>remote_config/products/cws/agent_rules</code>
+ * endpoint, <code>id</code> is required and must match the <code>agent_rule_id</code> path
+ * parameter, otherwise the request returns a <code>400</code> error.
+ */
 @JsonPropertyOrder({
   CloudWorkloadSecurityAgentRuleUpdateData.JSON_PROPERTY_ATTRIBUTES,
   CloudWorkloadSecurityAgentRuleUpdateData.JSON_PROPERTY_ID,

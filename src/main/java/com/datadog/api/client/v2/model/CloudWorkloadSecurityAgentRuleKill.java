@@ -91,7 +91,8 @@ public class CloudWorkloadSecurityAgentRuleKill {
   }
 
   /**
-   * The scope of the kill action.
+   * The scope of the kill action: <code>process</code>, <code>container</code>, or <code>cgroup
+   * </code>.
    *
    * @return scope
    */

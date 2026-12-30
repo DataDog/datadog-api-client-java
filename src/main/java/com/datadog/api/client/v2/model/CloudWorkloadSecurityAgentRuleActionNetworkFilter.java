@@ -62,7 +62,7 @@ public class CloudWorkloadSecurityAgentRuleActionNetworkFilter {
   }
 
   /**
-   * The policy of the network filter action.
+   * The policy of the network filter action: <code>drop</code> or <code>allow</code>.
    *
    * @return policy
    */
@@ -83,7 +83,7 @@ public class CloudWorkloadSecurityAgentRuleActionNetworkFilter {
   }
 
   /**
-   * The scope of the network filter action.
+   * The scope of the network filter action: <code>process</code> or <code>cgroup</code>.
    *
    * @return scope
    */
