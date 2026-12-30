@@ -10590,7 +10590,11 @@ public class SecurityMonitoringApi {
   }
 
   /**
-   * Delete an existing rule. Default rules cannot be deleted.
+   * Delete an existing rule. Default rules cannot be deleted. Deletion is permanent. To stop a rule
+   * temporarily, or to turn off a default rule, disable it instead with <code>
+   * UpdateSecurityMonitoringRule</code> and <code>isEnabled: false</code>. Before deleting, get the
+   * rule with <code>GetSecurityMonitoringRule</code> to confirm its name and that <code>isDefault
+   * </code> is <code>false</code>.
    *
    * @param ruleId The ID of the rule. (required)
    * @return ApiResponse&lt;Void&gt;
@@ -37988,8 +37992,8 @@ public class SecurityMonitoringApi {
    * queries must be included. Get the current definition with <code>GetSecurityMonitoringRule
    * </code> first, change it, and send the full field back. <code>queries[].query</code>, <code>
    * cases</code>, and <code>notifications</code> follow the same syntax as in <code>
-   * CreateSecurityMonitoringRule</code>. Default rules can only be updated to be enabled, to change
-   * notifications, or to update the tags (default tags cannot be removed).
+   * CreateSecurityMonitoringRule</code>. Default rules can only be enabled or disabled, have their
+   * notifications changed, or have their tags updated (default tags cannot be removed).
    *
    * @param ruleId The ID of the rule. (required)
    * @param body (required)
