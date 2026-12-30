@@ -106,10 +106,11 @@ public class RoutingRuleEscalationPolicyAction {
   }
 
   /**
-   * Support hours during which the escalation policy will be executed. Outside of these hours, the
-   * escalation policy will be on hold and triggered once the next support hours window starts. This
-   * is mutually exclusive with the top-level <code>time_restriction</code> field on the routing
-   * rule.
+   * Support hours during which this routing action can execute its escalation policy. Outside these
+   * windows, policy execution is held until the next window unless a user releases it earlier.
+   * Other routing actions can run immediately. The policy is not skipped in favor of a later rule.
+   * Windows use local days and times in <code>time_zone</code>, not UTC. This is mutually exclusive
+   * with the top-level <code>time_restriction</code> field on the routing rule.
    *
    * @return supportHours
    */

@@ -314,8 +314,10 @@ public class OnCallPageDataAttributes {
   }
 
   /**
-   * The time when the snooze ends. Only set while the Page is snoozed, together with <code>
-   * release_origin</code>.
+   * The scheduled release or re-trigger time. Present while the Page has an active support-hours
+   * hold, manual snooze, or acknowledgment re-trigger timer; omitted otherwise. Read with <code>
+   * release_origin</code> to distinguish these cases. This timestamp does not establish
+   * notification delivery. A user can release a pending policy before this time.
    *
    * @return releaseAt
    */
@@ -337,10 +339,19 @@ public class OnCallPageDataAttributes {
   }
 
   /**
-   * What snoozed the Page. Only set while the Page is snoozed, together with <code>release_at
-   * </code>. <code>ack_timeout</code>: the acknowledgment timeout. <code>team_rules_active_hours
-   * </code>: the Page was triggered outside of the active hours of the team's routing rules. <code>
-   * manual_snooze</code>: a user snoozed the Page.
+   * Why the Page has a scheduled release or re-trigger. Read together with <code>release_at</code>.
+   * Set with <code>release_at</code> while a support-hours hold, manual snooze, or acknowledgment
+   * re-trigger timer is active in the Page state. Both fields are omitted when none of these states
+   * is active.
+   *
+   * <ul>
+   *   <li><code>team_rules_active_hours</code>: Execution of the routing rule's policy is held
+   *       until the next support-hours window unless a user releases it earlier. Other routing
+   *       actions can run immediately.
+   *   <li><code>manual_snooze</code>: A user snoozed the Page.
+   *   <li><code>ack_timeout</code>: An acknowledgment timeout re-triggers the Page. This value does
+   *       not indicate an initial support-hours hold or confirm notification delivery.
+   * </ul>
    *
    * @return releaseOrigin
    */

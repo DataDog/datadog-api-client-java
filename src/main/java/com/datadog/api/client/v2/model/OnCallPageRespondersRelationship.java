@@ -18,7 +18,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** The users responding to the Page. */
+/**
+ * Users assigned as responders to the Page. Assignment does not confirm that a notification was
+ * delivered.
+ */
 @JsonPropertyOrder({OnCallPageRespondersRelationship.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
     value = "https://github.com/DataDog/datadog-api-client-java/blob/master/.generator")
