@@ -16,6 +16,8 @@ import com.datadog.api.client.v2.model.MetricContentEncoding;
 import com.datadog.api.client.v2.model.MetricEstimateResponse;
 import com.datadog.api.client.v2.model.MetricMetadataListResponse;
 import com.datadog.api.client.v2.model.MetricPayload;
+import com.datadog.api.client.v2.model.MetricPercentileAggregationRequest;
+import com.datadog.api.client.v2.model.MetricPercentileAggregationResponse;
 import com.datadog.api.client.v2.model.MetricSuggestedTagsAndAggregationsResponse;
 import com.datadog.api.client.v2.model.MetricTagAggregationEstimateListResponse;
 import com.datadog.api.client.v2.model.MetricTagAggregationRuleCreateRequest;
@@ -1301,6 +1303,161 @@ public class MetricsApi {
   }
 
   /**
+   * Disable percentile aggregations.
+   *
+   * <p>See {@link #deleteMetricPercentileAggregationsWithHttpInfo}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteMetricPercentileAggregations(String metricName) throws ApiException {
+    deleteMetricPercentileAggregationsWithHttpInfo(metricName);
+  }
+
+  /**
+   * Disable percentile aggregations.
+   *
+   * <p>See {@link #deleteMetricPercentileAggregationsWithHttpInfoAsync}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteMetricPercentileAggregationsAsync(String metricName) {
+    return deleteMetricPercentileAggregationsWithHttpInfoAsync(metricName)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Disable percentile aggregations for one metric without deleting the metric or its tag
+   * configuration. Existing tag keys, allow-list or deny-list mode, and tag indexing rule ownership
+   * are preserved. A tag configuration is not required or created.
+   *
+   * <p>Returns <code>204 No Content</code> with an empty response body when disabling succeeds,
+   * when percentiles are already disabled, when the metric or its distribution aggregation
+   * configuration is missing or deleted, or when the metric is no longer a distribution metric.
+   * Unlike PUT with <code>enabled: false</code>, DELETE treats a non-distribution metric as a
+   * successful no-op. Derived and other ineligible distribution metrics are still rejected with
+   * <code>400 Bad Request</code>; other failures are not treated as successful cleanup.
+   *
+   * <p>Subsequent GET requests are eventually consistent and can temporarily contain the previous
+   * setting. Errors use an <code>errors</code> array of strings. Requires either the <code>
+   * metric_percentiles_write</code> or <code>metric_tags_write</code> permission. Grant <code>
+   * metric_percentiles_write</code> alone for least-privilege percentile management without metric
+   * tag write access.
+   *
+   * @param metricName The name of the metric. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request  The distribution metric is ineligible for percentile configuration. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteMetricPercentileAggregationsWithHttpInfo(String metricName)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'metricName' is set
+    if (metricName == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'metricName' when calling"
+              + " deleteMetricPercentileAggregations");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/{metric_name}/percentile-aggregations"
+            .replaceAll(
+                "\\{" + "metric_name" + "\\}", apiClient.escapeString(metricName.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.deleteMetricPercentileAggregations",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Disable percentile aggregations.
+   *
+   * <p>See {@link #deleteMetricPercentileAggregationsWithHttpInfo}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteMetricPercentileAggregationsWithHttpInfoAsync(
+      String metricName) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'metricName' is set
+    if (metricName == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'metricName' when calling"
+                  + " deleteMetricPercentileAggregations"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/{metric_name}/percentile-aggregations"
+            .replaceAll(
+                "\\{" + "metric_name" + "\\}", apiClient.escapeString(metricName.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.deleteMetricPercentileAggregations",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete a tag aggregation rule.
    *
    * <p>See {@link #deleteTagAggregationRuleWithHttpInfo}.
@@ -2475,6 +2632,162 @@ public class MetricsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<HistoricalMetricsConfigurationResponse>() {});
+  }
+
+  /**
+   * Get percentile aggregations.
+   *
+   * <p>See {@link #getMetricPercentileAggregationsWithHttpInfo}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @return MetricPercentileAggregationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricPercentileAggregationResponse getMetricPercentileAggregations(String metricName)
+      throws ApiException {
+    return getMetricPercentileAggregationsWithHttpInfo(metricName).getData();
+  }
+
+  /**
+   * Get percentile aggregations.
+   *
+   * <p>See {@link #getMetricPercentileAggregationsWithHttpInfoAsync}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @return CompletableFuture&lt;MetricPercentileAggregationResponse&gt;
+   */
+  public CompletableFuture<MetricPercentileAggregationResponse>
+      getMetricPercentileAggregationsAsync(String metricName) {
+    return getMetricPercentileAggregationsWithHttpInfoAsync(metricName)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the percentile aggregation setting for one distribution metric. A tag configuration is not
+   * required. A distribution metric with disabled percentile aggregations returns <code>200 OK
+   * </code> with <code>enabled: false</code>, not <code>404 Not Found</code>.
+   *
+   * <p>Returns <code>404 Not Found</code> if the metric or its distribution aggregation
+   * configuration is missing or deleted, or if the metric is no longer a distribution metric. Reads
+   * are eventually consistent: after a PUT or DELETE, this response can temporarily contain the
+   * previous setting.
+   *
+   * <p>Errors use an <code>errors</code> array of strings. Requires the <code>metrics_read</code>
+   * permission.
+   *
+   * @param metricName The name of the metric. (required)
+   * @return ApiResponse&lt;MetricPercentileAggregationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MetricPercentileAggregationResponse>
+      getMetricPercentileAggregationsWithHttpInfo(String metricName) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'metricName' is set
+    if (metricName == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'metricName' when calling"
+              + " getMetricPercentileAggregations");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/{metric_name}/percentile-aggregations"
+            .replaceAll(
+                "\\{" + "metric_name" + "\\}", apiClient.escapeString(metricName.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.getMetricPercentileAggregations",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricPercentileAggregationResponse>() {});
+  }
+
+  /**
+   * Get percentile aggregations.
+   *
+   * <p>See {@link #getMetricPercentileAggregationsWithHttpInfo}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;MetricPercentileAggregationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MetricPercentileAggregationResponse>>
+      getMetricPercentileAggregationsWithHttpInfoAsync(String metricName) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'metricName' is set
+    if (metricName == null) {
+      CompletableFuture<ApiResponse<MetricPercentileAggregationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'metricName' when calling"
+                  + " getMetricPercentileAggregations"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/{metric_name}/percentile-aggregations"
+            .replaceAll(
+                "\\{" + "metric_name" + "\\}", apiClient.escapeString(metricName.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.getMetricPercentileAggregations",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MetricPercentileAggregationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricPercentileAggregationResponse>() {});
   }
 
   /**
@@ -6788,6 +7101,193 @@ public class MetricsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<DerivedMetricResponse>() {});
+  }
+
+  /**
+   * Update percentile aggregations.
+   *
+   * <p>See {@link #updateMetricPercentileAggregationsWithHttpInfo}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @param body (required)
+   * @return MetricPercentileAggregationResponse
+   * @throws ApiException if fails to make API call
+   */
+  public MetricPercentileAggregationResponse updateMetricPercentileAggregations(
+      String metricName, MetricPercentileAggregationRequest body) throws ApiException {
+    return updateMetricPercentileAggregationsWithHttpInfo(metricName, body).getData();
+  }
+
+  /**
+   * Update percentile aggregations.
+   *
+   * <p>See {@link #updateMetricPercentileAggregationsWithHttpInfoAsync}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;MetricPercentileAggregationResponse&gt;
+   */
+  public CompletableFuture<MetricPercentileAggregationResponse>
+      updateMetricPercentileAggregationsAsync(
+          String metricName, MetricPercentileAggregationRequest body) {
+    return updateMetricPercentileAggregationsWithHttpInfoAsync(metricName, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Enable or disable percentile aggregations for one existing distribution metric. Set the
+   * required <code>enabled</code> attribute to <code>true</code> to enable them or <code>false
+   * </code> to disable them. A tag configuration is not required or created. Existing tag keys,
+   * allow-list or deny-list mode, and tag indexing rule ownership are preserved.
+   *
+   * <p>Standard and integration distribution metrics are supported. Non-distribution metrics,
+   * derived metrics, and other metrics ineligible for percentile configuration are rejected with
+   * <code>400 Bad Request</code>. A missing metric or distribution aggregation configuration
+   * returns <code>404 Not Found</code>. These checks also apply when <code>enabled</code> is <code>
+   * false</code>; use DELETE for idempotent cleanup.
+   *
+   * <p>A successful response contains the committed setting. Subsequent GET requests are eventually
+   * consistent and can temporarily contain the previous setting. Errors use an <code>errors</code>
+   * array of strings. Requires either the <code>metric_percentiles_write</code> or <code>
+   * metric_tags_write</code> permission. Grant <code>metric_percentiles_write</code> alone for
+   * least-privilege percentile management without metric tag write access.
+   *
+   * @param metricName The name of the metric. (required)
+   * @param body (required)
+   * @return ApiResponse&lt;MetricPercentileAggregationResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request  The request body cannot be decoded, the required enabled attribute is missing, or the metric is not a distribution metric or is ineligible for percentile configuration. </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<MetricPercentileAggregationResponse>
+      updateMetricPercentileAggregationsWithHttpInfo(
+          String metricName, MetricPercentileAggregationRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'metricName' is set
+    if (metricName == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'metricName' when calling"
+              + " updateMetricPercentileAggregations");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling updateMetricPercentileAggregations");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/{metric_name}/percentile-aggregations"
+            .replaceAll(
+                "\\{" + "metric_name" + "\\}", apiClient.escapeString(metricName.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.MetricsApi.updateMetricPercentileAggregations",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricPercentileAggregationResponse>() {});
+  }
+
+  /**
+   * Update percentile aggregations.
+   *
+   * <p>See {@link #updateMetricPercentileAggregationsWithHttpInfo}.
+   *
+   * @param metricName The name of the metric. (required)
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;MetricPercentileAggregationResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<MetricPercentileAggregationResponse>>
+      updateMetricPercentileAggregationsWithHttpInfoAsync(
+          String metricName, MetricPercentileAggregationRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'metricName' is set
+    if (metricName == null) {
+      CompletableFuture<ApiResponse<MetricPercentileAggregationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'metricName' when calling"
+                  + " updateMetricPercentileAggregations"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<MetricPercentileAggregationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateMetricPercentileAggregations"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/metrics/{metric_name}/percentile-aggregations"
+            .replaceAll(
+                "\\{" + "metric_name" + "\\}", apiClient.escapeString(metricName.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.MetricsApi.updateMetricPercentileAggregations",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<MetricPercentileAggregationResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<MetricPercentileAggregationResponse>() {});
   }
 
   /**
