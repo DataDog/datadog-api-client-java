@@ -26,9 +26,11 @@ import java.util.Objects;
  */
 @JsonPropertyOrder({
   SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_APPLICABLE_DATASOURCE,
+  SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_AUTHOR_TYPE,
   SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_AUTHOR_UUID,
   SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_CONTENT,
   SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_EXPIRATION_TIME,
+  SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_LEARNED_BY_BITS,
   SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_MODIFIED_AT,
   SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_STATUS,
   SecurityAgentSituationalKnowledgeAttributes.JSON_PROPERTY_TAGS,
@@ -42,6 +44,9 @@ public class SecurityAgentSituationalKnowledgeAttributes {
   public static final String JSON_PROPERTY_APPLICABLE_DATASOURCE = "applicable_datasource";
   private String applicableDatasource;
 
+  public static final String JSON_PROPERTY_AUTHOR_TYPE = "author_type";
+  private SecurityAgentSituationalKnowledgeAuthorType authorType;
+
   public static final String JSON_PROPERTY_AUTHOR_UUID = "author_uuid";
   private String authorUuid;
 
@@ -50,6 +55,9 @@ public class SecurityAgentSituationalKnowledgeAttributes {
 
   public static final String JSON_PROPERTY_EXPIRATION_TIME = "expiration_time";
   private OffsetDateTime expirationTime;
+
+  public static final String JSON_PROPERTY_LEARNED_BY_BITS = "learned_by_bits";
+  private Boolean learnedByBits;
 
   public static final String JSON_PROPERTY_MODIFIED_AT = "modified_at";
   private OffsetDateTime modifiedAt;
@@ -120,13 +128,41 @@ public class SecurityAgentSituationalKnowledgeAttributes {
     this.applicableDatasource = applicableDatasource;
   }
 
+  public SecurityAgentSituationalKnowledgeAttributes authorType(
+      SecurityAgentSituationalKnowledgeAuthorType authorType) {
+    this.authorType = authorType;
+    this.unparsed |= !authorType.isValid();
+    return this;
+  }
+
+  /**
+   * Who saved this version: <code>bits</code> when Bits Security Analyst wrote the entry and no
+   * person has changed it since, otherwise <code>user</code>.
+   *
+   * @return authorType
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_AUTHOR_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SecurityAgentSituationalKnowledgeAuthorType getAuthorType() {
+    return authorType;
+  }
+
+  public void setAuthorType(SecurityAgentSituationalKnowledgeAuthorType authorType) {
+    if (!authorType.isValid()) {
+      this.unparsed = true;
+    }
+    this.authorType = authorType;
+  }
+
   public SecurityAgentSituationalKnowledgeAttributes authorUuid(String authorUuid) {
     this.authorUuid = authorUuid;
     return this;
   }
 
   /**
-   * The UUID of the user who saved this version.
+   * The UUID of the user who saved this version. <code>00000000-0000-0000-0000-000000000000</code>
+   * when Bits Security Analyst saved it (see <code>author_type</code>).
    *
    * @return authorUuid
    */
@@ -180,6 +216,28 @@ public class SecurityAgentSituationalKnowledgeAttributes {
 
   public void setExpirationTime(OffsetDateTime expirationTime) {
     this.expirationTime = expirationTime;
+  }
+
+  public SecurityAgentSituationalKnowledgeAttributes learnedByBits(Boolean learnedByBits) {
+    this.learnedByBits = learnedByBits;
+    return this;
+  }
+
+  /**
+   * Whether Bits Security Analyst learned the entry. Stays <code>true</code> after a person edits
+   * it.
+   *
+   * @return learnedByBits
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_LEARNED_BY_BITS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getLearnedByBits() {
+    return learnedByBits;
+  }
+
+  public void setLearnedByBits(Boolean learnedByBits) {
+    this.learnedByBits = learnedByBits;
   }
 
   public SecurityAgentSituationalKnowledgeAttributes modifiedAt(OffsetDateTime modifiedAt) {
@@ -358,10 +416,13 @@ public class SecurityAgentSituationalKnowledgeAttributes {
     return Objects.equals(
             this.applicableDatasource,
             securityAgentSituationalKnowledgeAttributes.applicableDatasource)
+        && Objects.equals(this.authorType, securityAgentSituationalKnowledgeAttributes.authorType)
         && Objects.equals(this.authorUuid, securityAgentSituationalKnowledgeAttributes.authorUuid)
         && Objects.equals(this.content, securityAgentSituationalKnowledgeAttributes.content)
         && Objects.equals(
             this.expirationTime, securityAgentSituationalKnowledgeAttributes.expirationTime)
+        && Objects.equals(
+            this.learnedByBits, securityAgentSituationalKnowledgeAttributes.learnedByBits)
         && Objects.equals(this.modifiedAt, securityAgentSituationalKnowledgeAttributes.modifiedAt)
         && Objects.equals(this.status, securityAgentSituationalKnowledgeAttributes.status)
         && Objects.equals(this.tags, securityAgentSituationalKnowledgeAttributes.tags)
@@ -376,9 +437,11 @@ public class SecurityAgentSituationalKnowledgeAttributes {
   public int hashCode() {
     return Objects.hash(
         applicableDatasource,
+        authorType,
         authorUuid,
         content,
         expirationTime,
+        learnedByBits,
         modifiedAt,
         status,
         tags,
@@ -394,9 +457,11 @@ public class SecurityAgentSituationalKnowledgeAttributes {
     sb.append("    applicableDatasource: ")
         .append(toIndentedString(applicableDatasource))
         .append("\n");
+    sb.append("    authorType: ").append(toIndentedString(authorType)).append("\n");
     sb.append("    authorUuid: ").append(toIndentedString(authorUuid)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    expirationTime: ").append(toIndentedString(expirationTime)).append("\n");
+    sb.append("    learnedByBits: ").append(toIndentedString(learnedByBits)).append("\n");
     sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
