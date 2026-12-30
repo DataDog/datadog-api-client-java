@@ -394,6 +394,7 @@ public class SpansApi {
     private SpansSort sort;
     private String pageCursor;
     private Integer pageLimit;
+    private List<String> includeFields;
 
     /**
      * Set filterQuery.
@@ -479,6 +480,26 @@ public class SpansApi {
      */
     public ListSpansGetOptionalParameters pageLimit(Integer pageLimit) {
       this.pageLimit = pageLimit;
+      return this;
+    }
+
+    /**
+     * Set includeFields.
+     *
+     * @param includeFields Span fields to return, for example <code>error.message</code>, <code>
+     *     http.*</code>, or <code>kube_cluster_name</code>. Each entry matches custom attribute
+     *     paths and tag keys, with or without a leading <code>@</code>, and <code>*</code> matches
+     *     any run of characters. Selecting a parent such as <code>error</code> or <code>http</code>
+     *     returns its whole object. The <code>custom</code>, <code>tags</code>, and <code>error
+     *     </code> fields are filtered; top-level span fields such as IDs, <code>service</code>,
+     *     <code>resource_name</code>, <code>status</code>, and timestamps are always returned. When
+     *     omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+     *     Values may be passed as repeated query parameters or as a single comma-separated value.
+     *     (optional)
+     * @return ListSpansGetOptionalParameters
+     */
+    public ListSpansGetOptionalParameters includeFields(List<String> includeFields) {
+      this.includeFields = includeFields;
       return this;
     }
   }
@@ -627,6 +648,7 @@ public class SpansApi {
     SpansSort sort = parameters.sort;
     String pageCursor = parameters.pageCursor;
     Integer pageLimit = parameters.pageLimit;
+    List<String> includeFields = parameters.includeFields;
     // create path and map variables
     String localVarPath = "/api/v2/spans/events";
 
@@ -639,6 +661,8 @@ public class SpansApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[cursor]", pageCursor));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "include_fields", includeFields));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
@@ -677,6 +701,7 @@ public class SpansApi {
     SpansSort sort = parameters.sort;
     String pageCursor = parameters.pageCursor;
     Integer pageLimit = parameters.pageLimit;
+    List<String> includeFields = parameters.includeFields;
     // create path and map variables
     String localVarPath = "/api/v2/spans/events";
 
@@ -689,6 +714,8 @@ public class SpansApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[cursor]", pageCursor));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("multi", "include_fields", includeFields));
 
     Invocation.Builder builder;
     try {

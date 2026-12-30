@@ -12,13 +12,16 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 /** The object containing all the query parameters. */
 @JsonPropertyOrder({
   SpansListRequestAttributes.JSON_PROPERTY_FILTER,
+  SpansListRequestAttributes.JSON_PROPERTY_INCLUDE_FIELDS,
   SpansListRequestAttributes.JSON_PROPERTY_OPTIONS,
   SpansListRequestAttributes.JSON_PROPERTY_PAGE,
   SpansListRequestAttributes.JSON_PROPERTY_SORT
@@ -29,6 +32,9 @@ public class SpansListRequestAttributes {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_FILTER = "filter";
   private SpansQueryFilter filter;
+
+  public static final String JSON_PROPERTY_INCLUDE_FIELDS = "include_fields";
+  private List<String> includeFields = null;
 
   public static final String JSON_PROPERTY_OPTIONS = "options";
   private SpansQueryOptions options;
@@ -62,6 +68,42 @@ public class SpansListRequestAttributes {
     if (filter != null) {
       this.unparsed |= filter.unparsed;
     }
+  }
+
+  public SpansListRequestAttributes includeFields(List<String> includeFields) {
+    this.includeFields = includeFields;
+    return this;
+  }
+
+  public SpansListRequestAttributes addIncludeFieldsItem(String includeFieldsItem) {
+    if (this.includeFields == null) {
+      this.includeFields = new ArrayList<>();
+    }
+    this.includeFields.add(includeFieldsItem);
+    return this;
+  }
+
+  /**
+   * Span fields to return, for example <code>error.message</code>, <code>http.*</code>, or <code>
+   * kube_cluster_name</code>. Each entry matches custom attribute paths and tag keys, with or
+   * without a leading <code>@</code>, and <code>*</code> matches any run of characters. Selecting a
+   * parent such as <code>error</code> or <code>http</code> returns its whole object. The <code>
+   * custom</code>, <code>tags</code>, and <code>error</code> fields are filtered; top-level span
+   * fields such as IDs, <code>service</code>, <code>resource_name</code>, <code>status</code>, and
+   * timestamps are always returned. When omitted, all fields are returned. At most 100 entries of
+   * up to 256 characters each.
+   *
+   * @return includeFields
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INCLUDE_FIELDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getIncludeFields() {
+    return includeFields;
+  }
+
+  public void setIncludeFields(List<String> includeFields) {
+    this.includeFields = includeFields;
   }
 
   public SpansListRequestAttributes options(SpansQueryOptions options) {
@@ -200,6 +242,7 @@ public class SpansListRequestAttributes {
     }
     SpansListRequestAttributes spansListRequestAttributes = (SpansListRequestAttributes) o;
     return Objects.equals(this.filter, spansListRequestAttributes.filter)
+        && Objects.equals(this.includeFields, spansListRequestAttributes.includeFields)
         && Objects.equals(this.options, spansListRequestAttributes.options)
         && Objects.equals(this.page, spansListRequestAttributes.page)
         && Objects.equals(this.sort, spansListRequestAttributes.sort)
@@ -209,7 +252,7 @@ public class SpansListRequestAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filter, options, page, sort, additionalProperties);
+    return Objects.hash(filter, includeFields, options, page, sort, additionalProperties);
   }
 
   @Override
@@ -217,6 +260,7 @@ public class SpansListRequestAttributes {
     StringBuilder sb = new StringBuilder();
     sb.append("class SpansListRequestAttributes {\n");
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
+    sb.append("    includeFields: ").append(toIndentedString(includeFields)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    page: ").append(toIndentedString(page)).append("\n");
     sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
