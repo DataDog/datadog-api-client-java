@@ -1221,6 +1221,7 @@ public class ApiClient {
           put("v2.listHistoricalJobs", false);
           put("v2.listIndicatorsOfCompromise", false);
           put("v2.listMultipleRulesets", false);
+          put("v2.listMutedIndicators", false);
           put("v2.listSampleLogGenerationSubscriptions", false);
           put("v2.listScannedAssetsMetadata", false);
           put("v2.listSecurityFindingsNotificationRules", false);
