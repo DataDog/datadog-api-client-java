@@ -52,7 +52,9 @@ public class CreateCampaignRequestData {
   }
 
   /**
-   * Attributes for creating a new campaign.
+   * Attributes for creating a new campaign. <code>status</code> defaults to <code>not_started
+   * </code>. The entities of a campaign are, for each of its rules, the entities in both the rule's
+   * scope and the campaign's scope.
    *
    * @return attributes
    */

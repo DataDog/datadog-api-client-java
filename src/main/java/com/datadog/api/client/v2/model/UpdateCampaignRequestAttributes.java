@@ -20,7 +20,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** Attributes for updating a campaign. */
+/**
+ * Attributes for updating a campaign. The update replaces the campaign: <code>name</code>, <code>
+ * owner_id</code>, <code>status</code>, <code>start_date</code>, and <code>rule_ids</code> are
+ * required, and an omitted <code>description</code>, <code>guidance</code>, <code>policy_scope
+ * </code>, <code>entity_scope</code>, <code>due_date</code>, or <code>priority</code> is cleared.
+ * Unknown rule IDs in <code>rule_ids</code> return 400.
+ */
 @JsonPropertyOrder({
   UpdateCampaignRequestAttributes.JSON_PROPERTY_DESCRIPTION,
   UpdateCampaignRequestAttributes.JSON_PROPERTY_DUE_DATE,
@@ -29,6 +35,8 @@ import java.util.Objects;
   UpdateCampaignRequestAttributes.JSON_PROPERTY_KEY,
   UpdateCampaignRequestAttributes.JSON_PROPERTY_NAME,
   UpdateCampaignRequestAttributes.JSON_PROPERTY_OWNER_ID,
+  UpdateCampaignRequestAttributes.JSON_PROPERTY_POLICY_SCOPE,
+  UpdateCampaignRequestAttributes.JSON_PROPERTY_PRIORITY,
   UpdateCampaignRequestAttributes.JSON_PROPERTY_RULE_IDS,
   UpdateCampaignRequestAttributes.JSON_PROPERTY_START_DATE,
   UpdateCampaignRequestAttributes.JSON_PROPERTY_STATUS
@@ -57,6 +65,12 @@ public class UpdateCampaignRequestAttributes {
 
   public static final String JSON_PROPERTY_OWNER_ID = "owner_id";
   private String ownerId;
+
+  public static final String JSON_PROPERTY_POLICY_SCOPE = "policy_scope";
+  private ScorecardPolicyScope policyScope;
+
+  public static final String JSON_PROPERTY_PRIORITY = "priority";
+  private CampaignPriority priority;
 
   public static final String JSON_PROPERTY_RULE_IDS = "rule_ids";
   private List<String> ruleIds = new ArrayList<>();
@@ -131,10 +145,13 @@ public class UpdateCampaignRequestAttributes {
   }
 
   /**
-   * Entity scope query to filter entities for this campaign.
+   * The legacy entity query that filters the entities of the campaign, up to 2,000 characters. Use
+   * <code>policy_scope</code> instead.
    *
    * @return entityScope
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_ENTITY_SCOPE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -142,6 +159,7 @@ public class UpdateCampaignRequestAttributes {
     return entityScope;
   }
 
+  @Deprecated
   public void setEntityScope(String entityScope) {
     this.entityScope = entityScope;
   }
@@ -152,7 +170,7 @@ public class UpdateCampaignRequestAttributes {
   }
 
   /**
-   * Guidance for the campaign.
+   * Guidance for the campaign, up to 20,000 characters.
    *
    * @return guidance
    */
@@ -173,10 +191,12 @@ public class UpdateCampaignRequestAttributes {
   }
 
   /**
-   * The unique key for the campaign.
+   * Ignored. The key of a campaign cannot be changed.
    *
    * @return key
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_KEY)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -184,6 +204,7 @@ public class UpdateCampaignRequestAttributes {
     return key;
   }
 
+  @Deprecated
   public void setKey(String key) {
     this.key = key;
   }
@@ -214,7 +235,8 @@ public class UpdateCampaignRequestAttributes {
   }
 
   /**
-   * The UUID of the campaign owner.
+   * The ID of the team that owns the campaign, a UUID. Datadog checks only the UUID format, not
+   * that the team exists.
    *
    * @return ownerId
    */
@@ -226,6 +248,57 @@ public class UpdateCampaignRequestAttributes {
 
   public void setOwnerId(String ownerId) {
     this.ownerId = ownerId;
+  }
+
+  public UpdateCampaignRequestAttributes policyScope(ScorecardPolicyScope policyScope) {
+    this.policyScope = policyScope;
+    this.unparsed |= policyScope.unparsed;
+    return this;
+  }
+
+  /**
+   * The entities a rule or campaign applies to, as one entity query per kind. Replaces <code>
+   * scope_query</code> on rules and <code>entity_scope</code> on campaigns; do not send both.
+   *
+   * @return policyScope
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_POLICY_SCOPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ScorecardPolicyScope getPolicyScope() {
+    return policyScope;
+  }
+
+  public void setPolicyScope(ScorecardPolicyScope policyScope) {
+    this.policyScope = policyScope;
+    if (policyScope != null) {
+      this.unparsed |= policyScope.unparsed;
+    }
+  }
+
+  public UpdateCampaignRequestAttributes priority(CampaignPriority priority) {
+    this.priority = priority;
+    this.unparsed |= !priority.isValid();
+    return this;
+  }
+
+  /**
+   * The priority of the campaign.
+   *
+   * @return priority
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_PRIORITY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public CampaignPriority getPriority() {
+    return priority;
+  }
+
+  public void setPriority(CampaignPriority priority) {
+    if (!priority.isValid()) {
+      this.unparsed = true;
+    }
+    this.priority = priority;
   }
 
   public UpdateCampaignRequestAttributes ruleIds(List<String> ruleIds) {
@@ -279,7 +352,8 @@ public class UpdateCampaignRequestAttributes {
   }
 
   /**
-   * The status of the campaign.
+   * The status of the campaign. One of <code>not_started</code>, <code>in_progress</code>, or
+   * <code>completed</code>; other values return 400.
    *
    * @return status
    */
@@ -357,6 +431,8 @@ public class UpdateCampaignRequestAttributes {
         && Objects.equals(this.key, updateCampaignRequestAttributes.key)
         && Objects.equals(this.name, updateCampaignRequestAttributes.name)
         && Objects.equals(this.ownerId, updateCampaignRequestAttributes.ownerId)
+        && Objects.equals(this.policyScope, updateCampaignRequestAttributes.policyScope)
+        && Objects.equals(this.priority, updateCampaignRequestAttributes.priority)
         && Objects.equals(this.ruleIds, updateCampaignRequestAttributes.ruleIds)
         && Objects.equals(this.startDate, updateCampaignRequestAttributes.startDate)
         && Objects.equals(this.status, updateCampaignRequestAttributes.status)
@@ -374,6 +450,8 @@ public class UpdateCampaignRequestAttributes {
         key,
         name,
         ownerId,
+        policyScope,
+        priority,
         ruleIds,
         startDate,
         status,
@@ -391,6 +469,8 @@ public class UpdateCampaignRequestAttributes {
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    ownerId: ").append(toIndentedString(ownerId)).append("\n");
+    sb.append("    policyScope: ").append(toIndentedString(policyScope)).append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    ruleIds: ").append(toIndentedString(ruleIds)).append("\n");
     sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");

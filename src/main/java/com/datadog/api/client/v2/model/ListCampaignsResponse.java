@@ -22,6 +22,7 @@ import java.util.Objects;
 /** Response containing a list of campaigns. */
 @JsonPropertyOrder({
   ListCampaignsResponse.JSON_PROPERTY_DATA,
+  ListCampaignsResponse.JSON_PROPERTY_INCLUDED,
   ListCampaignsResponse.JSON_PROPERTY_META
 })
 @jakarta.annotation.Generated(
@@ -30,6 +31,9 @@ public class ListCampaignsResponse {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_DATA = "data";
   private List<CampaignResponseData> data = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_INCLUDED = "included";
+  private List<CampaignResponseIncludedItem> included = null;
 
   public static final String JSON_PROPERTY_META = "meta";
   private PaginatedResponseMeta meta;
@@ -77,6 +81,47 @@ public class ListCampaignsResponse {
     this.data = data;
     if (data != null) {
       for (CampaignResponseData item : data) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+  }
+
+  public ListCampaignsResponse included(List<CampaignResponseIncludedItem> included) {
+    this.included = included;
+    if (included != null) {
+      for (CampaignResponseIncludedItem item : included) {
+        this.unparsed |= item.unparsed;
+      }
+    }
+    return this;
+  }
+
+  public ListCampaignsResponse addIncludedItem(CampaignResponseIncludedItem includedItem) {
+    if (this.included == null) {
+      this.included = new ArrayList<>();
+    }
+    this.included.add(includedItem);
+    this.unparsed |= includedItem.unparsed;
+    return this;
+  }
+
+  /**
+   * Resources related to the returned campaigns. Holds the policy scope of each campaign that has
+   * one, and the scores returned with <code>include=scores</code>.
+   *
+   * @return included
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_INCLUDED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CampaignResponseIncludedItem> getIncluded() {
+    return included;
+  }
+
+  public void setIncluded(List<CampaignResponseIncludedItem> included) {
+    this.included = included;
+    if (included != null) {
+      for (CampaignResponseIncludedItem item : included) {
         this.unparsed |= item.unparsed;
       }
     }
@@ -163,13 +208,14 @@ public class ListCampaignsResponse {
     }
     ListCampaignsResponse listCampaignsResponse = (ListCampaignsResponse) o;
     return Objects.equals(this.data, listCampaignsResponse.data)
+        && Objects.equals(this.included, listCampaignsResponse.included)
         && Objects.equals(this.meta, listCampaignsResponse.meta)
         && Objects.equals(this.additionalProperties, listCampaignsResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, meta, additionalProperties);
+    return Objects.hash(data, included, meta, additionalProperties);
   }
 
   @Override
@@ -177,6 +223,7 @@ public class ListCampaignsResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListCampaignsResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    included: ").append(toIndentedString(included)).append("\n");
     sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

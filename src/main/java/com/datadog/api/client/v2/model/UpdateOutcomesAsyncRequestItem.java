@@ -17,7 +17,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/** Scorecard outcome for a single entity and rule. */
+/**
+ * Scorecard outcome for a single entity and rule. A request that sends the same <code>rule_id
+ * </code> and <code>entity_reference</code> twice returns 400. When two references name the same
+ * entity in different forms, such as <code>service:my-service</code> and <code>
+ * service:default/my-service</code>, the first result is kept. A result for an unknown <code>
+ * rule_id</code> is skipped. An outcome counts in scores and campaigns only when its entity is in
+ * the rule's scope.
+ */
 @JsonPropertyOrder({
   UpdateOutcomesAsyncRequestItem.JSON_PROPERTY_ENTITY_REFERENCE,
   UpdateOutcomesAsyncRequestItem.JSON_PROPERTY_REMARKS,
@@ -59,7 +66,8 @@ public class UpdateOutcomesAsyncRequestItem {
   }
 
   /**
-   * The unique reference for an IDP entity.
+   * The unique reference for an IDP entity, as <code>kind:name</code> or <code>kind:namespace/name
+   * </code>.
    *
    * @return entityReference
    */

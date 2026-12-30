@@ -23,6 +23,7 @@ import java.util.Objects;
   OutcomesBatchResponseAttributes.JSON_PROPERTY_MODIFIED_AT,
   OutcomesBatchResponseAttributes.JSON_PROPERTY_REMARKS,
   OutcomesBatchResponseAttributes.JSON_PROPERTY_SERVICE_NAME,
+  OutcomesBatchResponseAttributes.JSON_PROPERTY_SOURCE,
   OutcomesBatchResponseAttributes.JSON_PROPERTY_STATE
 })
 @jakarta.annotation.Generated(
@@ -41,8 +42,11 @@ public class OutcomesBatchResponseAttributes {
   public static final String JSON_PROPERTY_SERVICE_NAME = "service_name";
   private String serviceName;
 
+  public static final String JSON_PROPERTY_SOURCE = "source";
+  private String source;
+
   public static final String JSON_PROPERTY_STATE = "state";
-  private State state;
+  private OutcomeState state;
 
   public OutcomesBatchResponseAttributes createdAt(OffsetDateTime createdAt) {
     this.createdAt = createdAt;
@@ -71,7 +75,7 @@ public class OutcomesBatchResponseAttributes {
   }
 
   /**
-   * Time of last rule outcome modification.
+   * Time of last rule outcome modification. Can be omitted.
    *
    * @return modifiedAt
    */
@@ -113,10 +117,12 @@ public class OutcomesBatchResponseAttributes {
   }
 
   /**
-   * The unique name for a service in the catalog.
+   * The unique name for a service in the catalog. Use the <code>entity</code> relationship instead.
    *
    * @return serviceName
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_SERVICE_NAME)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -124,29 +130,56 @@ public class OutcomesBatchResponseAttributes {
     return serviceName;
   }
 
+  @Deprecated
   public void setServiceName(String serviceName) {
     this.serviceName = serviceName;
   }
 
-  public OutcomesBatchResponseAttributes state(State state) {
+  public OutcomesBatchResponseAttributes source(String source) {
+    this.source = source;
+    return this;
+  }
+
+  /**
+   * What wrote the outcome: <code>dd_evaluator</code> (a DDSQL rule evaluation), <code>dd_workflow
+   * </code> (a workflow), <code>dd_ui</code>, <code>dd_sdk</code> (a Datadog API client), <code>
+   * dd_terraform</code>, <code>api</code>, <code>user</code>, or <code>system</code>. On writes, it
+   * comes from the <code>DD-Origin</code> header when it holds a known value, else from the <code>
+   * User-Agent</code> header; it defaults to <code>api</code>.
+   *
+   * @return source
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_SOURCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSource() {
+    return source;
+  }
+
+  public void setSource(String source) {
+    this.source = source;
+  }
+
+  public OutcomesBatchResponseAttributes state(OutcomeState state) {
     this.state = state;
     this.unparsed |= !state.isValid();
     return this;
   }
 
   /**
-   * The state of the rule evaluation.
+   * The state of an outcome. <code>n/a</code> means the rule has no data for the entity; it cannot
+   * be written.
    *
    * @return state
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_STATE)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public State getState() {
+  public OutcomeState getState() {
     return state;
   }
 
-  public void setState(State state) {
+  public void setState(OutcomeState state) {
     if (!state.isValid()) {
       this.unparsed = true;
     }
@@ -214,6 +247,7 @@ public class OutcomesBatchResponseAttributes {
         && Objects.equals(this.modifiedAt, outcomesBatchResponseAttributes.modifiedAt)
         && Objects.equals(this.remarks, outcomesBatchResponseAttributes.remarks)
         && Objects.equals(this.serviceName, outcomesBatchResponseAttributes.serviceName)
+        && Objects.equals(this.source, outcomesBatchResponseAttributes.source)
         && Objects.equals(this.state, outcomesBatchResponseAttributes.state)
         && Objects.equals(
             this.additionalProperties, outcomesBatchResponseAttributes.additionalProperties);
@@ -221,7 +255,8 @@ public class OutcomesBatchResponseAttributes {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, modifiedAt, remarks, serviceName, state, additionalProperties);
+    return Objects.hash(
+        createdAt, modifiedAt, remarks, serviceName, source, state, additionalProperties);
   }
 
   @Override
@@ -232,6 +267,7 @@ public class OutcomesBatchResponseAttributes {
     sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
     sb.append("    remarks: ").append(toIndentedString(remarks)).append("\n");
     sb.append("    serviceName: ").append(toIndentedString(serviceName)).append("\n");
+    sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    additionalProperties: ")
         .append(toIndentedString(additionalProperties))

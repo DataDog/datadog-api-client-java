@@ -20,6 +20,7 @@ import java.util.Objects;
 /** Metadata for scores response. */
 @JsonPropertyOrder({
   PaginatedResponseMeta.JSON_PROPERTY_COUNT,
+  PaginatedResponseMeta.JSON_PROPERTY_FILTERED_TOTAL,
   PaginatedResponseMeta.JSON_PROPERTY_LIMIT,
   PaginatedResponseMeta.JSON_PROPERTY_OFFSET,
   PaginatedResponseMeta.JSON_PROPERTY_TOTAL
@@ -30,6 +31,9 @@ public class PaginatedResponseMeta {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_COUNT = "count";
   private Long count;
+
+  public static final String JSON_PROPERTY_FILTERED_TOTAL = "filtered_total";
+  private Long filteredTotal;
 
   public static final String JSON_PROPERTY_LIMIT = "limit";
   private Long limit;
@@ -72,6 +76,28 @@ public class PaginatedResponseMeta {
 
   public void setCount(Long count) {
     this.count = count;
+  }
+
+  public PaginatedResponseMeta filteredTotal(Long filteredTotal) {
+    this.filteredTotal = filteredTotal;
+    return this;
+  }
+
+  /**
+   * On campaign lists, the number of campaigns that match the filters. <code>total</code> is then
+   * the number of campaigns in the organization.
+   *
+   * @return filteredTotal
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_FILTERED_TOTAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getFilteredTotal() {
+    return filteredTotal;
+  }
+
+  public void setFilteredTotal(Long filteredTotal) {
+    this.filteredTotal = filteredTotal;
   }
 
   public PaginatedResponseMeta limit(Long limit) {
@@ -191,6 +217,7 @@ public class PaginatedResponseMeta {
     }
     PaginatedResponseMeta paginatedResponseMeta = (PaginatedResponseMeta) o;
     return Objects.equals(this.count, paginatedResponseMeta.count)
+        && Objects.equals(this.filteredTotal, paginatedResponseMeta.filteredTotal)
         && Objects.equals(this.limit, paginatedResponseMeta.limit)
         && Objects.equals(this.offset, paginatedResponseMeta.offset)
         && Objects.equals(this.total, paginatedResponseMeta.total)
@@ -199,7 +226,7 @@ public class PaginatedResponseMeta {
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, limit, offset, total, additionalProperties);
+    return Objects.hash(count, filteredTotal, limit, offset, total, additionalProperties);
   }
 
   @Override
@@ -207,6 +234,7 @@ public class PaginatedResponseMeta {
     StringBuilder sb = new StringBuilder();
     sb.append("class PaginatedResponseMeta {\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
+    sb.append("    filteredTotal: ").append(toIndentedString(filteredTotal)).append("\n");
     sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
     sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
     sb.append("    total: ").append(toIndentedString(total)).append("\n");

@@ -100,7 +100,8 @@ public class OutcomesBatchRequestItem {
   }
 
   /**
-   * The unique name for a service in the catalog.
+   * The unique name for a service in the catalog. Deprecated with this endpoint; use <code>
+   * entity_reference</code> with <code>POST /api/v2/scorecard/outcomes</code> instead.
    *
    * @return serviceName
    */

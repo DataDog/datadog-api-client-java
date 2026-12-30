@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @jakarta.annotation.Generated(
@@ -94,7 +95,9 @@ public class ScorecardsApi {
   }
 
   /**
-   * Creates a new scorecard campaign.
+   * Creates a new scorecard campaign. A key already used in the organization returns 409. The
+   * response includes the campaign's <code>policy_scope</code> in <code>included</code> when the
+   * campaign has a scope.
    *
    * @param body Campaign data. (required)
    * @return ApiResponse&lt;CampaignResponse&gt;
@@ -106,6 +109,7 @@ public class ScorecardsApi {
    *       <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -385,7 +389,14 @@ public class ScorecardsApi {
   }
 
   /**
-   * Creates a new rule.
+   * Creates a new rule. <code>enabled</code> defaults to <code>true</code> and <code>level</code>
+   * defaults to <code>3</code>. To create a rule evaluated by Datadog, send <code>
+   * policy_type: ddsql</code> with a DDSQL query in <code>policy_definition</code>; Datadog runs
+   * the query before saving the rule. To create a manual rule, omit both and post its outcomes with
+   * the outcomes API, or link a workflow that posts them. A rule name already used in the
+   * organization, an unknown <code>scorecard_id</code>, or an invalid DDSQL query returns 400. For
+   * an invalid query, the <code>code</code> field of the error in the raw response body is the
+   * reason, such as <code>invalid_syntax</code> or <code>missing_columns</code>.
    *
    * @param body Rule attributes. (required)
    * @return ApiResponse&lt;CreateRuleResponse&gt;
@@ -515,7 +526,8 @@ public class ScorecardsApi {
   }
 
   /**
-   * Deletes a single campaign by ID or key.
+   * Deletes a single campaign by ID or key. A <code>campaign_id</code> that is a UUID is read as
+   * the campaign ID; any other value is read as the campaign key.
    *
    * @param campaignId Campaign ID or key. (required)
    * @return ApiResponse&lt;Void&gt;
@@ -653,7 +665,9 @@ public class ScorecardsApi {
   }
 
   /**
-   * Deletes a single rule.
+   * Deletes a single rule. When it is the last rule of its scorecard, the scorecard is deleted too,
+   * and the response is 200 with the deleted rule in <code>data</code>. Otherwise, the response is
+   * 204 with no body.
    *
    * @param ruleId The ID of the rule. (required)
    * @return ApiResponse&lt;Void&gt;
@@ -765,7 +779,8 @@ public class ScorecardsApi {
     /**
      * Set include.
      *
-     * @param include Include related data (for example, scores). (optional)
+     * @param include Set to <code>scores</code> to return the score of the campaign and of its
+     *     rules in <code>included</code>. Other values return 400. (optional)
      * @return GetScorecardCampaignOptionalParameters
      */
     public GetScorecardCampaignOptionalParameters include(String include) {
@@ -776,7 +791,8 @@ public class ScorecardsApi {
     /**
      * Set includeMeta.
      *
-     * @param includeMeta Include metadata (entity and rule counts). (optional)
+     * @param includeMeta Set to <code>true</code> to return the entity and rule counts of the
+     *     campaign in its <code>meta</code>. (optional)
      * @return GetScorecardCampaignOptionalParameters
      */
     public GetScorecardCampaignOptionalParameters includeMeta(Boolean includeMeta) {
@@ -851,7 +867,8 @@ public class ScorecardsApi {
   }
 
   /**
-   * Fetches a single campaign by ID or key.
+   * Fetches a single campaign by ID or key. A <code>campaign_id</code> that is a UUID is read as
+   * the campaign ID; any other value is read as the campaign key.
    *
    * @param campaignId Campaign ID or key. (required)
    * @param parameters Optional parameters for the request.
@@ -974,18 +991,226 @@ public class ScorecardsApi {
         new GenericType<CampaignResponse>() {});
   }
 
+  /**
+   * Link a workflow to a rule.
+   *
+   * <p>See {@link #linkWorkflowToScorecardRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param workflowId The ID of the workflow to link, a UUID. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void linkWorkflowToScorecardRule(String ruleId, UUID workflowId) throws ApiException {
+    linkWorkflowToScorecardRuleWithHttpInfo(ruleId, workflowId);
+  }
+
+  /**
+   * Link a workflow to a rule.
+   *
+   * <p>See {@link #linkWorkflowToScorecardRuleWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param workflowId The ID of the workflow to link, a UUID. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> linkWorkflowToScorecardRuleAsync(String ruleId, UUID workflowId) {
+    return linkWorkflowToScorecardRuleWithHttpInfoAsync(ruleId, workflowId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Links a workflow to a rule, replacing any workflow already linked. Linking does not run the
+   * workflow: the workflow runs on its own trigger, such as a schedule, and posts the rule's
+   * outcomes with the outcomes API. The link lets the Scorecards UI show the workflow and its runs
+   * on the rule. Datadog checks only that <code>workflow_id</code> is a UUID, not that the workflow
+   * exists.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param workflowId The ID of the workflow to link, a UUID. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> linkWorkflowToScorecardRuleWithHttpInfo(String ruleId, UUID workflowId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "linkWorkflowToScorecardRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'ruleId' when calling linkWorkflowToScorecardRule");
+    }
+
+    // verify the required parameter 'workflowId' is set
+    if (workflowId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'workflowId' when calling linkWorkflowToScorecardRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/scorecard/rules/{rule_id}/workflow/{workflow_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()))
+            .replaceAll(
+                "\\{" + "workflow_id" + "\\}", apiClient.escapeString(workflowId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ScorecardsApi.linkWorkflowToScorecardRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Link a workflow to a rule.
+   *
+   * <p>See {@link #linkWorkflowToScorecardRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @param workflowId The ID of the workflow to link, a UUID. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> linkWorkflowToScorecardRuleWithHttpInfoAsync(
+      String ruleId, UUID workflowId) {
+    // Check if unstable operation is enabled
+    String operationId = "linkWorkflowToScorecardRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling linkWorkflowToScorecardRule"));
+      return result;
+    }
+
+    // verify the required parameter 'workflowId' is set
+    if (workflowId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'workflowId' when calling"
+                  + " linkWorkflowToScorecardRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/scorecard/rules/{rule_id}/workflow/{workflow_id}"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()))
+            .replaceAll(
+                "\\{" + "workflow_id" + "\\}", apiClient.escapeString(workflowId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ScorecardsApi.linkWorkflowToScorecardRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
   /** Manage optional parameters to listScorecardCampaigns. */
   public static class ListScorecardCampaignsOptionalParameters {
+    private Long pageSize;
     private Long pageLimit;
     private Long pageOffset;
     private String filterCampaignName;
     private String filterCampaignStatus;
     private String filterCampaignOwner;
+    private String filterCampaignId;
+    private String filterRuleId;
+    private String filterRuleLevel;
+    private String filterRuleName;
+    private String filterRuleOwner;
+    private String filterRuleScorecardId;
+    private Boolean filterRuleEnabled;
+    private Boolean filterRuleCustom;
+    private String sort;
+    private String include;
+    private Boolean includeMeta;
+
+    /**
+     * Set pageSize.
+     *
+     * @param pageSize Maximum number of campaigns to return, up to 25. Larger values are lowered to
+     *     25. (optional, default to 10)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
 
     /**
      * Set pageLimit.
      *
-     * @param pageLimit Maximum number of campaigns to return. (optional, default to 10)
+     * @param pageLimit Deprecated. Maximum number of campaigns to return. Use <code>page[size]
+     *     </code> instead. (optional, default to 10)
      * @return ListScorecardCampaignsOptionalParameters
      */
     public ListScorecardCampaignsOptionalParameters pageLimit(Long pageLimit) {
@@ -1018,7 +1243,9 @@ public class ScorecardsApi {
     /**
      * Set filterCampaignStatus.
      *
-     * @param filterCampaignStatus Filter campaigns by status. (optional)
+     * @param filterCampaignStatus Filter campaigns by status, as a comma-separated list of <code>
+     *     not_started</code>, <code>in_progress</code>, and <code>completed</code>. Other values
+     *     return 400. (optional)
      * @return ListScorecardCampaignsOptionalParameters
      */
     public ListScorecardCampaignsOptionalParameters filterCampaignStatus(
@@ -1030,12 +1257,147 @@ public class ScorecardsApi {
     /**
      * Set filterCampaignOwner.
      *
-     * @param filterCampaignOwner Filter campaigns by owner UUID. (optional)
+     * @param filterCampaignOwner Filter campaigns by owning team IDs, as a comma-separated list.
+     *     (optional)
      * @return ListScorecardCampaignsOptionalParameters
      */
     public ListScorecardCampaignsOptionalParameters filterCampaignOwner(
         String filterCampaignOwner) {
       this.filterCampaignOwner = filterCampaignOwner;
+      return this;
+    }
+
+    /**
+     * Set filterCampaignId.
+     *
+     * @param filterCampaignId Filter campaigns by IDs, as a comma-separated list of UUIDs. Other
+     *     values return 400. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterCampaignId(String filterCampaignId) {
+      this.filterCampaignId = filterCampaignId;
+      return this;
+    }
+
+    /**
+     * Set filterRuleId.
+     *
+     * @param filterRuleId Return campaigns that contain one of these rules, as a comma-separated
+     *     list of rule IDs. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterRuleId(String filterRuleId) {
+      this.filterRuleId = filterRuleId;
+      return this;
+    }
+
+    /**
+     * Set filterRuleLevel.
+     *
+     * @param filterRuleLevel Return campaigns that contain a rule of one of these levels, as a
+     *     comma-separated list. Values that are not numbers return 400. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterRuleLevel(String filterRuleLevel) {
+      this.filterRuleLevel = filterRuleLevel;
+      return this;
+    }
+
+    /**
+     * Set filterRuleName.
+     *
+     * @param filterRuleName Return campaigns that contain a rule with this name. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterRuleName(String filterRuleName) {
+      this.filterRuleName = filterRuleName;
+      return this;
+    }
+
+    /**
+     * Set filterRuleOwner.
+     *
+     * @param filterRuleOwner Return campaigns that contain a rule owned by one of these team
+     *     handles, as a comma-separated list. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterRuleOwner(String filterRuleOwner) {
+      this.filterRuleOwner = filterRuleOwner;
+      return this;
+    }
+
+    /**
+     * Set filterRuleScorecardId.
+     *
+     * @param filterRuleScorecardId Return campaigns that contain a rule of one of these scorecards,
+     *     as a comma-separated list of scorecard IDs. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterRuleScorecardId(
+        String filterRuleScorecardId) {
+      this.filterRuleScorecardId = filterRuleScorecardId;
+      return this;
+    }
+
+    /**
+     * Set filterRuleEnabled.
+     *
+     * @param filterRuleEnabled Return campaigns that contain an enabled (<code>true</code>) or
+     *     disabled (<code>false</code>) rule. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterRuleEnabled(Boolean filterRuleEnabled) {
+      this.filterRuleEnabled = filterRuleEnabled;
+      return this;
+    }
+
+    /**
+     * Set filterRuleCustom.
+     *
+     * @param filterRuleCustom Return campaigns that contain a custom (<code>true</code>) or
+     *     built-in (<code>false</code>) rule. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters filterRuleCustom(Boolean filterRuleCustom) {
+      this.filterRuleCustom = filterRuleCustom;
+      return this;
+    }
+
+    /**
+     * Set sort.
+     *
+     * @param sort Comma-separated list of fields to sort by: <code>name</code>, <code>key</code>,
+     *     <code>urgency</code>, <code>due_date</code>, <code>status</code>, <code>priority</code>,
+     *     <code>created_at</code>, or <code>modified_at</code>. Prefix a field with <code>-</code>
+     *     to sort in descending order. Unknown fields are ignored. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters sort(String sort) {
+      this.sort = sort;
+      return this;
+    }
+
+    /**
+     * Set include.
+     *
+     * @param include Set to <code>scores</code> to return the score of each campaign and of its
+     *     rules in <code>included</code>. Other values return 400. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters include(String include) {
+      this.include = include;
+      return this;
+    }
+
+    /**
+     * Set includeMeta.
+     *
+     * @param includeMeta Set to <code>true</code> to return the entity and rule counts of each
+     *     campaign in its <code>meta</code>. (optional)
+     * @return ListScorecardCampaignsOptionalParameters
+     */
+    public ListScorecardCampaignsOptionalParameters includeMeta(Boolean includeMeta) {
+      this.includeMeta = includeMeta;
       return this;
     }
   }
@@ -1100,7 +1462,9 @@ public class ScorecardsApi {
   }
 
   /**
-   * Fetches all scorecard campaigns.
+   * Fetches all scorecard campaigns. Filters on campaign attributes and on rules combine: a
+   * campaign is returned when it matches the campaign filters and contains at least one rule that
+   * matches the rule filters.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;ListCampaignsResponse&gt;
@@ -1118,17 +1482,30 @@ public class ScorecardsApi {
   public ApiResponse<ListCampaignsResponse> listScorecardCampaignsWithHttpInfo(
       ListScorecardCampaignsOptionalParameters parameters) throws ApiException {
     Object localVarPostBody = null;
+    Long pageSize = parameters.pageSize;
     Long pageLimit = parameters.pageLimit;
     Long pageOffset = parameters.pageOffset;
     String filterCampaignName = parameters.filterCampaignName;
     String filterCampaignStatus = parameters.filterCampaignStatus;
     String filterCampaignOwner = parameters.filterCampaignOwner;
+    String filterCampaignId = parameters.filterCampaignId;
+    String filterRuleId = parameters.filterRuleId;
+    String filterRuleLevel = parameters.filterRuleLevel;
+    String filterRuleName = parameters.filterRuleName;
+    String filterRuleOwner = parameters.filterRuleOwner;
+    String filterRuleScorecardId = parameters.filterRuleScorecardId;
+    Boolean filterRuleEnabled = parameters.filterRuleEnabled;
+    Boolean filterRuleCustom = parameters.filterRuleCustom;
+    String sort = parameters.sort;
+    String include = parameters.include;
+    Boolean includeMeta = parameters.includeMeta;
     // create path and map variables
     String localVarPath = "/api/v2/scorecard/campaigns";
 
     List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
     localVarQueryParams.addAll(
@@ -1137,6 +1514,24 @@ public class ScorecardsApi {
         apiClient.parameterToPairs("", "filter[campaign][status]", filterCampaignStatus));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[campaign][owner]", filterCampaignOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[campaign][id]", filterCampaignId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[rule][id]", filterRuleId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][level]", filterRuleLevel));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][name]", filterRuleName));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][owner]", filterRuleOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][scorecard_id]", filterRuleScorecardId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][enabled]", filterRuleEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][custom]", filterRuleCustom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include_meta", includeMeta));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
@@ -1169,17 +1564,30 @@ public class ScorecardsApi {
   public CompletableFuture<ApiResponse<ListCampaignsResponse>>
       listScorecardCampaignsWithHttpInfoAsync(ListScorecardCampaignsOptionalParameters parameters) {
     Object localVarPostBody = null;
+    Long pageSize = parameters.pageSize;
     Long pageLimit = parameters.pageLimit;
     Long pageOffset = parameters.pageOffset;
     String filterCampaignName = parameters.filterCampaignName;
     String filterCampaignStatus = parameters.filterCampaignStatus;
     String filterCampaignOwner = parameters.filterCampaignOwner;
+    String filterCampaignId = parameters.filterCampaignId;
+    String filterRuleId = parameters.filterRuleId;
+    String filterRuleLevel = parameters.filterRuleLevel;
+    String filterRuleName = parameters.filterRuleName;
+    String filterRuleOwner = parameters.filterRuleOwner;
+    String filterRuleScorecardId = parameters.filterRuleScorecardId;
+    Boolean filterRuleEnabled = parameters.filterRuleEnabled;
+    Boolean filterRuleCustom = parameters.filterRuleCustom;
+    String sort = parameters.sort;
+    String include = parameters.include;
+    Boolean includeMeta = parameters.includeMeta;
     // create path and map variables
     String localVarPath = "/api/v2/scorecard/campaigns";
 
     List<Pair> localVarQueryParams = new ArrayList<Pair>();
     Map<String, String> localVarHeaderParams = new HashMap<String, String>();
 
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
     localVarQueryParams.addAll(
@@ -1188,6 +1596,24 @@ public class ScorecardsApi {
         apiClient.parameterToPairs("", "filter[campaign][status]", filterCampaignStatus));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[campaign][owner]", filterCampaignOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[campaign][id]", filterCampaignId));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[rule][id]", filterRuleId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][level]", filterRuleLevel));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][name]", filterRuleName));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][owner]", filterRuleOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][scorecard_id]", filterRuleScorecardId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][enabled]", filterRuleEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][custom]", filterRuleCustom));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "include_meta", includeMeta));
 
     Invocation.Builder builder;
     try {
@@ -1221,19 +1647,28 @@ public class ScorecardsApi {
     private Long pageSize;
     private Long pageOffset;
     private String include;
+    private String sort;
     private String fieldsOutcome;
     private String fieldsRule;
     private String filterOutcomeServiceName;
     private String filterOutcomeState;
     private Boolean filterRuleEnabled;
+    private Boolean filterRuleIsEnabled;
+    private Boolean filterRuleIsCustom;
     private String filterRuleId;
     private String filterRuleName;
+    private String filterRuleLevel;
+    private String filterRuleOwner;
+    private String filterRuleScorecardId;
+    private String filterCampaignId;
+    private String filterEntityReference;
+    private String filterEntityQuery;
+    private String filterEntityTags;
 
     /**
      * Set pageSize.
      *
-     * @param pageSize Number of items to return per page. The maximum allowed value is 100.
-     *     (optional, default to 10)
+     * @param pageSize Number of outcomes to return, up to 1000. (optional, default to 1000)
      * @return ListScorecardOutcomesOptionalParameters
      */
     public ListScorecardOutcomesOptionalParameters pageSize(Long pageSize) {
@@ -1256,7 +1691,10 @@ public class ScorecardsApi {
     /**
      * Set include.
      *
-     * @param include Include related rule details in the response. (optional)
+     * @param include Comma-separated list of related resources to return in <code>included</code>:
+     *     <code>rule</code>, <code>entity</code>, <code>scorecard</code>, and <code>execution_state
+     *     </code> (with <code>rule</code>, the latest evaluation and indexing of each rule).
+     *     Unknown values are ignored. (optional)
      * @return ListScorecardOutcomesOptionalParameters
      */
     public ListScorecardOutcomesOptionalParameters include(String include) {
@@ -1265,9 +1703,25 @@ public class ScorecardsApi {
     }
 
     /**
+     * Set sort.
+     *
+     * @param sort Comma-separated list of fields to sort by: <code>entity</code>, <code>entity.kind
+     *     </code>, <code>entity.name</code>, <code>rule</code>, <code>rule.name</code>, <code>
+     *     source</code>, <code>state</code>, <code>created_at</code>, <code>modified_at</code>, or
+     *     <code>modified_by</code>. Prefix a field with <code>-</code> to sort in descending order.
+     *     Unknown fields are ignored. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters sort(String sort) {
+      this.sort = sort;
+      return this;
+    }
+
+    /**
      * Set fieldsOutcome.
      *
-     * @param fieldsOutcome Return only specified values in the outcome attributes. (optional)
+     * @param fieldsOutcome Deprecated. Return only specified values in the outcome attributes.
+     *     (optional)
      * @return ListScorecardOutcomesOptionalParameters
      */
     public ListScorecardOutcomesOptionalParameters fieldsOutcome(String fieldsOutcome) {
@@ -1289,7 +1743,9 @@ public class ScorecardsApi {
     /**
      * Set filterOutcomeServiceName.
      *
-     * @param filterOutcomeServiceName Filter outcomes on a specific service name. (optional)
+     * @param filterOutcomeServiceName Deprecated. Filter outcomes on a specific service name. Use
+     *     <code>filter[entity][reference]=service:NAME</code> or <code>filter[entity][query]</code>
+     *     instead. (optional)
      * @return ListScorecardOutcomesOptionalParameters
      */
     public ListScorecardOutcomesOptionalParameters filterOutcomeServiceName(
@@ -1301,7 +1757,9 @@ public class ScorecardsApi {
     /**
      * Set filterOutcomeState.
      *
-     * @param filterOutcomeState Filter outcomes by a specific state. (optional)
+     * @param filterOutcomeState Filter outcomes by state, as a comma-separated list of <code>pass
+     *     </code>, <code>fail</code>, <code>skip</code>, and <code>n/a</code> (no data). Other
+     *     values return 400. (optional)
      * @return ListScorecardOutcomesOptionalParameters
      */
     public ListScorecardOutcomesOptionalParameters filterOutcomeState(String filterOutcomeState) {
@@ -1312,8 +1770,8 @@ public class ScorecardsApi {
     /**
      * Set filterRuleEnabled.
      *
-     * @param filterRuleEnabled Filter outcomes based on whether a rule is enabled or disabled.
-     *     (optional)
+     * @param filterRuleEnabled Deprecated. Filter outcomes based on whether a rule is enabled or
+     *     disabled. Use <code>filter[rule][is_enabled]</code> instead. (optional)
      * @return ListScorecardOutcomesOptionalParameters
      */
     public ListScorecardOutcomesOptionalParameters filterRuleEnabled(Boolean filterRuleEnabled) {
@@ -1322,9 +1780,34 @@ public class ScorecardsApi {
     }
 
     /**
+     * Set filterRuleIsEnabled.
+     *
+     * @param filterRuleIsEnabled Filter outcomes on whether their rule is enabled (<code>true
+     *     </code>) or disabled (<code>false</code>). (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterRuleIsEnabled(
+        Boolean filterRuleIsEnabled) {
+      this.filterRuleIsEnabled = filterRuleIsEnabled;
+      return this;
+    }
+
+    /**
+     * Set filterRuleIsCustom.
+     *
+     * @param filterRuleIsCustom Filter outcomes on whether their rule is a custom rule (<code>true
+     *     </code>) or a built-in rule (<code>false</code>). (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterRuleIsCustom(Boolean filterRuleIsCustom) {
+      this.filterRuleIsCustom = filterRuleIsCustom;
+      return this;
+    }
+
+    /**
      * Set filterRuleId.
      *
-     * @param filterRuleId Filter outcomes based on rule ID. (optional)
+     * @param filterRuleId Filter outcomes on rule IDs, as a comma-separated list. (optional)
      * @return ListScorecardOutcomesOptionalParameters
      */
     public ListScorecardOutcomesOptionalParameters filterRuleId(String filterRuleId) {
@@ -1340,6 +1823,91 @@ public class ScorecardsApi {
      */
     public ListScorecardOutcomesOptionalParameters filterRuleName(String filterRuleName) {
       this.filterRuleName = filterRuleName;
+      return this;
+    }
+
+    /**
+     * Set filterRuleLevel.
+     *
+     * @param filterRuleLevel Filter outcomes on rule levels, as a comma-separated list. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterRuleLevel(String filterRuleLevel) {
+      this.filterRuleLevel = filterRuleLevel;
+      return this;
+    }
+
+    /**
+     * Set filterRuleOwner.
+     *
+     * @param filterRuleOwner Filter outcomes on the team handles that own their rule, as a
+     *     comma-separated list. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterRuleOwner(String filterRuleOwner) {
+      this.filterRuleOwner = filterRuleOwner;
+      return this;
+    }
+
+    /**
+     * Set filterRuleScorecardId.
+     *
+     * @param filterRuleScorecardId Filter outcomes on the scorecards of their rule, as a
+     *     comma-separated list of scorecard IDs. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterRuleScorecardId(
+        String filterRuleScorecardId) {
+      this.filterRuleScorecardId = filterRuleScorecardId;
+      return this;
+    }
+
+    /**
+     * Set filterCampaignId.
+     *
+     * @param filterCampaignId Filter outcomes on the campaigns that contain their entity and rule,
+     *     as a comma-separated list of campaign IDs. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterCampaignId(String filterCampaignId) {
+      this.filterCampaignId = filterCampaignId;
+      return this;
+    }
+
+    /**
+     * Set filterEntityReference.
+     *
+     * @param filterEntityReference Filter outcomes on one entity, as an entity reference such as
+     *     <code>service:my-service</code>. An invalid reference returns 400. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterEntityReference(
+        String filterEntityReference) {
+      this.filterEntityReference = filterEntityReference;
+      return this;
+    }
+
+    /**
+     * Set filterEntityQuery.
+     *
+     * @param filterEntityQuery Filter outcomes with an entity query, such as <code>
+     *     kind:service AND team:my-team</code>. An invalid query returns 400. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterEntityQuery(String filterEntityQuery) {
+      this.filterEntityQuery = filterEntityQuery;
+      return this;
+    }
+
+    /**
+     * Set filterEntityTags.
+     *
+     * @param filterEntityTags Filter outcomes on entity tags, as a comma-separated list. An outcome
+     *     matches when its entity has any of the tags. (optional)
+     * @return ListScorecardOutcomesOptionalParameters
+     */
+    public ListScorecardOutcomesOptionalParameters filterEntityTags(String filterEntityTags) {
+      this.filterEntityTags = filterEntityTags;
       return this;
     }
   }
@@ -1432,7 +2000,7 @@ public class ScorecardsApi {
     Long limit;
 
     if (parameters.pageSize == null) {
-      limit = 10l;
+      limit = 1000l;
       parameters.pageSize(limit);
     } else {
       limit = parameters.pageSize;
@@ -1459,7 +2027,15 @@ public class ScorecardsApi {
   }
 
   /**
-   * Fetches all rule outcomes.
+   * Fetches rule outcomes. The request must have at least one of these filters, or it returns 400:
+   * <code>filter[rule][id]</code>, <code>filter[rule][scorecard_id]</code>, <code>
+   * filter[rule][name]</code>, <code>filter[rule][level]</code>, <code>filter[rule][owner]</code>,
+   * <code>filter[rule][is_enabled]</code>, <code>filter[rule][is_custom]</code>, <code>
+   * filter[campaign][id]</code>, <code>filter[entity][tags]</code>, <code>filter[entity][query]
+   * </code>, <code>filter[entity][reference]</code>, or the deprecated <code>
+   * filter[outcome][service_name]</code>. To list the outcomes of every enabled rule, add <code>
+   * filter[rule][is_enabled]=true</code>. Outcomes written through the API show up after
+   * asynchronous processing, usually within a few minutes.
    *
    * @param parameters Optional parameters for the request.
    * @return ApiResponse&lt;OutcomesResponse&gt;
@@ -1480,13 +2056,23 @@ public class ScorecardsApi {
     Long pageSize = parameters.pageSize;
     Long pageOffset = parameters.pageOffset;
     String include = parameters.include;
+    String sort = parameters.sort;
     String fieldsOutcome = parameters.fieldsOutcome;
     String fieldsRule = parameters.fieldsRule;
     String filterOutcomeServiceName = parameters.filterOutcomeServiceName;
     String filterOutcomeState = parameters.filterOutcomeState;
     Boolean filterRuleEnabled = parameters.filterRuleEnabled;
+    Boolean filterRuleIsEnabled = parameters.filterRuleIsEnabled;
+    Boolean filterRuleIsCustom = parameters.filterRuleIsCustom;
     String filterRuleId = parameters.filterRuleId;
     String filterRuleName = parameters.filterRuleName;
+    String filterRuleLevel = parameters.filterRuleLevel;
+    String filterRuleOwner = parameters.filterRuleOwner;
+    String filterRuleScorecardId = parameters.filterRuleScorecardId;
+    String filterCampaignId = parameters.filterCampaignId;
+    String filterEntityReference = parameters.filterEntityReference;
+    String filterEntityQuery = parameters.filterEntityQuery;
+    String filterEntityTags = parameters.filterEntityTags;
     // create path and map variables
     String localVarPath = "/api/v2/scorecard/outcomes";
 
@@ -1496,6 +2082,7 @@ public class ScorecardsApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "fields[outcome]", fieldsOutcome));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "fields[rule]", fieldsRule));
     localVarQueryParams.addAll(
@@ -1504,9 +2091,27 @@ public class ScorecardsApi {
         apiClient.parameterToPairs("", "filter[outcome][state]", filterOutcomeState));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[rule][enabled]", filterRuleEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][is_enabled]", filterRuleIsEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][is_custom]", filterRuleIsCustom));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[rule][id]", filterRuleId));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[rule][name]", filterRuleName));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][level]", filterRuleLevel));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][owner]", filterRuleOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][scorecard_id]", filterRuleScorecardId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[campaign][id]", filterCampaignId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][reference]", filterEntityReference));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][query]", filterEntityQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][tags]", filterEntityTags));
 
     Invocation.Builder builder =
         apiClient.createBuilder(
@@ -1542,13 +2147,23 @@ public class ScorecardsApi {
     Long pageSize = parameters.pageSize;
     Long pageOffset = parameters.pageOffset;
     String include = parameters.include;
+    String sort = parameters.sort;
     String fieldsOutcome = parameters.fieldsOutcome;
     String fieldsRule = parameters.fieldsRule;
     String filterOutcomeServiceName = parameters.filterOutcomeServiceName;
     String filterOutcomeState = parameters.filterOutcomeState;
     Boolean filterRuleEnabled = parameters.filterRuleEnabled;
+    Boolean filterRuleIsEnabled = parameters.filterRuleIsEnabled;
+    Boolean filterRuleIsCustom = parameters.filterRuleIsCustom;
     String filterRuleId = parameters.filterRuleId;
     String filterRuleName = parameters.filterRuleName;
+    String filterRuleLevel = parameters.filterRuleLevel;
+    String filterRuleOwner = parameters.filterRuleOwner;
+    String filterRuleScorecardId = parameters.filterRuleScorecardId;
+    String filterCampaignId = parameters.filterCampaignId;
+    String filterEntityReference = parameters.filterEntityReference;
+    String filterEntityQuery = parameters.filterEntityQuery;
+    String filterEntityTags = parameters.filterEntityTags;
     // create path and map variables
     String localVarPath = "/api/v2/scorecard/outcomes";
 
@@ -1558,6 +2173,7 @@ public class ScorecardsApi {
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "include", include));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "fields[outcome]", fieldsOutcome));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "fields[rule]", fieldsRule));
     localVarQueryParams.addAll(
@@ -1566,9 +2182,27 @@ public class ScorecardsApi {
         apiClient.parameterToPairs("", "filter[outcome][state]", filterOutcomeState));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[rule][enabled]", filterRuleEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][is_enabled]", filterRuleIsEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][is_custom]", filterRuleIsCustom));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "filter[rule][id]", filterRuleId));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[rule][name]", filterRuleName));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][level]", filterRuleLevel));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][owner]", filterRuleOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][scorecard_id]", filterRuleScorecardId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[campaign][id]", filterCampaignId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][reference]", filterEntityReference));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][query]", filterEntityQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][tags]", filterEntityTags));
 
     Invocation.Builder builder;
     try {
@@ -1637,7 +2271,14 @@ public class ScorecardsApi {
     /**
      * Set include.
      *
-     * @param include Include related scorecard details in the response. (optional)
+     * @param include Comma-separated list of related resources to return in <code>included</code>.
+     *     Unknown values are ignored. - <code>scorecard</code>: the scorecard of each rule. -
+     *     <code>policy_scope</code>: the entities each rule applies to. - <code>
+     *     policy_scope_diagnostics</code>: the parts of a legacy <code>scope_query</code> that the
+     *     policy scope cannot express. - <code>scope</code>: the legacy scope of each rule. Use
+     *     <code>policy_scope</code> instead. - <code>template</code>: the default DDSQL query of
+     *     built-in rules. - <code>execution_state</code>: the latest evaluation and indexing of
+     *     each rule, to know when its outcomes are up to date. (optional)
      * @return ListScorecardRulesOptionalParameters
      */
     public ListScorecardRulesOptionalParameters include(String include) {
@@ -1648,7 +2289,7 @@ public class ScorecardsApi {
     /**
      * Set filterRuleId.
      *
-     * @param filterRuleId Filter the rules on a rule ID. (optional)
+     * @param filterRuleId Filter the rules on rule IDs, as a comma-separated list. (optional)
      * @return ListScorecardRulesOptionalParameters
      */
     public ListScorecardRulesOptionalParameters filterRuleId(String filterRuleId) {
@@ -2227,8 +2868,15 @@ public class ScorecardsApi {
     private String filterRuleScorecardId;
     private Boolean filterRuleIsCustom;
     private Boolean filterRuleIsEnabled;
+    private String filterRuleOwner;
+    private String filterCampaignId;
+    private String filterEntityReference;
+    private String filterEntityQuery;
+    private String filterEntityTags;
+    private String fieldsScore;
     private String sort;
     private Long pageOffset;
+    private Long pageSize;
     private Long pageLimit;
 
     /**
@@ -2299,10 +2947,88 @@ public class ScorecardsApi {
     }
 
     /**
+     * Set filterRuleOwner.
+     *
+     * @param filterRuleOwner Filter scores by the team handles that own the rules, comma-separated.
+     *     (optional)
+     * @return ListScorecardScoresOptionalParameters
+     */
+    public ListScorecardScoresOptionalParameters filterRuleOwner(String filterRuleOwner) {
+      this.filterRuleOwner = filterRuleOwner;
+      return this;
+    }
+
+    /**
+     * Set filterCampaignId.
+     *
+     * @param filterCampaignId Filter scores to the entities and rules of these campaigns, as a
+     *     comma-separated list of campaign IDs. (optional)
+     * @return ListScorecardScoresOptionalParameters
+     */
+    public ListScorecardScoresOptionalParameters filterCampaignId(String filterCampaignId) {
+      this.filterCampaignId = filterCampaignId;
+      return this;
+    }
+
+    /**
+     * Set filterEntityReference.
+     *
+     * @param filterEntityReference Filter scores to one entity, as an entity reference such as
+     *     <code>service:my-service</code>. An invalid reference returns 400. (optional)
+     * @return ListScorecardScoresOptionalParameters
+     */
+    public ListScorecardScoresOptionalParameters filterEntityReference(
+        String filterEntityReference) {
+      this.filterEntityReference = filterEntityReference;
+      return this;
+    }
+
+    /**
+     * Set filterEntityQuery.
+     *
+     * @param filterEntityQuery Filter scores with an entity query, such as <code>
+     *     kind:service AND team:my-team</code>. Use it for entity tags, facets, negations, and
+     *     wildcards. An invalid query returns 400. (optional)
+     * @return ListScorecardScoresOptionalParameters
+     */
+    public ListScorecardScoresOptionalParameters filterEntityQuery(String filterEntityQuery) {
+      this.filterEntityQuery = filterEntityQuery;
+      return this;
+    }
+
+    /**
+     * Set filterEntityTags.
+     *
+     * @param filterEntityTags Filter scores on entity tags, as a comma-separated list. An entity
+     *     matches when it has any of the tags. (optional)
+     * @return ListScorecardScoresOptionalParameters
+     */
+    public ListScorecardScoresOptionalParameters filterEntityTags(String filterEntityTags) {
+      this.filterEntityTags = filterEntityTags;
+      return this;
+    }
+
+    /**
+     * Set fieldsScore.
+     *
+     * @param fieldsScore Sparse fieldset for scores: return only these score attributes. <code>
+     *     level</code> (with <code>by-entity</code>) adds the rule level, and <code>total_entities
+     *     </code> (with <code>by-team</code>) adds the number of entities. Requesting both returns
+     *     400. (optional)
+     * @return ListScorecardScoresOptionalParameters
+     */
+    public ListScorecardScoresOptionalParameters fieldsScore(String fieldsScore) {
+      this.fieldsScore = fieldsScore;
+      return this;
+    }
+
+    /**
      * Set sort.
      *
-     * @param sort Sort scores by field. Use a hyphen prefix for descending order. Options: score,
-     *     numerator, denominator, total_pass, total_fail, total_skip, total_no_data. (optional)
+     * @param sort Comma-separated list of fields to sort by: <code>score</code>, <code>id</code>,
+     *     <code>count</code> (the denominator), <code>total_fail</code>, or <code>entity_name
+     *     </code> (with <code>by-entity</code> only). Prefix a field with <code>-</code> to sort in
+     *     descending order. Other fields are ignored. (optional)
      * @return ListScorecardScoresOptionalParameters
      */
     public ListScorecardScoresOptionalParameters sort(String sort) {
@@ -2322,9 +3048,22 @@ public class ScorecardsApi {
     }
 
     /**
+     * Set pageSize.
+     *
+     * @param pageSize Number of scores to return, up to 10,000. Larger values are lowered to
+     *     10,000. (optional, default to 1000)
+     * @return ListScorecardScoresOptionalParameters
+     */
+    public ListScorecardScoresOptionalParameters pageSize(Long pageSize) {
+      this.pageSize = pageSize;
+      return this;
+    }
+
+    /**
      * Set pageLimit.
      *
-     * @param pageLimit Number of scores to return. Max is 1000. (optional, default to 100)
+     * @param pageLimit Deprecated. Number of scores to return, up to 10,000. Use <code>page[size]
+     *     </code> instead. (optional, default to 1000)
      * @return ListScorecardScoresOptionalParameters
      */
     public ListScorecardScoresOptionalParameters pageLimit(Long pageLimit) {
@@ -2433,8 +3172,15 @@ public class ScorecardsApi {
     String filterRuleScorecardId = parameters.filterRuleScorecardId;
     Boolean filterRuleIsCustom = parameters.filterRuleIsCustom;
     Boolean filterRuleIsEnabled = parameters.filterRuleIsEnabled;
+    String filterRuleOwner = parameters.filterRuleOwner;
+    String filterCampaignId = parameters.filterCampaignId;
+    String filterEntityReference = parameters.filterEntityReference;
+    String filterEntityQuery = parameters.filterEntityQuery;
+    String filterEntityTags = parameters.filterEntityTags;
+    String fieldsScore = parameters.fieldsScore;
     String sort = parameters.sort;
     Long pageOffset = parameters.pageOffset;
+    Long pageSize = parameters.pageSize;
     Long pageLimit = parameters.pageLimit;
     // create path and map variables
     String localVarPath =
@@ -2456,8 +3202,20 @@ public class ScorecardsApi {
         apiClient.parameterToPairs("", "filter[rule][is_custom]", filterRuleIsCustom));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[rule][is_enabled]", filterRuleIsEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][owner]", filterRuleOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[campaign][id]", filterCampaignId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][reference]", filterEntityReference));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][query]", filterEntityQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][tags]", filterEntityTags));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "fields[score]", fieldsScore));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
 
     Invocation.Builder builder =
@@ -2511,8 +3269,15 @@ public class ScorecardsApi {
     String filterRuleScorecardId = parameters.filterRuleScorecardId;
     Boolean filterRuleIsCustom = parameters.filterRuleIsCustom;
     Boolean filterRuleIsEnabled = parameters.filterRuleIsEnabled;
+    String filterRuleOwner = parameters.filterRuleOwner;
+    String filterCampaignId = parameters.filterCampaignId;
+    String filterEntityReference = parameters.filterEntityReference;
+    String filterEntityQuery = parameters.filterEntityQuery;
+    String filterEntityTags = parameters.filterEntityTags;
+    String fieldsScore = parameters.fieldsScore;
     String sort = parameters.sort;
     Long pageOffset = parameters.pageOffset;
+    Long pageSize = parameters.pageSize;
     Long pageLimit = parameters.pageLimit;
     // create path and map variables
     String localVarPath =
@@ -2534,8 +3299,20 @@ public class ScorecardsApi {
         apiClient.parameterToPairs("", "filter[rule][is_custom]", filterRuleIsCustom));
     localVarQueryParams.addAll(
         apiClient.parameterToPairs("", "filter[rule][is_enabled]", filterRuleIsEnabled));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[rule][owner]", filterRuleOwner));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[campaign][id]", filterCampaignId));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][reference]", filterEntityReference));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][query]", filterEntityQuery));
+    localVarQueryParams.addAll(
+        apiClient.parameterToPairs("", "filter[entity][tags]", filterEntityTags));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "fields[score]", fieldsScore));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "sort", sort));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[offset]", pageOffset));
+    localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[size]", pageSize));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "page[limit]", pageLimit));
 
     Invocation.Builder builder;
@@ -2564,6 +3341,161 @@ public class ScorecardsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<ListScorecardScoresResponse>() {});
+  }
+
+  /**
+   * Unlink the workflow from a rule.
+   *
+   * <p>See {@link #unlinkWorkflowFromScorecardRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void unlinkWorkflowFromScorecardRule(String ruleId) throws ApiException {
+    unlinkWorkflowFromScorecardRuleWithHttpInfo(ruleId);
+  }
+
+  /**
+   * Unlink the workflow from a rule.
+   *
+   * <p>See {@link #unlinkWorkflowFromScorecardRuleWithHttpInfoAsync}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> unlinkWorkflowFromScorecardRuleAsync(String ruleId) {
+    return unlinkWorkflowFromScorecardRuleWithHttpInfoAsync(ruleId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Removes the link between a rule and its workflow. The workflow itself is not changed and keeps
+   * running on its own trigger. Returns 204 also when no workflow is linked.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> unlinkWorkflowFromScorecardRuleWithHttpInfo(String ruleId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "unlinkWorkflowFromScorecardRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'ruleId' when calling unlinkWorkflowFromScorecardRule");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/scorecard/rules/{rule_id}/workflow"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.ScorecardsApi.unlinkWorkflowFromScorecardRule",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Unlink the workflow from a rule.
+   *
+   * <p>See {@link #unlinkWorkflowFromScorecardRuleWithHttpInfo}.
+   *
+   * @param ruleId The ID of the rule. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> unlinkWorkflowFromScorecardRuleWithHttpInfoAsync(
+      String ruleId) {
+    // Check if unstable operation is enabled
+    String operationId = "unlinkWorkflowFromScorecardRule";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'ruleId' is set
+    if (ruleId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'ruleId' when calling"
+                  + " unlinkWorkflowFromScorecardRule"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/scorecard/rules/{rule_id}/workflow"
+            .replaceAll("\\{" + "rule_id" + "\\}", apiClient.escapeString(ruleId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.ScorecardsApi.unlinkWorkflowFromScorecardRule",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
   }
 
   /**
@@ -2600,7 +3532,10 @@ public class ScorecardsApi {
   }
 
   /**
-   * Updates an existing campaign.
+   * Updates an existing campaign, selected by ID or key: a <code>campaign_id</code> that is a UUID
+   * is read as the campaign ID; any other value is read as the campaign key. The update replaces
+   * the campaign; see the request attributes for the fields that are required or cleared. The ID
+   * and the key of a campaign cannot be changed.
    *
    * @param campaignId Campaign ID or key. (required)
    * @param body Campaign data. (required)
@@ -2767,7 +3702,6 @@ public class ScorecardsApi {
    *       <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
-   *       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */
@@ -2891,7 +3825,14 @@ public class ScorecardsApi {
   }
 
   /**
-   * Updates an existing rule.
+   * Updates an existing rule. The update replaces the rule: an omitted <code>description</code>,
+   * <code>owner</code>, or scope is cleared, and an omitted <code>enabled</code> becomes <code>true
+   * </code>. An omitted <code>level</code> is kept, and omitting both <code>policy_type</code> and
+   * <code>policy_definition</code> keeps the stored policy. For a rule defined in a Git repository,
+   * the policy and scope in the request are ignored. A rule name already used in the organization,
+   * an unknown <code>scorecard_id</code>, or an invalid DDSQL query returns 400. For an invalid
+   * query, the <code>code</code> field of the error in the raw response body is the reason, such as
+   * <code>invalid_syntax</code> or <code>missing_columns</code>.
    *
    * @param ruleId The ID of the rule. (required)
    * @param body Rule attributes. (required)
@@ -2904,6 +3845,7 @@ public class ScorecardsApi {
    *       <tr><td> 200 </td><td> Rule updated successfully </td><td>  -  </td></tr>
    *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
    *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
    *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
    *     </table>
    */

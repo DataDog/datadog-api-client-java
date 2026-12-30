@@ -33,7 +33,7 @@ public class OutcomesResponse {
   private List<OutcomesResponseDataItem> data = null;
 
   public static final String JSON_PROPERTY_INCLUDED = "included";
-  private List<OutcomesResponseIncludedItem> included = null;
+  private List<OutcomesResponseIncludedResource> included = null;
 
   public static final String JSON_PROPERTY_LINKS = "links";
   private OutcomesResponseLinks links;
@@ -81,17 +81,17 @@ public class OutcomesResponse {
     }
   }
 
-  public OutcomesResponse included(List<OutcomesResponseIncludedItem> included) {
+  public OutcomesResponse included(List<OutcomesResponseIncludedResource> included) {
     this.included = included;
     if (included != null) {
-      for (OutcomesResponseIncludedItem item : included) {
+      for (OutcomesResponseIncludedResource item : included) {
         this.unparsed |= item.unparsed;
       }
     }
     return this;
   }
 
-  public OutcomesResponse addIncludedItem(OutcomesResponseIncludedItem includedItem) {
+  public OutcomesResponse addIncludedItem(OutcomesResponseIncludedResource includedItem) {
     if (this.included == null) {
       this.included = new ArrayList<>();
     }
@@ -101,21 +101,22 @@ public class OutcomesResponse {
   }
 
   /**
-   * Array of rule details.
+   * Resources related to the returned outcomes, requested with <code>include</code>. Sparse
+   * fieldsets (<code>fields[&lt;type&gt;]</code>) can remove their attributes.
    *
    * @return included
    */
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_INCLUDED)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<OutcomesResponseIncludedItem> getIncluded() {
+  public List<OutcomesResponseIncludedResource> getIncluded() {
     return included;
   }
 
-  public void setIncluded(List<OutcomesResponseIncludedItem> included) {
+  public void setIncluded(List<OutcomesResponseIncludedResource> included) {
     this.included = included;
     if (included != null) {
-      for (OutcomesResponseIncludedItem item : included) {
+      for (OutcomesResponseIncludedResource item : included) {
         this.unparsed |= item.unparsed;
       }
     }
