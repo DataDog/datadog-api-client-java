@@ -6,6 +6,9 @@ import com.datadog.api.client.ApiResponse;
 import com.datadog.api.client.Pair;
 import com.datadog.api.client.v2.model.SecurityAgentGlobalKnowledgeResponse;
 import com.datadog.api.client.v2.model.SecurityAgentGlobalKnowledgeUpdateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentIntegrationConnectionListResponse;
+import com.datadog.api.client.v2.model.SecurityAgentIntegrationConnectionResponse;
+import com.datadog.api.client.v2.model.SecurityAgentIntegrationConnectionUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentInvestigationCountField;
 import com.datadog.api.client.v2.model.SecurityAgentInvestigationCountsResponse;
 import com.datadog.api.client.v2.model.SecurityAgentInvestigationCreateRequest;
@@ -1055,6 +1058,159 @@ public class BitsSecurityAnalystApi {
   }
 
   /**
+   * Delete an integration connection.
+   *
+   * <p>See {@link #deleteSecurityAgentIntegrationConnectionWithHttpInfo}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteSecurityAgentIntegrationConnection(String source) throws ApiException {
+    deleteSecurityAgentIntegrationConnectionWithHttpInfo(source);
+  }
+
+  /**
+   * Delete an integration connection.
+   *
+   * <p>See {@link #deleteSecurityAgentIntegrationConnectionWithHttpInfoAsync}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteSecurityAgentIntegrationConnectionAsync(String source) {
+    return deleteSecurityAgentIntegrationConnectionWithHttpInfoAsync(source)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Stop using a connection for an external tool. The connection itself is not deleted. If you can
+   * edit it and no other tool uses it, Bits Security Analyst also loses its access to it. Bits
+   * Security Analyst no longer investigates the signals of a tool that needs a connection for
+   * investigations, such as CrowdStrike or SentinelOne.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteSecurityAgentIntegrationConnectionWithHttpInfo(String source)
+      throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'source' is set
+    if (source == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'source' when calling"
+              + " deleteSecurityAgentIntegrationConnection");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/integration_connections/{source}"
+            .replaceAll("\\{" + "source" + "\\}", apiClient.escapeString(source.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.deleteSecurityAgentIntegrationConnection",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Delete an integration connection.
+   *
+   * <p>See {@link #deleteSecurityAgentIntegrationConnectionWithHttpInfo}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>>
+      deleteSecurityAgentIntegrationConnectionWithHttpInfoAsync(String source) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'source' is set
+    if (source == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'source' when calling"
+                  + " deleteSecurityAgentIntegrationConnection"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/integration_connections/{source}"
+            .replaceAll("\\{" + "source" + "\\}", apiClient.escapeString(source.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.deleteSecurityAgentIntegrationConnection",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
    * Delete a situational knowledge entry.
    *
    * <p>See {@link #deleteSecurityAgentSituationalKnowledgeWithHttpInfo}.
@@ -1449,6 +1605,161 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentGlobalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Get an integration connection.
+   *
+   * <p>See {@link #getSecurityAgentIntegrationConnectionWithHttpInfo}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @return SecurityAgentIntegrationConnectionResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentIntegrationConnectionResponse getSecurityAgentIntegrationConnection(
+      String source) throws ApiException {
+    return getSecurityAgentIntegrationConnectionWithHttpInfo(source).getData();
+  }
+
+  /**
+   * Get an integration connection.
+   *
+   * <p>See {@link #getSecurityAgentIntegrationConnectionWithHttpInfoAsync}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @return CompletableFuture&lt;SecurityAgentIntegrationConnectionResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentIntegrationConnectionResponse>
+      getSecurityAgentIntegrationConnectionAsync(String source) {
+    return getSecurityAgentIntegrationConnectionWithHttpInfoAsync(source)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the Action Platform connection that Bits Security Analyst uses for an external tool.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @return ApiResponse&lt;SecurityAgentIntegrationConnectionResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentIntegrationConnectionResponse>
+      getSecurityAgentIntegrationConnectionWithHttpInfo(String source) throws ApiException {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'source' is set
+    if (source == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'source' when calling"
+              + " getSecurityAgentIntegrationConnection");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/integration_connections/{source}"
+            .replaceAll("\\{" + "source" + "\\}", apiClient.escapeString(source.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.getSecurityAgentIntegrationConnection",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentIntegrationConnectionResponse>() {});
+  }
+
+  /**
+   * Get an integration connection.
+   *
+   * <p>See {@link #getSecurityAgentIntegrationConnectionWithHttpInfo}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentIntegrationConnectionResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionResponse>>
+      getSecurityAgentIntegrationConnectionWithHttpInfoAsync(String source) {
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'source' is set
+    if (source == null) {
+      CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'source' when calling"
+                  + " getSecurityAgentIntegrationConnection"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/integration_connections/{source}"
+            .replaceAll("\\{" + "source" + "\\}", apiClient.escapeString(source.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.getSecurityAgentIntegrationConnection",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentIntegrationConnectionResponse>() {});
   }
 
   /** Manage optional parameters to getSecurityAgentInvestigation. */
@@ -2094,6 +2405,122 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentSkillResponse>() {});
+  }
+
+  /**
+   * List integration connections.
+   *
+   * <p>See {@link #listSecurityAgentIntegrationConnectionsWithHttpInfo}.
+   *
+   * @return SecurityAgentIntegrationConnectionListResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentIntegrationConnectionListResponse listSecurityAgentIntegrationConnections()
+      throws ApiException {
+    return listSecurityAgentIntegrationConnectionsWithHttpInfo().getData();
+  }
+
+  /**
+   * List integration connections.
+   *
+   * <p>See {@link #listSecurityAgentIntegrationConnectionsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityAgentIntegrationConnectionListResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentIntegrationConnectionListResponse>
+      listSecurityAgentIntegrationConnectionsAsync() {
+    return listSecurityAgentIntegrationConnectionsWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * List the Action Platform connection that Bits Security Analyst uses for each external tool. A
+   * tool with no connection is not in the list.
+   *
+   * @return ApiResponse&lt;SecurityAgentIntegrationConnectionListResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentIntegrationConnectionListResponse>
+      listSecurityAgentIntegrationConnectionsWithHttpInfo() throws ApiException {
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/integration_connections";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.listSecurityAgentIntegrationConnections",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentIntegrationConnectionListResponse>() {});
+  }
+
+  /**
+   * List integration connections.
+   *
+   * <p>See {@link #listSecurityAgentIntegrationConnectionsWithHttpInfo}.
+   *
+   * @return
+   *     CompletableFuture&lt;ApiResponse&lt;SecurityAgentIntegrationConnectionListResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionListResponse>>
+      listSecurityAgentIntegrationConnectionsWithHttpInfoAsync() {
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/integration_connections";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.listSecurityAgentIntegrationConnections",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionListResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentIntegrationConnectionListResponse>() {});
   }
 
   /** Manage optional parameters to listSecurityAgentInvestigations. */
@@ -3380,6 +3807,199 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentGlobalKnowledgeResponse>() {});
+  }
+
+  /**
+   * Set an integration connection.
+   *
+   * <p>See {@link #updateSecurityAgentIntegrationConnectionWithHttpInfo}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @param body The connection to use. (required)
+   * @return SecurityAgentIntegrationConnectionResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentIntegrationConnectionResponse updateSecurityAgentIntegrationConnection(
+      String source, SecurityAgentIntegrationConnectionUpdateRequest body) throws ApiException {
+    return updateSecurityAgentIntegrationConnectionWithHttpInfo(source, body).getData();
+  }
+
+  /**
+   * Set an integration connection.
+   *
+   * <p>See {@link #updateSecurityAgentIntegrationConnectionWithHttpInfoAsync}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @param body The connection to use. (required)
+   * @return CompletableFuture&lt;SecurityAgentIntegrationConnectionResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentIntegrationConnectionResponse>
+      updateSecurityAgentIntegrationConnectionAsync(
+          String source, SecurityAgentIntegrationConnectionUpdateRequest body) {
+    return updateSecurityAgentIntegrationConnectionWithHttpInfoAsync(source, body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Set the Action Platform connection that Bits Security Analyst uses for an external tool. This
+   * replaces the tool's current connection, if it has one.
+   *
+   * <p>If access to the connection is restricted, this also gives Bits Security Analyst the <code>
+   * resolver</code> relation in the connection's restriction policy. It removes that relation from
+   * the previous connection when no other tool uses it and you can edit that connection. If you
+   * manage the policy elsewhere, such as in Terraform, keep the <code>resolver</code> relation in
+   * it: without it, Bits Security Analyst cannot use the connection.
+   *
+   * <p>An application key with scopes also needs <code>connections_read</code> and <code>
+   * connections_write</code>.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @param body The connection to use. (required)
+   * @return ApiResponse&lt;SecurityAgentIntegrationConnectionResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentIntegrationConnectionResponse>
+      updateSecurityAgentIntegrationConnectionWithHttpInfo(
+          String source, SecurityAgentIntegrationConnectionUpdateRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'source' is set
+    if (source == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'source' when calling"
+              + " updateSecurityAgentIntegrationConnection");
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400,
+          "Missing the required parameter 'body' when calling"
+              + " updateSecurityAgentIntegrationConnection");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/integration_connections/{source}"
+            .replaceAll("\\{" + "source" + "\\}", apiClient.escapeString(source.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.updateSecurityAgentIntegrationConnection",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth"});
+    return apiClient.invokeAPI(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentIntegrationConnectionResponse>() {});
+  }
+
+  /**
+   * Set an integration connection.
+   *
+   * <p>See {@link #updateSecurityAgentIntegrationConnectionWithHttpInfo}.
+   *
+   * @param source The external tool. You can set a connection for <code>aws</code>, <code>azure
+   *     </code>, <code>cloudflare</code>, <code>crowdstrike</code>, <code>gcp</code>, <code>github
+   *     </code>, <code>gitlab</code>, <code>googleworkspace</code>, <code>kubernetes</code>, <code>
+   *     okta</code>, and <code>sentinelone</code>. (required)
+   * @param body The connection to use. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentIntegrationConnectionResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionResponse>>
+      updateSecurityAgentIntegrationConnectionWithHttpInfoAsync(
+          String source, SecurityAgentIntegrationConnectionUpdateRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'source' is set
+    if (source == null) {
+      CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'source' when calling"
+                  + " updateSecurityAgentIntegrationConnection"));
+      return result;
+    }
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling"
+                  + " updateSecurityAgentIntegrationConnection"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/security_monitoring/security_agent/integration_connections/{source}"
+            .replaceAll("\\{" + "source" + "\\}", apiClient.escapeString(source.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.updateSecurityAgentIntegrationConnection",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentIntegrationConnectionResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PUT",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentIntegrationConnectionResponse>() {});
   }
 
   /**
