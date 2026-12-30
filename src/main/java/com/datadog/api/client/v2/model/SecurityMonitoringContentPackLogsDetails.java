@@ -74,11 +74,16 @@ public class SecurityMonitoringContentPackLogsDetails {
     this.cpActivation = cpActivation;
     this.unparsed |= !cpActivation.isValid();
     this.dataLastSeen = dataLastSeen;
-    this.unparsed |= !dataLastSeen.isValid();
+    if (dataLastSeen != null) {
+      this.unparsed |= !dataLastSeen.isValid();
+    }
     this.filtersConfigured = filtersConfigured;
     this.integrationInstalledStatus = integrationInstalledStatus;
-    this.unparsed |= !integrationInstalledStatus.isValid();
+    if (integrationInstalledStatus != null) {
+      this.unparsed |= !integrationInstalledStatus.isValid();
+    }
     this.logsSeenFromAnyIndex = logsSeenFromAnyIndex;
+    if (logsSeenFromAnyIndex != null) {}
     this.siemIndexIncorrect = siemIndexIncorrect;
     this.type = type;
     this.unparsed |= !type.isValid();
@@ -112,7 +117,9 @@ public class SecurityMonitoringContentPackLogsDetails {
   public SecurityMonitoringContentPackLogsDetails dataLastSeen(
       SecurityMonitoringContentPackTimestampBucket dataLastSeen) {
     this.dataLastSeen = dataLastSeen;
-    this.unparsed |= !dataLastSeen.isValid();
+    if (dataLastSeen != null) {
+      this.unparsed |= !dataLastSeen.isValid();
+    }
     return this;
   }
 
@@ -121,6 +128,7 @@ public class SecurityMonitoringContentPackLogsDetails {
    *
    * @return dataLastSeen
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_DATA_LAST_SEEN)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public SecurityMonitoringContentPackTimestampBucket getDataLastSeen() {
@@ -158,7 +166,9 @@ public class SecurityMonitoringContentPackLogsDetails {
   public SecurityMonitoringContentPackLogsDetails integrationInstalledStatus(
       SecurityMonitoringContentPackIntegrationStatus integrationInstalledStatus) {
     this.integrationInstalledStatus = integrationInstalledStatus;
-    this.unparsed |= !integrationInstalledStatus.isValid();
+    if (integrationInstalledStatus != null) {
+      this.unparsed |= !integrationInstalledStatus.isValid();
+    }
     return this;
   }
 
@@ -167,6 +177,7 @@ public class SecurityMonitoringContentPackLogsDetails {
    *
    * @return integrationInstalledStatus
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_INTEGRATION_INSTALLED_STATUS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public SecurityMonitoringContentPackIntegrationStatus getIntegrationInstalledStatus() {
@@ -184,6 +195,7 @@ public class SecurityMonitoringContentPackLogsDetails {
   public SecurityMonitoringContentPackLogsDetails logsSeenFromAnyIndex(
       Boolean logsSeenFromAnyIndex) {
     this.logsSeenFromAnyIndex = logsSeenFromAnyIndex;
+    if (logsSeenFromAnyIndex != null) {}
     return this;
   }
 
@@ -192,6 +204,7 @@ public class SecurityMonitoringContentPackLogsDetails {
    *
    * @return logsSeenFromAnyIndex
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_LOGS_SEEN_FROM_ANY_INDEX)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public Boolean getLogsSeenFromAnyIndex() {

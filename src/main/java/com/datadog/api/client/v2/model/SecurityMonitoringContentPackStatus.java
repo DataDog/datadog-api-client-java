@@ -32,7 +32,8 @@ public class SecurityMonitoringContentPackStatus extends ModelEnum<String> {
               "active",
               "warning",
               "broken",
-              "not_configured"));
+              "not_configured",
+              "unresolved"));
 
   public static final SecurityMonitoringContentPackStatus INSTALL =
       new SecurityMonitoringContentPackStatus("install");
@@ -48,6 +49,8 @@ public class SecurityMonitoringContentPackStatus extends ModelEnum<String> {
       new SecurityMonitoringContentPackStatus("broken");
   public static final SecurityMonitoringContentPackStatus NOT_CONFIGURED =
       new SecurityMonitoringContentPackStatus("not_configured");
+  public static final SecurityMonitoringContentPackStatus UNRESOLVED =
+      new SecurityMonitoringContentPackStatus("unresolved");
 
   SecurityMonitoringContentPackStatus(String value) {
     super(value, allowedValues);

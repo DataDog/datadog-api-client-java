@@ -16,6 +16,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Content pack details returned when Cloud SIEM is inactive for the requesting organization. */
 @JsonPropertyOrder({
@@ -29,7 +30,8 @@ public class SecurityMonitoringContentPackOnboardingDetails {
   @JsonIgnore public boolean unparsed = false;
   public static final String JSON_PROPERTY_INTEGRATION_INSTALLED_STATUS =
       "integration_installed_status";
-  private SecurityMonitoringContentPackIntegrationStatus integrationInstalledStatus;
+  private JsonNullable<SecurityMonitoringContentPackIntegrationStatus> integrationInstalledStatus =
+      JsonNullable.<SecurityMonitoringContentPackIntegrationStatus>undefined();
 
   public static final String JSON_PROPERTY_LOGS_SEEN_FROM_ANY_INDEX = "logs_seen_from_any_index";
   private Boolean logsSeenFromAnyIndex;
@@ -46,14 +48,15 @@ public class SecurityMonitoringContentPackOnboardingDetails {
       @JsonProperty(required = true, value = JSON_PROPERTY_TYPE)
           SecurityMonitoringContentPackOnboardingDetailsType type) {
     this.logsSeenFromAnyIndex = logsSeenFromAnyIndex;
+    if (logsSeenFromAnyIndex != null) {}
     this.type = type;
     this.unparsed |= !type.isValid();
   }
 
   public SecurityMonitoringContentPackOnboardingDetails integrationInstalledStatus(
       SecurityMonitoringContentPackIntegrationStatus integrationInstalledStatus) {
-    this.integrationInstalledStatus = integrationInstalledStatus;
-    this.unparsed |= !integrationInstalledStatus.isValid();
+    this.integrationInstalledStatus =
+        JsonNullable.<SecurityMonitoringContentPackIntegrationStatus>of(integrationInstalledStatus);
     return this;
   }
 
@@ -63,10 +66,22 @@ public class SecurityMonitoringContentPackOnboardingDetails {
    * @return integrationInstalledStatus
    */
   @jakarta.annotation.Nullable
+  @JsonIgnore
+  public SecurityMonitoringContentPackIntegrationStatus getIntegrationInstalledStatus() {
+    return integrationInstalledStatus.orElse(null);
+  }
+
   @JsonProperty(JSON_PROPERTY_INTEGRATION_INSTALLED_STATUS)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public SecurityMonitoringContentPackIntegrationStatus getIntegrationInstalledStatus() {
+  public JsonNullable<SecurityMonitoringContentPackIntegrationStatus>
+      getIntegrationInstalledStatus_JsonNullable() {
     return integrationInstalledStatus;
+  }
+
+  @JsonProperty(JSON_PROPERTY_INTEGRATION_INSTALLED_STATUS)
+  public void setIntegrationInstalledStatus_JsonNullable(
+      JsonNullable<SecurityMonitoringContentPackIntegrationStatus> integrationInstalledStatus) {
+    this.integrationInstalledStatus = integrationInstalledStatus;
   }
 
   public void setIntegrationInstalledStatus(
@@ -74,12 +89,14 @@ public class SecurityMonitoringContentPackOnboardingDetails {
     if (!integrationInstalledStatus.isValid()) {
       this.unparsed = true;
     }
-    this.integrationInstalledStatus = integrationInstalledStatus;
+    this.integrationInstalledStatus =
+        JsonNullable.<SecurityMonitoringContentPackIntegrationStatus>of(integrationInstalledStatus);
   }
 
   public SecurityMonitoringContentPackOnboardingDetails logsSeenFromAnyIndex(
       Boolean logsSeenFromAnyIndex) {
     this.logsSeenFromAnyIndex = logsSeenFromAnyIndex;
+    if (logsSeenFromAnyIndex != null) {}
     return this;
   }
 
@@ -88,6 +105,7 @@ public class SecurityMonitoringContentPackOnboardingDetails {
    *
    * @return logsSeenFromAnyIndex
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_LOGS_SEEN_FROM_ANY_INDEX)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public Boolean getLogsSeenFromAnyIndex() {

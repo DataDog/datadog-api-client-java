@@ -56,9 +56,13 @@ public class SecurityMonitoringContentPackThreatIntelDetails {
     this.cpActivation = cpActivation;
     this.unparsed |= !cpActivation.isValid();
     this.dataLastSeen = dataLastSeen;
-    this.unparsed |= !dataLastSeen.isValid();
+    if (dataLastSeen != null) {
+      this.unparsed |= !dataLastSeen.isValid();
+    }
     this.integrationInstalledStatus = integrationInstalledStatus;
-    this.unparsed |= !integrationInstalledStatus.isValid();
+    if (integrationInstalledStatus != null) {
+      this.unparsed |= !integrationInstalledStatus.isValid();
+    }
     this.type = type;
     this.unparsed |= !type.isValid();
   }
@@ -91,7 +95,9 @@ public class SecurityMonitoringContentPackThreatIntelDetails {
   public SecurityMonitoringContentPackThreatIntelDetails dataLastSeen(
       SecurityMonitoringContentPackTimestampBucket dataLastSeen) {
     this.dataLastSeen = dataLastSeen;
-    this.unparsed |= !dataLastSeen.isValid();
+    if (dataLastSeen != null) {
+      this.unparsed |= !dataLastSeen.isValid();
+    }
     return this;
   }
 
@@ -100,6 +106,7 @@ public class SecurityMonitoringContentPackThreatIntelDetails {
    *
    * @return dataLastSeen
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_DATA_LAST_SEEN)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public SecurityMonitoringContentPackTimestampBucket getDataLastSeen() {
@@ -116,7 +123,9 @@ public class SecurityMonitoringContentPackThreatIntelDetails {
   public SecurityMonitoringContentPackThreatIntelDetails integrationInstalledStatus(
       SecurityMonitoringContentPackIntegrationStatus integrationInstalledStatus) {
     this.integrationInstalledStatus = integrationInstalledStatus;
-    this.unparsed |= !integrationInstalledStatus.isValid();
+    if (integrationInstalledStatus != null) {
+      this.unparsed |= !integrationInstalledStatus.isValid();
+    }
     return this;
   }
 
@@ -125,6 +134,7 @@ public class SecurityMonitoringContentPackThreatIntelDetails {
    *
    * @return integrationInstalledStatus
    */
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_INTEGRATION_INSTALLED_STATUS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public SecurityMonitoringContentPackIntegrationStatus getIntegrationInstalledStatus() {
