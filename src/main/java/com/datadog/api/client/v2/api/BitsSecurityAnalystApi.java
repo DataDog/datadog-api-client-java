@@ -17,6 +17,8 @@ import com.datadog.api.client.v2.model.SecurityAgentOutreachModeResponse;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachModeUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachPolicyResponse;
 import com.datadog.api.client.v2.model.SecurityAgentOutreachRulesUpdateRequest;
+import com.datadog.api.client.v2.model.SecurityAgentSettingsResponse;
+import com.datadog.api.client.v2.model.SecurityAgentSettingsUpdateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeCreateRequest;
 import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeListResponse;
 import com.datadog.api.client.v2.model.SecurityAgentSituationalKnowledgeResponse;
@@ -1807,6 +1809,120 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Get the Bits Security Analyst settings.
+   *
+   * <p>See {@link #getSecurityAgentSettingsWithHttpInfo}.
+   *
+   * @return SecurityAgentSettingsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSettingsResponse getSecurityAgentSettings() throws ApiException {
+    return getSecurityAgentSettingsWithHttpInfo().getData();
+  }
+
+  /**
+   * Get the Bits Security Analyst settings.
+   *
+   * <p>See {@link #getSecurityAgentSettingsWithHttpInfoAsync}.
+   *
+   * @return CompletableFuture&lt;SecurityAgentSettingsResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSettingsResponse> getSecurityAgentSettingsAsync() {
+    return getSecurityAgentSettingsWithHttpInfoAsync()
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the organization's Bits Security Analyst settings: the lowest signal severity that Bits
+   * Security Analyst investigates automatically, and the query that signals must match. The
+   * organization must have Cloud SIEM: other organizations get a <code>403</code>.
+   *
+   * @return ApiResponse&lt;SecurityAgentSettingsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSettingsResponse> getSecurityAgentSettingsWithHttpInfo()
+      throws ApiException {
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/settings";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.getSecurityAgentSettings",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSettingsResponse>() {});
+  }
+
+  /**
+   * Get the Bits Security Analyst settings.
+   *
+   * <p>See {@link #getSecurityAgentSettingsWithHttpInfo}.
+   *
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSettingsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSettingsResponse>>
+      getSecurityAgentSettingsWithHttpInfoAsync() {
+    Object localVarPostBody = null;
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/settings";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.getSecurityAgentSettings",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSettingsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSettingsResponse>() {});
   }
 
   /**
@@ -3703,6 +3819,145 @@ public class BitsSecurityAnalystApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<SecurityAgentOutreachPolicyResponse>() {});
+  }
+
+  /**
+   * Update the Bits Security Analyst settings.
+   *
+   * <p>See {@link #updateSecurityAgentSettingsWithHttpInfo}.
+   *
+   * @param body The settings to change. (required)
+   * @return SecurityAgentSettingsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public SecurityAgentSettingsResponse updateSecurityAgentSettings(
+      SecurityAgentSettingsUpdateRequest body) throws ApiException {
+    return updateSecurityAgentSettingsWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Update the Bits Security Analyst settings.
+   *
+   * <p>See {@link #updateSecurityAgentSettingsWithHttpInfoAsync}.
+   *
+   * @param body The settings to change. (required)
+   * @return CompletableFuture&lt;SecurityAgentSettingsResponse&gt;
+   */
+  public CompletableFuture<SecurityAgentSettingsResponse> updateSecurityAgentSettingsAsync(
+      SecurityAgentSettingsUpdateRequest body) {
+    return updateSecurityAgentSettingsWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Update the organization's Bits Security Analyst settings. Only the settings in the request
+   * change. A change takes effect within about one minute. Settings can be saved while Bits
+   * Security Analyst is turned off. The organization must have Cloud SIEM: other organizations get
+   * a <code>403</code>.
+   *
+   * @param body The settings to change. (required)
+   * @return ApiResponse&lt;SecurityAgentSettingsResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<SecurityAgentSettingsResponse> updateSecurityAgentSettingsWithHttpInfo(
+      SecurityAgentSettingsUpdateRequest body) throws ApiException {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling updateSecurityAgentSettings");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/settings";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.BitsSecurityAnalystApi.updateSecurityAgentSettings",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSettingsResponse>() {});
+  }
+
+  /**
+   * Update the Bits Security Analyst settings.
+   *
+   * <p>See {@link #updateSecurityAgentSettingsWithHttpInfo}.
+   *
+   * @param body The settings to change. (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;SecurityAgentSettingsResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<SecurityAgentSettingsResponse>>
+      updateSecurityAgentSettingsWithHttpInfoAsync(SecurityAgentSettingsUpdateRequest body) {
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<SecurityAgentSettingsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'body' when calling updateSecurityAgentSettings"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/security_monitoring/security_agent/settings";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.BitsSecurityAnalystApi.updateSecurityAgentSettings",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<SecurityAgentSettingsResponse>> result =
+          new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "PATCH",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<SecurityAgentSettingsResponse>() {});
   }
 
   /**
