@@ -22,6 +22,7 @@ import java.util.Objects;
 @JsonPropertyOrder({
   FleetDeploymentV2Attributes.JSON_PROPERTY_AUTHOR,
   FleetDeploymentV2Attributes.JSON_PROPERTY_CONFIG_OPERATIONS,
+  FleetDeploymentV2Attributes.JSON_PROPERTY_DRY_RUN,
   FleetDeploymentV2Attributes.JSON_PROPERTY_DURATION_SECONDS,
   FleetDeploymentV2Attributes.JSON_PROPERTY_ERROR_SUMMARY,
   FleetDeploymentV2Attributes.JSON_PROPERTY_ESTIMATED_FINISHED_AT,
@@ -44,6 +45,9 @@ public class FleetDeploymentV2Attributes {
 
   public static final String JSON_PROPERTY_CONFIG_OPERATIONS = "config_operations";
   private List<FleetDeploymentOperation> configOperations = null;
+
+  public static final String JSON_PROPERTY_DRY_RUN = "dry_run";
+  private FleetDeploymentPackageUpgradeV2DryRunResult dryRun;
 
   public static final String JSON_PROPERTY_DURATION_SECONDS = "duration_seconds";
   private Long durationSeconds;
@@ -142,6 +146,33 @@ public class FleetDeploymentV2Attributes {
       for (FleetDeploymentOperation item : configOperations) {
         this.unparsed |= item.unparsed;
       }
+    }
+  }
+
+  public FleetDeploymentV2Attributes dryRun(FleetDeploymentPackageUpgradeV2DryRunResult dryRun) {
+    this.dryRun = dryRun;
+    this.unparsed |= dryRun.unparsed;
+    return this;
+  }
+
+  /**
+   * Validation result of a package upgrade deployment dry run. Populated only when <code>dry_run
+   * </code> is <code>true</code> on <code>POST /api/v2/fleet/deployments/upgrade</code>; absent on
+   * real deployments and list responses.
+   *
+   * @return dryRun
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DRY_RUN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public FleetDeploymentPackageUpgradeV2DryRunResult getDryRun() {
+    return dryRun;
+  }
+
+  public void setDryRun(FleetDeploymentPackageUpgradeV2DryRunResult dryRun) {
+    this.dryRun = dryRun;
+    if (dryRun != null) {
+      this.unparsed |= dryRun.unparsed;
     }
   }
 
@@ -466,6 +497,7 @@ public class FleetDeploymentV2Attributes {
     FleetDeploymentV2Attributes fleetDeploymentV2Attributes = (FleetDeploymentV2Attributes) o;
     return Objects.equals(this.author, fleetDeploymentV2Attributes.author)
         && Objects.equals(this.configOperations, fleetDeploymentV2Attributes.configOperations)
+        && Objects.equals(this.dryRun, fleetDeploymentV2Attributes.dryRun)
         && Objects.equals(this.durationSeconds, fleetDeploymentV2Attributes.durationSeconds)
         && Objects.equals(this.errorSummary, fleetDeploymentV2Attributes.errorSummary)
         && Objects.equals(this.estimatedFinishedAt, fleetDeploymentV2Attributes.estimatedFinishedAt)
@@ -487,6 +519,7 @@ public class FleetDeploymentV2Attributes {
     return Objects.hash(
         author,
         configOperations,
+        dryRun,
         durationSeconds,
         errorSummary,
         estimatedFinishedAt,
@@ -508,6 +541,7 @@ public class FleetDeploymentV2Attributes {
     sb.append("class FleetDeploymentV2Attributes {\n");
     sb.append("    author: ").append(toIndentedString(author)).append("\n");
     sb.append("    configOperations: ").append(toIndentedString(configOperations)).append("\n");
+    sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
     sb.append("    durationSeconds: ").append(toIndentedString(durationSeconds)).append("\n");
     sb.append("    errorSummary: ").append(toIndentedString(errorSummary)).append("\n");
     sb.append("    estimatedFinishedAt: ")
