@@ -13,6 +13,8 @@ import com.datadog.api.client.v2.model.LogsAggregateResponse;
 import com.datadog.api.client.v2.model.LogsListRequest;
 import com.datadog.api.client.v2.model.LogsListRequestPage;
 import com.datadog.api.client.v2.model.LogsListResponse;
+import com.datadog.api.client.v2.model.LogsPatternsQueryRequest;
+import com.datadog.api.client.v2.model.LogsPatternsQueryResponse;
 import com.datadog.api.client.v2.model.LogsSort;
 import com.datadog.api.client.v2.model.LogsStorageTier;
 import jakarta.ws.rs.client.Invocation;
@@ -185,6 +187,491 @@ public class LogsApi {
         new HashMap<String, Object>(),
         false,
         new GenericType<LogsAggregateResponse>() {});
+  }
+
+  /**
+   * Start a logs patterns query.
+   *
+   * <p>See {@link #createLogsPatternsQueryWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return LogsPatternsQueryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public LogsPatternsQueryResponse createLogsPatternsQuery(LogsPatternsQueryRequest body)
+      throws ApiException {
+    return createLogsPatternsQueryWithHttpInfo(body).getData();
+  }
+
+  /**
+   * Start a logs patterns query.
+   *
+   * <p>See {@link #createLogsPatternsQueryWithHttpInfoAsync}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;LogsPatternsQueryResponse&gt;
+   */
+  public CompletableFuture<LogsPatternsQueryResponse> createLogsPatternsQueryAsync(
+      LogsPatternsQueryRequest body) {
+    return createLogsPatternsQueryWithHttpInfoAsync(body)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Group the logs matching a query into patterns: log messages with their variable parts, such as
+   * IDs, numbers, or IP addresses, replaced by wildcards. Each pattern comes with its volume over
+   * time, sample logs, and a search query that matches its logs.
+   *
+   * <p>When more logs match the query than <code>options.sample_size</code>, the patterns are
+   * computed on a sample. Set <code>options.scaled</code> to also get counts extrapolated to all
+   * matching logs.
+   *
+   * <p>The query runs asynchronously:
+   *
+   * <ol>
+   *   <li>This request starts the query and returns its first results.
+   *   <li>If <code>data.attributes.status</code> is <code>running</code>, poll <a
+   *       href="#get-a-logs-patterns-query">Get a logs patterns query</a> with <code>data.id</code>
+   *       until the status is <code>done</code> or <code>cancelled</code>. To stop the query early,
+   *       use <a href="#cancel-a-logs-patterns-query">Cancel a logs patterns query</a>.
+   *   <li>When the status is <code>done</code>, the results are final.
+   * </ol>
+   *
+   * @param body (required)
+   * @return ApiResponse&lt;LogsPatternsQueryResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<LogsPatternsQueryResponse> createLogsPatternsQueryWithHttpInfo(
+      LogsPatternsQueryRequest body) throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "createLogsPatternsQuery";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'body' when calling createLogsPatternsQuery");
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/logs/patterns";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.LogsApi.createLogsPatternsQuery",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LogsPatternsQueryResponse>() {});
+  }
+
+  /**
+   * Start a logs patterns query.
+   *
+   * <p>See {@link #createLogsPatternsQueryWithHttpInfo}.
+   *
+   * @param body (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;LogsPatternsQueryResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<LogsPatternsQueryResponse>>
+      createLogsPatternsQueryWithHttpInfoAsync(LogsPatternsQueryRequest body) {
+    // Check if unstable operation is enabled
+    String operationId = "createLogsPatternsQuery";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<LogsPatternsQueryResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = body;
+
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      CompletableFuture<ApiResponse<LogsPatternsQueryResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'body' when calling createLogsPatternsQuery"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath = "/api/v2/logs/patterns";
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.LogsApi.createLogsPatternsQuery",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<LogsPatternsQueryResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "POST",
+        builder,
+        localVarHeaderParams,
+        new String[] {"application/json"},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LogsPatternsQueryResponse>() {});
+  }
+
+  /**
+   * Cancel a logs patterns query.
+   *
+   * <p>See {@link #deleteLogsPatternsQueryWithHttpInfo}.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @throws ApiException if fails to make API call
+   */
+  public void deleteLogsPatternsQuery(String requestId) throws ApiException {
+    deleteLogsPatternsQueryWithHttpInfo(requestId);
+  }
+
+  /**
+   * Cancel a logs patterns query.
+   *
+   * <p>See {@link #deleteLogsPatternsQueryWithHttpInfoAsync}.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @return CompletableFuture
+   */
+  public CompletableFuture<Void> deleteLogsPatternsQueryAsync(String requestId) {
+    return deleteLogsPatternsQueryWithHttpInfoAsync(requestId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Cancel a running logs patterns query started with <a href="#start-a-logs-patterns-query">Start
+   * a logs patterns query</a>. Returns <code>410</code> if the query has already expired.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 410 </td><td> Gone </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<Void> deleteLogsPatternsQueryWithHttpInfo(String requestId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "deleteLogsPatternsQuery";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'requestId' is set
+    if (requestId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'requestId' when calling deleteLogsPatternsQuery");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/logs/patterns/{request_id}"
+            .replaceAll("\\{" + "request_id" + "\\}", apiClient.escapeString(requestId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.LogsApi.deleteLogsPatternsQuery",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"*/*"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Cancel a logs patterns query.
+   *
+   * <p>See {@link #deleteLogsPatternsQueryWithHttpInfo}.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<Void>> deleteLogsPatternsQueryWithHttpInfoAsync(
+      String requestId) {
+    // Check if unstable operation is enabled
+    String operationId = "deleteLogsPatternsQuery";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'requestId' is set
+    if (requestId == null) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400,
+              "Missing the required parameter 'requestId' when calling deleteLogsPatternsQuery"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/logs/patterns/{request_id}"
+            .replaceAll("\\{" + "request_id" + "\\}", apiClient.escapeString(requestId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.LogsApi.deleteLogsPatternsQuery",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"*/*"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<Void>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "DELETE",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        null);
+  }
+
+  /**
+   * Get a logs patterns query.
+   *
+   * <p>See {@link #getLogsPatternsQueryWithHttpInfo}.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @return LogsPatternsQueryResponse
+   * @throws ApiException if fails to make API call
+   */
+  public LogsPatternsQueryResponse getLogsPatternsQuery(String requestId) throws ApiException {
+    return getLogsPatternsQueryWithHttpInfo(requestId).getData();
+  }
+
+  /**
+   * Get a logs patterns query.
+   *
+   * <p>See {@link #getLogsPatternsQueryWithHttpInfoAsync}.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @return CompletableFuture&lt;LogsPatternsQueryResponse&gt;
+   */
+  public CompletableFuture<LogsPatternsQueryResponse> getLogsPatternsQueryAsync(String requestId) {
+    return getLogsPatternsQueryWithHttpInfoAsync(requestId)
+        .thenApply(
+            response -> {
+              return response.getData();
+            });
+  }
+
+  /**
+   * Get the status and the latest results of a logs patterns query started with <a
+   * href="#start-a-logs-patterns-query">Start a logs patterns query</a>. Poll it while <code>
+   * data.attributes.status</code> is <code>running</code>. After the query expires, this endpoint
+   * returns <code>410</code>. To get results again, start a new query.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @return ApiResponse&lt;LogsPatternsQueryResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @http.response.details
+   *     <table border="1">
+   *    <caption>Response details</caption>
+   *       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+   *       <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+   *       <tr><td> 403 </td><td> Not Authorized </td><td>  -  </td></tr>
+   *       <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+   *       <tr><td> 410 </td><td> Gone </td><td>  -  </td></tr>
+   *       <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+   *     </table>
+   */
+  public ApiResponse<LogsPatternsQueryResponse> getLogsPatternsQueryWithHttpInfo(String requestId)
+      throws ApiException {
+    // Check if unstable operation is enabled
+    String operationId = "getLogsPatternsQuery";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      throw new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId));
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'requestId' is set
+    if (requestId == null) {
+      throw new ApiException(
+          400, "Missing the required parameter 'requestId' when calling getLogsPatternsQuery");
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/logs/patterns/{request_id}"
+            .replaceAll("\\{" + "request_id" + "\\}", apiClient.escapeString(requestId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder =
+        apiClient.createBuilder(
+            "v2.LogsApi.getLogsPatternsQuery",
+            localVarPath,
+            new ArrayList<Pair>(),
+            localVarHeaderParams,
+            new HashMap<String, String>(),
+            new String[] {"application/json"},
+            new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    return apiClient.invokeAPI(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LogsPatternsQueryResponse>() {});
+  }
+
+  /**
+   * Get a logs patterns query.
+   *
+   * <p>See {@link #getLogsPatternsQueryWithHttpInfo}.
+   *
+   * @param requestId ID of the query, returned in <code>data.id</code> when the query is started.
+   *     (required)
+   * @return CompletableFuture&lt;ApiResponse&lt;LogsPatternsQueryResponse&gt;&gt;
+   */
+  public CompletableFuture<ApiResponse<LogsPatternsQueryResponse>>
+      getLogsPatternsQueryWithHttpInfoAsync(String requestId) {
+    // Check if unstable operation is enabled
+    String operationId = "getLogsPatternsQuery";
+    if (apiClient.isUnstableOperationEnabled("v2." + operationId)) {
+      apiClient.getLogger().warning(String.format("Using unstable operation '%s'", operationId));
+    } else {
+      CompletableFuture<ApiResponse<LogsPatternsQueryResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(0, String.format("Unstable operation '%s' is disabled", operationId)));
+      return result;
+    }
+    Object localVarPostBody = null;
+
+    // verify the required parameter 'requestId' is set
+    if (requestId == null) {
+      CompletableFuture<ApiResponse<LogsPatternsQueryResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(
+          new ApiException(
+              400, "Missing the required parameter 'requestId' when calling getLogsPatternsQuery"));
+      return result;
+    }
+    // create path and map variables
+    String localVarPath =
+        "/api/v2/logs/patterns/{request_id}"
+            .replaceAll("\\{" + "request_id" + "\\}", apiClient.escapeString(requestId.toString()));
+
+    Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+    Invocation.Builder builder;
+    try {
+      builder =
+          apiClient.createBuilder(
+              "v2.LogsApi.getLogsPatternsQuery",
+              localVarPath,
+              new ArrayList<Pair>(),
+              localVarHeaderParams,
+              new HashMap<String, String>(),
+              new String[] {"application/json"},
+              new String[] {"apiKeyAuth", "appKeyAuth", "AuthZ"});
+    } catch (ApiException ex) {
+      CompletableFuture<ApiResponse<LogsPatternsQueryResponse>> result = new CompletableFuture<>();
+      result.completeExceptionally(ex);
+      return result;
+    }
+    return apiClient.invokeAPIAsync(
+        "GET",
+        builder,
+        localVarHeaderParams,
+        new String[] {},
+        localVarPostBody,
+        new HashMap<String, Object>(),
+        false,
+        new GenericType<LogsPatternsQueryResponse>() {});
   }
 
   /** Manage optional parameters to listLogs. */
