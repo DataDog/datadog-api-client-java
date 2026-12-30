@@ -50,7 +50,8 @@ public class MonitorType extends ModelEnum<String> {
               "data-quality alert",
               "network-path alert",
               "data-jobs alert",
-              "llm-observability alert"));
+              "llm-observability alert",
+              "apm-metric alert"));
 
   public static final MonitorType COMPOSITE = new MonitorType("composite");
   public static final MonitorType EVENT_ALERT = new MonitorType("event alert");
@@ -78,6 +79,7 @@ public class MonitorType extends ModelEnum<String> {
   public static final MonitorType DATA_JOBS_ALERT = new MonitorType("data-jobs alert");
   public static final MonitorType LLM_OBSERVABILITY_ALERT =
       new MonitorType("llm-observability alert");
+  public static final MonitorType APM_METRIC_ALERT = new MonitorType("apm-metric alert");
 
   MonitorType(String value) {
     super(value, allowedValues);
