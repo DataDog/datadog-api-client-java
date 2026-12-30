@@ -104,7 +104,9 @@ public class SpansAggregateBucketAttributes {
    * Not returned by this endpoint. Read the values from <code>compute</code> instead.
    *
    * @return computes
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_COMPUTES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
@@ -112,6 +114,7 @@ public class SpansAggregateBucketAttributes {
     return computes;
   }
 
+  @Deprecated
   public void setComputes(Map<String, SpansAggregateBucketValue> computes) {
     this.computes = computes;
   }
