@@ -1502,12 +1502,37 @@ public class MonitorsApi {
     /**
      * Set query.
      *
-     * @param query After entering a search query on the <a
-     *     href="https://app.datadoghq.com/monitors/triggered">Triggered Monitors page</a>, use the
-     *     query parameter value in the URL of the page as a value for this parameter. For more
-     *     information, see the <a href="/monitors/manage/#triggered-monitors">Manage Monitors
-     *     documentation</a>. The query can contain any number of space-separated monitor
-     *     attributes, for instance: <code>query="type:metric group_status:alert"</code>. (optional)
+     * @param query Search query to filter monitor groups. Supported facets:
+     *     <ul>
+     *       <li><code>id</code>
+     *       <li><code>title</code>
+     *       <li><code>status</code>
+     *       <li><code>type</code>
+     *       <li><code>priority</code>
+     *       <li><code>team</code>
+     *       <li><code>service</code>
+     *       <li><code>env</code>
+     *       <li><code>tag</code>
+     *       <li><code>scope</code>
+     *       <li><code>metric</code>
+     *       <li><code>notification</code>
+     *       <li><code>creator</code>
+     *       <li><code>muted</code>
+     *       <li><code>group</code>
+     *       <li><code>group_status</code>
+     *       <li><code>triggered</code>
+     *     </ul>
+     *     Valid values for <code>status</code> and <code>group_status</code>: <code>ok</code>,
+     *     <code>alert</code>, <code>warn</code>, and <code>"no data"</code>. The value of <code>
+     *     triggered</code> is a number of minutes. For example, <code>triggered:60</code> returns
+     *     the groups that triggered in the last 60 minutes. Examples:
+     *     <ul>
+     *       <li>Filter by group: <code>group:"host:web-1"</code>
+     *       <li>Filter by group status: <code>group_status:alert</code>
+     *       <li>Combine filters: <code>service:web group_status:(alert OR warn)</code>
+     *       <li>Filter by tag: <code>tag:"region:us-east-1"</code>
+     *     </ul>
+     *     (optional)
      * @return SearchMonitorGroupsOptionalParameters
      */
     public SearchMonitorGroupsOptionalParameters query(String query) {
@@ -1540,13 +1565,18 @@ public class MonitorsApi {
     /**
      * Set sort.
      *
-     * @param sort String for sort order, composed of field and sort order separate by a comma, for
+     * @param sort String for sort order, composed of field and sort order separated by a comma, for
      *     example <code>name,asc</code>. Supported sort directions: <code>asc</code>, <code>desc
      *     </code>. Supported fields:
      *     <ul>
      *       <li><code>name</code>
      *       <li><code>status</code>
+     *       <li><code>group</code>
      *       <li><code>tags</code>
+     *       <li><code>triggered</code>
+     *       <li><code>priority</code>
+     *       <li><code>muted_elapsed</code>
+     *       <li><code>muted_left</code>
      *     </ul>
      *     (optional)
      * @return SearchMonitorGroupsOptionalParameters
@@ -1732,12 +1762,33 @@ public class MonitorsApi {
     /**
      * Set query.
      *
-     * @param query After entering a search query in your <a
-     *     href="https://app.datadoghq.com/monitors/manage">Manage Monitor page</a> use the query
-     *     parameter value in the URL of the page as value for this parameter. Consult the dedicated
-     *     <a href="/monitors/manage/#find-the-monitors">manage monitor documentation</a> page to
-     *     learn more. The query can contain any number of space-separated monitor attributes, for
-     *     instance <code>query="type:metric status:alert"</code>. (optional)
+     * @param query Search query to filter monitors. Supported facets:
+     *     <ul>
+     *       <li><code>id</code>
+     *       <li><code>title</code>
+     *       <li><code>status</code>
+     *       <li><code>type</code>
+     *       <li><code>priority</code>
+     *       <li><code>team</code>
+     *       <li><code>service</code>
+     *       <li><code>env</code>
+     *       <li><code>tag</code>
+     *       <li><code>scope</code>
+     *       <li><code>metric</code>
+     *       <li><code>notification</code>
+     *       <li><code>creator</code>
+     *       <li><code>muted</code>
+     *       <li><code>query</code>
+     *     </ul>
+     *     Valid values for <code>status</code>: <code>ok</code>, <code>alert</code>, <code>warn
+     *     </code>, and <code>"no data"</code>. Examples:
+     *     <ul>
+     *       <li>Filter by facet: <code>status:alert team:my-team</code>
+     *       <li>Combine filters: <code>team:my-team AND (status:alert OR status:warn)</code>
+     *       <li>Filter by tag: <code>tag:"region:us-east-1"</code>
+     *       <li>Filter by status: <code>status:"no data"</code>
+     *     </ul>
+     *     (optional)
      * @return SearchMonitorsOptionalParameters
      */
     public SearchMonitorsOptionalParameters query(String query) {
@@ -1770,13 +1821,20 @@ public class MonitorsApi {
     /**
      * Set sort.
      *
-     * @param sort String for sort order, composed of field and sort order separate by a comma, for
+     * @param sort String for sort order, composed of field and sort order separated by a comma, for
      *     example <code>name,asc</code>. Supported sort directions: <code>asc</code>, <code>desc
      *     </code>. Supported fields:
      *     <ul>
      *       <li><code>name</code>
      *       <li><code>status</code>
      *       <li><code>tags</code>
+     *       <li><code>triggered</code>
+     *       <li><code>created</code>
+     *       <li><code>modified</code>
+     *       <li><code>priority</code>
+     *       <li><code>muted_elapsed</code>
+     *       <li><code>muted_left</code>
+     *       <li><code>creator</code>
      *     </ul>
      *     (optional)
      * @return SearchMonitorsOptionalParameters
